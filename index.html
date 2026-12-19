@@ -384,6 +384,15 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 .btnlink{display:inline-flex;align-items:center;text-decoration:none;border-radius:14px;font-weight:800}
 a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{font-size:20px}
 @media(prefers-reduced-motion:reduce){#rot{transition:none}}
+.hrails{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:20px;align-items:start;direction:ltr}
+:root[dir=rtl] .hrails>*{direction:rtl}
+main:has(.hrails){max-width:1560px}
+.rail{position:sticky;top:12px;display:grid;gap:10px;padding:14px 10px;background:var(--panel);border:2px solid var(--line);border-radius:22px;box-shadow:0 12px 0 -6px var(--shadow)}
+.rail h3{margin:0 0 2px;font-size:15px;color:var(--mut);text-align:center}
+.rail .ri{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;background:var(--panel2);font-weight:800;font-size:15px;text-align:center;line-height:1.2;color:var(--ink)}
+.rail svg{width:54px;height:54px}
+.rail .sw{width:40px;height:40px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+@media(max-width:899px){.hrails{grid-template-columns:1fr}.rail{position:static;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.rail h3{grid-column:1/-1}.rmid{order:-1}}
 /* ---------- theme skins ---------- */
 :root[data-skin=sea]{--bg:#061a2c;--panel:#0b2a44;--panel2:#103a5c;--line:#1d5b85;--blue:#22b0d8;--blue2:#7fd3ef;--vio:#5bc0eb;--ink:#eaf7ff;--mut:#a9cfe3;--sel:#12476e;--shadow:#031322;--bigsh:#0b6d8f;--hf:'El Messiri';--hw:700}:root[data-mode=light][data-skin=sea]{--bg:#f2fbff;--panel:#fbfeff;--panel2:#e4f4fb;--line:#a6d8ec;--blue:#0e8fb8;--blue2:#0b6d8f;--vio:#1fa2c7;--ink:#0b2a3d;--mut:#3d6a80;--sel:#d3effa;--shadow:#cde9f5;--bigsh:#08607d}
 :root[data-skin=majlis]{--bg:#1c100a;--panel:#2a1810;--panel2:#3a2416;--line:#6b4a26;--blue:#c0392b;--blue2:#f0c47a;--vio:#d97706;--ink:#fbf0dd;--mut:#d8bf9c;--sel:#4a2a18;--shadow:#120905;--bigsh:#7a1426;--hf:'Aref Ruqaa';--hw:700}:root[data-mode=light][data-skin=majlis]{--bg:#fffaf2;--panel:#fffbf4;--panel2:#f6ead6;--line:#d9b77a;--blue:#9b1c31;--blue2:#7a1426;--vio:#b45309;--ink:#3a1d10;--mut:#7a5236;--sel:#f8e3c4;--shadow:#ead8b8;--bigsh:#5e0f1d}
@@ -859,6 +868,7 @@ Object.assign(TX.ar,{discuss:'شتّت',youChosenP:'توافق ولا تشتّت
   talkNow:'شتّته!',talkNowP:n=>`قول لـ${n} رمزك. صج ولا كذب، بكيفك.`,stTalk:n=>`${n} يختار وش يقول…`,talking:n=>`${n} يحاول يشتّتك…`,
   claimPick:'اختر لون وشكل',claimSend:s=>`قول: ${s}`,claimSays:(n,s)=>`${n} يقول: «رمزي ${s}»`,
   claimTrue:(n,s)=>`${n} قال ${s}، وطلع صادق`,claimLie:(n,s)=>`${n} قال ${s}، وطلع يكذب`,claimSaid:(n,s)=>`${n} قال إن رمزه ${s}`});
+Object.assign(TX.en,{railS:'Shapes',railC:'Colours'});Object.assign(TX.ar,{railS:'الأشكال',railC:'الألوان'});
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{if(k==='colors'&&TH()?.c){const C=TH().c,o={};for(const id in C)o[id]=C[id][L()];return o}const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
@@ -1693,6 +1703,12 @@ function gmodeHTML(){
   const row=(k,ic,h,p)=>`<button class="throw gmrow" data-gm="${k}" aria-pressed="${(G.mode||'classic')===k}"><b>${h}</b><small>${p}</small></button>`;
   return `<h2 id="mt">${t('gmH')}</h2><div class="thlist gml">${row('classic','👤',t('gmClassic'),t('gmClassicP'))}${row('teams','🤝',t('gmTeams'),t('gmTeamsP'))}</div><div class="btns"><button class="ghost" data-m="close">${t('close')}</button></div>`;
 }
+function railsWrap(html){
+  if(!G||!['wheel','plan','play'].includes(G.phase))return html;
+  const shp=actS().map(s=>`<div class="ri"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" color="currentColor">${shapeEl(s)}</g></svg><span>${esc(shName(s))}</span></div>`).join('');
+  const col=actC().map(c=>`<div class="ri"><span class="sw" style="background:${hexOf(c.id)}"></span><span>${esc(t('colors')[c.id])}</span></div>`).join('');
+  return `<div class="hrails"><aside class="rail rs" aria-label="${t('railS')}"><h3>${t('railS')}</h3>${shp}</aside><div class="rmid">${html}</div><aside class="rail rc" aria-label="${t('railC')}"><h3>${t('railC')}</h3>${col}</aside></div>`;
+}
 function hostView(){
   if(!G)return `<section class="card hand"><h2>${TX.en.ready}</h2><h2 lang="ar" dir="rtl">${TX.ar.ready}</h2><p>${TX.en.readyP}</p><p lang="ar" dir="rtl">${TX.ar.readyP}</p>
     <div class="btns langs"><button class="big" data-a="new" data-l="en">Start in English</button><button class="big" data-a="new" data-l="ar" lang="ar" dir="rtl">ابدأ بالعربي</button></div></section>`;
@@ -2145,7 +2161,7 @@ function render(){
    const eb=document.getElementById('endBtn');eb.textContent=endArm?t('endArm'):t('end');eb.classList.toggle('armed',endArm)}
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
-  app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?hostView():role==='phone'?phoneView():homeView());
+  app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView():homeView());
   if(f==='name'||f==='code'){const n=document.getElementById(f);if(n){n.value=f==='name'?draftName:homeCode;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
   const q=document.getElementById('qr');
   if(q){const u=joinUrl();if(qrFor!==u&&window.QRCode){const tmp=document.createElement('div');new QRCode(tmp,{text:u,width:512,height:512,colorDark:'#1b0e48',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});qrData=tmp.querySelector('canvas')?.toDataURL()||'';qrFor=u}
