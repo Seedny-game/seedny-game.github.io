@@ -246,6 +246,13 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 @keyframes fall{to{transform:translateY(115vh) rotate(800deg)}}
 @media(prefers-reduced-motion:reduce){.fx *,.conf{animation:none!important}}
 
+/* ---------- break screen ---------- */
+.brk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 40%,#3b6ff6 0%,#1e2a78 55%,#0d1240 100%)}
+.brk[hidden]{display:none}.brk h2{font-size:clamp(48px,10vw,120px);margin:0}.brk p{font-size:clamp(18px,3vw,30px);font-weight:700;margin:0;opacity:.9}
+.brk .btime{font:400 clamp(64px,16vw,200px)/1 'Lilita One',Nunito,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.brk .btime.done{color:#ffc53d}.brk button{margin-top:10px;background:#fff;color:#1e2a78;width:auto;min-width:240px;padding:12px 40px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.brkph{text-align:center}.brkph .btime{font:400 64px/1 'Lilita One',Nunito,sans-serif;color:var(--blue2);margin:10px 0}
+.brkopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.brkopts button{min-height:60px;font-size:18px}.brkopts .wide{grid-column:1/-1}
 /* ---------- teams mode ---------- */
 .tcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
 .tcol{border:3px solid var(--tc);border-radius:18px;padding:10px;display:grid;gap:8px;align-content:start;background:color-mix(in srgb,var(--tc) 7%,transparent)}
@@ -377,11 +384,12 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
 </g><g id="thdeco"></g></svg><svg id="thscene" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div>
-<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
+<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="brkBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="intro" id="intro" hidden aria-hidden="true"></div>
 <div class="outro" id="outro" hidden role="status" aria-live="polite"></div>
+<div class="brk" id="brk" hidden role="status" aria-live="polite"></div>
 <div class="fx" id="fx" hidden role="status" aria-live="assertive"></div>
 <div class="ov" id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt" id="mbody"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -690,6 +698,8 @@ Object.assign(TX.ar,{
   tJamOk:'التشويش متاح',tJamDone:'التشويش مستخدم',tPass:'مرّر',noteFinal:n=>`دور أخير لـ${n}`,noteSd:'جولة حاسمة! رموز جديدة للكل.',tMateSym:n=>`رمز ${n}`,
   tResSY:(n,l)=>`إيه، رمز ${n} من: ${l}`,tStep1:'اختر خصم',tStepT:'اختر الخصم',tPick3:n=>`اختر 3 (${n}/3)`,tResSN:(n,l)=>`لا، رمز ${n} مو من: ${l}`
 });
+Object.assign(TX.en,{brkBtn:'Break',brkH:'Break',brkP:'Back in a bit',brkDone:"Break's over",brkEnd:"We're back",brkMin:n=>`${n} minutes`,brkQuarter:'15 minutes',brkNoTimer:'No timer'});
+Object.assign(TX.ar,{brkBtn:'استراحة',brkH:'استراحة',brkP:'راجعين بعد شوي',brkDone:'خلصت الاستراحة',brkEnd:'رجعنا',brkMin:n=>n===2?'دقيقتين':`${n} دقايق`,brkQuarter:'ربع ساعة',brkNoTimer:'بدون تايمر'});
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
@@ -788,6 +798,7 @@ function push(){
   if(G?.step){const st=G.step;if(!st.paused&&st.end)st.left=Math.max(0,st.end-Date.now())}
   if(G?.cardP)G.cardP.left=Math.max(0,G.cardP.end-Date.now());
   if(G?.plan)G.plan.left=Math.max(0,G.plan.end-Date.now());
+  if(G?.brk?.end)G.brk.left=Math.max(0,G.brk.end-Date.now());
   hostSave();
   pubAll(TOP()+'s',JSON.stringify({type:'state',G}),{retain:true,qos:1});
   pubSyms();render();
@@ -1115,6 +1126,43 @@ function tLeave(id){
   p.left=true;G.pending=null;G.leftBy=id;G.last=null;tFinish(1-teamOf(id),'left');push();
 }
 
+/* ---------- break: the host pauses the game; game timers stop until it ends ---------- */
+let brkEndLocal=0,brkRang=0;
+function brkStart(ms){
+  if(!G||G.brk)return;const now=Date.now();
+  G.brk={id:(G.brk_n=(G.brk_n||0)+1),end:ms?now+ms:0,total:ms||0};
+  const st=G.step;if(st&&!st.paused&&st.end){st.left=Math.max(0,st.end-now);st.paused=true;st.brkP=1;clearTimeout(stepT)}
+  if(G.cardP){G.cardP.frz=Math.max(0,G.cardP.end-now);G.cardP.end=now+1e9;clearTimeout(cardT)}
+  if(G.plan){G.plan.frz=Math.max(0,G.plan.end-now);G.plan.end=now+1e9;clearTimeout(planT)}
+  closeModal();push();
+}
+function brkEnd(){
+  if(!G?.brk)return;const now=Date.now();G.brk=null;
+  const st=G.step;if(st&&st.brkP){st.end=now+(st.left||0);st.paused=false;delete st.brkP}
+  if(G.cardP&&G.cardP.frz!=null){G.cardP.end=now+G.cardP.frz;delete G.cardP.frz}
+  if(G.plan&&G.plan.frz!=null){G.plan.end=now+G.plan.frz;delete G.plan.frz}
+  push();if(G.step)stepArm();if(G.cardP)cardArm();if(G.plan)planArm();
+}
+const brkLeft=()=>{const b=G?.brk;if(!b||!b.end)return 0;return Math.max(0,(role==='host'?b.end:brkEndLocal)-Date.now())};
+const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function brkTimeHTML(){const b=G.brk;if(!b.end)return '';const ms=brkLeft();return `<div class="btime${ms?'':' done'}" data-btime dir="ltr">${mmss(ms)}</div>`}
+function brkSync(){
+  const el=document.getElementById('brk'),on=role==='host'&&!!G?.brk;
+  if(!on){if(!el.hidden){el.hidden=true;el.innerHTML=''}return}
+  const k=G.brk.id+':'+L();if(el.dataset.k!==k||el.hidden){el.dataset.k=k;
+    el.innerHTML=`<h2>${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}<button class="big" data-brk="end">${t('brkEnd')}</button>`;el.hidden=false}
+}
+setInterval(()=>{const b=G?.brk;if(!b||!b.end)return;const ms=brkLeft();
+  document.querySelectorAll('[data-btime]').forEach(e=>{const v=mmss(ms);if(e.textContent!==v)e.textContent=v;e.classList.toggle('done',!ms)});
+  if(!ms){document.querySelectorAll('[data-bsub]').forEach(e=>e.textContent=t('brkDone'));if(role==='host'&&brkRang!==b.id){brkRang=b.id;sfx('bell')}}},250);
+document.getElementById('brk').addEventListener('click',e=>{if(e.target.closest('[data-brk=end]')&&role==='host')brkEnd()});
+function brkHTML(){
+  const o=[[2,t('brkMin',2)],[5,t('brkMin',5)],[10,t('brkMin',10)],[15,t('brkQuarter')]];
+  return `<h2 id="mt">${t('brkH')}</h2><div class="brkopts">${o.map(([m,l])=>`<button class="ghost" data-bm="${m}">${l}</button>`).join('')}<button class="ghost wide" data-bm="0">${t('brkNoTimer')}</button></div><div class="btns"><button class="ghost" data-m="close">${t('cancel')}</button></div>`;
+}
+document.getElementById('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b||role!=='host')return;brkStart((+b.dataset.bm)*(window.SEEDNY_MIN_MS||60000))});
+document.getElementById('brkBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;if(G.brk)brkEnd();else openModal(brkHTML())});
+
 /* ================= PHONE ================= */
 async function loadIdent(){
   let j=store.get('seedny-id');
@@ -1169,6 +1217,7 @@ async function phoneMsg(k,raw){
       if(G.step&&!G.step.paused)stepEndLocal=Date.now()+(G.step.left||0);
       if(G.cardP)cardEndLocal=Date.now()+(G.cardP.left||0);
       if(G.plan)planEndLocal=Date.now()+(G.plan.left||0);
+      if(G.brk?.end)brkEndLocal=Date.now()+(G.brk.left||0);
       if(G.tt){const tt=G.tt,rk=tt.id+':'+tt.stage;if(rk!==rungKey&&((tt.sc===pid&&tt.stage==='probe')||(tt.hu===pid&&tt.stage==='hunt'))){rungKey=rk;chosenBell()}}
       if(G.step&&G.step.t===pid&&G.step.stage==='ask'&&G.step.id!==rungId){rungId=G.step.id;chosenBell()}
       if(prev&&G.phase==='wheel'&&G.deal!==prev.deal&&players().some(p=>p.pid===pid))playIntro();
@@ -1542,6 +1591,7 @@ function phoneView(){
   const nc=netCard()+bellBar();
   if(!G)return nc||`<section class="card hand"><h2>${t('noGame')}</h2><p>${t('noGameP')}</p></section>`;
   const mi=meIdx(),mine=players()[mi];
+  if(G.brk&&G.phase!=='lobby')return `${nc}<section class="card hand brkph"><h2>${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}</section>`;
   if(G.phase==='lobby'){
     if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>${TEAMS()?`<p><span class="tag">${t('tModeLobby')}</span>${mateOf(pid)?` <span class="tag">${t('tMateLobby',esc(nameOf(mateOf(pid))))}</span>`:''}</p>`:''}
       <details class="editme"><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`;
@@ -1811,11 +1861,12 @@ function render(){
   document.getElementById('rulesBtn').textContent=t('rulesBtn');
   document.getElementById('sndBtn').hidden=role!=='host';
   {const lg=document.getElementById('langBtn');lg.hidden=role==='phone';lg.textContent=t('otherLang');lg.lang=L()==='ar'?'en':'ar';lg.setAttribute('aria-label',t('otherLangAria'))}
-  applyMode();applySnd();applyFs();applyThemeBg();
+  applyMode();applySnd();applyFs();applyThemeBg();brkSync();
   const f=document.activeElement?.id,pos=document.activeElement?.selectionStart;
   app.className=role==='host'?'':'phone';
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);
    const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;
+   const bb=document.getElementById('brkBtn');bb.textContent=G?.brk?t('brkEnd'):t('brkBtn');bb.classList.toggle('on',!!G?.brk);
    const eb=document.getElementById('endBtn');eb.textContent=endArm?t('endArm'):t('end');eb.classList.toggle('armed',endArm)}
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
