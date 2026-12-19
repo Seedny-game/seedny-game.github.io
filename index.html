@@ -140,7 +140,8 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .pick button[aria-pressed=true]{border-color:var(--blue2);background:var(--sel)}
 .sw{width:22px;height:22px;border-radius:50%;display:inline-block}
 .pick svg{width:24px;height:24px}
-.pick svg,.pick .sw{flex:none}.pick button{padding-left:8px;padding-right:8px;white-space:nowrap}
+.pick svg,.pick .sw{flex:none}.pick button{padding-left:8px;padding-right:8px;white-space:nowrap;min-width:0}
+@media (max-width:520px){.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.pick button{white-space:normal;line-height:1.15;text-align:center;padding:10px 6px;gap:6px;font-size:.95em}}
 .table.many{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .preview{display:flex;gap:14px;align-items:center;margin:20px 0 14px;background:var(--deep);border-radius:16px;padding:12px 14px}
 .preview .mini{width:56px;height:56px;border-radius:12px;padding:4px}
