@@ -338,7 +338,7 @@ en:{
   running:'A game is already running',runningP:'You can join the next one when the host opens it.',
   lookBig:'Look at the big screen',lookBigP:'The wheel decides who guesses first.',
   youLeft:'You left the game',youLeftP:'You can still watch how it ends.',youOut:"You're out",youOutP:w=>`Out: ${w}. Stay and watch who wins!`,
-  youWin:'You win!',wins:n=>`${n} wins`,gameOver:'Game over!',winsBig:n=>`${n} wins!`,place:['Winner','2nd','3rd'],ranking:'Final ranking',
+  closedH:'This game is closed',closedP:'Scan the new QR code on the big screen to join the next game.',youWin:'You win!',wins:n=>`${n} wins`,gameOver:'Game over!',winsBig:n=>`${n} wins!`,place:['Winner','2nd','3rd'],ranking:'Final ranking',
   subs:{lobby:'Waiting for players',wheel:'Spin for first guess',play:"Find everyone's secret symbol",over:'Game over'},
   subPhone:'Your phone · ',subBig:'Big screen · ',subNone:'No game open',
   typeName:'Type a name first.',nameTaken:'Someone already has that name. Pick another.',
@@ -390,7 +390,7 @@ ar:{
   running:'فيه لعبة شغالة الحين',runningP:'تقدر تدخل اللعبة الجاية لما يفتحها المضيف.',
   lookBig:'شوف الشاشة الكبيرة',lookBigP:'العجلة تحدد مين يخمّن أول.',
   youLeft:'طلعت من اللعبة',youLeftP:'تقدر تتابع لين تخلص.',youOut:'خسرت',youOutP:w=>`طلعت: ${w}. خلك وتابع مين يفوز!`,
-  youWin:'فزت!',wins:n=>`${n} فاز`,gameOver:'انتهت اللعبة!',winsBig:n=>`${n} هو الفائز!`,place:['الفائز','الثاني','الثالث'],ranking:'الترتيب النهائي',
+  closedH:'هذي اللعبة تسكّرت',closedP:'امسح كود QR الجديد اللي على الشاشة الكبيرة عشان تدخل اللعبة الجاية.',youWin:'فزت!',wins:n=>`${n} فاز`,gameOver:'انتهت اللعبة!',winsBig:n=>`${n} هو الفائز!`,place:['الفائز','الثاني','الثالث'],ranking:'الترتيب النهائي',
   subs:{lobby:'بانتظار اللاعبين',wheel:'دوّر العجلة لأول تخمين',play:'اكشف رموز الكل السرية',over:'انتهت اللعبة'},
   subPhone:'جوالك · ',subBig:'الشاشة الكبيرة · ',subNone:'ما فيه لعبة',
   typeName:'اكتب اسمك أول.',nameTaken:'فيه أحد أخذ هذا الاسم. اختر غيره.',
@@ -540,6 +540,18 @@ async function hostPkt(raw){
   hostMsg(id,d);
 }
 setInterval(()=>{if(role!=='host'||!G||spinning)return;const sig=players().map(p=>online(p.pid)?1:0).join('');if(sig!==onlineSig){onlineSig=sig;render()}},3000);
+/* close this game for good and open a fresh one with a new code and QR */
+function freshGame(lang){
+  lang=lang||L();
+  const T=TOP(),old=clis,ids=Object.keys(KEYS).concat(players().map(p=>p.pid));
+  for(const c of old){if(!c.connected){try{c.end(true)}catch(e){}continue}
+    try{c.publish(T+'s',JSON.stringify({type:'state',closed:true}),{retain:true,qos:1});c.publish(T+'on','',{retain:true,qos:1});
+      for(const id of new Set(ids))c.publish(T+'p/'+id,'',{retain:true,qos:1})}catch(e){}
+    setTimeout(()=>{try{c.end(false)}catch(e){}},1500)}
+  clis=[];code=newCode();KEYS={};LASTN={};ENC={};seen={};G=null;SEC=null;
+  hideOutro();fxHide();hideIntro();
+  newGame(lang);hostStart();
+}
 function newGame(lang){lang=lang||L();setLang(lang);G={lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
 function hostMsg(id,d){
   if(d.type==='ping')return;
@@ -626,7 +638,7 @@ async function loadIdent(){
   }
   pid=await idOf(ident.k);
 }
-let bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
+let gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
 function applySym(){mySym=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid)?symBox.sym:null}
 function phoneNet(){
   const was=net;
@@ -658,8 +670,9 @@ async function phoneMsg(k,raw){
   let d;try{d=k==='on'?raw:JSON.parse(raw)}catch(e){return}
   if(k==='on'){const was=hostOn;hostOn=d==='1';if(hostOn&&was===false&&gotState)send({type:'hello'});phoneNet();return}
   if(!d||typeof d!=='object')return;
+  if(k==='s'&&d.type==='state'&&d.closed){gotState=true;tries=0;G=null;mySym=null;symBox=null;gameClosed=true;hideOutro();fxHide();hideIntro();phoneNet();render();return}
   if(k==='s'&&d.type==='state'){
-    const first=!gotState;gotState=true;tries=0;store.set('seedny-b',bi%BROKERS.length);
+    gameClosed=false;const first=!gotState;gotState=true;tries=0;store.set('seedny-b',bi%BROKERS.length);
     if(d.G===null){G=null;mySym=null}
     else if(d.G&&typeof d.G==='object'){
       const prev=G;G=d.G;
@@ -742,6 +755,7 @@ function netCard(){
     if(net==='fail')return `<section class="card hand"><p class="err">${t('connBigFail')}</p><button class="big" data-a="retry">${t('retry')}</button></section>`;
     if(net!=='open')return `<section class="card hand"><p>${t('connBig')}</p></section>`;
   }else{
+    if(gameClosed)return `<section class="card hand"><h2>${t('closedH')}</h2><p>${t('closedP')}</p></section>`;
     if(net==='notfound')return `<section class="card hand"><p>${t('notFound')}</p></section>`;
     if(net==='lost')return `<section class="card hand"><p>${t('lost')}</p></section>`;
     if(net!=='open')return `<section class="card hand"><p>${t('connPhone')}</p></section>`;
@@ -988,7 +1002,7 @@ app.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a!=='end')endArm=false;
   err='';
-  if(a==='new')newGame(b.dataset.l);
+  if(a==='new'){if(G)freshGame(b.dataset.l);else newGame(b.dataset.l)}
   else if(a==='retry')hostStart();
   else if(a==='kick'){const id=b.dataset.u;G.players=G.players.filter(p=>p.pid!==id);push()}
   else if(a==='deal')deal();
@@ -1019,7 +1033,7 @@ document.getElementById('rulesBtn').addEventListener('click',()=>openModal(`<h2 
 document.getElementById('leaveBtn').addEventListener('click',()=>openModal(`<h2 id="mt">${t('leaveQ')}</h2><p>${G&&G.phase!=='lobby'?t('leaveP'):t('leavePLobby')}</p><div class="btns"><button class="big" data-m="close">${t('stay')}</button><button class="ghost danger" data-m="leave">${t('leave')}</button></div>`));
 document.getElementById('fsBtn').addEventListener('click',toggleFs);
 let endArmT=0;
-document.getElementById('endBtn').addEventListener('click',()=>{clearTimeout(endArmT);if(endArm){endArm=false;newGame()}else{endArm=true;render();endArmT=setTimeout(()=>{endArm=false;render()},5000)}});
+document.getElementById('endBtn').addEventListener('click',()=>{clearTimeout(endArmT);if(endArm){endArm=false;freshGame()}else{endArm=true;render();endArmT=setTimeout(()=>{endArm=false;render()},5000)}});
 for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,applyFs);
 document.getElementById('sndBtn').addEventListener('click',()=>{soundOn=!soundOn;store.set('seedny-sound',soundOn);applySnd();if(soundOn)sfx('join')});
 document.getElementById('modeBtn').addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';store.set('seedny-mode',mode);applyMode()});
