@@ -238,6 +238,35 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 @keyframes fall{to{transform:translateY(115vh) rotate(800deg)}}
 @media(prefers-reduced-motion:reduce){.fx *,.conf{animation:none!important}}
 
+/* ---------- teams mode ---------- */
+.tcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.tcol{border:3px solid var(--tc);border-radius:18px;padding:10px;display:grid;gap:8px;align-content:start;background:color-mix(in srgb,var(--tc) 7%,transparent)}
+.tcolh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.tcolh b{color:var(--tc);font-size:18px}
+.tcol .plist{margin:0}.tpairbtn{margin:10px 0 0}
+.trow2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;background:var(--panel2);border-radius:12px;padding:8px 10px}
+.trow2.found{outline:2px dashed var(--tc)}.trow2 .nots{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tag.tr{background:var(--tc,var(--blue));color:#fff}.tag.jamt{justify-self:start;background:#e2e8f0;color:#334155}.tag.jamt.used{opacity:.55;text-decoration:line-through}
+.tag.fin{background:#ffe1e1;color:#8a1020}.tag.sdt{background:#1b0e48;color:#fff}
+.tturn{border:4px solid var(--tc);border-radius:20px;padding:12px 14px;display:grid;justify-items:center;gap:6px;background:color-mix(in srgb,var(--tc) 8%,transparent)}
+.tthead{display:grid;justify-items:center;gap:4px}.tthead h2{margin:0;color:var(--tc)}
+.troles{display:flex;gap:clamp(14px,4vw,40px);justify-content:center;flex-wrap:wrap}.troles>div{display:grid;justify-items:center;gap:2px}
+.tstage{font-weight:800;margin:4px 0}.tprobe{margin:0;font-weight:700;color:var(--mut)}
+.sigbig{font-size:clamp(64px,12vw,128px);line-height:1.1;animation:sigPop .5s cubic-bezier(.3,1.6,.5,1) both}.sigbig.jam{opacity:.8}
+@keyframes sigPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.sigs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.sigs button{font-size:28px;padding:8px 0;min-height:52px;border:3px solid transparent;background:var(--panel2)}.sigs button[aria-pressed=true]{border-color:var(--blue2);background:var(--sel)}
+.sigs.show span{font-size:clamp(26px,4vw,40px);text-align:center}
+.sigbox{display:grid;justify-items:center;gap:2px;padding:10px;border-radius:16px;background:var(--panel2);margin-bottom:8px;text-align:center}.sigbox .sigbig{font-size:72px}
+.presult{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px;border-radius:14px;background:#fff1c2;color:#5a3d00;font-weight:800;font-size:18px;text-align:center}
+.presult.small{font-size:15px;padding:8px 10px;justify-content:flex-start;text-align:start}
+.presult .sw{width:22px;height:22px;border-radius:50%;display:inline-block;flex:none}.pricons{display:inline-flex;gap:3px}.pricons svg{width:20px;height:20px}
+.prlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tlog li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tdot{width:12px;height:12px;border-radius:50%;flex:none}.tsig{font-size:22px}
+.jambtn{background:#475569}.twin{border:4px solid var(--tc)}.twin .fxrow{display:flex;gap:16px;justify-content:center}.twin .crown{width:70px}
+.mycard.mate{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap}.mycard.mate .mini{width:30px;height:30px;display:inline-block}
+.outro .owin{display:grid;justify-items:center;gap:8px;animation:oSub .6s ease 1s both}.outro .owin .crown{width:clamp(70px,12vw,120px)}.outro .owin .fxrow{display:flex;gap:clamp(14px,4vw,40px)}
+.outro .owin .av.lg{width:clamp(90px,18vw,170px);height:clamp(90px,18vw,170px);background:#fff;border:5px solid var(--tc);box-shadow:0 8px 20px rgba(0,0,0,.25)}.outro .owin b{font-size:clamp(20px,3vw,32px)}
+.gml .throw small{white-space:normal}
 /* ---------- end of game: podium ---------- */
 .outro{position:fixed;inset:0;z-index:41;display:grid;place-items:center;align-content:center;gap:10px;padding:20px;cursor:pointer;overflow:hidden;color:#fff;text-align:center;
   background:radial-gradient(circle at 50% 40%,#5b3df5 0%,#2a1690 50%,#12093d 100%);animation:oIn .5s ease both}
@@ -373,7 +402,7 @@ const maxL=()=>G?.lives||3;
 const gameN=()=>G?.nsym||tierFor(Math.max(2,G?.players?.length||2)).n;
 /* custom settings (host's Customize button): G.custom={maxP,colors:[ids],shapes:[ids]}; without it the automatic tiers apply */
 const CUS=()=>G?.custom||null;
-const maxPlayers=()=>CUS()?.maxP||MAXP;
+const maxPlayers=()=>G?.mode==='teams'?4:CUS()?.maxP||MAXP;
 const setFor=k=>{const c=CUS();if(c)return {colors:c.colors.slice(),shapes:c.shapes.slice()};const n=tierFor(Math.max(2,k)).n;return {colors:COLORS.slice(0,n).map(x=>x.id),shapes:SHAPES.slice(0,n)}};
 const actC=()=>{const ids=G?.colors||setFor(G?.players?.length||2).colors;return COLORS.filter(x=>ids.includes(x.id))},actS=()=>{const ids=G?.shapes||setFor(G?.players?.length||2).shapes;return SHAPES.filter(x=>ids.includes(x))};
 const WHEEL=['#ef4444','#3b6ff6','#22b35e','#f7931e','#8b45e8','#f45bb5','#0ea5b7','#ca8a04','#1e3a8a','#65a30d','#a0522d','#be123c'];
@@ -541,6 +570,74 @@ ar:{
   howTo:'طريقة اللعب',letsPlay:'يلا نلعب!',gotIt:'تمام',leaveQ:'تبي تطلع من اللعبة؟',leaveP:'بتطلع من هذي الجولة، ورمزك بينكشف للكل.',
   leavePLobby:'بنشيلك من قائمة اللاعبين. تقدر ترجع تدخل إذا المضيف لسه ينتظر.',stay:'لا، باقي',leave:'اطلع',home:'صفحة صيدني'
 }};
+/* teams mode text */
+Object.assign(TX.en,{
+  gmBtn:'Game mode',gmClassic:'Classic',gmTeams:'Teams 2 v 2',gmH:'Choose a game mode',
+  gmClassicP:'Everyone for themselves. 2 to 12 players.',gmTeamsP:'Two teams of two: a scout finds things out, a hunter guesses. Exactly 4 players.',
+  tSet:'Teams: 3 colours × 6 shapes (18 symbols) · 4 shared hearts per team.',need4:'Teams mode needs exactly 4 players',tPairBtn:'Change teams',
+  tMateLobby:n=>`Your partner: ${n}`,tModeLobby:'Mode: teams 2 v 2',tTeamsH:'Teams',
+  tScout:'Scout',tHunter:'Hunter',tTurnOf:n=>`Turn: ${n}`,
+  tStProbe:n=>`${n} is secretly checking an opponent…`,tStSig:n=>`${n} is choosing a signal…`,tStHunt:n=>`${n} decides: guess or pass`,
+  tPubC:(s,n)=>`${s} checked ${n}: their colour`,tPubS:(s,n,l)=>`${s} checked ${n}: one of ${l}?`,
+  tSignal:'Signal',tJammed:n=>`${n} jammed the signal!`,tJammedShort:'Jammed: no signal this turn',
+  tFinalTag:'Last turn',tSdTag:'Decider',tHeartsAria:(h,m)=>`${h} of ${m} team hearts left`,
+  tJamOk:'🌫️ Jam ready',tJamDone:'🌫️ Jam used',tLogH:'Signals and guesses',tLogPass:n=>`${n} passed`,
+  tNote:"Each line: the signal, what the scout checked, then the guess. Try to crack the other team's code!",tFoundTag:'Uncovered',
+  tPlanH:'Agree on your code',tPlanP:'Each team has 30 seconds to agree what each signal means. Whisper!',
+  tPlanMate:n=>`Your partner is ${n}. Agree quietly what each signal means. Hold "Your secret symbol" to see your symbol and theirs.`,
+  tPlanTip:'After this, no talking. Signals only!',tPlanGo:'Start now',tWhoFirst:'Which team starts?',tWhoFirstP:'Spin the wheel!',
+  tYouScout:'You are the scout',tYouScoutP:n=>`Secretly check one opponent. Only you see the result. Then send ${n} one signal.`,
+  tStep1:'1. Choose an opponent',tStep2:'2. What do you want to know?',tKindC:'Their colour',tKindS:'One of 3 shapes?',
+  tPick3:n=>`3. Pick 3 shapes (${n}/3)`,tProbeBtn:'Check',
+  tSigH:'Send a signal',tSigP:n=>`Pick one signal for ${n}. Everyone sees it on the big screen, but only your team knows what it means.`,
+  tSendSig:e=>`Send ${e}`,tPickSig:'Pick a signal first',tNoTalk:'No talking!',gettingRes:'Getting the result…',
+  tResC:(n,c)=>`${n}'s colour is ${c}`,tResSY:(n,l)=>`Yes ✓ ${n}'s symbol is one of: ${l}`,tResSN:(n,l)=>`No ✗ ${n}'s symbol is not: ${l}`,
+  tMyInfo:'What you found out (only you see this)',
+  tWaitHunt:n=>`Waiting for ${n} to guess or pass…`,tWaitScout:n=>`${n} is scouting. Watch the big screen for the signal.`,
+  tYouHunt:'You are the hunter',tMateSig:n=>`Signal from ${n}`,tStepT:'1. Choose an opponent',tPass:'Pass (no guess)',
+  tDefendP:'You are defending: watch their signals and try to crack their code.',tJamBtn:'Jam their signal',
+  tJamP:'Once per game: their signal disappears this turn.',tJamUsed:'Your team already used its jam.',
+  tFound:'Uncovered!',tFoundLine:(tn,s,g)=>`${g} found ${tn}'s symbol: ${s}`,
+  tWrongLine:(tn,s,team,k)=>`${tn} is not ${s}. ${team} loses a heart (${k} left).`,
+  notePass:n=>`${n} passed`,noteFinal:n=>`Last turn for ${n}, so both teams get the same number of turns`,
+  noteSd:'Decider! New symbols for everyone. First team to uncover one opponent wins.',
+  tYouWin:'Your team wins!',tWins:n=>`${n} wins!`,tWhyBoth:'They uncovered both opponents.',tWhyHearts:n=>`${n} ran out of hearts.`,
+  tWhyLeft:n=>`${n} left the game.`,tScoreNote:'Uncover an opponent: 1 point. Your team wins: 3 points each. Points add up when you play again.',tWhySd:'They won the decider.',tMateSym:n=>`${n}'s symbol (your partner)`
+});
+Object.assign(TX.ar,{
+  gmBtn:'طريقة اللعب',gmClassic:'كلاسيك',gmTeams:'فرق 2 ضد 2',gmH:'اختر طريقة اللعب',
+  gmClassicP:'كل واحد لنفسه. من 2 إلى 12 لاعب.',gmTeamsP:'فريقين، كل فريق اثنين: كشّاف يجيب المعلومة وصيّاد يخمّن. 4 لاعبين بالضبط.',
+  tSet:'فرق: 3 ألوان × 6 أشكال (18 رمز) · لكل فريق 4 قلوب مشتركة.',need4:'وضع الفرق يحتاج 4 لاعبين بالضبط',tPairBtn:'غيّر الفرق',
+  tMateLobby:n=>`شريكك: ${n}`,tModeLobby:'الوضع: فرق 2 ضد 2',tTeamsH:'الفرق',
+  tScout:'الكشّاف',tHunter:'الصيّاد',tTurnOf:n=>`دور ${n}`,
+  tStProbe:n=>`${n} يفحص خصم بالسر…`,tStSig:n=>`${n} يختار إشارة…`,tStHunt:n=>`${n} يقرر: يخمّن أو يمرّر`,
+  tPubC:(s,n)=>`${s} فحص ${n}: لونه`,tPubS:(s,n,l)=>`${s} فحص ${n}: رمزه من ${l}؟`,
+  tSignal:'الإشارة',tJammed:n=>`${n} شوّش على الإشارة!`,tJammedShort:'مشوّشة: ما في إشارة هالدور',
+  tFinalTag:'دور أخير',tSdTag:'جولة حاسمة',tHeartsAria:(h,m)=>`باقي ${h} من ${m} قلوب للفريق`,
+  tJamOk:'🌫️ التشويش متاح',tJamDone:'🌫️ استخدموا التشويش',tLogH:'الإشارات والتخمينات',tLogPass:n=>`${n} مرّر`,
+  tNote:'كل سطر: الإشارة، وش فحص الكشّاف، وبعدها التخمين. حاولوا تفكون شفرة الفريق الثاني!',tFoundTag:'انكشف',
+  tPlanH:'اتفقوا على الشفرة',tPlanP:'كل فريق عنده 30 ثانية يتفق وش معنى كل إشارة. بصوت واطي!',
+  tPlanMate:n=>`شريكك ${n}. اتفق معاه بصوت واطي وش معنى كل إشارة. اضغط مطوّل على «رمزك السري» تشوف رمزك ورمز شريكك.`,
+  tPlanTip:'بعدها الكلام ممنوع. بس إشارات!',tPlanGo:'ابدأ الحين',tWhoFirst:'أي فريق يبدأ؟',tWhoFirstP:'دوّر العجلة!',
+  tYouScout:'أنت الكشّاف',tYouScoutP:n=>`افحص خصم بالسر. النتيجة تطلع لك بس، وبعدها ترسل لـ${n} إشارة وحدة.`,
+  tStep1:'1. اختر خصم',tStep2:'2. وش تبي تعرف؟',tKindC:'لونه',tKindS:'رمزه من 3 أشكال؟',
+  tPick3:n=>`3. اختر 3 أشكال (${n}/3)`,tProbeBtn:'افحص',
+  tSigH:'أرسل إشارة',tSigP:n=>`اختر إشارة وحدة لـ${n}. الكل يشوفها على الشاشة الكبيرة، بس معناها عند فريقك.`,
+  tSendSig:e=>`أرسل ${e}`,tPickSig:'اختر إشارة أول',tNoTalk:'الكلام ممنوع!',gettingRes:'جاري جلب النتيجة…',
+  tResC:(n,c)=>`لون ${n}: ${c}`,tResSY:(n,l)=>`إيه ✓ رمز ${n} واحد من: ${l}`,tResSN:(n,l)=>`لا ✗ رمز ${n} مو من: ${l}`,
+  tMyInfo:'معلوماتك من الفحص (تشوفها أنت بس)',
+  tWaitHunt:n=>`ننتظر ${n} يخمّن أو يمرّر…`,tWaitScout:n=>`${n} يفحص. انتبه للإشارة على الشاشة الكبيرة.`,
+  tYouHunt:'أنت الصيّاد',tMateSig:n=>`إشارة ${n}`,tStepT:'1. اختر الخصم',tPass:'مرّر (بدون تخمين)',
+  tDefendP:'أنتم تدافعون: راقبوا إشاراتهم وحاولوا تفكون شفرتهم.',tJamBtn:'شوّش على إشارتهم',
+  tJamP:'مرة وحدة في اللعبة: تختفي إشارتهم هالدور.',tJamUsed:'فريقك استخدم التشويش.',
+  tFound:'انكشف!',tFoundLine:(tn,s,g)=>`${g} كشف رمز ${tn}: ${s}`,
+  tWrongLine:(tn,s,team,k)=>`رمز ${tn} مو ${s}. ${team} خسر قلب (باقي ${k}).`,
+  notePass:n=>`${n} مرّر`,noteFinal:n=>`دور أخير لـ${n} عشان الأدوار تكون متساوية`,
+  noteSd:'جولة حاسمة! رموز جديدة للكل، وأول فريق يكشف خصم واحد يفوز.',
+  tYouWin:'فريقك فاز!',tWins:n=>`فاز ${n}!`,tWhyBoth:'كشفوا الخصمين.',tWhyHearts:n=>`${n} خلصت قلوبه.`,
+  tWhyLeft:n=>`${n} طلع من اللعبة.`,tScoreNote:'تكشف خصم: نقطة. فريقك يفوز: 3 نقاط لكل واحد. النقاط تتجمع إذا لعبتوا مرة ثانية.',tWhySd:'فازوا بالجولة الحاسمة.',tMateSym:n=>`رمز شريكك ${n}`
+});
+TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
 const whyText=p=>{const f=TX[L()].why[p.why];return f?f(p.by||'',maxL()):''};
@@ -637,6 +734,7 @@ function pubAll(topic,msg,opt){for(const c of clis)if(c.connected)try{c.publish(
 function push(){
   if(G?.step){const st=G.step;if(!st.paused&&st.end)st.left=Math.max(0,st.end-Date.now())}
   if(G?.cardP)G.cardP.left=Math.max(0,G.cardP.end-Date.now());
+  if(G?.plan)G.plan.left=Math.max(0,G.plan.end-Date.now());
   hostSave();
   pubAll(TOP()+'s',JSON.stringify({type:'state',G}),{retain:true,qos:1});
   pubSyms();render();
@@ -645,7 +743,7 @@ async function pubSyms(only){
   if(!G||!SEC||G.phase==='lobby')return;
   for(const p of G.players){
     const id=p.pid,sym=SEC[id],k=KEYS[id];if(!sym||!k)continue;
-    const cd=HID.cards?.[id],body={deal:G.deal,sym,card:cd?.k||null,u:cd?.used?1:0,pk:cd?.pk||null};
+    const cd=HID.cards?.[id],body=G.mode==='teams'&&G.teams?{deal:G.deal,sym,m:SEC[mateOf(id)]||null,r:HID.tp?.[id]||null,sd:G.sd||0}:{deal:G.deal,sym,card:cd?.k||null,u:cd?.used?1:0,pk:cd?.pk||null};
     const sig=JSON.stringify(body)+'|'+k.n;
     if(ENC[id]?.sig!==sig){
       try{const key=await crypto.subtle.importKey('jwk',{kty:'RSA',n:k.n,e:k.e,alg:'RSA-OAEP-256',ext:true},RSA,false,['encrypt']);
@@ -707,7 +805,7 @@ function freshGame(lang){
   hideOutro();fxHide();hideIntro();
   newGame(lang);hostStart();
 }
-function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null,keepT=G?G.theme||null:store.get('seedny-theme')||null;G={custom:keepC,theme:keepT,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
+function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null,keepT=G?G.theme||null:store.get('seedny-theme')||null,keepM=G?G.mode||null:store.get('seedny-gmode')||null;clearTimeout(planT);G={custom:keepC,theme:keepT,mode:keepM,tpair:G?.tpair||0,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
 function hostMsg(id,d){
   if(d.type==='ping')return;
   if(d.type==='hello'){
@@ -731,6 +829,7 @@ function hostMsg(id,d){
   else if(d.type==='card')hostCard(id,d);
   else if(d.type==='vote')hostVote(id,d);
   else if(d.type==='leave')hostLeave(id);
+  else if(['probe','sig','jam','pass','tguess'].includes(d.type)){if(TEAMS())hostTeams(id,d)}
 }
 /* ---------- turn steps: pick a target -> target agrees or discusses (30 s) -> optional 60 s talk -> guess ---------- */
 const ASK_MS=window.SEEDNY_ASK_MS||30000,TALK_MS=60000;let stepT=0,lastTick=-1;
@@ -817,6 +916,7 @@ function hostGuess(id,m){
 }
 function resolvePending(){
   if(!G?.pending)return;
+  if(G.pending.tm)return tResolve();
   const P=G.pending;G.pending=null;
   const g=G.players[G.cur],ti=G.players.findIndex(p=>p.pid===P.t);
   if(G.phase!=='play'||!g||g.pid!==P.g||g.out||ti<0||G.players[ti].out){push();return}
@@ -834,6 +934,7 @@ function resolvePending(){
 function hostLeave(id){
   const i=players().findIndex(p=>p.pid===id);if(i<0)return;
   if(G.phase==='lobby'){G.players.splice(i,1);push();return}
+  if(TEAMS()&&G.teams)return tLeave(id);
   const p=G.players[i];if(p.out||G.phase==='over')return;
   if(G.step&&(G.step.t===id||G.step.g===id))stepClear();
   p.out=true;p.why='left';p.rev=SEC?.[id]||null;p.outAt=G.outN=(G.outN||0)+1;
@@ -842,6 +943,7 @@ function hostLeave(id){
   push();
 }
 function deal(){
+  if(TEAMS())return teamsDeal();
   const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0}));G.outN=0;
   const set=setFor(G.players.length);G.colors=set.colors;G.shapes=set.shapes;G.nsym=null;G.lives=CUS()?.lives||livesFor(G.players.length);
   const combos=shuffle(set.colors.flatMap(c=>set.shapes.map(s=>({c,s}))));
@@ -853,13 +955,111 @@ function deal(){
 }
 function spin(){
   if(spinning||!G)return;spinning=true;
-  const n=G.players.length,live=G.players.map((p,k)=>p.out?-1:k).filter(k=>k>=0),i=live[crypto.getRandomValues(new Uint32Array(1))[0]%live.length],deg=360/n;
+  const tm=TEAMS()&&G.teams,n=tm?2:G.players.length,live=tm?[0,1]:G.players.map((p,k)=>p.out?-1:k).filter(k=>k>=0),i=live[crypto.getRandomValues(new Uint32Array(1))[0]%live.length],deg=360/n;
   const rot=Math.ceil((G.rot||0)/360)*360+360*6+(360-(i+.5)*deg);
   document.getElementById('rot').style.transform=`rotate(${rot}deg)`;
   document.getElementById('spinBtn').disabled=true;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   sfx('spin',{from:G.rot||0,to:rot,n,reduce});
-  setTimeout(()=>{spinning=false;Object.assign(G,{rot,cur:i,phase:'play'});G.turn++;turnStart();push()},reduce?400:4500);
+  setTimeout(()=>{spinning=false;if(tm){Object.assign(G,{rot,phase:'play',first:i});tTurn(i);push();return}Object.assign(G,{rot,cur:i,phase:'play'});G.turn++;turnStart();push()},reduce?400:4500);
+}
+
+/* ================= TEAMS MODE (2 v 2): a scout finds things out, a hunter guesses ================= */
+const TEAMS=()=>G?.mode==='teams';
+const T_HEARTS=4,PLAN_MS=window.SEEDNY_PLAN_MS||30000,INTRO_MS=window.SEEDNY_INTRO_MS??9000;
+const TEAMC=[{hex:'#f7931e',en:'Orange team',ar:'الفريق البرتقالي',sh:{en:'Orange',ar:'البرتقالي'}},{hex:'#8b45e8',en:'Purple team',ar:'الفريق البنفسجي',sh:{en:'Purple',ar:'البنفسجي'}}];
+const SIGS=['🌊','🔥','🌙','⭐','🌴','🐪','⚡','❄️','🍀','🎯','💎','🍉'];
+const tName=i=>TEAMC[i]?.[L()]||'';
+// with 4 players there are only 3 ways to pair them up; the host flips through them
+const tPairs=()=>{const ps=players();if(ps.length!==4)return null;const k=1+((G.tpair||0)%3),a=[ps[0].pid,ps[k].pid];return [a,ps.filter(p=>!a.includes(p.pid)).map(p=>p.pid)]};
+const teamsOf=()=>G?.teams||tPairs();
+const teamOf=id=>{const T=teamsOf();return T?T.findIndex(m=>m.includes(id)):-1};
+const mateOf=id=>{const T=teamsOf(),i=teamOf(id);return i<0?null:T[i].find(x=>x!==id)};
+const oppsOf=id=>{const T=teamsOf(),i=teamOf(id);return i<0?[]:T[1-i]};
+const tNeed=()=>G?.sd?1:2;
+const foundIn=i=>(G.teams?.[i]||[]).filter(id=>pOf(id)?.found).length;
+let planT=0;
+function teamsDeal(){
+  const T=tPairs();if(!T)return;
+  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,found:false,left:false,swapAt:0,shield:false,shieldTurn:0,cu:'',voted:0}));
+  G.colors=COLORS.slice(0,3).map(x=>x.id);G.shapes=SHAPES.slice();G.nsym=null;G.lives=T_HEARTS;
+  const combos=shuffle(G.colors.flatMap(c=>G.shapes.map(s=>({c,s}))));SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
+  stepClear();clearTimeout(cardT);clearTimeout(planT);HID={cards:{},votes:{},tp:{}};
+  G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;G.pending=null;
+  Object.assign(G,{teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,final:null,win:null,winWhy:'',leftBy:null,first:0,
+    step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'plan',cur:0,plan:{end:Date.now()+INTRO_MS+PLAN_MS,total:PLAN_MS}});
+  push();playIntro();planArm();
+}
+function planArm(){clearTimeout(planT);if(G?.phase!=='plan'||!G.plan)return;planT=setTimeout(planDone,Math.max(0,G.plan.end-Date.now()))}
+function planDone(){clearTimeout(planT);if(G?.phase!=='plan')return;G.plan=null;G.phase='wheel';sfx('bell');push()}
+// roles swap every turn of a team; once a player is uncovered they scout for good and their partner hunts
+function tTurn(a){
+  const m=G.teams[a],f=m.filter(id=>pOf(id)?.found);
+  let sc;if(f.length===1)sc=f[0];else{sc=m[G.T[a].r%2];G.T[a].r++}
+  G.turn++;G.T[a].n++;
+  G.tt={id:G.turn,team:a,sc,hu:m.find(x=>x!==sc),stage:'probe',probe:null,sig:null,jam:false,jamBy:null};
+}
+function hostTeams(id,d){
+  const tt=G.tt;if(G.phase!=='play'||!tt||G.pending||d.seq!==tt.id)return;
+  const live=G.teams[1-tt.team].filter(x=>!pOf(x)?.found);
+  if(d.type==='probe'){
+    if(id!==tt.sc||tt.stage!=='probe'||!live.includes(d.t))return;
+    const s=SEC[d.t];let r;
+    if(d.k==='c')r={t:d.t,n:tt.id,k:'c',v:s.c};
+    else if(d.k==='s'){const x=String(d.x||'');if(!/^[0-5]{3}$/.test(x)||new Set(x).size!==3)return;const idx=x.split('').map(Number).sort();r={t:d.t,n:tt.id,k:'s',x:idx.join(''),v:idx.some(i=>G.shapes[i]===s.s)?1:0}}
+    else return;
+    HID.tp=HID.tp||{};HID.tp[id]=r;tt.probe={t:d.t,k:r.k,x:r.x||''};
+    tt.stage=tt.jam?'hunt':'signal';sfx('ping');push();return}
+  if(d.type==='sig'){
+    const e=+d.e;if(id!==tt.sc||tt.stage!=='signal'||!(e>=0&&e<SIGS.length))return;
+    tt.sig=e;tt.stage='hunt';sfx('card');push();return}
+  if(d.type==='jam'){
+    const dt=1-tt.team;if(teamOf(id)!==dt||!G.T[dt].jam||tt.jam||tt.stage==='hunt')return;
+    G.T[dt].jam=0;tt.jam=true;tt.jamBy=id;if(tt.stage==='signal')tt.stage='hunt';sfx('buzzer');push();return}
+  if(d.type==='pass'){
+    if(id!==tt.hu||tt.stage!=='hunt')return;
+    G.tlog.push({team:tt.team,sc:tt.sc,hu:tt.hu,pr:tt.probe,e:tt.jam?-1:tt.sig,res:'pass'});
+    const before=G.nid||0;tAfter();if(G.phase==='play'&&(G.nid||0)===before){G.nid=before+1;G.note={k:'pass',p:id,id:G.nid,at:G.turn}}push();return}
+  if(d.type==='tguess'){
+    if(id!==tt.hu||tt.stage!=='hunt'||!live.includes(d.t)||!G.colors.includes(d.c)||!G.shapes.includes(d.s))return;
+    G.rid=(G.rid||0)+1;G.pending={g:id,t:d.t,c:d.c,s:d.s,id:G.rid,tm:1};push();setTimeout(resolvePending,SUSPENSE)}
+}
+function tResolve(){
+  const P=G.pending,tt=G.tt;G.pending=null;
+  if(G.phase!=='play'||!tt||P.g!==tt.hu||!SEC[P.t]){push();return}
+  const tp=pOf(P.t),s=SEC[P.t],ok=s.c===P.c&&s.s===P.s,a=tt.team;
+  if(ok){tp.found=true;tp.rev=s;tp.by=nameOf(P.g);award(P.g,1)}else G.T[a].h=Math.max(0,G.T[a].h-1);
+  const h=ok?'':s.c===P.c?'c':s.s===P.s?'s':'n';
+  const entry={g:P.g,t:P.t,c:P.c,s:P.s,ok,h,id:P.id,tm:1,team:a,k:G.T[a].h,m:T_HEARTS};
+  G.log.push(entry);G.last=entry;
+  G.tlog.push({team:a,sc:tt.sc,hu:tt.hu,pr:tt.probe,e:tt.jam?-1:tt.sig,res:ok?'ok':'no',t:P.t,c:P.c,s:P.s,h});
+  tAfter();push();
+}
+// after a team's turn: hearts gone, opponents all uncovered (with a last turn for the team that started second), or next team
+function tAfter(){
+  const a=G.tt.team,b=1-a;
+  if(G.final){const w=G.final.w;G.final=null;
+    if(G.T[a].h>0&&foundIn(w)>=tNeed())return tSudden();
+    return tFinish(w,G.sd?'sd':'both')}
+  if(G.T[a].h<=0)return tFinish(b,'hearts');
+  if(foundIn(b)>=tNeed()){
+    if(G.T[a].n>G.T[b].n){G.final={w:a};tTurn(b);G.nid=(G.nid||0)+1;G.note={k:'final',id:G.nid,at:G.turn};return}
+    return tFinish(a,G.sd?'sd':'both')}
+  tTurn(b);
+}
+function tSudden(){
+  G.sd=(G.sd||0)+1;const combos=shuffle(G.colors.flatMap(c=>G.shapes.map(s=>({c,s}))));
+  G.players.forEach((p,i)=>{SEC[p.pid]=combos[i];p.found=false;p.rev=null;p.by='';p.swapAt=G.log.length});
+  HID.tp={};G.T.forEach(x=>{x.n=0});G.first=1-(G.first||0);G.final=null;
+  tTurn(G.first);G.nid=(G.nid||0)+1;G.note={k:'sd',id:G.nid,at:G.turn};sfx('bell');
+}
+function tFinish(w,why){
+  G.phase='over';G.win=w;G.winWhy=why;G.reveal=SEC;G.tt=null;G.final=null;G.plan=null;G.outN=(G.outN||0)+1;clearTimeout(planT);
+  for(const id of G.teams[w])award(id,3);
+}
+function tLeave(id){
+  if(G.phase==='over')return;const p=pOf(id);if(!p)return;
+  p.left=true;G.pending=null;G.leftBy=id;G.last=null;tFinish(1-teamOf(id),'left');push();
 }
 
 /* ================= PHONE ================= */
@@ -875,8 +1075,8 @@ async function loadIdent(){
   }
   pid=await idOf(ident.k);
 }
-let myCard=null,swapped=false,cardEndLocal=0,rungId=0,stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
-function applySym(){const ok=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid);mySym=ok?symBox.sym:null;myCard=ok&&symBox.card?{k:symBox.card,u:!!symBox.u,pk:symBox.pk||null}:null}
+let rungKey='',myCard=null,swapped=false,cardEndLocal=0,rungId=0,stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
+function applySym(){const ok=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid);mySym=ok?symBox.sym:null;myMate=ok&&symBox.m&&okC(symBox.m.c)&&okS(symBox.m.s)?symBox.m:null;myCard=ok&&symBox.card?{k:symBox.card,u:!!symBox.u,pk:symBox.pk||null}:null}
 function phoneNet(){
   const was=net;
   if(!cli?.connected)net=gotState?'lost':tries>=Math.min(2,BROKERS.length)?'notfound':'connecting';
@@ -915,6 +1115,8 @@ async function phoneMsg(k,raw){
       const prev=G;G=d.G;
       if(G.step&&!G.step.paused)stepEndLocal=Date.now()+(G.step.left||0);
       if(G.cardP)cardEndLocal=Date.now()+(G.cardP.left||0);
+      if(G.plan)planEndLocal=Date.now()+(G.plan.left||0);
+      if(G.tt){const tt=G.tt,rk=tt.id+':'+tt.stage;if(rk!==rungKey&&((tt.sc===pid&&tt.stage==='probe')||(tt.hu===pid&&tt.stage==='hunt'))){rungKey=rk;chosenBell()}}
       if(G.step&&G.step.t===pid&&G.step.stage==='ask'&&G.step.id!==rungId){rungId=G.step.id;chosenBell()}
       if(prev&&G.phase==='wheel'&&G.deal!==prev.deal&&players().some(p=>p.pid===pid))playIntro();
       if(G.lang&&G.lang!==savedLang)setLang(G.lang);
@@ -927,6 +1129,7 @@ async function phoneMsg(k,raw){
   }
   else if(k==='p/'+pid&&d.type==='you'&&typeof d.enc==='string'){
     try{const o=JSON.parse(td.decode(await crypto.subtle.decrypt(RSA,ident.dk,unb64(d.enc))));
+      if(o?.r&&typeof o.r.t==='string'&&o.r.n){const key=o.deal+':'+(o.sd||0);let st=store.get('seedny-probes');if(!st||st.key!==key)st={key,list:[]};if(!st.list.some(x=>x.n===o.r.n)){st.list.push(o.r);store.set('seedny-probes',st)}}
       if(o?.sym&&okC(o.sym.c)&&okS(o.sym.s)){if(symBox&&symBox.deal===o.deal&&(symBox.sym.c!==o.sym.c||symBox.sym.s!==o.sym.s))swapped=true;if(symBox?.deal!==o.deal)swapped=false;symBox=o;applySym();render()}}catch(e){}
   }
   else if(k==='p/'+pid&&d.type==='err'&&['typeName','nameTaken','full','pickAv','avTaken'].includes(d.k)){err=t(d.k==='full'?'fullP':d.k);render()}
@@ -944,10 +1147,11 @@ async function sendNow(m){
 
 /* ================= VIEWS ================= */
 function wheelSVG(){
-  const n=players().length,a=360/n,r=100,pt=d=>[r*Math.sin(d*Math.PI/180),-r*Math.cos(d*Math.PI/180)].map(v=>v.toFixed(2)).join(',');
+  const items=TEAMS()&&G.teams?[0,1].map(i=>({name:TEAMC[i].sh[L()],fill:TEAMC[i].hex})):players().map((p,i)=>({name:p.name,fill:WHEEL[i%WHEEL.length]}));
+  const n=items.length,a=360/n,r=100,pt=d=>[r*Math.sin(d*Math.PI/180),-r*Math.cos(d*Math.PI/180)].map(v=>v.toFixed(2)).join(',');
   const radial=n>6,lim=radial?9:10;
-  const segs=players().map((p,i)=>{const m=(i+.5)*a,nm=p.name.length>lim?p.name.slice(0,lim-1)+'…':p.name;
-    const fill=WHEEL[i%WHEEL.length];
+  const segs=items.map((p,i)=>{const m=(i+.5)*a,nm=p.name.length>lim?p.name.slice(0,lim-1)+'…':p.name;
+    const fill=p.fill;
     return `<path d="M0,0 L${pt(i*a)} A${r},${r} 0 0 1 ${pt((i+1)*a)} Z" fill="${fill}" stroke="#1b0e48" stroke-width="2"/>
     <text transform="rotate(${m}) translate(0,${radial?-63:-62})${radial?' rotate(-90)':''}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Nunito,Cairo,sans-serif" font-weight="800" font-size="${radial?(n>9?10:11):n>4?13:16}">${esc(nm)}</text>`}).join('');
   return `<svg class="wheel" viewBox="-116 -122 232 238" role="img" aria-label="${t('wheelAria')}">
@@ -959,7 +1163,8 @@ function wheelSVG(){
 function lastHTML(){
   const Ls=G?.last;if(!Ls)return '';
   const tn=esc(nameOf(Ls.t)),gn=esc(nameOf(Ls.g)),s=lab(Ls.c,Ls.s);
-  const line=Ls.ok?`<strong class="good">${t('correct')}</strong>${t('correctLine',tn,s)}`
+  const line=Ls.tm?(Ls.ok?`<strong class="good">${t('tFound')}</strong>${t('tFoundLine',tn,s,gn)}`:`<strong class="bad">${t('wrong')}</strong>${t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k)}`)
+    :Ls.ok?`<strong class="good">${t('correct')}</strong>${t('correctLine',tn,s)}`
     :Ls.gOut?`<strong class="bad">${t('wrong2')}</strong>${t('wrong2Line',tn,s,gn)}`
     :`<strong class="bad">${t('wrong')}</strong>${t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}`;
   return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span><div><span>${t('guessed',gn,tn)}</span>${line}${Ls.ok?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
@@ -1022,6 +1227,10 @@ document.getElementById('mbody').addEventListener('click',e=>{
   const b=e.target.closest('[data-th]');if(!b||role!=='host'||!G||G.phase!=='lobby')return;
   G.theme=b.dataset.th||null;store.set('seedny-theme',G.theme);closeModal();push();
 });
+document.getElementById('mbody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-gm]');if(!b||role!=='host'||!G||G.phase!=='lobby')return;
+  G.mode=b.dataset.gm==='teams'?'teams':null;store.set('seedny-gmode',G.mode);closeModal();push();
+});
 function openCustom(){const c=CUS();cdraft={on:!!c,lives:c?.lives||livesFor(c?.maxP||Math.max(6,players().length)),maxP:c?.maxP||Math.max(6,players().length),colors:(c?.colors||COLORS.slice(0,3).map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice(0,3)).slice()};openModal(customHTML())}
 function customHTML(){
   const d=cdraft,k=d.colors.length*d.shapes.length,joined=players().length,ok=!d.on||(k>=d.maxP&&d.colors.length>=2&&d.shapes.length>=2&&d.maxP>=Math.max(2,joined));
@@ -1059,8 +1268,8 @@ const CARDIC={shield:'🛡️',swap:'🔄',peek:'👁️'};
 function noteHTML(){
   const n=G?.note;if(!n||n.at!==G.turn)return '';
   const pn=esc(nameOf(n.p)),tn=esc(nameOf(n.t));
-  const txt=n.k==='skip'?t('noteSkip',pn):n.k==='shield'?t('noteShield',pn):n.k==='swap'?t('noteSwap',pn):t('notePeek',pn,tn);
-  return `<div class="note n-${n.k}"><span class="nic">${n.k==='skip'?'⏭️':CARDIC[n.k]}</span><span>${txt}</span></div>`;
+  const txt=n.k==='pass'?t('notePass',pn):n.k==='final'?t('noteFinal',esc(tName(G.tt?.team??0))):n.k==='sd'?t('noteSd'):n.k==='skip'?t('noteSkip',pn):n.k==='shield'?t('noteShield',pn):n.k==='swap'?t('noteSwap',pn):t('notePeek',pn,tn);
+  return `<div class="note n-${n.k}"><span class="nic">${{skip:'⏭️',pass:'⏭️',final:'⏳',sd:'⚔️'}[n.k]||CARDIC[n.k]}</span><span>${txt}</span></div>`;
 }
 function cardWaitHTML(){const cp=G.cardP,pn=esc(nameOf(cp.pid));
   return `<div class="stepinfo">${avTag(pOf(cp.pid),'lg')}<p><b>${t('cardWait',pn)}</b></p>${cardCdHTML(role==='host')}</div>`}
@@ -1089,7 +1298,7 @@ function ghostUI(mine){
 function scoreHTML(){
   const sc=G.score||{},pt=G.pts||{};if(!Object.keys(sc).length&&!Object.keys(pt).length)return '';
   const rows=players().slice().sort((a,b)=>(sc[b.pid]||0)-(sc[a.pid]||0));
-  return `<section class="card"><h2>${t('scoreH')}</h2><div class="scores">${rows.map(p=>{const v=G.votes?.[p.pid];return `<div class="srow">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}<span class="sv">${v?`<span class="tag">👻 ${t('votedFor',esc(nameOf(v)))}</span>`:''}${pt[p.pid]?`<span class="tag plus" dir="ltr">+${pt[p.pid]}</span>`:''}<b>⭐ ${sc[p.pid]||0}</b></span></div>`}).join('')}</div><p class="step">${t('scoreNote')}</p></section>`;
+  return `<section class="card"><h2>${t('scoreH')}</h2><div class="scores">${rows.map(p=>{const v=G.votes?.[p.pid];return `<div class="srow">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}<span class="sv">${v?`<span class="tag">👻 ${t('votedFor',esc(nameOf(v)))}</span>`:''}${pt[p.pid]?`<span class="tag plus" dir="ltr">+${pt[p.pid]}</span>`:''}<b>⭐ ${sc[p.pid]||0}</b></span></div>`}).join('')}</div><p class="step">${TEAMS()&&G.teams?t('tScoreNote'):t('scoreNote')}</p></section>`;
 }
 function cdHTML(big){const st=G.step,ms=stepLeft(),C=276.5;
   return `<div class="cdw${big?' huge':''}${st.stage==='talk'?' talk':''}${st.paused?' paused':''}" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" data-ring style="stroke-dasharray:${C};stroke-dashoffset:${(C*(1-ms/(st.total||1))).toFixed(1)}"/></svg><span class="cdn" data-cd>${Math.ceil(ms/1000)}</span></div>`}
@@ -1106,16 +1315,133 @@ function stepInfoHTML(){
   const adm=role==='host'&&st.stage==='talk'?`<div class="tbtns"><button class="ghost" data-a="tPause">${st.paused?t('tResume'):t('tPause')}</button><button class="ghost" data-a="tRestart">${t('tRestart')}</button><button class="ghost danger" data-a="tEnd">${t('tEnd')}</button></div>`:'';
   return `<div class="stepinfo"><div class="fxrow">${avTag(pOf(st.g),'lg')}<span class="arrow">${L()==='ar'?'←':'→'}</span>${avTag(pOf(st.t),'lg')}</div><p><b>${t('chose',g,tn)}</b></p><p>${line}${st.paused?` <span class="tag">${t('pausedT')}</span>`:''}</p>${st.stage==='ask'||st.stage==='talk'?cdHTML(role==='host'):''}${adm}</div>`;
 }
+/* ---------- teams mode screens ---------- */
+let planEndLocal=0,myMate=null;
+const planLeft=()=>{const p=G?.plan;if(!p)return 0;return Math.max(0,Math.min(p.total,(role==='host'?p.end:planEndLocal)-Date.now()))};
+function planCd(big){const ms=planLeft(),C=276.5,tot=G.plan?.total||1;
+  return `<div class="cdw${big?' huge':''}" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" data-pring style="stroke-dasharray:${C};stroke-dashoffset:${(C*(1-ms/tot)).toFixed(1)}"/></svg><span class="cdn" data-pcd>${Math.ceil(ms/1000)}</span></div>`}
+setInterval(()=>{const p=G?.plan;if(!p)return;const ms=planLeft(),sec=Math.ceil(ms/1000),C=276.5;
+  document.querySelectorAll('[data-pcd]').forEach(e=>{if(e.textContent!==String(sec))e.textContent=sec});
+  document.querySelectorAll('[data-pring]').forEach(e=>e.style.strokeDashoffset=(C*(1-ms/(p.total||1))).toFixed(1))},200);
+const tColor=i=>TEAMC[i]?.hex||'#888';
+const tHearts=i=>{const h=G.T?.[i]?.h??T_HEARTS;return `<span class="strikes" aria-label="${t('tHeartsAria',h,T_HEARTS)}">${Array.from({length:T_HEARTS},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<h?'full':'lost'}">${HEART}</svg>`).join('')}</span>`};
+const shList=x=>String(x||'').split('').map(i=>shName(G.shapes[+i])).join(L()==='ar'?'، ':', ');
+const probePub=(pr,scId)=>pr?(pr.k==='c'?t('tPubC',esc(nameOf(scId)),esc(nameOf(pr.t))):t('tPubS',esc(nameOf(scId)),esc(nameOf(pr.t)),shList(pr.x))):'';
+const probeRes=r=>{const tn=esc(nameOf(r.t));
+  if(r.k==='c')return `<span class="sw" style="background:${hexOf(r.v)}"></span><span>${t('tResC',tn,t('colors')[r.v]||'')}</span>`;
+  return `<span class="pricons">${String(r.x).split('').map(i=>icon(G.shapes[+i])).join('')}</span><span>${r.v?t('tResSY',tn,shList(r.x)):t('tResSN',tn,shList(r.x))}</span>`};
+const myProbes=()=>{const st=store.get('seedny-probes');return G&&st?.key===G.deal+':'+(G.sd||0)?st.list:[]};
+const sigShow=tt=>tt.jam?`<div class="sigbig jam" aria-hidden="true">🌫️</div><p><b>${t('tJammed',esc(nameOf(tt.jamBy)))}</b></p>`:tt.sig!=null?`<div class="sigbig" role="img" aria-label="${t('tSignal')}">${SIGS[tt.sig]}</div>`:'';
+function tTurnHTML(){
+  const tt=G.tt;if(!tt)return '';const sc=pOf(tt.sc),hu=pOf(tt.hu),a=tt.team;
+  const stg=tt.stage==='probe'?t('tStProbe',esc(sc?.name)):tt.stage==='signal'?t('tStSig',esc(sc?.name)):t('tStHunt',esc(hu?.name));
+  return `<div class="tturn" style="--tc:${tColor(a)}"><div class="tthead">${G.final?`<span class="tag fin">⏳ ${t('tFinalTag')}</span>`:''}${G.sd?`<span class="tag sdt">⚔️ ${t('tSdTag')}</span>`:''}<h2>${t('tTurnOf',esc(tName(a)))}</h2></div>
+   <div class="troles"><div>${avTag(sc,'lg')}<b>🔎 ${t('tScout')}</b><span>${esc(sc?.name)}</span></div><div>${avTag(hu,'lg')}<b>🎯 ${t('tHunter')}</b><span>${esc(hu?.name)}</span></div></div>
+   <p class="tstage">${stg}</p>${tt.probe?`<p class="tprobe">🔎 ${probePub(tt.probe,tt.sc)}</p>`:''}${tt.stage==='hunt'||tt.jam?sigShow(tt):''}</div>`;
+}
+function tlogLine(r){
+  const e=r.e===-1?'🌫️':r.e!=null?SIGS[r.e]:'–';
+  const res=r.res==='pass'?t('tLogPass',esc(nameOf(r.hu))):t('logLine',esc(nameOf(r.hu)),esc(nameOf(r.t)),lab(r.c,r.s),r.res==='ok')+(r.res==='ok'?'':' '+hintHTML(r));
+  return `<li><span class="tdot" style="background:${tColor(r.team)}"></span><span class="tsig">${e}</span><span>${r.pr?probePub(r.pr,r.sc)+' · ':''}${res}</span></li>`;
+}
+function tTableHTML(){
+  const T=teamsOf();if(!T)return '';const tt=G.tt;
+  const col=i=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b>${G.T?tHearts(i):''}</div>
+   ${T[i].map(id=>{const p=pOf(id);if(!p)return '';
+     const rl=tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?'🔎 '+t('tScout'):'🎯 '+t('tHunter')}</span>`:'';
+     return `<div class="trow2${p.found?' found':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}</span><span class="nots">${rl}${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:notsFor(id).map(notChip).join('')}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span></div>`}).join('')}
+   ${G.T?`<span class="tag jamt${G.T[i].jam?'':' used'}">${G.T[i].jam?t('tJamOk'):t('tJamDone')}</span>`:''}</div>`;
+  return `<section class="card"><h2>${t('tTeamsH')}</h2><div class="tcols">${col(0)}${col(1)}</div>
+   ${G.tlog?.length?`<p class="step">${t('tLogH')}</p><ul class="log tlog">${G.tlog.slice().reverse().map(tlogLine).join('')}</ul>`:''}
+   ${G.phase==='play'?`<p class="step">${t('tNote')}</p>`:''}</section>`;
+}
+function tPlanHTML(ph){
+  const my=teamOf(pid);
+  return `<h2>🤫 ${t('tPlanH')}</h2><p>${ph&&my>=0?t('tPlanMate',esc(nameOf(mateOf(pid)))):t('tPlanP')}</p>${G.plan?planCd(!ph):''}
+   <div class="sigs show" aria-hidden="true">${SIGS.map(e=>`<span>${e}</span>`).join('')}</div><p class="url">${t('tPlanTip')}</p>`;
+}
+function tOverHTML(){
+  const w=G.win;if(w==null||!G.teams)return '';const ws=G.teams[w].map(pOf).filter(Boolean),me=teamOf(pid);
+  const why=G.winWhy==='hearts'?t('tWhyHearts',esc(tName(1-w))):G.winWhy==='left'?t('tWhyLeft',esc(nameOf(G.leftBy))):G.winWhy==='sd'?t('tWhySd'):t('tWhyBoth');
+  return `<section class="card hand twin" style="--tc:${tColor(w)}">${CROWN}<div class="fxrow">${ws.map(p=>avTag(p,'lg')).join('')}</div><div class="who">${role==='phone'&&me===w?t('tYouWin'):t('tWins',esc(tName(w)))}</div><p><b>${ws.map(p=>esc(p.name)).join(' & ')}</b></p><p>${why}</p></section>`;
+}
+function tRevealHTML(){
+  const R=G.reveal||{};
+  return `<section class="card"><h2>${t('everyone')}</h2><div class="grid2">${players().map(p=>{const s=R[p.pid],i=teamOf(p.pid);return `<div class="reveal ${i===G.win?'win':''}" style="border:3px solid ${tColor(i)}">${avTag(p)}${s?`<span class="mini">${sym(s.c,s.s)}</span>`:''}<b>${esc(p.name)}</b><span>${s?lab(s.c,s.s):''}</span></div>`}).join('')}</div></section>`;
+}
+function tHostView(nc){
+  if(G.phase==='plan')return `${nc}<div class="stage"><section class="card hand">${tPlanHTML(false)}<button class="ghost" data-a="planGo">${t('tPlanGo')}</button></section>${tTableHTML()}</div>`;
+  if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('tWhoFirst')}</h2><p>${t('tWhoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tTableHTML()}</div>`;
+  if(G.phase==='play')return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${tTurnHTML()}${lastHTML()}</section>${tTableHTML()}</div>`;
+  if(G.phase==='over')return `${nc}${tOverHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tRevealHTML()}${tTableHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>`;
+  return '';
+}
+function probeUI(){
+  const opps=oppsOf(pid).map(pOf).filter(p=>p&&!p.found);
+  if(pick.pt&&!opps.some(p=>p.pid===pick.pt))pick.pt=null;if(opps.length===1)pick.pt=opps[0].pid;
+  pick.px=pick.px||[];const ready=pick.pt&&(pick.pk2==='c'||(pick.pk2==='s'&&pick.px.length===3));
+  return `<section class="card"><h2>🔎 ${t('tYouScout')}</h2><p>${t('tYouScoutP',esc(nameOf(mateOf(pid))))}</p>
+   <p class="step">${t('tStep1')}</p><div class="opps">${opps.map(p=>`<button class="opp" data-a="pt" data-u="${esc(p.pid)}" aria-pressed="${pick.pt===p.pid}"><span class="nm">${nmRow(p)}</span>${notsFor(p.pid).length?`<span class="nots">${notsFor(p.pid).map(notChip).join('')}</span>`:''}</button>`).join('')}</div>
+   <p class="step">${t('tStep2')}</p><div class="seg" role="group"><button data-a="pk2" data-v="c" aria-pressed="${pick.pk2==='c'}">🎨 ${t('tKindC')}</button><button data-a="pk2" data-v="s" aria-pressed="${pick.pk2==='s'}">🔷 ${t('tKindS')}</button></div>
+   ${pick.pk2==='s'?`<p class="step">${t('tPick3',pick.px.length)}</p><div class="pick">${G.shapes.map((s,i)=>`<button data-a="px" data-v="${i}" aria-pressed="${pick.px.includes(i)}" ${!pick.px.includes(i)&&pick.px.length>=3?'disabled':''}>${icon(s)}${shName(s)}</button>`).join('')}</div>`:''}
+   <button class="big" data-a="probe" ${ready?'':'disabled'}>${t('tProbeBtn')}</button></section>`;
+}
+function signalUI(){
+  const r=myProbes().slice(-1)[0],tt=G.tt;
+  return `<section class="card"><h2>📡 ${t('tSigH')}</h2>${r&&r.n===tt.id?`<div class="presult">${probeRes(r)}</div>`:`<p>${t('gettingRes')}</p>`}
+   <p class="step">${t('tSigP',esc(nameOf(tt.hu)))}</p><div class="sigs">${SIGS.map((e,i)=>`<button data-a="sg" data-v="${i}" aria-pressed="${pick.sg===i}">${e}</button>`).join('')}</div>
+   <button class="big" data-a="sig" ${pick.sg!=null?'':'disabled'}>${pick.sg!=null?t('tSendSig',SIGS[pick.sg]):t('tPickSig')}</button><p class="url">${t('tNoTalk')}</p></section>`;
+}
+function huntUI(){
+  const tt=G.tt,opps=oppsOf(pid).map(pOf).filter(p=>p&&!p.found);
+  if(sentTurn===G.turn)return `<section class="card hand"><h2>${t('sent')}</h2><p>${t('sentP')}</p></section>`;
+  if(pick.t&&!opps.some(p=>p.pid===pick.t))pick.t=null;if(opps.length===1)pick.t=opps[0].pid;
+  const tp=pOf(pick.t),ready=pick.t&&pick.c&&pick.s;
+  return `<section class="card"><h2>🎯 ${t('tYouHunt')}</h2>
+   <div class="sigbox"><span>${t('tMateSig',esc(nameOf(tt.sc)))}</span>${tt.jam?`<div class="sigbig jam" aria-hidden="true">🌫️</div><b>${t('tJammedShort')}</b>`:`<div class="sigbig">${SIGS[tt.sig]??'–'}</div>`}${tt.probe?`<small>🔎 ${probePub(tt.probe,tt.sc)}</small>`:''}</div>
+   <p class="step">${t('tStepT')}</p><div class="opps">${opps.map(p=>`<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}"><span class="nm">${nmRow(p)}</span>${notsFor(p.pid).length?`<span class="nots">${t('notLbl')} ${notsFor(p.pid).map(notChip).join('')}</span>`:''}</button>`).join('')}</div>
+   <p class="step">${t('step2')}</p><div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${c.hex}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
+   <p class="step">${t('step3')}</p><div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
+   <div class="preview">${pick.c&&pick.s?`<span class="mini">${sym(pick.c,pick.s)}</span>`:''}<span>${tp?t('previewIs',esc(tp.name)):''}${pick.c&&pick.s?`<b>${lab(pick.c,pick.s)}</b>`:t('previewPickSym')}</span></div>
+   <button class="big" data-a="tguess" ${ready?'':'disabled'}>${t('makeGuess')}</button><button class="ghost skipbtn" data-a="tpass">${t('tPass')}</button></section>`;
+}
+function defendUI(){
+  const tt=G.tt,my=teamOf(pid),can=G.T[my]?.jam&&!tt.jam&&tt.stage!=='hunt';
+  return `<section class="card hand">${tTurnHTML()}<p>${t('tDefendP')}</p>${can?`<button class="big jambtn" data-a="jam">🌫️ ${t('tJamBtn')}</button><p class="url">${t('tJamP')}</p>`:G.T[my]?.jam?'':`<p class="url">${t('tJamUsed')}</p>`}</section>`;
+}
+function tPhoneView(nc,mine){
+  const my=teamOf(pid),tt=G.tt;let main='';
+  if(G.phase==='over')return `${nc}${tOverHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tRevealHTML()}`;
+  if(tt&&pick.tid!==tt.id)pick={t:null,c:null,s:null,tid:tt.id};
+  if(G.phase==='plan')main=`<section class="card hand">${tPlanHTML(true)}</section>`;
+  else if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('tWhoFirst')}</p></section>`;
+  else if(G.phase==='play'&&tt){
+    if(G.pending)main=`<section class="card hand"><p>${t('thinks',esc(nameOf(G.pending.g)),esc(nameOf(G.pending.t)))}</p><div class="dots"><i></i><i></i><i></i></div></section>`;
+    else if(tt.team===my){
+      if(pid===tt.sc)main=tt.stage==='probe'?probeUI():tt.stage==='signal'?signalUI():`<section class="card hand">${tTurnHTML()}<p>${t('tWaitHunt',esc(nameOf(tt.hu)))}</p></section>`;
+      else main=tt.stage==='hunt'?huntUI():`<section class="card hand">${tTurnHTML()}<p>${t('tWaitScout',esc(nameOf(tt.sc)))}</p></section>`;
+    }else main=defendUI();
+  }
+  const pr=myProbes();
+  const info=G.phase==='play'&&pr.length?`<section class="card"><h2>${t('tMyInfo')}</h2><ul class="prlist">${pr.slice().reverse().map(r=>`<li class="presult small">${probeRes(r)}</li>`).join('')}</ul></section>`:'';
+  return nc+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+info+(G.phase==='play'&&G.last?`<section class="card">${lastHTML()}</section>`:'')+tTableHTML()+symCard()+'<div class="fabspace"></div>';
+}
+function gmodeHTML(){
+  const row=(k,ic,h,p)=>`<button class="throw gmrow" data-gm="${k}" aria-pressed="${(G.mode||'classic')===k}"><b>${ic} ${h}</b><small>${p}</small></button>`;
+  return `<h2 id="mt">${t('gmH')}</h2><div class="thlist gml">${row('classic','👤',t('gmClassic'),t('gmClassicP'))}${row('teams','🤝',t('gmTeams'),t('gmTeamsP'))}</div><div class="btns"><button class="ghost" data-m="close">${t('close')}</button></div>`;
+}
 function hostView(){
   if(!G)return `<section class="card hand"><h2>${TX.en.ready}</h2><h2 lang="ar" dir="rtl">${TX.ar.ready}</h2><p>${TX.en.readyP}</p><p lang="ar" dir="rtl">${TX.ar.readyP}</p>
     <div class="btns langs"><button class="big" data-a="new" data-l="en">Start in English</button><button class="big" data-a="new" data-l="ar" lang="ar" dir="rtl">ابدأ بالعربي</button></div></section>`;
   const nc=netCard();
   if(G.phase==='lobby'){
-    const ps=players(),slots=Array.from({length:Math.min(maxPlayers(),Math.max(2,ps.length+1))},(_,i)=>ps[i]);
+    const ps=players(),slots=Array.from({length:Math.min(maxPlayers(),Math.max(2,ps.length+1))},(_,i)=>ps[i]),tmL=TEAMS(),okN=tmL?ps.length===4:ps.length>=2,TP=tmL?tPairs():null;
+    const prow=p=>`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`;
     return `${nc}<div class="stage"><section class="card qrwrap"><h2>${t('scan')}</h2><div class="qr" id="qr" aria-label="${t('qrAria')}"></div><p class="codebig" dir="ltr"><span>${t('codeIs')}</span> ${esc(code)}</p><p class="url" dir="ltr">${esc(joinUrl())}</p></section>
-    <section class="card"><h2>${t('playersN',ps.length)}</h2>${symsetHTML(ps.length)}<ul class="plist">${slots.map(p=>p?`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`:`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>
-    <div class="dealrow"><button class="big" data-a="deal" ${ps.length>=2?'':'disabled'}>${ps.length>=2?t('deal'):t('need2')}</button><button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button><button class="ghost cusbtn thbtn${TH()?' on':''}" data-a="theme"><span aria-hidden="true">🎨</span>${t('themeBtn')}: ${esc(TH()?TH()[L()]:THEME_CLASSIC[L()])}</button></div></section></div>`;
+    <section class="card"><h2>${t('playersN',ps.length)}</h2>${tmL?`<p class="symset">${t('tSet')}</p>`:symsetHTML(ps.length)}${TP?`<div class="tcols lob">${TP.map((m,i)=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b></div><ul class="plist">${m.map(id=>prow(pOf(id))).join('')}</ul></div>`).join('')}</div><button class="ghost small tpairbtn" data-a="tpair">🔀 ${t('tPairBtn')}</button>`:`<ul class="plist">${slots.map(p=>p?prow(p):`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>`}
+    <div class="dealrow"><button class="big" data-a="deal" ${okN?'':'disabled'}>${okN?t('deal'):tmL?t('need4'):t('need2')}</button><button class="ghost cusbtn gmbtn${tmL?' on':''}" data-a="gmode"><span aria-hidden="true">🎮</span>${t('gmBtn')}: ${tmL?t('gmTeams'):t('gmClassic')}</button>${tmL?'':`<button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button>`}<button class="ghost cusbtn thbtn${TH()?' on':''}" data-a="theme"><span aria-hidden="true">🎨</span>${t('themeBtn')}: ${esc(TH()?TH()[L()]:THEME_CLASSIC[L()])}</button></div></section></div>`;
   }
+  if(TEAMS()&&G.teams)return tHostView(nc);
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
   if(G.phase==='play'){const c=players()[G.cur];
     return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<p>${t('nowGuessing')}</p>${avTag(c,'lg')}<div class="who">${esc(c?.name)}</div><p>${t('pickOnPhone',esc(c?.name))}</p>${lastHTML()}`}</section>${tableHTML()}</div>`}
@@ -1125,7 +1451,7 @@ function hostView(){
 function symCard(){
   // a small floating button in the corner: hold it to see your symbol, let go to hide it
   if(!mySym)return `<div class="symfab wait" aria-live="polite"><span class="fabic">${LOCK}</span><span class="fablbl">${t('gettingSym')}</span></div>`;
-  return `<div class="sympop symwrap${showSym?' on':''}" aria-hidden="${!showSym}"><div class="symbox shown">${sym(mySym.c,mySym.s)}</div><div class="who shown">${lab(mySym.c,mySym.s)}</div>${myCard?`<p class="mycard shown">${CARDIC[myCard.k]} ${t('yourCard')}: <b>${t('card_'+myCard.k)}</b>${myCard.u?` (${t('cardUsed')})`:''}</p>`:''}<p class="url shown">${t('cover')}</p></div>
+  return `<div class="sympop symwrap${showSym?' on':''}" aria-hidden="${!showSym}"><div class="symbox shown">${sym(mySym.c,mySym.s)}</div><div class="who shown">${lab(mySym.c,mySym.s)}</div>${myMate&&mateOf(pid)?`<p class="mycard mate shown">🤝 ${t('tMateSym',esc(nameOf(mateOf(pid))))}: <span class="mini">${sym(myMate.c,myMate.s)}</span><b>${lab(myMate.c,myMate.s)}</b></p>`:''}${myCard?`<p class="mycard shown">${CARDIC[myCard.k]} ${t('yourCard')}: <b>${t('card_'+myCard.k)}</b>${myCard.u?` (${t('cardUsed')})`:''}</p>`:''}<p class="url shown">${t('cover')}</p></div>
   <button type="button" class="symfab hold${showSym?' down':''}" data-hold="sym" aria-label="${t('show')}"><span class="fabic">${LOCK}</span><span class="fablbl">${t('yourSym')}<small>${t('holdShort')}</small></span></button>`;
 }
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5Zm0 11.2A4.2 4.2 0 1 1 12 7.8a4.2 4.2 0 0 1 0 8.4Zm0-6.4a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z" fill="currentColor"/></svg>';
@@ -1166,13 +1492,14 @@ function phoneView(){
   if(!G)return nc||`<section class="card hand"><h2>${t('noGame')}</h2><p>${t('noGameP')}</p></section>`;
   const mi=meIdx(),mine=players()[mi];
   if(G.phase==='lobby'){
-    if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>
+    if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>${TEAMS()?`<p><span class="tag">🤝 ${t('tModeLobby')}</span>${mateOf(pid)?` <span class="tag">${t('tMateLobby',esc(nameOf(mateOf(pid))))}</span>`:''}</p>`:''}
       <details class="editme"><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`;
     if(players().length>=maxPlayers())return `${nc}<section class="card hand"><h2>${t('full')}</h2><p>${t('fullP')}</p></section>`;
     return `${nc}<section class="card"><h2>${t('joinGame')}</h2><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
       ${avPicker()}<button class="big" style="margin-top:16px">${t('join')}</button></form></section>`;
   }
-  if(!mine)return `${nc}<section class="card hand"><h2>${t('running')}</h2><p>${t('runningP')}</p></section>${tableHTML()}`;
+  if(!mine)return `${nc}<section class="card hand"><h2>${t('running')}</h2><p>${t('runningP')}</p></section>${TEAMS()&&G.teams?tTableHTML():tableHTML()}`;
+  if(TEAMS()&&G.teams)return tPhoneView(nc,mine);
   let main='';
   if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('lookBigP')}</p></section>`;
   else if(G.phase==='play'){
@@ -1382,11 +1709,11 @@ function fxSuspense(P){
 function fxResult(Ls){
   const g=pOf(Ls.g),tp=pOf(Ls.t),tn=esc(tp?.name||''),gn=esc(g?.name||''),s=lab(Ls.c,Ls.s);clearTimeout(fxT);
   if(Ls.ok){
-    fxEl.innerHTML=`<div class="fxbox"><div class="cheer">${t('correct')}</div>${avTag(tp,'lg')}<p>${t('correctLine',tn,s)}</p><p class="small-note">${t('tapClose')}</p></div>`;
+    fxEl.innerHTML=`<div class="fxbox"><div class="cheer">${Ls.tm?t('tFound'):t('correct')}</div>${avTag(tp,'lg')}<p>${Ls.tm?t('tFoundLine',tn,s,gn):t('correctLine',tn,s)}</p><p class="small-note">${t('tapClose')}</p></div>`;
     sfx('win');if(!reduceMotion())confetti();
   }else{
     fxEl.innerHTML=`<div class="fxbox shake"><div class="xmark"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ff3b3b" opacity=".14"/><path d="M29 29 L71 71 M71 29 L29 71" stroke="#ff3b3b" stroke-width="14" stroke-linecap="round"/></svg></div>
-      <div class="boo">${Ls.gOut?t('wrong2'):t('wrong')}</div>${hintHTML(Ls,true)}<p>${Ls.gOut?t('wrong2Line',tn,s,gn):t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}</p><p class="small-note">${t('tapClose')}</p></div>`;
+      <div class="boo">${Ls.gOut?t('wrong2'):t('wrong')}</div>${hintHTML(Ls,true)}<p>${Ls.tm?t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k):Ls.gOut?t('wrong2Line',tn,s,gn):t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}</p><p class="small-note">${t('tapClose')}</p></div>`;
     sfx('buzz');
   }
   fxEl.hidden=false;fxT=setTimeout(fxHide,3800);
@@ -1404,6 +1731,9 @@ function endCheck(){
 function playOutro(){
   if(!G||G.phase!=='over')return;
   fxHide();clearTimeout(outroT);
+  if(TEAMS()&&G.win!=null&&G.teams){const ws=G.teams[G.win].map(pOf).filter(Boolean),me=teamOf(pid);
+    outroEl.innerHTML=`<div class="otitle" lang="${L()}">${t('gameOver')}</div><div class="owin" style="--tc:${tColor(G.win)}">${CROWN}<div class="fxrow">${ws.map(p=>avTag(p,'lg')).join('')}</div><b>${ws.map(p=>esc(p.name)).join(' & ')}</b></div><div class="osub">${role==='phone'&&me===G.win?t('tYouWin'):t('tWins',esc(tName(G.win)))}</div><div class="otap">${t('tapClose')}</div>`;
+    outroEl.hidden=false;sfx('fanfare');if(!reduceMotion())outroConf=[2900,4200,9000,14000,19000,24000].map(ms=>setTimeout(confetti,ms));outroT=setTimeout(hideOutro,30000);return}
   const w=ranking()[0];
   outroEl.innerHTML=`<div class="otitle" lang="${L()}">${t('gameOver')}</div>${podiumHTML(true)}<div class="osub">${w?.pid===pid&&role==='phone'?t('youWin'):t('winsBig',esc(w?.name||''))}</div><div class="otap">${t('tapClose')}</div>`;
   outroEl.hidden=false;sfx('fanfare');
@@ -1469,6 +1799,18 @@ app.addEventListener('click',e=>{
   else if(a==='custom')openCustom();
   else if(a==='theme'){openModal(themeHTML());document.getElementById('mbody').classList.add('wide')}
   else if(a==='spin')spin();
+  else if(a==='gmode')openModal(gmodeHTML());
+  else if(a==='tpair'){if(role==='host'&&G?.phase==='lobby'){G.tpair=((G.tpair||0)+1)%3;push()}}
+  else if(a==='planGo'){if(role==='host')planDone()}
+  else if(a==='pt'){pick.pt=b.dataset.u;render()}
+  else if(a==='pk2'){pick.pk2=b.dataset.v;render()}
+  else if(a==='px'){const v=+b.dataset.v;pick.px=pick.px||[];pick.px=pick.px.includes(v)?pick.px.filter(x=>x!==v):pick.px.length<3?pick.px.concat(v):pick.px;render()}
+  else if(a==='probe'){if(!G?.tt||!pick.pt||!pick.pk2)return;send({type:'probe',seq:G.tt.id,t:pick.pt,k:pick.pk2,x:pick.pk2==='s'?(pick.px||[]).slice().sort().join(''):''});b.disabled=true}
+  else if(a==='sg'){pick.sg=+b.dataset.v;render()}
+  else if(a==='sig'){if(!G?.tt||pick.sg==null)return;send({type:'sig',seq:G.tt.id,e:pick.sg});b.disabled=true}
+  else if(a==='jam'){if(!G?.tt)return;send({type:'jam',seq:G.tt.id});b.disabled=true}
+  else if(a==='tguess'){if(!G?.tt||!pick.t||!pick.c||!pick.s)return;send({type:'tguess',seq:G.tt.id,t:pick.t,c:pick.c,s:pick.s});sentTurn=G.turn;render()}
+  else if(a==='tpass'){if(!G?.tt)return;send({type:'pass',seq:G.tt.id});sentTurn=G.turn;render()}
   else if(a==='again')deal();
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
   else if(a==='t'){pick.t=b.dataset.u;render()}
@@ -1512,7 +1854,10 @@ const DECK={
   {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them straight back.','When only two players are left, they guess each other turn by turn.']},
   {ic:'🃏',h:'Secret cards',p:['Everyone gets one secret card to use once, at the start of a turn (30 seconds to decide).'],v:'cards'},
   {ic:'⭐',h:'Points and ghosts',p:['Knock a player out: 1 point. Win: 3 points.','Knocked-out players become ghosts 👻 and vote once for the winner. Right vote: 1 point.','Points add up when you play again.']},
-  {ic:'🎨',h:'Extras for the host',p:['Pick a theme: sea, majlis, desert, Garangao, food or neighbourhood games.','Customize players, colours, shapes and lives.','Pause, restart or end a discussion from the big screen.']}],
+  {ic:'🤝',h:'Teams 2 v 2',p:['4 players in two teams. Each player gets one of 18 symbols (3 colours × 6 shapes), and you see your partner\'s symbol on your phone.','Each team shares 4 hearts, and gets 30 seconds at the start to agree on a code.','Roles swap every turn: the scout finds things out, the hunter decides and guesses. Neither can play without the other.']},
+  {ic:'📡',h:'A team turn',p:['The scout secretly checks one opponent: their colour, or whether their shape is one of 3. Only the scout sees the result.','The scout sends one signal on the big screen, like 🌊 🔥 🌙. Everyone sees it. No talking.','The hunter guesses or passes. A wrong guess costs a heart and gives a hint.','Once per game the other team can jam: the signal disappears that turn.']},
+  {ic:'🏆',h:'Winning as a team',p:['First team to uncover both opponents wins, or when the other team runs out of hearts.','An uncovered player stays in: they scout for good and their partner hunts.','Equal turns: if the team that started wins, the other team gets a last turn. If they uncover both too, a decider round starts.']},
+  {ic:'🎨',h:'Extras for the host',p:['Choose the game mode: classic or teams 2 v 2.','Pick a theme: sea, majlis, desert, Garangao, food or neighbourhood games.','Customize players, colours, shapes and lives.','Pause, restart or end a discussion from the big screen.']}],
  ar:[
   {ic:'🎯',h:'الفكرة',p:['كل لاعب عنده رمز سري: لون وشكل.','اكشف رموز الباقين وطلّعهم من اللعبة.','آخر واحد يبقى هو الفايز.'],v:'syms'},
   {ic:'📱',h:'الدخول',p:['امسح كود QR اللي على الشاشة الكبيرة.','اكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.','اضغط مطوّل على «رمزك السري» عشان تشوفه، وشيل إصبعك يختفي.']},
@@ -1522,7 +1867,10 @@ const DECK={
   {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يرد عليه على طول.','إذا بقى لاعبين بس، يخمّنون على بعض دور بدور.']},
   {ic:'🃏',h:'الكروت السرية',p:['كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية دوره (عنده 30 ثانية يقرر).'],v:'cards'},
   {ic:'⭐',h:'النقاط والأشباح',p:['تطلّع لاعب: نقطة. تفوز: 3 نقاط.','اللي يطلعون يصيرون أشباح 👻 ويصوّتون مرة على الفايز. إذا صح تصويتهم: نقطة.','النقاط تتجمع إذا لعبتوا مرة ثانية.']},
-  {ic:'🎨',h:'إضافات للمضيف',p:['اختر ثيم: البحر، المجلس، البر، القرنقعوه، الأكل الشعبي أو ألعاب الفريج.','خصّص عدد اللاعبين والألوان والأشكال والغلطات.','وقّف النقاش أو أعده أو انهِه من الشاشة الكبيرة.']}]};
+  {ic:'🤝',h:'وضع الفرق 2 ضد 2',p:['4 لاعبين في فريقين. كل لاعب له رمز من 18 (3 ألوان × 6 أشكال)، وتشوف رمز شريكك على جوالك.','لكل فريق 4 قلوب مشتركة، و30 ثانية في البداية تتفقون فيها على شفرة.','الأدوار تتبدل كل دور: الكشّاف يجيب المعلومة، والصيّاد يقرر ويخمّن. وما يقدر واحد منهم يلعب بدون الثاني.']},
+  {ic:'📡',h:'دور الفريق',p:['الكشّاف يفحص خصم بالسر: يا يعرف لونه، يا يختار 3 أشكال ويعرف إذا رمزه واحد منها. النتيجة تطلع على جواله بس.','يرسل إشارة وحدة على الشاشة الكبيرة، مثل 🌊 أو 🔥 أو 🌙. الكل يشوفها، والكلام ممنوع.','الصيّاد يخمّن أو يمرّر. الغلط ينقص قلب ويطلع تلميح.','الفريق الثاني يقدر يشوّش مرة وحدة في اللعبة، فتختفي الإشارة ذاك الدور.']},
+  {ic:'🏆',h:'الفوز في الفرق',p:['أول فريق يكشف الخصمين، أو إذا خلصت قلوب الفريق الثاني.','اللي ينكشف ما يطلع: يصير كشّاف دائم، وشريكه صيّاد دائم.','أدوار متساوية: إذا فاز الفريق اللي بدأ، ياخذ الثاني دور أخير. وإذا كشف هو بعد الخصمين، تصير جولة حاسمة.']},
+  {ic:'🎨',h:'إضافات للمضيف',p:['اختر طريقة اللعب: كلاسيك أو فرق 2 ضد 2.','اختر ثيم: البحر، المجلس، البر، القرنقعوه، الأكل الشعبي أو ألعاب الفريج.','خصّص عدد اللاعبين والألوان والأشكال والغلطات.','وقّف النقاش أو أعده أو انهِه من الشاشة الكبيرة.']}]};
 function deckVis(v){
   if(v==='syms')return `<div class="dv syms">${[['red','square'],['blue','circle'],['green','triangle']].map(([c,sh])=>`<span class="dsym">${sym(c,sh)}</span>`).join('')}</div>`;
   if(v==='tiers'){const R=L()==='ar'?[['2–6','3 × 3','3'],['7–9','4 × 4','4'],['10–12','5 × 5','4']]:[['2–6','3 × 3','3'],['7–9','4 × 4','4'],['10–12','5 × 5','4']];
@@ -1565,7 +1913,7 @@ document.getElementById('langBtn').addEventListener('click',()=>{const nl=L()===
     if(qs.has('admin'))history.replaceState(null,'',location.pathname);
     role='host';
     const s=store.get('seedny-host');
-    if(s?.code){code=s.code;G=s.KEYS?s.G||null:null;SEC=s.SEC||null;HID=s.HID||{cards:{},votes:{}};KEYS=s.KEYS||{};LASTN=s.LASTN||{};if(G?.pending)setTimeout(resolvePending,1000);if(G?.step)setTimeout(stepArm,500);if(G?.cardP)setTimeout(cardArm,500)}else code=newCode();
+    if(s?.code){code=s.code;G=s.KEYS?s.G||null:null;SEC=s.SEC||null;HID=s.HID||{cards:{},votes:{}};KEYS=s.KEYS||{};LASTN=s.LASTN||{};if(G?.pending)setTimeout(resolvePending,1000);if(G?.step)setTimeout(stepArm,500);if(G?.cardP)setTimeout(cardArm,500);if(G?.phase==='plan')setTimeout(planArm,500)}else code=newCode();
     hostSave();render();hostStart();return;
   }
   role='home';render();
