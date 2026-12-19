@@ -325,6 +325,9 @@ const MAXP=12,MAXL=10;
 const TIERS=[{max:6,n:3},{max:9,n:4},{max:12,n:5}];
 const tierFor=k=>TIERS.find(x=>k<=x.max)||TIERS[TIERS.length-1];
 /* the player who made the last guess can't be guessed on the next turn, unless only two players are left */
+/* a used Shield works like being safe: it protects its owner for one turn in which they could otherwise be guessed */
+const shieldOn=p=>!!(p&&p.shield&&p.shieldTurn&&p.shieldTurn===G?.turn);
+const protOf=p=>!!p&&(p.pid===safeId()||shieldOn(p));
 const safeId=()=>{const g=G?.last?.g;if(!g||G.phase!=='play'||alive().length<=2)return null;const p=players().find(x=>x.pid===g);return p&&!p.out?g:null};
 const livesFor=k=>k<=6?3:4;
 const maxL=()=>G?.lives||3;
@@ -372,10 +375,10 @@ en:{
   why:{found:b=>`found by ${b}`,strikes:(b,m)=>m===1?'a wrong guess':`${m} wrong guesses`,left:()=>'left the game'},
   hintC:'The colour is right',hintS:'The shape is right',hintN:'Neither is right',tagC:'colour✓',tagS:'shape✓',
   card_shield:'Shield',card_swap:'Swap symbol',card_peek:'Peek',
-  cardP_shield:'Nobody can guess you until your next turn.',cardP_swap:'Your symbol changes to a new random one. Old hints about you stop counting.',cardP_peek:'Pick one opponent and see their colour, on your phone only.',
+  cardP_shield:'Works like "Safe this turn": it protects you from being guessed for one turn. You can\'t use it while you\'re already safe.',cardP_swap:'Your symbol changes to a new random one. Old hints about you stop counting.',cardP_peek:'Pick one opponent and see their colour, on your phone only.',
   cardUse:'Use it',cardSkip:'Not now',cardOnce:'You can use your secret card once, at the start of one of your turns. No answer in 15 seconds counts as Not now.',
   pickPeek:'Whose colour do you want to see?',cardWait:n=>`${n} is deciding whether to use a secret card…`,yourCard:'Your secret card',cardUsed:'used',
-  noteSkip:n=>`${n} has nobody to guess, so the turn passes on.`,noteShield:n=>`${n} used a Shield: nobody can guess them until their next turn.`,
+  noteSkip:n=>`${n} has nobody to guess, so the turn passes on.`,noteShield:n=>`${n} used a Shield: they are safe for one turn.`,shieldNo:'You are already safe right now, so you can\'t use the Shield this turn.',
   noteSwap:n=>`${n} swapped their symbol! Old hints about them no longer count.`,notePeek:(n,tn)=>`${n} took a secret peek at ${tn}'s colour.`,
   shieldTag:'Shield',peekTitle:'Only you can see this',swappedH:'Your symbol changed!',swappedP:'Hold "Your secret symbol" to see the new one.',gotIt:'Got it',
   ghostH:'You are a ghost now',voteP:'Vote for who you think will win. If they win, you get 1 point.',voted:n=>`You voted for ${n}.`,votedP:'If they win, you get a point.',ghostVoted:'👻 voted',votedFor:n=>`voted ${n}`,
@@ -389,7 +392,7 @@ en:{
     'The wheel on the big screen picks who guesses first.',
     'On your turn, pick an opponent on your phone and guess their colour and shape.',
     'Guess right and they are out. Guess wrong and you lose a try. You get 3 wrong guesses with 2 to 6 players, and 4 with 7 to 12 players. Use them all up and you are out.',
-    'Secret cards: everyone gets one secret card to use once, at the start of one of their turns (15 seconds to decide). Shield: nobody can guess you until your next turn. Swap: your symbol changes to a new random one. Peek: see one opponent\'s colour on your phone only.',
+    'Secret cards: everyone gets one secret card to use once, at the start of one of their turns (15 seconds to decide). Shield: works like "Safe this turn" and protects you for one turn; you can\'t use it while you\'re already safe. Swap: your symbol changes to a new random one. Peek: see one opponent\'s colour on your phone only.',
     'Points: knock a player out for 1 point, win for 3 points. Knocked-out players become ghosts and vote once for who will win; if that player wins, the ghost gets 1 point.',
     'After a wrong guess everyone sees a hint: the colour is right, the shape is right, or neither. Every guess is a clue for the whole table.',
     'The turn then passes to the player you guessed. If they were knocked out, it passes to the next player still in.',
@@ -441,10 +444,10 @@ ar:{
   why:{found:b=>`كشفه ${b}`,strikes:(b,m)=>m===1?'غلط مرة':m===2?'غلط مرتين':`غلط ${m} مرات`,left:()=>'طلع بنفسه'},
   hintC:'اللون صح',hintS:'الشكل صح',hintN:'ولا شي صح',tagC:'لون✓',tagS:'شكل✓',
   card_shield:'درع',card_swap:'تبديل الرمز',card_peek:'نظرة',
-  cardP_shield:'محد يقدر يخمّن عليك لين يرجع لك الدور.',cardP_swap:'رمزك يتغيّر تلقائياً لرمز جديد، والتلميحات القديمة عليك تروح.',cardP_peek:'اختر خصم واحد وتشوف لونه في جوالك بس.',
+  cardP_shield:'مثل «محمي هالدور»: يحميك من التخمين دور واحد. ما تقدر تستخدمه وأنت محمي.',cardP_swap:'رمزك يتغيّر تلقائياً لرمز جديد، والتلميحات القديمة عليك تروح.',cardP_peek:'اختر خصم واحد وتشوف لونه في جوالك بس.',
   cardUse:'استخدمه',cardSkip:'مو الحين',cardOnce:'تقدر تستخدم كرتك السري مرة وحدة بس، في بداية واحد من أدوارك. إذا ما اخترت خلال 15 ثانية ينحسب «مو الحين».',
   pickPeek:'لون مين تبي تشوف؟',cardWait:n=>`${n} يفكر يستخدم كرت سري…`,yourCard:'كرتك السري',cardUsed:'مستخدم',
-  noteSkip:n=>`${n} ما عنده أحد يخمّن عليه، فالدور راح للي بعده.`,noteShield:n=>`${n} استخدم الدرع: محد يقدر يخمّن عليه لين يرجع دوره.`,
+  noteSkip:n=>`${n} ما عنده أحد يخمّن عليه، فالدور راح للي بعده.`,noteShield:n=>`${n} استخدم الدرع: محمي دور واحد.`,shieldNo:'أنت محمي الحين، فما تقدر تستخدم الدرع هالدور.',
   noteSwap:n=>`${n} بدّل رمزه! التلميحات القديمة عليه ما عادت تنفع.`,notePeek:(n,tn)=>`${n} ألقى نظرة سرية على لون ${tn}.`,
   shieldTag:'درع',peekTitle:'أنت بس تشوف هذا',swappedH:'رمزك تغيّر!',swappedP:'اضغط مطوّل على «رمزك السري» عشان تشوف الجديد.',gotIt:'تمام',
   ghostH:'صرت شبح',voteP:'صوّت للي تتوقع بيفوز. إذا فاز تاخذ نقطة.',voted:n=>`صوّت لـ ${n}.`,votedP:'إذا فاز تاخذ نقطة.',ghostVoted:'👻 صوّت',votedFor:n=>`صوّت لـ ${n}`,
@@ -458,7 +461,7 @@ ar:{
     'العجلة على الشاشة الكبيرة تختار مين يخمّن أول.',
     'في دورك، اختر خصم من جوالك وخمّن لونه وشكله.',
     'إذا خمّنت صح، الخصم يطلع من اللعبة. وإذا خمّنت غلط تنحسب عليك غلطة. المسموح: 3 غلطات من 2 إلى 6 لاعبين، و4 غلطات من 7 إلى 12 لاعب. إذا خلصت غلطاتك تطلع.',
-    'الكروت السرية: كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية واحد من أدواره (عنده 15 ثانية يقرر). الدرع: محد يقدر يخمّن عليك لين يرجع دورك. التبديل: رمزك يتغيّر تلقائياً لرمز جديد. النظرة: تشوف لون خصم واحد في جوالك بس.',
+    'الكروت السرية: كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية واحد من أدواره (عنده 15 ثانية يقرر). الدرع: مثل «محمي هالدور»، يحميك دور واحد، وما تقدر تستخدمه وأنت محمي. التبديل: رمزك يتغيّر تلقائياً لرمز جديد. النظرة: تشوف لون خصم واحد في جوالك بس.',
     'النقاط: تطلّع لاعب تاخذ نقطة، وتفوز تاخذ 3 نقاط. اللي يطلعون يصيرون أشباح ويصوّتون مرة وحدة على مين بيفوز، وإذا فاز ياخذ الشبح نقطة.',
     'بعد كل تخمين غلط يطلع تلميح للكل: «اللون صح» أو «الشكل صح» أو «ولا شي صح». كل تخمين يصير معلومة للكل.',
     'بعدها ينتقل الدور للاعب اللي خمّنت رمزه. وإذا طلع من اللعبة، ينتقل للي بعده من اللاعبين الباقين.',
@@ -695,7 +698,7 @@ function stepClear(){clearTimeout(stepT);if(G)G.step=null}
 function hostTarget(id,m){
   if(G.phase!=='play'||!SEC||G.pending||G.step||G.cardP)return;
   const g=G.players[G.cur];if(!g||g.pid!==id||m.seq!==G.turn)return;
-  const tp=G.players.find(p=>p.pid===m.t);if(!tp||tp.pid===id||tp.out||tp.pid===safeId()||tp.shield)return;
+  const tp=G.players.find(p=>p.pid===m.t);if(!tp||tp.pid===id||tp.out||protOf(tp))return;
   G.sid=(G.sid||0)+1;G.step={id:G.sid,g:id,t:tp.pid,stage:'ask',end:Date.now()+ASK_MS,total:ASK_MS,paused:false};
   sfx('ping');push();stepArm();
 }
@@ -716,12 +719,15 @@ function adminTime(a){
 const CARD_MS=window.SEEDNY_CARD_MS||15000;let cardT=0;
 const rndI=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 function freeSyms(){const used=new Set(Object.values(SEC||{}).map(x=>x.c+'|'+x.s));return (G.colors||[]).flatMap(c=>(G.shapes||[]).map(s=>({c,s}))).filter(x=>!used.has(x.c+'|'+x.s))}
-const targetsFor=id=>alive().filter(p=>p.pid!==id&&p.pid!==safeId()&&!p.shield);
+const targetsFor=id=>alive().filter(p=>p.pid!==id&&!protOf(p));
 function turnStart(n=0){
   clearTimeout(cardT);G.cardP=null;
   if(G.phase!=='play')return;
   const p=G.players[G.cur];if(!p||p.out)return;
-  if(p.shield)p.shield=false;            // a shield lasts until its owner's next turn
+  // shields: one used shield covers the first later turn where its owner isn't already safe, then it is gone
+  for(const q of G.players){if(!q.shield)continue;
+    if(q.shieldTurn&&G.turn>q.shieldTurn){q.shield=false;q.shieldTurn=0;continue}
+    if(!q.shieldTurn&&!q.out&&q.pid!==p.pid&&q.pid!==safeId())q.shieldTurn=G.turn}
   if(!targetsFor(p.pid).length&&n<G.players.length){
     G.nid=(G.nid||0)+1;G.turn++;G.note={k:'skip',p:p.pid,id:G.nid,at:G.turn};G.cur=nextAlive(G.cur);return turnStart(n+1)}
   const c=HID.cards?.[p.pid];
@@ -733,7 +739,7 @@ function hostCard(id,d){
   const c=HID.cards?.[id],p=pOf(id);
   if(d.skip||!c||c.used||!p){G.cardP=null;clearTimeout(cardT);push();return}
   let t=null;
-  if(c.k==='shield')p.shield=true;
+  if(c.k==='shield'){if(protOf(p)||p.shield)return;p.shield=true;p.shieldTurn=0}
   else if(c.k==='swap'){const f=freeSyms();if(!f.length){G.cardP=null;clearTimeout(cardT);push();return}SEC[id]=f[rndI(f.length)];p.swapAt=G.log.length}
   else if(c.k==='peek'){const tp=pOf(d.t);if(!tp||tp.out||tp.pid===id)return;t=tp.pid;c.pk={t,c:SEC[t].c}}
   c.used=true;p.cu=c.k;G.nid=(G.nid||0)+1;G.note={k:c.k,p:id,t,id:G.nid,at:G.turn};
@@ -789,12 +795,12 @@ function hostLeave(id){
   push();
 }
 function deal(){
-  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,swapAt:0,cu:'',voted:0}));G.outN=0;
+  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0}));G.outN=0;
   const set=setFor(G.players.length);G.colors=set.colors;G.shapes=set.shapes;G.nsym=null;G.lives=CUS()?.lives||livesFor(G.players.length);
   const combos=shuffle(set.colors.flatMap(c=>set.shapes.map(s=>({c,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   stepClear();clearTimeout(cardT);G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;
-  {const free=combos.length>ps.length,kinds=free?['shield','swap','peek']:['shield','peek'];HID={cards:{},votes:{}};ps.forEach(p=>HID.cards[p.pid]={k:kinds[crypto.getRandomValues(new Uint32Array(1))[0]%kinds.length],used:false})}
+  {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:free?['shield','swap','peek']:['shield','peek'];HID={cards:{},votes:{}};ps.forEach(p=>HID.cards[p.pid]={k:kinds[crypto.getRandomValues(new Uint32Array(1))[0]%kinds.length],used:false})}
   Object.assign(G,{step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
   push();playIntro();
 }
@@ -917,7 +923,7 @@ function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
     <span class="nm">${nmRow(p,(p.out&&p.why!=='left'?' 👻':'')+(p.pid===pid&&role==='phone'?t('you'):''))}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
-      :`<span class="nots">${peekTag(p)}${p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
+      :`<span class="nots">${peekTag(p)}${shieldOn(p)?`<span class="tag safe">🛡️ ${t('safe')}</span>`:p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
     ${G.log?.length?`<p class="step">${t('logHead')}</p><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),lab(l.c,l.s),l.ok)}${l.ok?'':' '+hintHTML(l)}</li>`).join('')}</ul>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
@@ -1003,11 +1009,11 @@ function cardWaitHTML(){const cp=G.cardP,pn=esc(nameOf(cp.pid));
   return `<div class="stepinfo">${avTag(pOf(cp.pid),'lg')}<p><b>${t('cardWait',pn)}</b></p>${cardCdHTML(role==='host')}</div>`}
 function cardUI(){
   if(!myCard)return `<section class="card hand"><p>${t('gettingSym')}</p></section>`;
-  const k=myCard.k,opps=players().filter(p=>!p.out&&p.pid!==pid),ready=k!=='peek'||(pick.pk&&opps.some(p=>p.pid===pick.pk));
+  const k=myCard.k,opps=players().filter(p=>!p.out&&p.pid!==pid),noSh=k==='shield'&&(protOf(pOf(pid))||pOf(pid)?.shield),ready=!noSh&&(k!=='peek'||(pick.pk&&opps.some(p=>p.pid===pick.pk)));
   return `<section class="card hand pcard k-${k}"><p class="step">${t('yourTurn')}</p><div class="cardbig"><span>${CARDIC[k]}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>
   ${cardCdHTML(false)}
   ${k==='peek'?`<p class="step">${t('pickPeek')}</p><div class="opps">${opps.map(p=>`<button class="opp" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}"><span class="nm">${nmRow(p)}</span></button>`).join('')}</div>`:''}
-  <div class="btns"><button class="big" data-a="cardUse" ${ready?'':'disabled'}>${t('cardUse')}</button><button class="ghost" data-a="cardSkip">${t('cardSkip')}</button></div><p class="url">${t('cardOnce')}</p></section>`;
+  ${noSh?`<p class="err">${t('shieldNo')}</p>`:''}<div class="btns"><button class="big" data-a="cardUse" ${ready?'':'disabled'}>${t('cardUse')}</button><button class="ghost" data-a="cardSkip">${t('cardSkip')}</button></div><p class="url">${t('cardOnce')}</p></section>`;
 }
 function ghostUI(mine){
   const vt=G.votes?.[pid]||store.get('seedny-vote')?.[G.deal];
@@ -1059,7 +1065,7 @@ function symCard(){
   <button type="button" class="symfab hold${showSym?' down':''}" data-hold="sym" aria-label="${t('show')}"><span class="fabic">${LOCK}</span><span class="fablbl">${t('yourSym')}<small>${t('holdShort')}</small></span></button>`;
 }
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5Zm0 11.2A4.2 4.2 0 1 1 12 7.8a4.2 4.2 0 0 1 0 8.4Zm0-6.4a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z" fill="currentColor"/></svg>';
-const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${p.pid===safeId()||p.shield?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${peekTag(p)}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(notChip).join('')}</span>`:''}</button>`}).join('')}`;
+const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${protOf(p)?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${shieldOn(p)?`<span class="tag safe">🛡️ ${t('safe')}</span>`:p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${peekTag(p)}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(notChip).join('')}</span>`:''}</button>`}).join('')}`;
 function targetUI(){
   const st=G.step,g=esc(nameOf(st.g));
   if(st.stage==='ask')return `<section class="card hand chosen">${avTag(pOf(st.g),'lg')}<h2>${t('youChosen',g)}</h2><p>${t('youChosenP')}</p>${cdHTML(false)}
@@ -1069,7 +1075,7 @@ function targetUI(){
   return `<section class="card hand">${avTag(pOf(st.g),'lg')}<p>${t('beingGuessed',g)}</p></section>`;
 }
 function guessUI(){
-  if(pick.t&&(pick.t===safeId()||pOf(pick.t)?.shield))pick.t=null;
+  if(pick.t&&protOf(pOf(pick.t)))pick.t=null;
   const opps=players().filter(p=>!p.out&&p.pid!==pid),tp=pick.t?players().find(p=>p.pid===pick.t):null;
   if(sentTurn===G.turn)return `<section class="card hand"><h2>${t('sent')}</h2><p>${t('sentP')}</p></section>`;
   const st=G.step;
