@@ -34,6 +34,9 @@ body[data-role=phone] #fsBtn{display:none!important}
 h2{font:400 clamp(24px,3.6vw,34px)/1.1 'Lilita One',Nunito,sans-serif;margin:0 0 10px}
 main{max-width:1240px;margin:0 auto;padding:14px max(16px,4vw) 56px}
 main.phone{max-width:560px}
+@media(min-width:700px){main.phone{max-width:680px}}
+@media(min-width:900px){main.phone:has(.pgrid){max-width:1180px}.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}.pgc>.card:last-child{margin-bottom:0}}
+nav.top,header,main,.symfab,.sympop,.ov>*,.brk>*{zoom:var(--z,1)}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);box-shadow:0 16px 0 -6px var(--shadow);margin-bottom:22px}
 p{margin:0 0 10px}
 .stage{display:grid;gap:22px;align-items:start}
@@ -145,7 +148,7 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .mini{width:26px;height:26px;background:var(--card);border-radius:7px;padding:2px;display:inline-block;vertical-align:middle;flex:none}
 .mini svg{display:block;width:100%;height:100%}
 .step{font-weight:800;color:var(--mut);margin:20px 0 8px}
-.pick{display:flex;gap:10px;flex-wrap:wrap}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .pick button{flex:1 1 90px;display:flex;align-items:center;justify-content:center;gap:8px;border:3px solid transparent}
 .pick button[aria-pressed=true]{border-color:var(--blue2);background:var(--sel)}
 .sw{width:22px;height:22px;border-radius:50%;display:inline-block}
@@ -398,6 +401,9 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="mqtt.min.js"></script>
 <script>
+function fitZ(){const w=innerWidth,h=innerHeight;let z=w>=1400?Math.min(w/1280,h/740):1;z=Math.max(1,Math.min(3,z));document.documentElement.style.setProperty('--z',z.toFixed(3))}
+fitZ();addEventListener('resize',fitZ);
+
 {
 /* Seedny: the admin's big screen runs the game; phones talk to it through public MQTT relays over secure WebSockets.
    Every phone message is signed (ECDSA) and each secret symbol is encrypted to its phone (RSA-OAEP). */
@@ -1539,7 +1545,7 @@ function tPhoneView(nc,mine){
   }
   const pr=myProbes();
   const info=G.phase==='play'&&pr.length?`<section class="card"><h2>${t('tMyInfo')}</h2><ul class="prlist">${pr.slice().reverse().map(r=>`<li class="presult small">${probeRes(r)}</li>`).join('')}</ul></section>`:'';
-  return nc+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+info+(G.phase==='play'&&G.last?`<section class="card">${lastHTML()}</section>`:'')+tTableHTML()+symCard()+'<div class="fabspace"></div>';
+  return nc+`<div class="pgrid"><div class="pgc">`+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+info+(G.phase==='play'&&G.last?`<section class="card">${lastHTML()}</section>`:'')+`</div><div class="pgc">`+tTableHTML()+symCard()+'</div></div><div class="fabspace"></div>';
 }
 function gmodeHTML(){
   const row=(k,ic,h,p)=>`<button class="throw gmrow" data-gm="${k}" aria-pressed="${(G.mode||'classic')===k}"><b>${h}</b><small>${p}</small></button>`;
@@ -1633,7 +1639,7 @@ function phoneView(){
   }
   else if(G.phase==='over'){const w=alive()[0];return `${nc}<section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div>${lastHTML()}</section>`+scoreHTML()+revealHTML()}
   const sw=swapped&&!mine.out?`<section class="card swapc"><b>${t('swappedH')}</b><p>${t('swappedP')}</p><button class="ghost small" data-a="swapOk">${t('gotIt')}</button></section>`:'';
-  return nc+sw+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+tableHTML()+(mine.out?'':symCard()+'<div class="fabspace"></div>');
+  return nc+`<div class="pgrid"><div class="pgc">`+sw+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+(mine.out?'':'<div class="fabspace"></div>');
 }
 
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>';
