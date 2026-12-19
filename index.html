@@ -118,6 +118,12 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
 details{margin-top:6px}
 summary{cursor:pointer;font-weight:800;min-height:32px}
+.editme{margin-top:16px;background:#3b2a0e;border:2px solid #a8741f;border-radius:16px;padding:10px 14px;text-align:start}
+:root[data-mode=light] .editme{background:#fff3d6;border-color:#f3c46b}
+.editme summary{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);list-style:none}
+.editme summary::-webkit-details-marker{display:none}.editme summary::before{content:'✏️'}
+.editme[open] summary{margin-bottom:8px}
+.editme input{background:var(--panel)}.editme .avs button:not([aria-pressed=true]){background:var(--panel)}
 ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1240px;margin:0 auto;padding:14px max(16px,4vw) 0}
 .top button{background:var(--panel);min-height:44px;padding:8px 18px;font-size:15px}
@@ -930,7 +936,7 @@ function phoneView(){
   const mi=meIdx(),mine=players()[mi];
   if(G.phase==='lobby'){
     if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>
-      <details><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`;
+      <details class="editme"><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`;
     if(players().length>=maxPlayers())return `${nc}<section class="card hand"><h2>${t('full')}</h2><p>${t('fullP')}</p></section>`;
     return `${nc}<section class="card"><h2>${t('joinGame')}</h2><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
       ${avPicker()}<button class="big" style="margin-top:16px">${t('join')}</button></form></section>`;
