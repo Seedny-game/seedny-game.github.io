@@ -699,7 +699,7 @@ async function loadIdent(){
   }
   pid=await idOf(ident.k);
 }
-let stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
+let rungId=0,stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
 function applySym(){mySym=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid)?symBox.sym:null}
 function phoneNet(){
   const was=net;
@@ -738,6 +738,7 @@ async function phoneMsg(k,raw){
     else if(d.G&&typeof d.G==='object'){
       const prev=G;G=d.G;
       if(G.step&&!G.step.paused)stepEndLocal=Date.now()+(G.step.left||0);
+      if(G.step&&G.step.t===pid&&G.step.stage==='ask'&&G.step.id!==rungId){rungId=G.step.id;chosenBell()}
       if(prev&&G.phase==='wheel'&&G.deal!==prev.deal&&players().some(p=>p.pid===pid))playIntro();
       if(G.lang&&G.lang!==savedLang)setLang(G.lang);
       if(G.turn>sentTurn)sentTurn=-1;
@@ -956,7 +957,14 @@ function applyMode(){document.documentElement.dataset.mode=mode;const b=document
 /* ---------- sounds (made in the browser, no files) ---------- */
 let ac=null,soundOn=store.get('seedny-sound')!==false,noiseBuf=null;
 function actx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ac=new C()}catch(e){return null}}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
-addEventListener('pointerdown',()=>{if(soundOn&&role==='host')actx()},{passive:true});
+addEventListener('pointerdown',()=>{if(!soundOn)return;if(role==='host')actx();else if(role==='phone')unlockPhone()},{passive:true});
+// Phones stay silent, except for one bell when this player is chosen. Mobile browsers only allow sound after a tap, so the first tap unlocks it.
+function unlockPhone(){const a=actx();if(!a||a._unlocked)return;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);a._unlocked=true}catch(e){}}
+function chosenBell(){
+  try{navigator.vibrate?.([200,100,200])}catch(e){}
+  if(!soundOn||role!=='phone')return;const a=actx();if(!a)return;const n=a.currentTime+.03;
+  try{[0,.35].forEach(d=>{tone(1568,n+d,1.1,'sine',.32);tone(2093,n+d,.7,'sine',.14);tone(3136,n+d,.35,'sine',.06)})}catch(e){}
+}
 function tone(f,t0,d,type='triangle',g=.2,f2){const a=ac;const o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.01);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
 function noise(t0,d,g,fq=1800){const a=ac;if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.5,a.sampleRate);const ch=noiseBuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}const src=a.createBufferSource();src.buffer=noiseBuf;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fq;const v=a.createGain();v.gain.setValueAtTime(g,t0);v.gain.exponentialRampToValueAtTime(.0001,t0+d);src.connect(bp).connect(v).connect(a.destination);src.start(t0);src.stop(t0+d+.02)}
 function sfx(k,o){
