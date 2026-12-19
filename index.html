@@ -37,6 +37,10 @@ main.phone{max-width:560px}
 @media(min-width:700px){main.phone{max-width:680px}}
 @media(min-width:900px){main.phone:has(.pgrid){max-width:1180px}.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}.pgc>.card:last-child{margin-bottom:0}}
 nav.top,header,main,.symfab,.sympop,.ov>*,.brk>*{zoom:var(--z,1)}
+html.fit nav.top,html.fit header,html.fit main{zoom:var(--zf,1)}
+html.fit,html.fit body{overflow:hidden;height:100%}html.fitz,html.fitz body{overflow:auto}
+html.fit main{padding-bottom:12px}html.fit main .card:last-child,html.fit .pgc>.card:last-child,html.fit .stage>.card{margin-bottom:0}
+html.fit .logd .log{max-height:132px;overflow:auto}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);box-shadow:0 16px 0 -6px var(--shadow);margin-bottom:22px}
 p{margin:0 0 10px}
 .stage{display:grid;gap:22px;align-items:start}
@@ -401,8 +405,27 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="mqtt.min.js"></script>
 <script>
-function fitZ(){const w=innerWidth,h=innerHeight;let z=w>=1400?Math.min(w/1280,h/740):1;z=Math.max(1,Math.min(3,z));document.documentElement.style.setProperty('--z',z.toFixed(3))}
-fitZ();addEventListener('resize',fitZ);
+let UZ=+localStorage.getItem('seedny-uz')||1,fitQ=0;
+function baseZ(){const w=innerWidth,h=innerHeight;return Math.max(1,Math.min(3,w>=1400?Math.min(w/1280,h/740):1))}
+function fitOn(){return innerWidth>=700}
+function fitZ(){
+  const R=document.documentElement,b=baseZ(),on=fitOn();R.style.setProperty('--z',b.toFixed(3));
+  R.classList.toggle('fit',on);R.classList.toggle('fitz',on&&UZ>1.01);
+  if(!on){R.style.setProperty('--zf',b.toFixed(3));return}
+  const H=innerHeight,set=z=>R.style.setProperty('--zf',z.toFixed(3));
+  let z=b;set(z);
+  const A=document.getElementById('app'),bot=()=>A?A.getBoundingClientRect().bottom+R.scrollTop:R.scrollHeight;
+  for(let i=0;i<6;i++){const sh=bot();if(sh<=H+1)break;z=Math.max(.35,z*H/sh*.995);set(z)}
+  set(z*UZ);
+}
+function fitSoon(){if(fitQ)return;fitQ=requestAnimationFrame(()=>{fitQ=0;fitZ()})}
+function setUZ(v){UZ=Math.max(.5,Math.min(3,v));if(Math.abs(UZ-1)<.04)UZ=1;localStorage.setItem('seedny-uz',UZ);fitZ()}
+fitZ();addEventListener('resize',fitSoon);
+addEventListener('wheel',e=>{if(!e.ctrlKey||!document.documentElement.classList.contains('fit'))return;e.preventDefault();setUZ(UZ*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.0025))},{passive:false});
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||!document.documentElement.classList.contains('fit'))return;
+  if(e.key==='='||e.key==='+'){e.preventDefault();setUZ(UZ*1.1)}else if(e.key==='-'||e.key==='_'){e.preventDefault();setUZ(UZ/1.1)}else if(e.key==='0'){e.preventDefault();setUZ(1)}});
+document.fonts?.ready.then(fitSoon);
+if(window.ResizeObserver){const ro=new ResizeObserver(fitSoon);const go=()=>{const a=document.getElementById('app');if(a){ro.observe(a);ro.observe(document.querySelector('header'))}else setTimeout(go,50)};go()}
 
 {
 /* Seedny: the admin's big screen runs the game; phones talk to it through public MQTT relays over secure WebSockets.
@@ -1889,7 +1912,7 @@ function render(){
   const f=document.activeElement?.id,pos=document.activeElement?.selectionStart;
   app.className=role==='host'?'':'phone';
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);
-   const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;
+   const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;fitSoon();
    const bb=document.getElementById('brkBtn');bb.textContent=G?.brk?t('brkEnd'):t('brkBtn');bb.classList.toggle('on',!!G?.brk);
    const eb=document.getElementById('endBtn');eb.textContent=endArm?t('endArm'):t('end');eb.classList.toggle('armed',endArm)}
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
