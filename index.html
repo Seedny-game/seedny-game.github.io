@@ -106,6 +106,9 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 .top button{background:var(--panel);min-height:44px;padding:8px 18px;font-size:15px}
 .top .leave{background:var(--xbg);color:var(--xink)}
 .tl{display:flex;gap:8px;flex-wrap:wrap}
+.top a.btnlink{background:var(--panel);min-height:44px;padding:8px 18px;font-size:15px;justify-content:center}
+#hostTools{justify-content:flex-end}
+.top .leave.armed{background:var(--bad);color:#fff}
 .top [hidden]{display:none!important}
 .top .icon{width:44px;height:44px;min-width:44px;padding:0;display:grid;place-items:center;line-height:0}.top .icon svg{width:22px;height:22px;display:block;margin:0}
 .ov{position:fixed;inset:0;background:var(--ov);display:grid;place-items:center;padding:16px;z-index:10}
@@ -199,7 +202,7 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
 </g></svg></div>
-<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button></nav>
+<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="intro" id="intro" hidden aria-hidden="true"></div>
@@ -678,16 +681,15 @@ function hostView(){
   if(!G)return `<section class="card hand"><h2>${TX.en.ready}</h2><h2 lang="ar" dir="rtl">${TX.ar.ready}</h2><p>${TX.en.readyP}</p><p lang="ar" dir="rtl">${TX.ar.readyP}</p>
     <div class="btns langs"><button class="big" data-a="new" data-l="en">Start in English</button><button class="big" data-a="new" data-l="ar" lang="ar" dir="rtl">ابدأ بالعربي</button></div></section>`;
   const nc=netCard();
-  const endBtn=`<div class="foot"><button class="ghost small" data-a="end">${endArm?t('endArm'):t('end')}</button><a class="ghost small btnlink" href="${esc(joinUrl())}" target="_blank" rel="noopener">${t('playToo')}</a></div>`;
   if(G.phase==='lobby'){
     const ps=players(),slots=Array.from({length:Math.min(MAXP,Math.max(2,ps.length+1))},(_,i)=>ps[i]);
     return `${nc}<div class="stage"><section class="card qrwrap"><h2>${t('scan')}</h2><div class="qr" id="qr" aria-label="${t('qrAria')}"></div><p class="codebig" dir="ltr"><span>${t('codeIs')}</span> ${esc(code)}</p><p class="url" dir="ltr">${esc(joinUrl())}</p></section>
     <section class="card"><h2>${t('playersN',ps.length)}</h2><p class="symset">${t('symSet',tierFor(Math.max(2,ps.length)).n)} ${t('livesN',livesFor(Math.max(2,ps.length)))} <span class="setrow">${COLORS.slice(0,tierFor(Math.max(2,ps.length)).n).map((c,i)=>`<span class="mini">${sym(c.id,SHAPES[i])}</span>`).join('')}</span></p><ul class="plist">${slots.map(p=>p?`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`:`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>
-    <button class="big" data-a="deal" ${ps.length>=2?'':'disabled'}>${ps.length>=2?t('deal'):t('need2')}</button></section></div>${endBtn}`;
+    <button class="big" data-a="deal" ${ps.length>=2?'':'disabled'}>${ps.length>=2?t('deal'):t('need2')}</button></section></div>`;
   }
-  if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>${endBtn}`;
+  if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
   if(G.phase==='play'){const c=players()[G.cur];
-    return `${nc}<div class="stage"><section class="card hand"><p>${t('nowGuessing')}</p>${avTag(c,'lg')}<div class="who">${esc(c?.name)}</div><p>${t('pickOnPhone',esc(c?.name))}</p>${lastHTML()}</section>${tableHTML()}</div>${endBtn}`}
+    return `${nc}<div class="stage"><section class="card hand"><p>${t('nowGuessing')}</p>${avTag(c,'lg')}<div class="who">${esc(c?.name)}</div><p>${t('pickOnPhone',esc(c?.name))}</p>${lastHTML()}</section>${tableHTML()}</div>`}
   if(G.phase==='over')return `${nc}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${revealHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>`;
   return '';
 }
@@ -855,6 +857,9 @@ function render(){
   applyMode();applySnd();applyFs();
   const f=document.activeElement?.id,pos=document.activeElement?.selectionStart;
   app.className=role==='host'?'':'phone';
+  {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);
+   const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();
+   const eb=document.getElementById('endBtn');eb.textContent=endArm?t('endArm'):t('end');eb.classList.toggle('armed',endArm)}
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
   app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?hostView():role==='phone'?phoneView():homeView());
@@ -887,7 +892,6 @@ app.addEventListener('click',e=>{
   else if(a==='deal')deal();
   else if(a==='spin')spin();
   else if(a==='again')deal();
-  else if(a==='end'){if(endArm){endArm=false;newGame()}else{endArm=true;render()}}
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
   else if(a==='t'){pick.t=b.dataset.u;render()}
   else if(a==='c'){pick.c=b.dataset.v;render()}
@@ -912,6 +916,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()})
 document.getElementById('rulesBtn').addEventListener('click',()=>openModal(`<h2 id="mt">${t('howTo')}</h2>${rulesList()}<div class="btns"><button class="big" data-m="close">${t('gotIt')}</button></div>`));
 document.getElementById('leaveBtn').addEventListener('click',()=>openModal(`<h2 id="mt">${t('leaveQ')}</h2><p>${G&&G.phase!=='lobby'?t('leaveP'):t('leavePLobby')}</p><div class="btns"><button class="big" data-m="close">${t('stay')}</button><button class="ghost danger" data-m="leave">${t('leave')}</button></div>`));
 document.getElementById('fsBtn').addEventListener('click',toggleFs);
+let endArmT=0;
+document.getElementById('endBtn').addEventListener('click',()=>{clearTimeout(endArmT);if(endArm){endArm=false;newGame()}else{endArm=true;render();endArmT=setTimeout(()=>{endArm=false;render()},5000)}});
 for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,applyFs);
 document.getElementById('sndBtn').addEventListener('click',()=>{soundOn=!soundOn;store.set('seedny-sound',soundOn);applySnd();if(soundOn)sfx('join')});
 document.getElementById('modeBtn').addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';store.set('seedny-mode',mode);applyMode()});
