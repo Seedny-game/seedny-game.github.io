@@ -135,6 +135,38 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 @keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
 @keyframes fall{to{transform:translateY(115vh) rotate(800deg)}}
 @media(prefers-reduced-motion:reduce){.fx *,.conf{animation:none!important}}
+/* ---------- game start intro ---------- */
+.intro{position:fixed;inset:0;z-index:40;overflow:hidden;display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(circle at 50% 45%,#5b3df5 0%,#2a1690 45%,#12093d 100%);animation:inBg 5.6s ease both}
+.intro .ip{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);
+  animation:ipFly 5.6s cubic-bezier(.2,.8,.2,1) var(--d) both;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.intro .ip svg{width:100%;height:100%;display:block}
+.intro[hidden]{display:none}
+@keyframes ipFly{
+  0%{transform:translate(var(--x0),var(--y0)) rotate(var(--r0)) scale(.3);opacity:0}
+  8%{opacity:1}
+  34%{transform:translate(var(--gx),var(--gy)) rotate(0) scale(1)}
+  40%{transform:translate(var(--gx),var(--gy)) rotate(0) scale(1.18)}
+  48%{transform:translate(var(--ex),var(--ey)) rotate(0) scale(.62)}
+  61%{transform:translate(var(--ex),var(--ey)) rotate(-12deg) scale(.7)}
+  74%{transform:translate(var(--ex),var(--ey)) rotate(10deg) scale(.66)}
+  90%{transform:translate(var(--x1),var(--y1)) rotate(var(--r1)) scale(1.4);opacity:1}
+  100%{transform:translate(var(--x1),var(--y1)) rotate(var(--r1)) scale(1.4);opacity:0}}
+.intro .igrid{animation:ipSpin 5.6s ease-in-out both;position:absolute;inset:0}
+@keyframes ipSpin{0%,42%{transform:rotate(0)}60%{transform:rotate(-8deg)}74%{transform:rotate(4deg)}82%,100%{transform:rotate(0)}}
+.intro .ititle{position:relative;z-index:2;text-align:center;color:#fff;pointer-events:none;animation:itDrop 5.6s cubic-bezier(.3,1.6,.5,1) both}
+.intro .ititle b{display:block;font:400 clamp(64px,16vw,200px)/1 'Lilita One',Lalezar,sans-serif;letter-spacing:.02em;
+  color:#fff;animation:itShine 1.2s steps(1) infinite;text-shadow:0 6px 0 #ff5fa2,0 12px 0 #4f7dff,0 22px 34px rgba(0,0,0,.5)}
+.intro .ititle span{display:block;margin-top:10px;font:800 clamp(20px,4.4vw,44px)/1.2 Nunito,Cairo,sans-serif;text-shadow:0 3px 12px rgba(0,0,0,.5);animation:itSub 5.6s ease both}
+.intro .ititle:lang(ar) b{font-family:Lalezar,'Lilita One',sans-serif}
+@keyframes itDrop{0%,40%{transform:translateY(-70vh) scale(.6);opacity:0}52%{transform:translateY(0) scale(1.08);opacity:1}58%{transform:scale(1)}86%{transform:scale(1);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes itSub{0%,54%{opacity:0;transform:translateY(16px)}62%,86%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes itShine{0%{text-shadow:0 6px 0 #ff5fa2,0 12px 0 #4f7dff,0 22px 34px rgba(0,0,0,.5)}33%{text-shadow:0 6px 0 #ffc53d,0 12px 0 #2ecc71,0 22px 34px rgba(0,0,0,.5)}66%{text-shadow:0 6px 0 #a06bff,0 12px 0 #ff4b4b,0 22px 34px rgba(0,0,0,.5)}}
+@keyframes inBg{0%{opacity:0}5%{opacity:1}88%{opacity:1}100%{opacity:0}}
+.intro .ring{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:6px solid #fff;opacity:0;animation:ring 5.6s ease-out var(--d) both}
+@keyframes ring{0%,40%{opacity:0;transform:scale(1)}42%{opacity:.9}62%{opacity:0;transform:scale(60)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.intro,.intro *{animation-duration:.01ms!important;animation-delay:0s!important}.intro .ip{display:none}.intro .ititle{opacity:1}}
+
 .av{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);flex:none;overflow:hidden}.av svg{width:100%;height:100%;display:block}
 .av.lg{width:110px;height:110px;border-width:3px}
 .plist .av,.trow .av{width:46px;height:46px}
@@ -167,6 +199,7 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 <nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
+<div class="intro" id="intro" hidden aria-hidden="true"></div>
 <div class="fx" id="fx" hidden role="status" aria-live="assertive"></div>
 <div class="ov" id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt" id="mbody"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -237,7 +270,7 @@ en:{
   whoFirst:'Who guesses first?',whoFirstP:'Everyone has their symbol. Spin the wheel!',spin:'Spin the wheel',
   nowGuessing:'Now guessing',pickOnPhone:n=>`${n}, pick an opponent and make your guess on your phone.`,
   again:'Play again, same players',newPlayers:'New game with new players',
-  gettingSym:'Getting your symbol…',yourSym:'Your secret symbol',hidden:'Hidden',show:'Press and hold to see your symbol',cover:'Cover your screen. It hides as soon as you let go.',
+  gettingSym:'Getting your symbol…',yourSym:'Your secret symbol',introSub:'Let the hunt begin!',hidden:'Hidden',show:'Press and hold to see your symbol',cover:'Cover your screen. It hides as soon as you let go.',
   sent:'Guess sent',sentP:'Look at the big screen for the result.',yourTurn:'Your turn!',step1:'1. Pick an opponent',notLbl:'Not:',step2:'2. Guess their colour',step3:'3. Guess their shape',
   previewIs:t=>`<b>${t}</b> is `,previewPickOpp:'Pick an opponent, ',previewPickSym:'pick a colour and a shape',makeGuess:'Make the guess',
   noGame:'No game open yet',noGameP:'Waiting for the host to open a game on the big screen.',
@@ -287,7 +320,7 @@ ar:{
   whoFirst:'مين يخمّن أول؟',whoFirstP:'كل واحد عنده رمزه. دوّر العجلة!',spin:'دوّر العجلة',
   nowGuessing:'الدور على',pickOnPhone:n=>`${n}، اختر خصم وخمّن من جوالك.`,
   again:'العب مرة ثانية بنفس اللاعبين',newPlayers:'لعبة جديدة بلاعبين جدد',
-  gettingSym:'جاري جلب رمزك…',yourSym:'رمزك السري',hidden:'مخفي',show:'اضغط مطوّلاً عشان تشوف رمزك',cover:'غطّ شاشتك. الرمز يختفي أول ما تشيل إصبعك.',
+  gettingSym:'جاري جلب رمزك…',yourSym:'رمزك السري',introSub:'يلا نبدأ الصيد!',hidden:'مخفي',show:'اضغط مطوّلاً عشان تشوف رمزك',cover:'غطّ شاشتك. الرمز يختفي أول ما تشيل إصبعك.',
   sent:'وصل تخمينك',sentP:'شوف النتيجة على الشاشة الكبيرة.',yourTurn:'دورك!',step1:'1. اختر خصم',notLbl:'مو:',step2:'2. خمّن لونه',step3:'3. خمّن شكله',
   previewIs:t=>`رمز <b>${t}</b> `,previewPickOpp:'اختر خصم، ',previewPickSym:'واختر لون وشكل',makeGuess:'خمّن',
   noGame:'ما فيه لعبة مفتوحة',noGameP:'بانتظار المضيف يفتح لعبة على الشاشة الكبيرة.',
@@ -483,7 +516,7 @@ function deal(){
   const combos=shuffle(COLORS.flatMap(c=>SHAPES.map(s=>({c:c.id,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   Object.assign(G,{deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
-  push();
+  push();playIntro();
 }
 function spin(){
   if(spinning||!G)return;spinning=true;
@@ -546,6 +579,7 @@ async function phoneMsg(k,raw){
     if(d.G===null){G=null;mySym=null}
     else if(d.G&&typeof d.G==='object'){
       const prev=G;G=d.G;
+      if(prev&&G.phase==='wheel'&&G.deal!==prev.deal&&players().some(p=>p.pid===pid))playIntro();
       if(G.lang&&G.lang!==savedLang)setLang(G.lang);
       if(G.turn>sentTurn)sentTurn=-1;
       if(prev&&prev.phase==='lobby'&&prev.players?.some(p=>p.pid===pid)&&G.phase==='lobby'&&!players().some(p=>p.pid===pid)&&!leaving)err=t('removedP');
@@ -701,6 +735,17 @@ function sfx(k,o){
         const seg=Math.floor((o.from+(o.to-o.from)*y)/deg);if(seg!==last){last=seg;const tt=x*T;if(tt-lt>.03){lt=tt;tone(1500,n+tt,.035,'square',.07);noise(n+tt,.03,.12,3500)}}}
       const e=n+T+.05;tone(880,e,.5,'triangle',.22);tone(1320,e+.08,.7,'triangle',.16);
     }
+    else if(k==='intro'){
+      // upbeat 128 bpm jingle: kick + hats, rising arpeggio, a whoosh and chord as the title drops, then a sparkly finish
+      const B=60/128,kick=t0=>tone(150,t0,.22,'sine',.5,45),hat=t0=>noise(t0,.05,.09,7000);
+      for(let i=0;i<10;i++){kick(n+i*B);hat(n+i*B+B/2)}
+      [523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>tone(f,n+i*B/2,.2,'square',.07));
+      noise(n+3*B,1.2*B,.18,900);tone(200,n+3*B,1.4*B,'sawtooth',.05,900);
+      const d=n+4.4*B;[523,659,784,1047].forEach(f=>{tone(f,d,1.4,'triangle',.13);tone(f/2,d,1.4,'sine',.1)});noise(d,.4,.25,2500);
+      [[784,0],[880,.5],[784,1],[659,1.5],[698,2],[784,2.5],[1047,3]].forEach(([f,b])=>tone(f,d+B*1.5+b*B,.3,'triangle',.14));
+      const e=d+B*6;[523,659,784,1047,1319].forEach(f=>tone(f,e,1.3,'triangle',.11));tone(130,e,1.2,'sine',.3);
+      for(let i=0;i<14;i++)tone(1600+Math.random()*2200,e+.1+i*.06,.15,'sine',.05);
+    }
     else if(k==='buzz'){tone(170,n,.3,'sawtooth',.2,130);tone(170,n+.36,.55,'sawtooth',.2,95);tone(85,n,.9,'square',.08)}
     else if(k==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,n+i*.1,.22,'square',.1));[523,659,784,1047].forEach(f=>tone(f,n+.45,1,'triangle',.11));for(let i=0;i<12;i++)tone(1400+Math.random()*1800,n+.5+i*.07,.14,'sine',.05);noise(n+.4,1,.1,5000)}
   }catch(e){}
@@ -718,6 +763,30 @@ function applySnd(){const b=document.getElementById('sndBtn'),lbl=t(soundOn?'snd
 /* ---------- guess effects: suspense, then red X or celebration ---------- */
 const fxEl=document.getElementById('fx');let fxInit=false,seenPend=0,seenLast=0,fxT=0;
 const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- game start intro: shapes fly in, gather, title drops, then burst out (about 5.6 s) ---------- */
+const introEl=document.getElementById('intro');let introT=0,introDeal=null;
+const IPAL=['#ff5fa2','#ff4b4b','#2ecc71','#4f7dff','#a06bff','#ffc53d','#ff8a3d','#22c3e6','#ff5fa2'];
+function playIntro(){
+  clearTimeout(introT);
+  const W=innerWidth,H=innerHeight,cell=Math.min(W,H)*.22,rnd=a=>(Math.random()*2-1)*a;
+  let h='<div class="igrid">';
+  for(let i=0;i<9;i++){
+    const sh=SHAPES[i%3],ang=Math.random()*Math.PI*2,far=Math.max(W,H)*.9,gx=((i%3)-1)*cell,gy=(Math.floor(i/3)-1)*cell;
+    h+=`<div class="ip" style="--s:${cell*.78}px;--d:${(i*.07).toFixed(2)}s;--x0:${Math.cos(ang)*far}px;--y0:${Math.sin(ang)*far}px;--r0:${rnd(540)}deg;--gx:${gx}px;--gy:${gy}px;--ex:${i===4?0:Math.cos(Math.atan2(gy,gx))*Math.min(W*.42,cell*3.1)}px;--ey:${i===4?-H*.38:Math.sin(Math.atan2(gy,gx))*Math.min(H*.4,cell*1.9)}px;--x1:${gx*4+rnd(W*.3)}px;--y1:${gy*4+rnd(H*.3)}px;--r1:${rnd(360)}deg"><svg viewBox="0 0 100 100"><g fill="${IPAL[i]}" stroke="#fff" stroke-width="5">${shapeEl(sh)}</g></svg></div>`;
+  }
+  h+='</div>';
+  for(let i=0;i<3;i++)h+=`<div class="ring" style="--d:${i*.12}s"></div>`;
+  for(let i=0;i<16;i++){const sh=SHAPES[i%3],s=18+Math.random()*30,ang=Math.random()*Math.PI*2,r=Math.max(W,H)*.6;
+    h+=`<div class="ip" style="--s:${s}px;--d:${(1.2+Math.random()*1.4).toFixed(2)}s;--x0:${rnd(W*.6)}px;--y0:${-H*.7}px;--r0:${rnd(360)}deg;--gx:${Math.cos(ang)*r*.55}px;--gy:${Math.sin(ang)*r*.45}px;--ex:${Math.cos(ang)*r*.75}px;--ey:${Math.sin(ang)*r*.6}px;--x1:${Math.cos(ang)*r*1.4}px;--y1:${Math.sin(ang)*r*1.4}px;--r1:${rnd(720)}deg;opacity:.8"><svg viewBox="0 0 100 100"><g fill="${IPAL[i%9]}">${shapeEl(sh)}</g></svg></div>`}
+  h+=`<div class="ititle" lang="${L()}" dir="${L()==='ar'?'rtl':'ltr'}"><b>${t('title')}</b><span>${t('introSub')}</span></div>`;
+  introEl.innerHTML=h;introEl.hidden=false;
+  introEl.style.animation='none';void introEl.offsetWidth;introEl.style.animation='';
+  sfx('intro');
+  introT=setTimeout(hideIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?2200:5600);
+}
+function hideIntro(){clearTimeout(introT);introEl.hidden=true;introEl.innerHTML=''}
+introEl.addEventListener('click',hideIntro);
 function fxHide(){clearTimeout(fxT);fxEl.hidden=true;fxEl.innerHTML='';document.querySelectorAll('.conf').forEach(c=>c.remove())}
 fxEl.addEventListener('click',fxHide);
 function fxCheck(){
