@@ -100,6 +100,16 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .note{display:flex;align-items:center;gap:10px;justify-content:center;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:#efe6ff;color:#3b1d80;font-weight:800;text-align:start}.note .nic{font-size:26px}
 .note.n-shield{background:#dbe6ff;color:#1e3a8a}.note.n-swap{background:#fff1c2;color:#6b4700}.note.n-skip{background:var(--panel2);color:var(--mut)}
 .pnote:empty{display:none}.pnote .note{margin:0 0 14px}
+.pcard .phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.pcard .phead h2{margin:0;font-size:22px}
+.tpill{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#efe6ff;color:#4c1d95;font-weight:800;font-size:16px;white-space:nowrap}.tpill b{min-width:2ch;text-align:center;font-size:20px}
+.cardtile{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;color:#fff;text-align:start;background:linear-gradient(160deg,#a855f7,#6d28d9)}
+.cardtile .cic{font-size:40px;line-height:1}.cardtile b{display:block;font-size:20px}.cardtile small{display:block;font-size:14px;font-weight:700;opacity:.95;line-height:1.35}
+.k-shield .cardtile{background:linear-gradient(160deg,#3b6ff6,#1e3a8a)}.k-swap .cardtile{background:linear-gradient(160deg,#f7931e,#c2410c)}
+.pkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pkgrid button{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);font-weight:800;font-size:14px;color:var(--ink)}
+.pkgrid .av{width:54px!important;height:54px!important}.pkgrid button>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkgrid button[aria-pressed=true]{border-color:#7c3aed;background:#efe6ff;box-shadow:0 0 0 3px rgba(124,58,237,.25)}
+.pcard .usebtn{margin-top:14px}.pcard .skipbtn{width:100%;margin-top:10px;min-height:48px}
 .pcard .cardbig{display:grid;justify-items:center;gap:4px;margin:6px auto 4px;padding:18px;border-radius:20px;width:min(260px,80%);background:linear-gradient(160deg,#7c4dff,#4f7dff);color:#fff;box-shadow:0 8px 0 -2px #2b47b8}
 .pcard .cardbig span{font-size:44px}.pcard .cardbig b{font-size:22px}.pcard .cardbig small{font-size:14px;font-weight:700;opacity:.92}
 .pcard.k-shield .cardbig{background:linear-gradient(160deg,#3b6ff6,#1e3a8a)}.pcard.k-swap .cardbig{background:linear-gradient(160deg,#f7931e,#d9480f);box-shadow:0 8px 0 -2px #9a3412}.pcard.k-peek .cardbig{background:linear-gradient(160deg,#a855f7,#6d28d9);box-shadow:0 8px 0 -2px #4c1d95}
@@ -376,7 +386,7 @@ en:{
   hintC:'The colour is right',hintS:'The shape is right',hintN:'Neither is right',tagC:'colour✓',tagS:'shape✓',
   card_shield:'Shield',card_swap:'Swap symbol',card_peek:'Peek',
   cardP_shield:'Works like "Safe this turn": it protects you from being guessed for one turn. You can\'t use it while you\'re already safe.',cardP_swap:'Your symbol changes to a new random one. Old hints about you stop counting.',cardP_peek:'Pick one opponent and see their colour, on your phone only.',
-  cardUse:'Use it',cardSkip:'Not now',cardOnce:'You can use your secret card once, at the start of one of your turns. No answer in 15 seconds counts as Not now.',
+  cardTurn:'Your secret card',use_shield:'🛡️ Use the Shield',use_swap:'🔄 Swap my symbol',usePeek:n=>`👁️ See ${n}'s colour`,pickPeekFirst:'Tap an opponent above',cardUse:'Use it',cardSkip:'Not now, keep it',cardOnce:'One use only, at the start of one of your turns. If you don\'t choose in 30 seconds, you keep the card for later.',
   pickPeek:'Whose colour do you want to see?',cardWait:n=>`${n} is deciding whether to use a secret card…`,yourCard:'Your secret card',cardUsed:'used',
   noteSkip:n=>`${n} has nobody to guess, so the turn passes on.`,noteShield:n=>`${n} used a Shield: they are safe for one turn.`,shieldNo:'You are already safe right now, so you can\'t use the Shield this turn.',
   noteSwap:n=>`${n} swapped their symbol! Old hints about them no longer count.`,notePeek:(n,tn)=>`${n} took a secret peek at ${tn}'s colour.`,
@@ -392,7 +402,7 @@ en:{
     'The wheel on the big screen picks who guesses first.',
     'On your turn, pick an opponent on your phone and guess their colour and shape.',
     'Guess right and they are out. Guess wrong and you lose a try. You get 3 wrong guesses with 2 to 6 players, and 4 with 7 to 12 players. Use them all up and you are out.',
-    'Secret cards: everyone gets one secret card to use once, at the start of one of their turns (15 seconds to decide). Shield: works like "Safe this turn" and protects you for one turn; you can\'t use it while you\'re already safe. Swap: your symbol changes to a new random one. Peek: see one opponent\'s colour on your phone only.',
+    'Secret cards: everyone gets one secret card to use once, at the start of one of their turns (30 seconds to decide). Shield: works like "Safe this turn" and protects you for one turn; you can\'t use it while you\'re already safe. Swap: your symbol changes to a new random one. Peek: see one opponent\'s colour on your phone only.',
     'Points: knock a player out for 1 point, win for 3 points. Knocked-out players become ghosts and vote once for who will win; if that player wins, the ghost gets 1 point.',
     'After a wrong guess everyone sees a hint: the colour is right, the shape is right, or neither. Every guess is a clue for the whole table.',
     'The turn then passes to the player you guessed. If they were knocked out, it passes to the next player still in.',
@@ -445,7 +455,7 @@ ar:{
   hintC:'اللون صح',hintS:'الشكل صح',hintN:'ولا شي صح',tagC:'لون✓',tagS:'شكل✓',
   card_shield:'درع',card_swap:'تبديل الرمز',card_peek:'نظرة',
   cardP_shield:'مثل «محمي هالدور»: يحميك من التخمين دور واحد. ما تقدر تستخدمه وأنت محمي.',cardP_swap:'رمزك يتغيّر تلقائياً لرمز جديد، والتلميحات القديمة عليك تروح.',cardP_peek:'اختر خصم واحد وتشوف لونه في جوالك بس.',
-  cardUse:'استخدمه',cardSkip:'مو الحين',cardOnce:'تقدر تستخدم كرتك السري مرة وحدة بس، في بداية واحد من أدوارك. إذا ما اخترت خلال 15 ثانية ينحسب «مو الحين».',
+  cardTurn:'كرتك السري',use_shield:'🛡️ استخدم الدرع',use_swap:'🔄 بدّل رمزي',usePeek:n=>`👁️ شوف لون ${n}`,pickPeekFirst:'اضغط على خصم فوق',cardUse:'استخدمه',cardSkip:'مو الحين، خلّه عندي',cardOnce:'تستخدمه مرة وحدة بس، في بداية واحد من أدوارك. إذا ما اخترت خلال 30 ثانية، يبقى الكرت عندك لبعدين.',
   pickPeek:'لون مين تبي تشوف؟',cardWait:n=>`${n} يفكر يستخدم كرت سري…`,yourCard:'كرتك السري',cardUsed:'مستخدم',
   noteSkip:n=>`${n} ما عنده أحد يخمّن عليه، فالدور راح للي بعده.`,noteShield:n=>`${n} استخدم الدرع: محمي دور واحد.`,shieldNo:'أنت محمي الحين، فما تقدر تستخدم الدرع هالدور.',
   noteSwap:n=>`${n} بدّل رمزه! التلميحات القديمة عليه ما عادت تنفع.`,notePeek:(n,tn)=>`${n} ألقى نظرة سرية على لون ${tn}.`,
@@ -461,7 +471,7 @@ ar:{
     'العجلة على الشاشة الكبيرة تختار مين يخمّن أول.',
     'في دورك، اختر خصم من جوالك وخمّن لونه وشكله.',
     'إذا خمّنت صح، الخصم يطلع من اللعبة. وإذا خمّنت غلط تنحسب عليك غلطة. المسموح: 3 غلطات من 2 إلى 6 لاعبين، و4 غلطات من 7 إلى 12 لاعب. إذا خلصت غلطاتك تطلع.',
-    'الكروت السرية: كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية واحد من أدواره (عنده 15 ثانية يقرر). الدرع: مثل «محمي هالدور»، يحميك دور واحد، وما تقدر تستخدمه وأنت محمي. التبديل: رمزك يتغيّر تلقائياً لرمز جديد. النظرة: تشوف لون خصم واحد في جوالك بس.',
+    'الكروت السرية: كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية واحد من أدواره (عنده 30 ثانية يقرر). الدرع: مثل «محمي هالدور»، يحميك دور واحد، وما تقدر تستخدمه وأنت محمي. التبديل: رمزك يتغيّر تلقائياً لرمز جديد. النظرة: تشوف لون خصم واحد في جوالك بس.',
     'النقاط: تطلّع لاعب تاخذ نقطة، وتفوز تاخذ 3 نقاط. اللي يطلعون يصيرون أشباح ويصوّتون مرة وحدة على مين بيفوز، وإذا فاز ياخذ الشبح نقطة.',
     'بعد كل تخمين غلط يطلع تلميح للكل: «اللون صح» أو «الشكل صح» أو «ولا شي صح». كل تخمين يصير معلومة للكل.',
     'بعدها ينتقل الدور للاعب اللي خمّنت رمزه. وإذا طلع من اللعبة، ينتقل للي بعده من اللاعبين الباقين.',
@@ -716,7 +726,7 @@ function adminTime(a){
   push();stepArm();
 }
 /* ---------- power cards: each player gets one secret card, offered for 15 s at the start of each of their turns until used ---------- */
-const CARD_MS=window.SEEDNY_CARD_MS||15000;let cardT=0;
+const CARD_MS=window.SEEDNY_CARD_MS||30000;let cardT=0;
 const rndI=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 function freeSyms(){const used=new Set(Object.values(SEC||{}).map(x=>x.c+'|'+x.s));return (G.colors||[]).flatMap(c=>(G.shapes||[]).map(s=>({c,s}))).filter(x=>!used.has(x.c+'|'+x.s))}
 const targetsFor=id=>alive().filter(p=>p.pid!==id&&!protOf(p));
@@ -1008,12 +1018,19 @@ function noteHTML(){
 function cardWaitHTML(){const cp=G.cardP,pn=esc(nameOf(cp.pid));
   return `<div class="stepinfo">${avTag(pOf(cp.pid),'lg')}<p><b>${t('cardWait',pn)}</b></p>${cardCdHTML(role==='host')}</div>`}
 function cardUI(){
+  // compact: card, (opponents for a peek), one clear action button and Not now, all on one screen
   if(!myCard)return `<section class="card hand"><p>${t('gettingSym')}</p></section>`;
-  const k=myCard.k,opps=players().filter(p=>!p.out&&p.pid!==pid),noSh=k==='shield'&&(protOf(pOf(pid))||pOf(pid)?.shield),ready=!noSh&&(k!=='peek'||(pick.pk&&opps.some(p=>p.pid===pick.pk)));
-  return `<section class="card hand pcard k-${k}"><p class="step">${t('yourTurn')}</p><div class="cardbig"><span>${CARDIC[k]}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>
-  ${cardCdHTML(false)}
-  ${k==='peek'?`<p class="step">${t('pickPeek')}</p><div class="opps">${opps.map(p=>`<button class="opp" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}"><span class="nm">${nmRow(p)}</span></button>`).join('')}</div>`:''}
-  ${noSh?`<p class="err">${t('shieldNo')}</p>`:''}<div class="btns"><button class="big" data-a="cardUse" ${ready?'':'disabled'}>${t('cardUse')}</button><button class="ghost" data-a="cardSkip">${t('cardSkip')}</button></div><p class="url">${t('cardOnce')}</p></section>`;
+  const k=myCard.k,opps=players().filter(p=>!p.out&&p.pid!==pid),noSh=k==='shield'&&(protOf(pOf(pid))||pOf(pid)?.shield);
+  if(pick.pk&&!opps.some(p=>p.pid===pick.pk))pick.pk=null;
+  const ready=!noSh&&(k!=='peek'||pick.pk);
+  const label=k==='peek'?(pick.pk?t('usePeek',esc(nameOf(pick.pk))):t('pickPeekFirst')):t('use_'+k);
+  return `<section class="card pcard k-${k}"><div class="phead"><h2>${t('cardTurn')}</h2><span class="tpill" role="timer">⏱ <b data-ccd>${Math.ceil(cardLeft()/1000)}</b></span></div>
+  <div class="cardtile"><span class="cic">${CARDIC[k]}</span><span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></span></div>
+  ${k==='peek'?`<p class="step">${t('pickPeek')}</p><div class="pkgrid">${opps.map(p=>`<button type="button" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}">${avTag(p,'lg')}<span>${esc(p.name)}</span></button>`).join('')}</div>`:''}
+  ${noSh?`<p class="err">${t('shieldNo')}</p>`:''}
+  <button class="big usebtn" data-a="cardUse" ${ready?'':'disabled'}>${label}</button>
+  <button class="ghost skipbtn" data-a="cardSkip">${t('cardSkip')}</button>
+  <p class="url">${t('cardOnce')}</p></section>`;
 }
 function ghostUI(mine){
   const vt=G.votes?.[pid]||store.get('seedny-vote')?.[G.deal];
