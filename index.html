@@ -142,6 +142,44 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 @keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
 @keyframes fall{to{transform:translateY(115vh) rotate(800deg)}}
 @media(prefers-reduced-motion:reduce){.fx *,.conf{animation:none!important}}
+
+/* ---------- end of game: podium ---------- */
+.outro{position:fixed;inset:0;z-index:41;display:grid;place-items:center;align-content:center;gap:10px;padding:20px;cursor:pointer;overflow:hidden;color:#fff;text-align:center;
+  background:radial-gradient(circle at 50% 40%,#5b3df5 0%,#2a1690 50%,#12093d 100%);animation:oIn .5s ease both}
+.outro[hidden]{display:none}
+.outro .otitle{font:400 clamp(40px,9vw,96px)/1 'Lilita One',Lalezar,sans-serif;text-shadow:0 5px 0 #ff5fa2,0 10px 0 #4f7dff,0 18px 30px rgba(0,0,0,.45);animation:oDrop .7s cubic-bezier(.3,1.6,.5,1) .1s both}
+.outro .otitle:lang(ar){font-family:Lalezar,'Lilita One',sans-serif}
+.outro .osub{font:800 clamp(22px,4.6vw,46px)/1.2 Nunito,Cairo,sans-serif;text-shadow:0 3px 12px rgba(0,0,0,.5);animation:oSub .6s ease 3.3s both}
+.outro .otap{opacity:.75;font-size:14px;animation:oSub .6s ease 4.2s both}
+.outro .podium{--pw:clamp(92px,22vw,190px);margin-top:calc(var(--pw)*.32)}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2vw,18px);margin:18px auto 4px;--pw:clamp(84px,26vw,150px)}
+.pcol{width:var(--pw);display:grid;justify-items:center;gap:6px}
+.pav{position:relative;display:grid;justify-items:center}
+.pav .av.lg{width:calc(var(--pw)*.62);height:calc(var(--pw)*.62);background:#fff;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.pav .crown{position:absolute;top:calc(var(--pw)*-.26);width:calc(var(--pw)*.42);filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.pname{font-weight:800;font-size:clamp(15px,2.4vw,24px);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pblock{width:100%;border-radius:14px 14px 0 0;display:grid;place-items:center;align-content:center;color:#1b0e48;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.pblock span{font:400 calc(var(--pw)*.4)/1 'Lilita One',sans-serif}
+.pblock small{font-weight:800;font-size:clamp(11px,1.6vw,16px)}
+.p1 .pblock{height:calc(var(--pw)*1.15);background:linear-gradient(#ffe07a,#ffc53d)}
+.p2 .pblock{height:calc(var(--pw)*.82);background:linear-gradient(#eef2f8,#c7cfdc)}
+.p3 .pblock{height:calc(var(--pw)*.58);background:linear-gradient(#f6c39a,#e39a5b)}
+.podium.anim .pblock{transform-origin:bottom;animation:pGrow .7s cubic-bezier(.3,1.4,.5,1) both}
+.podium.anim .pav,.podium.anim .pname{animation:pPop .55s cubic-bezier(.3,1.6,.5,1) both}
+.podium.anim .p3 .pblock{animation-delay:.7s}.podium.anim .p3 .pav,.podium.anim .p3 .pname{animation-delay:1.2s}
+.podium.anim .p2 .pblock{animation-delay:1.5s}.podium.anim .p2 .pav,.podium.anim .p2 .pname{animation-delay:2s}
+.podium.anim .p1 .pblock{animation-delay:2.3s}.podium.anim .p1 .pav,.podium.anim .p1 .pname{animation-delay:2.9s}
+.podium.anim .crown{animation:cDrop .7s cubic-bezier(.3,1.6,.5,1) 3.4s both}
+.outro .p1 .pav .av.lg{animation:pPop .55s cubic-bezier(.3,1.6,.5,1) 2.9s both,glow 1.6s ease-in-out 3.6s infinite}
+@keyframes oIn{from{opacity:0}}
+@keyframes oDrop{from{transform:translateY(-40vh) scale(.6);opacity:0}}
+@keyframes oSub{from{opacity:0;transform:translateY(14px)}}
+@keyframes pGrow{from{transform:scaleY(0)}}
+@keyframes pPop{from{transform:scale(0);opacity:0}}
+@keyframes cDrop{from{transform:translateY(-60px) rotate(-30deg);opacity:0}}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(255,197,61,.45),0 8px 20px rgba(0,0,0,.25)}}
+.card .podium .pname{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.outro,.outro *,.podium *{animation:none!important}}
 /* ---------- game start intro ---------- */
 .intro{position:fixed;inset:0;z-index:40;overflow:hidden;display:grid;place-items:center;cursor:pointer;
   background:radial-gradient(circle at 50% 45%,#5b3df5 0%,#2a1690 45%,#12093d 100%);animation:inBg 5.6s ease both}
@@ -207,6 +245,7 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="intro" id="intro" hidden aria-hidden="true"></div>
+<div class="outro" id="outro" hidden role="status" aria-live="polite"></div>
 <div class="fx" id="fx" hidden role="status" aria-live="assertive"></div>
 <div class="ov" id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt" id="mbody"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -299,7 +338,7 @@ en:{
   running:'A game is already running',runningP:'You can join the next one when the host opens it.',
   lookBig:'Look at the big screen',lookBigP:'The wheel decides who guesses first.',
   youLeft:'You left the game',youLeftP:'You can still watch how it ends.',youOut:"You're out",youOutP:w=>`Out: ${w}. Stay and watch who wins!`,
-  youWin:'You win!',wins:n=>`${n} wins`,
+  youWin:'You win!',wins:n=>`${n} wins`,gameOver:'Game over!',winsBig:n=>`${n} wins!`,place:['Winner','2nd','3rd'],ranking:'Final ranking',
   subs:{lobby:'Waiting for players',wheel:'Spin for first guess',play:"Find everyone's secret symbol",over:'Game over'},
   subPhone:'Your phone · ',subBig:'Big screen · ',subNone:'No game open',
   typeName:'Type a name first.',nameTaken:'Someone already has that name. Pick another.',
@@ -351,7 +390,7 @@ ar:{
   running:'فيه لعبة شغالة الحين',runningP:'تقدر تدخل اللعبة الجاية لما يفتحها المضيف.',
   lookBig:'شوف الشاشة الكبيرة',lookBigP:'العجلة تحدد مين يخمّن أول.',
   youLeft:'طلعت من اللعبة',youLeftP:'تقدر تتابع لين تخلص.',youOut:'خسرت',youOutP:w=>`طلعت: ${w}. خلك وتابع مين يفوز!`,
-  youWin:'فزت!',wins:n=>`${n} فاز`,
+  youWin:'فزت!',wins:n=>`${n} فاز`,gameOver:'انتهت اللعبة!',winsBig:n=>`${n} هو الفائز!`,place:['الفائز','الثاني','الثالث'],ranking:'الترتيب النهائي',
   subs:{lobby:'بانتظار اللاعبين',wheel:'دوّر العجلة لأول تخمين',play:'اكشف رموز الكل السرية',over:'انتهت اللعبة'},
   subPhone:'جوالك · ',subBig:'الشاشة الكبيرة · ',subNone:'ما فيه لعبة',
   typeName:'اكتب اسمك أول.',nameTaken:'فيه أحد أخذ هذا الاسم. اختر غيره.',
@@ -538,8 +577,8 @@ function resolvePending(){
   if(G.phase!=='play'||!g||g.pid!==P.g||g.out||ti<0||G.players[ti].out){push();return}
   const m=P;
   const tp=G.players[ti],secret=SEC[tp.pid],ok=secret.c===m.c&&secret.s===m.s;let gOut=false;
-  if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret}
-  else{g.strikes++;if(g.strikes>=maxL()){g.out=true;gOut=true;g.why='strikes';g.rev=SEC[g.pid]}}
+  if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret;tp.outAt=G.outN=(G.outN||0)+1}
+  else{g.strikes++;if(g.strikes>=maxL()){g.out=true;gOut=true;g.why='strikes';g.rev=SEC[g.pid];g.outAt=G.outN=(G.outN||0)+1}}
   const entry={g:g.pid,t:tp.pid,c:m.c,s:m.s,ok,gOut,id:P.id,k:g.strikes,m:maxL()};
   G.log.push(entry);G.last=entry;G.turn++;
   if(alive().length===1){G.phase='over';G.reveal=SEC}
@@ -550,13 +589,13 @@ function hostLeave(id){
   const i=players().findIndex(p=>p.pid===id);if(i<0)return;
   if(G.phase==='lobby'){G.players.splice(i,1);push();return}
   const p=G.players[i];if(p.out||G.phase==='over')return;
-  p.out=true;p.why='left';p.rev=SEC?.[id]||null;
+  p.out=true;p.why='left';p.rev=SEC?.[id]||null;p.outAt=G.outN=(G.outN||0)+1;
   if(alive().length===1){G.phase='over';G.reveal=SEC;G.last=null}
   else if(G.phase==='play'&&G.cur===i){G.cur=nextAlive(i);G.turn++}
   push();
 }
 function deal(){
-  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null}));
+  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0}));G.outN=0;
   const nsym=tierFor(G.players.length).n;G.nsym=nsym;G.lives=livesFor(G.players.length);
   const combos=shuffle(COLORS.slice(0,nsym).flatMap(c=>SHAPES.slice(0,nsym).map(s=>({c:c.id,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
@@ -680,9 +719,17 @@ function tableHTML(){
     ${G.log?.length?`<p class="step">${t('logHead')}</p><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),lab(l.c,l.s),l.ok)}</li>`).join('')}</ul>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
+/* final ranking: the last one standing first, then whoever was knocked out latest */
+const ranking=()=>players().slice().sort((a,b)=>(b.out?b.outAt||0:1e9)-(a.out?a.outAt||0:1e9));
+const CROWN='<svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 36 L8 8 L22 22 L32 4 L42 22 L56 8 L60 36 Z" fill="#ffc53d" stroke="#e09a00" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="24" r="4" fill="#ff4b6e"/><circle cx="16" cy="27" r="3" fill="#4f7dff"/><circle cx="48" cy="27" r="3" fill="#2ecc71"/></svg>';
+function podiumHTML(anim){
+  const r=ranking().slice(0,3),order=r.length>=3?[1,0,2]:[1,0];
+  return `<div class="podium${anim?' anim':''}" dir="ltr">${order.filter(i=>r[i]).map(i=>{const p=r[i];
+    return `<div class="pcol p${i+1}"><div class="pav">${i===0?CROWN:''}${avTag(p,'lg')}</div><b class="pname">${esc(p.name)}${p.pid===pid&&role==='phone'?esc(t('you')):''}</b><div class="pblock"><span>${i+1}</span><small>${t('place')[i]}</small></div></div>`}).join('')}</div>`;
+}
 function revealHTML(){
   const w=alive()[0],R=G.reveal||{};
-  return `<section class="card hand"><p>${t('lastOne')}</p>${avTag(w,'lg')}<div class="who">${esc(w?.name)}</div>${w&&R[w.pid]?`<div class="symbox">${sym(R[w.pid].c,R[w.pid].s)}</div>`:''}</section>
+  return `<section class="card hand"><h2>${t('ranking')}</h2>${podiumHTML(false)}</section>
   <section class="card"><h2>${t('everyone')}</h2><div class="grid2">${players().map(p=>{const s=R[p.pid];return `<div class="reveal ${p.out?'':'win'}">${avTag(p)}${s?`<span class="mini">${sym(s.c,s.s)}</span>`:''}<b>${esc(p.name)}</b><span>${s?lab(s.c,s.s):''}</span></div>`}).join('')}</div></section>`;
 }
 function homeView(){
@@ -756,7 +803,7 @@ function phoneView(){
     else if(G.cur===mi)main=guessUI()+(G.last?`<section class="card">${lastHTML()}</section>`:'');
     else main=`<section class="card hand"><p>${t('nowGuessing')}</p>${avTag(players()[G.cur],'lg')}<div class="who">${esc(players()[G.cur]?.name)}</div>${lastHTML()}</section>`;
   }
-  else if(G.phase==='over'){const w=alive()[0];return `${nc}<section class="card hand">${avTag(w,'lg')}<div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div>${lastHTML()}</section>`+revealHTML()}
+  else if(G.phase==='over'){const w=alive()[0];return `${nc}<section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div>${lastHTML()}</section>`+revealHTML()}
   return nc+(mine.out?'':symCard())+main+tableHTML();
 }
 
@@ -792,6 +839,15 @@ function sfx(k,o){
       [[784,0],[880,.5],[784,1],[659,1.5],[698,2],[784,2.5],[1047,3]].forEach(([f,b])=>tone(f,d+B*1.5+b*B,.3,'triangle',.14));
       const e=d+B*6;[523,659,784,1047,1319].forEach(f=>tone(f,e,1.3,'triangle',.11));tone(130,e,1.2,'sine',.3);
       for(let i=0;i<14;i++)tone(1600+Math.random()*2200,e+.1+i*.06,.15,'sine',.05);
+    }
+    else if(k==='fanfare'){
+      // drum roll while the podium rises, then a brass-like fanfare as the winner appears
+      for(let x=0;x<2.8;x+=.05)noise(n+x,.06,.03+.22*(x/2.8)**1.4,1100+Math.random()*400);
+      [[.7,392],[1.5,523]].forEach(([d,f])=>{tone(f,n+d,.35,'sawtooth',.08);tone(f/2,n+d,.35,'sine',.18)});
+      const w=n+2.9;tone(80,w,.5,'sine',.5,40);noise(w,.5,.3,2500);
+      [[0,523,.18],[.18,523,.12],[.3,523,.12],[.42,659,.3],[.75,784,.22],[.97,659,.14],[1.12,784,1.3]].forEach(([d,f,l])=>{tone(f,w+d,l,'sawtooth',.09);tone(f*2,w+d,l,'triangle',.05)});
+      [523,659,784,1047].forEach(f=>tone(f,w+1.12,1.4,'triangle',.1));tone(131,w+1.12,1.4,'sine',.3);
+      for(let i=0;i<16;i++)tone(1500+Math.random()*2400,w+1.2+i*.07,.15,'sine',.05);
     }
     else if(k==='buzz'){tone(170,n,.3,'sawtooth',.2,130);tone(170,n+.36,.55,'sawtooth',.2,95);tone(85,n,.9,'square',.08)}
     else if(k==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,n+i*.1,.22,'square',.1));[523,659,784,1047].forEach(f=>tone(f,n+.45,1,'triangle',.11));for(let i=0;i<12;i++)tone(1400+Math.random()*1800,n+.5+i*.07,.14,'sine',.05);noise(n+.4,1,.1,5000)}
@@ -861,6 +917,27 @@ function fxResult(Ls){
   }
   fxEl.hidden=false;fxT=setTimeout(fxHide,3800);
 }
+
+/* ---------- end of game: podium overlay on every device, fanfare on the big screen ---------- */
+const outroEl=document.getElementById('outro');let outroT=0,outroDelay=0,seenEnd=null,outroConf=[];
+function endCheck(){
+  if(!G)return;
+  const key=G.phase==='over'?(G.deal||0)+':'+(G.outN||0):null;
+  if(seenEnd===null){seenEnd=key||'';return}
+  if(key&&key!==seenEnd){seenEnd=key;clearTimeout(outroDelay);outroDelay=setTimeout(playOutro,G.last?3200:600)}
+  if(!key){seenEnd='';if(!outroEl.hidden)hideOutro()}
+}
+function playOutro(){
+  if(!G||G.phase!=='over')return;
+  fxHide();clearTimeout(outroT);
+  const w=ranking()[0];
+  outroEl.innerHTML=`<div class="otitle" lang="${L()}">${t('gameOver')}</div>${podiumHTML(true)}<div class="osub">${w?.pid===pid&&role==='phone'?t('youWin'):t('winsBig',esc(w?.name||''))}</div><div class="otap">${t('tapClose')}</div>`;
+  outroEl.hidden=false;sfx('fanfare');
+  if(!reduceMotion())outroConf=[setTimeout(confetti,2900),setTimeout(confetti,4200)];
+  outroT=setTimeout(hideOutro,12000);
+}
+function hideOutro(){clearTimeout(outroT);outroConf.forEach(clearTimeout);document.querySelectorAll('.conf').forEach(c=>c.remove());outroEl.hidden=true;outroEl.innerHTML=''}
+outroEl.addEventListener('click',hideOutro);
 function confetti(){
   const cols=['#ff5fa2','#ff4b4b','#2ecc71','#4f7dff','#a06bff','#ffc53d'];
   for(let i=0;i<90;i++){const c=document.createElement('span');c.className='conf';
@@ -869,7 +946,7 @@ function confetti(){
 }
 
 function render(){
-  fxCheck();
+  fxCheck();endCheck();
   if(spinning)return;
   const lang=L(),root=document.documentElement;
   root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
