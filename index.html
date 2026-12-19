@@ -15,7 +15,9 @@ html,body{min-height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 #deco{position:fixed;inset:0;z-index:-1;pointer-events:none}
 #deco svg{width:100%;height:100%}
-.sh>*{opacity:var(--sho)}.pk{fill:#ff5fa2}.rd{fill:#ff4b4b}.gr{fill:#2ecc71}.bl{fill:#4f7dff}.pu{fill:#a06bff}.yl{fill:#ffc53d}
+.sh>*{opacity:var(--sho)}
+#deco.themed .sh{display:none}#thdeco .ic{opacity:var(--sho)}#thscene{position:absolute;inset:0;width:100%;height:100%}#thscene .sc{opacity:.9}
+:root[data-mode=light] #deco .dk,:root:not([data-mode=light]) #deco .lt{display:none}.pk{fill:#ff5fa2}.rd{fill:#ff4b4b}.gr{fill:#2ecc71}.bl{fill:#4f7dff}.pu{fill:#a06bff}.yl{fill:#ffc53d}
 :root{--sho:.5}:root[data-mode=light]{--sho:.42}
 header{text-align:center;padding:24px 16px 4px}
 h1{font:400 clamp(38px,6vw,56px)/1.05 'Lilita One',Nunito,sans-serif;margin:0;letter-spacing:.5px}
@@ -334,7 +336,7 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 <circle class="pk" cx="320" cy="470" r="38"/>
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
-</g></svg></div>
+</g><g id="thdeco"></g></svg><svg id="thscene" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div>
 <nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
@@ -1187,6 +1189,33 @@ function phoneView(){
 
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
+/* themed backgrounds: the original look stays for the classic shapes; a chosen theme gets its own colours, scenery and pictures */
+const THBG={
+ sea:{l:['#eaf7ff','#cde9fb'],d:['#06223d','#0d3a63'],pal:['#1fa2c7','#3b6ff6','#22b3a6','#ff7b6b','#f2c14e','#5bc0eb'],
+  sc:(l)=>`<path d="M0 850 Q125 810 250 850 T500 850 T750 850 T1000 850 V1000 H0Z" fill="${l?'#9fd6f5':'#0f4c80'}"/><path d="M0 900 Q125 860 250 900 T500 900 T750 900 T1000 900 V1000 H0Z" fill="${l?'#6cc0ee':'#12609e'}"/><path d="M0 950 Q125 920 250 950 T500 950 T750 950 T1000 950 V1000 H0Z" fill="${l?'#f3dfb0':'#7a6a40'}"/>`},
+ majlis:{l:['#fdf6ec','#f1e2cc'],d:['#24150c','#3a2416'],pal:['#b45309','#8b1e3f','#c9a227','#2f6b4f','#7c4a2d','#d97706'],
+  sc:(l)=>{let t='';for(let x=0;x<1000;x+=50)t+=`<path d="M${x} 1000 L${x+25} 955 L${x+50} 1000Z" fill="${l?'#b91c1c':'#7f1d1d'}"/><path d="M${x+12} 1000 L${x+25} 977 L${x+38} 1000Z" fill="${l?'#fef3c7':'#d6b46a'}"/>`;return `<rect y="940" width="1000" height="60" fill="${l?'#1f2937':'#0b0f19'}"/>`+t+`<rect y="932" width="1000" height="8" fill="${l?'#c9a227':'#8a6d1a'}"/>`}},
+ desert:{l:['#fff7e6','#fbe3b6'],d:['#2a1b0b','#45300f'],pal:['#c2410c','#a16207','#92400e','#d97706','#65a30d','#b45309'],
+  sc:(l)=>`<circle cx="860" cy="150" r="70" fill="${l?'#fcd34d':'#fde68a'}" opacity="${l?.8:.35}"/><path d="M0 860 C200 790 380 820 520 870 C680 925 820 800 1000 840 V1000 H0Z" fill="${l?'#f2c983':'#6b4a1c'}"/><path d="M0 920 C220 870 420 930 600 900 C780 870 880 930 1000 910 V1000 H0Z" fill="${l?'#e6b066':'#5a3c14'}"/>`},
+ garangao:{l:['#f5efff','#e5d8ff'],d:['#12072e','#26105a'],pal:['#f59e0b','#ec4899','#22c55e','#8b5cf6','#06b6d4','#ef4444'],
+  sc:(l)=>{let t=`<path d="M0 40 Q250 140 500 40 T1000 40" fill="none" stroke="${l?'#a78bfa':'#c4b5fd'}" stroke-width="4"/>`;const c=['#f59e0b','#ec4899','#22c55e','#06b6d4','#ef4444'];for(let i=0;i<14;i++){const x=40+i*70,y=40+90*Math.sin(Math.PI*((x%500)/500));t+=`<path d="M${x-16} ${y} L${x+16} ${y} L${x} ${y+34}Z" fill="${c[i%5]}"/>`}
+   for(const [x,y,r] of [[120,300,4],[880,380,5],[60,560,3],[940,620,4],[400,180,3],[650,260,4],[300,880,3],[760,930,4]])t+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${l?'#c9a227':'#fde68a'}"/>`;return t}},
+ food:{l:['#fff5ec','#ffe3cc'],d:['#2a1409','#43200f'],pal:['#ea580c','#b91c1c','#ca8a04','#15803d','#9a3412','#f59e0b'],
+  sc:(l)=>{let t='';for(let x=0;x<1000;x+=50)for(let y=930;y<1000;y+=35)t+=((x/50+(y-930)/35)%2?'':`<rect x="${x}" y="${y}" width="50" height="35" fill="${l?'#ef4444':'#7f1d1d'}" opacity=".55"/>`);return `<rect y="930" width="1000" height="70" fill="${l?'#fff':'#2a1409'}"/>`+t}},
+ games:{l:['#effcf2','#d5f5de'],d:['#0a2414','#123d22'],pal:['#ef4444','#3b82f6','#f59e0b','#8b5cf6','#10b981','#ec4899'],
+  sc:(l)=>`<path d="M0 900 C150 860 300 870 450 900 C620 935 800 870 1000 890 V1000 H0Z" fill="${l?'#86d69a':'#1f6b3a'}"/>`+[[120,960],[200,960],[160,925],[160,890]].map(([x,y])=>`<rect x="${x}" y="${y}" width="36" height="30" rx="3" fill="none" stroke="${l?'#fff':'#9ae6b4'}" stroke-width="4" opacity=".8"/>`).join('')}};
+const THPOS=[[140,170,190,-12],[880,170,210,10],[840,760,230,-8],[120,800,170,12],[540,920,120,14],[540,90,120,-6],[320,470,70,8],[760,460,70,20],[200,620,100,-14],[70,420,60,10],[950,560,70,-10]];
+let thBgKey=null;
+function applyThemeBg(){
+  const k=G?.theme&&THEMES[G.theme]&&THBG[G.theme]?G.theme:'';if(k===thBgKey)return;thBgKey=k;
+  const deco=document.getElementById('deco'),g=document.getElementById('thdeco');deco.classList.toggle('themed',!!k);
+  const scn=document.getElementById('thscene');if(!k){g.innerHTML='';scn.innerHTML='';return}
+  const B=THBG[k],T=THEMES[k],ids=SHAPES;
+  const grad=(m,c)=>`<linearGradient id="thg-${m}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`;
+  const icons=THPOS.map(([x,y,sz,r],i)=>{const c=B.pal[i%B.pal.length];return `<g class="ic" transform="translate(${x} ${y}) rotate(${r}) translate(${-sz/2} ${-sz/2}) scale(${sz/100})" fill="${c}" color="${c}" stroke="rgba(0,0,0,.12)" stroke-width="2">${T.s[ids[i%ids.length]].svg}</g>`}).join('');
+  g.innerHTML=`<defs>${grad('l',B.l)}${grad('d',B.d)}</defs><rect class="lt" width="1000" height="1000" fill="url(#thg-l)"/><rect class="dk" width="1000" height="1000" fill="url(#thg-d)"/>${icons}`;
+  scn.innerHTML=`<g class="sc lt">${B.sc(true)}</g><g class="sc dk">${B.sc(false)}</g>`;
+}
 function applyMode(){document.documentElement.dataset.mode=mode;const b=document.getElementById('modeBtn'),toLight=mode==='dark',lbl=t(toLight?'toLight':'toDark');b.innerHTML=toLight?SUN:MOON;b.setAttribute('aria-label',lbl);b.title=lbl}
 
 /* ---------- sounds (made in the browser, no files) ---------- */
@@ -1398,7 +1427,7 @@ function render(){
   document.getElementById('rulesBtn').textContent=t('rulesBtn');
   document.getElementById('sndBtn').hidden=role!=='host';
   {const lg=document.getElementById('langBtn');lg.hidden=role==='phone';lg.textContent=t('otherLang');lg.lang=L()==='ar'?'en':'ar';lg.setAttribute('aria-label',t('otherLangAria'))}
-  applyMode();applySnd();applyFs();
+  applyMode();applySnd();applyFs();applyThemeBg();
   const f=document.activeElement?.id,pos=document.activeElement?.selectionStart;
   app.className=role==='host'?'':'phone';
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);
