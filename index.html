@@ -96,6 +96,11 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .strikes{gap:3px}.strikes svg{width:15px;height:15px;display:block}
 .strikes .full path{fill:#ff3b5c;stroke:#e0234a}
 .strikes .lost path{fill:none;stroke:var(--mut);opacity:.55}
+.hint{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.hint.h-c,.hint.h-s{background:#ddf7e6;color:#0d6b3a}.hint.h-n{background:#ffe0e7;color:#9b1e3a}
+.hint.hbig{font-size:clamp(18px,3vw,28px);padding:6px 18px;margin:6px 0}
+.notc{display:inline-flex;align-items:center;gap:2px}.notc i{font-style:normal;font-size:10px;font-weight:800;padding:1px 4px;border-radius:6px}
+.notc.h-c i,.notc.h-s i{background:#ddf7e6;color:#0d6b3a}.notc.h-n i{background:#ffe0e7;color:#9b1e3a}
 .nots{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;color:var(--mut);font-weight:700}
 .mini{width:26px;height:26px;background:var(--card);border-radius:7px;padding:2px;display:inline-block;vertical-align:middle;flex:none}
 .mini svg{display:block;width:100%;height:100%}
@@ -309,8 +314,8 @@ const TIERS=[{max:2,n:2},{max:6,n:3},{max:9,n:4},{max:12,n:5}];
 const tierFor=k=>TIERS.find(x=>k<=x.max)||TIERS[TIERS.length-1];
 /* the player who made the last guess can't be guessed on the next turn, unless only two players are left */
 const safeId=()=>{const g=G?.last?.g;if(!g||G.phase!=='play'||alive().length<=2)return null;const p=players().find(x=>x.pid===g);return p&&!p.out?g:null};
-const livesFor=k=>k<=2?2:k<=6?3:4;
-const maxL=()=>G?.lives||2;
+const livesFor=k=>k<=6?3:4;
+const maxL=()=>G?.lives||3;
 const gameN=()=>G?.nsym||tierFor(Math.max(2,G?.players?.length||2)).n;
 /* custom settings (host's Customize button): G.custom={maxP,colors:[ids],shapes:[ids]}; without it the automatic tiers apply */
 const CUS=()=>G?.custom||null;
@@ -353,15 +358,17 @@ en:{
   wrong:'Wrong',wrongLine:(t,s,g,k,m)=>`${t} is not ${s}. ${g} has ${k} of ${m} wrong guesses.`,
   table:'The table',you:' (you)',out:'Out, ',guessing:'Guessing',safe:'Safe this turn',offline:'Offline',not:s=>`Not ${s}`,
   why:{found:b=>`found by ${b}`,strikes:(b,m)=>m===1?'a wrong guess':`${m} wrong guesses`,left:()=>'left the game'},
+  hintC:'The colour is right',hintS:'The shape is right',hintN:'Neither is right',tagC:'colour✓',tagS:'shape✓',
   logHead:'Guesses so far',logLine:(g,t,s,ok)=>`<b>${g}</b> guessed <b>${t}</b> is ${s}: <span class="${ok?'good':'bad'}">${ok?'correct':'wrong'}</span>`,
-  tableNote:'Small symbols next to a name are guesses already proven wrong for that player.',
+  tableNote:'Small symbols next to a name are guesses already proven wrong for that player. The tag beside each one says whether its colour or shape was right.',
   lastOne:'The last one standing is',everyone:"Everyone's symbols",
   rules:['Scan the QR code on the big screen, type your name and pick an animal. 2 to 12 players.',
     'Your phone shows your secret symbol: a colour and a shape. No two players share one. Only you can see it: press and hold to peek.',
     'The more players, the more symbols: 2 players use 2 colours × 2 shapes (red, blue; square, circle). 3 to 6 players add green and the triangle (3 × 3). 7 to 9 add purple and the star (4 × 4). 10 to 12 add pink and the diamond (5 × 5).',
     'The wheel on the big screen picks who guesses first.',
     'On your turn, pick an opponent on your phone and guess their colour and shape.',
-    'Guess right and they are out. Guess wrong and you lose a try. You get 2 wrong guesses with 2 players, 3 with 3 to 6 players, and 4 with 7 to 12 players. Use them all up and you are out.',
+    'Guess right and they are out. Guess wrong and you lose a try. You get 3 wrong guesses with 2 to 6 players, and 4 with 7 to 12 players. Use them all up and you are out.',
+    'After a wrong guess everyone sees a hint: the colour is right, the shape is right, or neither. Every guess is a clue for the whole table.',
     'The turn then passes to the player you guessed. If they were knocked out, it passes to the next player still in.',
     'The player who just guessed is safe on the next turn: nobody can guess them back straight away. Once only two players are left, they guess each other turn by turn.',
     'On your turn, first pick an opponent. They choose Agree or Discuss; no answer in 30 seconds counts as Agree.',
@@ -409,15 +416,17 @@ ar:{
   wrong:'غلط',wrongLine:(t,s,g,k,m)=>`رمز ${t} مو ${s}. ${g} عليه ${k} من ${m} غلطات.`,
   table:'اللاعبين',you:' (أنت)',out:'طلع، ',guessing:'يخمّن',safe:'محمي هالدور',offline:'غير متصل',not:s=>`مو ${s}`,
   why:{found:b=>`كشفه ${b}`,strikes:(b,m)=>m===1?'غلط مرة':m===2?'غلط مرتين':`غلط ${m} مرات`,left:()=>'طلع بنفسه'},
+  hintC:'اللون صح',hintS:'الشكل صح',hintN:'ولا شي صح',tagC:'لون✓',tagS:'شكل✓',
   logHead:'التخمينات',logLine:(g,t,s,ok)=>`<b>${g}</b> خمّن إن رمز <b>${t}</b> ${s}: <span class="${ok?'good':'bad'}">${ok?'صح':'غلط'}</span>`,
-  tableNote:'الرموز الصغيرة جنب الاسم هي تخمينات طلعت غلط لهذا اللاعب.',
+  tableNote:'الرموز الصغيرة جنب الاسم هي تخمينات طلعت غلط لهذا اللاعب، والعلامة اللي جنبها تقول إذا كان اللون صح أو الشكل صح.',
   lastOne:'آخر واحد باقي في اللعبة',everyone:'رموز الكل',
   rules:['امسح كود QR اللي على الشاشة الكبيرة، واكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.',
     'جوالك يعرض رمزك السري: لون وشكل. ما فيه لاعبين لهم نفس الرمز، ومحد يشوف رمزك غيرك: اضغط مطوّلاً عشان تشوفه.',
     'كل ما زاد عدد اللاعبين زادت الرموز: لاعبين اثنين يلعبون بلونين × شكلين (أحمر وأزرق؛ مربع ودائرة). من 3 إلى 6 ينضاف الأخضر والمثلث (3 × 3). من 7 إلى 9 ينضاف البنفسجي والنجمة (4 × 4). من 10 إلى 12 ينضاف الوردي والدايموند (5 × 5).',
     'العجلة على الشاشة الكبيرة تختار مين يخمّن أول.',
     'في دورك، اختر خصم من جوالك وخمّن لونه وشكله.',
-    'إذا خمّنت صح، الخصم يطلع من اللعبة. وإذا خمّنت غلط تنحسب عليك غلطة. المسموح: غلطتين للاعبين اثنين، و3 غلطات من 3 إلى 6 لاعبين، و4 غلطات من 7 إلى 12 لاعب. إذا خلصت غلطاتك تطلع.',
+    'إذا خمّنت صح، الخصم يطلع من اللعبة. وإذا خمّنت غلط تنحسب عليك غلطة. المسموح: 3 غلطات من 2 إلى 6 لاعبين، و4 غلطات من 7 إلى 12 لاعب. إذا خلصت غلطاتك تطلع.',
+    'بعد كل تخمين غلط يطلع تلميح للكل: «اللون صح» أو «الشكل صح» أو «ولا شي صح». كل تخمين يصير معلومة للكل.',
     'بعدها ينتقل الدور للاعب اللي خمّنت رمزه. وإذا طلع من اللعبة، ينتقل للي بعده من اللاعبين الباقين.',
     'اللي خمّن توه يكون محمي في الدور اللي بعده: محد يقدر يخمّن عليه على طول. وإذا بقى لاعبين بس، يخمّنون على بعض دور بدور.',
     'في دورك اختر خصم أول. هو يختار: يوافق أو يناقش. وإذا ما رد خلال 30 ثانية تنحسب موافقة.',
@@ -525,6 +534,10 @@ const HEART='<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.3 4.5 7 4.5c2.1 0 3.6 
 // one heart per allowed wrong guess: red while still available, an empty outline once used
 const strikes=p=>`<span class="strikes" aria-label="${t('strikesAria',p.strikes,maxL())}">${Array.from({length:maxL()},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<maxL()-p.strikes?'full':'lost'}">${HEART}</svg>`).join('')}</span>`;
 const notsFor=id=>(G?.log||[]).filter(l=>l.t===id&&!l.ok);
+// after a wrong guess everyone learns a hint: the colour was right, the shape was right, or neither
+const hintTxt=l=>l.h==='c'?t('hintC'):l.h==='s'?t('hintS'):l.h==='n'?t('hintN'):'';
+const hintHTML=(l,big)=>l.h?`<span class="hint h-${l.h}${big?' hbig':''}">${l.h==='n'?'✗':'✓'} ${hintTxt(l)}</span>`:'';
+const notChip=l=>`<span class="notc h-${l.h||'x'}" title="${t('not',lab(l.c,l.s))}${l.h?' · '+hintTxt(l):''}"><span class="mini">${sym(l.c,l.s)}</span>${l.h?`<i>${l.h==='c'?t('tagC'):l.h==='s'?t('tagS'):'✗'}</i>`:''}</span>`;
 const joinUrl=()=>{const i=clis.findIndex(c=>c.connected);return location.origin+location.pathname+'?g='+code+(i>0?'&b='+i:'')};
 const online=id=>role!=='host'||Date.now()-(seen[id]||0)<30000;
 const te=new TextEncoder(),td=new TextDecoder();
@@ -680,7 +693,8 @@ function resolvePending(){
   const tp=G.players[ti],secret=SEC[tp.pid],ok=secret.c===m.c&&secret.s===m.s;let gOut=false;
   if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret;tp.outAt=G.outN=(G.outN||0)+1}
   else{g.strikes++;if(g.strikes>=maxL()){g.out=true;gOut=true;g.why='strikes';g.rev=SEC[g.pid];g.outAt=G.outN=(G.outN||0)+1}}
-  const entry={g:g.pid,t:tp.pid,c:m.c,s:m.s,ok,gOut,id:P.id,k:g.strikes,m:maxL()};
+  const h=ok?'':secret.c===m.c?'c':secret.s===m.s?'s':'n';
+  const entry={g:g.pid,t:tp.pid,c:m.c,s:m.s,ok,gOut,h,id:P.id,k:g.strikes,m:maxL()};
   G.log.push(entry);G.last=entry;G.turn++;
   if(alive().length===1){G.phase='over';G.reveal=SEC}
   else G.cur=ok?nextAlive(ti):ti;
@@ -814,14 +828,14 @@ function lastHTML(){
   const line=Ls.ok?`<strong class="good">${t('correct')}</strong>${t('correctLine',tn,s)}`
     :Ls.gOut?`<strong class="bad">${t('wrong2')}</strong>${t('wrong2Line',tn,s,gn)}`
     :`<strong class="bad">${t('wrong')}</strong>${t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}`;
-  return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span><div><span>${t('guessed',gn,tn)}</span>${line}</div></div>`;
+  return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span><div><span>${t('guessed',gn,tn)}</span>${line}${Ls.ok?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
 }
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
     <span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span></span>`
-      :`<span class="nots">${notsFor(p.pid).map(l=>`<span class="mini" title="${t('not',lab(l.c,l.s))}">${sym(l.c,l.s)}</span>`).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
-    ${G.log?.length?`<p class="step">${t('logHead')}</p><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),lab(l.c,l.s),l.ok)}</li>`).join('')}</ul>`:''}
+      :`<span class="nots">${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
+    ${G.log?.length?`<p class="step">${t('logHead')}</p><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),lab(l.c,l.s),l.ok)}${l.ok?'':' '+hintHTML(l)}</li>`).join('')}</ul>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
 /* final ranking: the last one standing first, then whoever was knocked out latest */
@@ -927,7 +941,7 @@ function symCard(){
   <button type="button" class="symfab hold${showSym?' down':''}" data-hold="sym" aria-label="${t('show')}"><span class="fabic">${LOCK}</span><span class="fablbl">${t('yourSym')}<small>${t('holdShort')}</small></span></button>`;
 }
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5Zm0 11.2A4.2 4.2 0 1 1 12 7.8a4.2 4.2 0 0 1 0 8.4Zm0-6.4a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z" fill="currentColor"/></svg>';
-const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${p.pid===safeId()?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(l=>`<span class="mini">${sym(l.c,l.s)}</span>`).join('')}</span>`:''}</button>`}).join('')}`;
+const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${p.pid===safeId()?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(notChip).join('')}</span>`:''}</button>`}).join('')}`;
 function targetUI(){
   const st=G.step,g=esc(nameOf(st.g));
   if(st.stage==='ask')return `<section class="card hand chosen">${avTag(pOf(st.g),'lg')}<h2>${t('youChosen',g)}</h2><p>${t('youChosenP')}</p>${cdHTML(false)}
@@ -947,7 +961,7 @@ function guessUI(){
   <button class="big" data-a="choose" ${tp?'':'disabled'}>${tp?t('chooseBtn',esc(tp.name)):t('previewPickOpp')}</button></section>`;
   if(st.stage!=='guess')return `<section class="card hand">${stepInfoHTML()}<p>${st.stage==='ask'?t('waitAns',esc(nameOf(st.t))):t('talking',esc(nameOf(st.t)))}</p></section>`;
   pick.t=st.t;const tp2=pOf(st.t),ready=pick.c&&pick.s;
-  return `<section class="card"><h2>${t('guessOn',esc(tp2?.name||''))}</h2>${avTag(tp2,'lg')}${strikes(tp2)}${notsFor(st.t).length?`<p class="nots">${t('notLbl')} ${notsFor(st.t).map(l=>`<span class="mini">${sym(l.c,l.s)}</span>`).join('')}</p>`:''}
+  return `<section class="card"><h2>${t('guessOn',esc(tp2?.name||''))}</h2>${avTag(tp2,'lg')}${strikes(tp2)}${notsFor(st.t).length?`<p class="nots">${t('notLbl')} ${notsFor(st.t).map(notChip).join('')}</p>`:''}
   <p class="step">${t('step2')}</p>
   <div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${c.hex}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
   <p class="step">${t('step3')}</p>
@@ -1152,7 +1166,7 @@ function fxResult(Ls){
     sfx('win');if(!reduceMotion())confetti();
   }else{
     fxEl.innerHTML=`<div class="fxbox shake"><div class="xmark"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ff3b3b" opacity=".14"/><path d="M29 29 L71 71 M71 29 L29 71" stroke="#ff3b3b" stroke-width="14" stroke-linecap="round"/></svg></div>
-      <div class="boo">${Ls.gOut?t('wrong2'):t('wrong')}</div><p>${Ls.gOut?t('wrong2Line',tn,s,gn):t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}</p><p class="small-note">${t('tapClose')}</p></div>`;
+      <div class="boo">${Ls.gOut?t('wrong2'):t('wrong')}</div>${hintHTML(Ls,true)}<p>${Ls.gOut?t('wrong2Line',tn,s,gn):t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}</p><p class="small-note">${t('tapClose')}</p></div>`;
     sfx('buzz');
   }
   fxEl.hidden=false;fxT=setTimeout(fxHide,3800);
