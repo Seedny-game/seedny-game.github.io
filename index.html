@@ -52,6 +52,14 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .qr img,.qr canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
 .url{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
 .symset{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--mut);font-weight:700;margin:-4px 0 12px}.setrow{display:inline-flex;gap:4px}.setrow .mini{width:26px;height:26px}
+.dealrow{display:flex;gap:10px;flex-wrap:wrap}.dealrow .big{flex:1 1 220px}
+.cusbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 auto}.cusbtn svg{width:20px;height:20px}.cusbtn.on{border-color:var(--blue2);color:var(--blue2)}
+.symset .sw{width:18px;height:18px}.setrow.shp svg{width:18px;height:18px;color:var(--mut)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel2);padding:5px;border-radius:16px;margin:6px 0 10px}
+.seg button{background:transparent;border:0;min-height:44px}.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.dlg .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stepper{display:flex;align-items:center;gap:14px}.stepper button{width:48px;height:48px;font-size:24px;padding:0}.stepper b{font:400 34px/1 'Lilita One',sans-serif;min-width:48px;text-align:center}
+.cussum{color:var(--good);font-weight:800}
 .plist{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
 .plist li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--panel2);border-radius:14px;padding:8px 8px 8px 16px;font-weight:800;font-size:18px;min-height:52px}
 .plist .you{color:var(--blue2)}
@@ -269,7 +277,11 @@ const safeId=()=>{const g=G?.last?.g;if(!g||G.phase!=='play'||alive().length<=2)
 const livesFor=k=>k<=2?2:k<=6?3:4;
 const maxL=()=>G?.lives||2;
 const gameN=()=>G?.nsym||tierFor(Math.max(2,G?.players?.length||2)).n;
-const actC=()=>COLORS.slice(0,gameN()),actS=()=>SHAPES.slice(0,gameN());
+/* custom settings (host's Customize button): G.custom={maxP,colors:[ids],shapes:[ids]}; without it the automatic tiers apply */
+const CUS=()=>G?.custom||null;
+const maxPlayers=()=>CUS()?.maxP||MAXP;
+const setFor=k=>{const c=CUS();if(c)return {colors:c.colors.slice(),shapes:c.shapes.slice()};const n=tierFor(Math.max(2,k)).n;return {colors:COLORS.slice(0,n).map(x=>x.id),shapes:SHAPES.slice(0,n)}};
+const actC=()=>{const ids=G?.colors||setFor(G?.players?.length||2).colors;return COLORS.filter(x=>ids.includes(x.id))},actS=()=>{const ids=G?.shapes||setFor(G?.players?.length||2).shapes;return SHAPES.filter(x=>ids.includes(x))};
 const WHEEL=['#4f7dff','#7c4dff','#3553d6','#9a6bff','#5f8bff','#6436de','#4a6cf0','#8a5cf6','#2f4fc9','#a77bff','#6a94ff','#5a34c8'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okC=c=>COLORS.some(x=>x.id===c),okS=s=>SHAPES.includes(s);
@@ -324,7 +336,7 @@ en:{
   endArm:'Tap again to close this game',end:'Close game and start over',playToo:'Play from this device too',otherLang:'العربية',otherLangAria:'Switch the game to Arabic',
   toLight:'Switch to light mode',fsOn:'Full screen',fsOff:'Exit full screen',sndOff:'Turn sound off',sndOn:'Turn sound on',thinks:(g,t)=>`${g} says ${t} is…`,tapClose:'Tap to close',toDark:'Switch to dark mode',
   scan:'Scan to join',codeIs:'Game code',qrAria:'QR code to join the game',qrAlt:'QR code linking to the join page',qrNone:'QR code unavailable: open the link below on your phone.',
-  playersN:n=>`Players ${n}/12`,symSet:n=>`Symbols for this many players: ${n} colours × ${n} shapes`,livesN:n=>`· ${n} wrong guesses allowed`,remove:'Remove',removeAria:n=>`Remove ${n}`,waitSlot:'Waiting for a player…',deal:'Deal the symbols',need2:'Need at least 2 players',
+  playersN:n=>`Players ${n}/${maxPlayers()}`,symSet:n=>`Symbols for this many players: ${n} colours × ${n} shapes`,symSetC:(c,s)=>`Custom game: ${c} colours × ${s} shapes`,livesN:n=>`· ${n} wrong guesses allowed`,remove:'Remove',removeAria:n=>`Remove ${n}`,waitSlot:'Waiting for a player…',deal:'Deal the symbols',need2:'Need at least 2 players',
   whoFirst:'Who guesses first?',whoFirstP:'Everyone has their symbol. Spin the wheel!',spin:'Spin the wheel',
   nowGuessing:'Now guessing',pickOnPhone:n=>`${n}, pick an opponent and make your guess on your phone.`,
   again:'Play again, same players',newPlayers:'New game with new players',
@@ -332,13 +344,13 @@ en:{
   sent:'Guess sent',sentP:'Look at the big screen for the result.',yourTurn:'Your turn!',step1:'1. Pick an opponent',notLbl:'Not:',step2:'2. Guess their colour',step3:'3. Guess their shape',
   previewIs:t=>`<b>${t}</b> is `,previewPickOpp:'Pick an opponent, ',previewPickSym:'pick a colour and a shape',makeGuess:'Make the guess',
   noGame:'No game open yet',noGameP:'Waiting for the host to open a game on the big screen.',
-  inAs:"You're in as",waitDeal:n=>`Waiting for the host to deal the symbols. ${n}/12 players so far.`,
-  changeName:'Change my name or animal',pickAvLbl:'Choose your animal',pickAv:'Choose an animal first.',avTaken:'Someone already took that animal. Pick another.',yourName:'Your name',updateName:'Save',full:'This game is full',fullP:'12 players have already joined.',
+  inAs:"You're in as",waitDeal:n=>`Waiting for the host to deal the symbols. ${n}/${maxPlayers()} players so far.`,
+  changeName:'Change my name or animal',pickAvLbl:'Choose your animal',pickAv:'Choose an animal first.',avTaken:'Someone already took that animal. Pick another.',yourName:'Your name',updateName:'Save',full:'This game is full',fullP:'All the player spots are taken.',
   removed:'You were removed',removedP:'The host removed you from this game.',joinGame:'Join the game',namePh:'Pick any name',join:'Join',
   running:'A game is already running',runningP:'You can join the next one when the host opens it.',
   lookBig:'Look at the big screen',lookBigP:'The wheel decides who guesses first.',
   youLeft:'You left the game',youLeftP:'You can still watch how it ends.',youOut:"You're out",youOutP:w=>`Out: ${w}. Stay and watch who wins!`,
-  closedH:'This game is closed',closedP:'Scan the new QR code on the big screen to join the next game.',youWin:'You win!',wins:n=>`${n} wins`,gameOver:'Game over!',winsBig:n=>`${n} wins!`,place:['Winner','2nd','3rd'],ranking:'Final ranking',
+  cusBtn:'Customize',cusH:'Customize the game',cusAuto:'Standard',cusOn:'Custom',cusAutoP:'Standard rules: the colours and shapes grow with the number of players (up to 12).',cusPlayers:'Most players',cusColors:'Colours',cusShapes:'Shapes',cusSum:(k,n)=>`${k} different symbols for up to ${n} players.`,cusBad:(k,n)=>`Only ${k} symbols for ${n} players. Pick more colours or shapes, or fewer players.`,cusMin:'Pick at least 2.',cusTooFew:n=>`${n} players have already joined, so the limit can't go lower.`,save:'Save',cancel:'Cancel',closedH:'This game is closed',closedP:'Scan the new QR code on the big screen to join the next game.',youWin:'You win!',wins:n=>`${n} wins`,gameOver:'Game over!',winsBig:n=>`${n} wins!`,place:['Winner','2nd','3rd'],ranking:'Final ranking',
   subs:{lobby:'Waiting for players',wheel:'Spin for first guess',play:"Find everyone's secret symbol",over:'Game over'},
   subPhone:'Your phone · ',subBig:'Big screen · ',subNone:'No game open',
   typeName:'Type a name first.',nameTaken:'Someone already has that name. Pick another.',
@@ -376,7 +388,7 @@ ar:{
   endArm:'اضغط مرة ثانية عشان تسكّر اللعبة',end:'سكّر اللعبة وابدأ من جديد',playToo:'العب من هذا الجهاز بعد',otherLang:'English',otherLangAria:'حوّل اللعبة للإنجليزي',
   toLight:'حوّل للوضع الفاتح',fsOn:'ملء الشاشة',fsOff:'الخروج من ملء الشاشة',sndOff:'اطفي الصوت',sndOn:'شغّل الصوت',thinks:(g,t)=>`${g} يقول إن رمز ${t}…`,tapClose:'اضغط للإغلاق',toDark:'حوّل للوضع الداكن',
   scan:'امسح الكود وادخل',codeIs:'كود اللعبة',qrAria:'كود QR للدخول للعبة',qrAlt:'كود QR يفتح صفحة الدخول',qrNone:'كود QR مو متوفر: افتح الرابط اللي تحت من جوالك.',
-  playersN:n=>`اللاعبين ${n}/12`,livesN:n=>`· المسموح ${n===2?'غلطتين':n+' غلطات'}`,symSet:n=>`الرموز لهذا العدد: ${n===2?'لونين × شكلين':`${n} ألوان × ${n} أشكال`}`,remove:'شيله',removeAria:n=>`شيل ${n}`,waitSlot:'بانتظار لاعب…',deal:'وزّع الرموز',need2:'لازم لاعبين اثنين على الأقل',
+  playersN:n=>`اللاعبين ${n}/${maxPlayers()}`,symSetC:(c,s)=>`لعبة مخصصة: ${c===2?'لونين':c+' ألوان'} × ${s===2?'شكلين':s+' أشكال'}`,livesN:n=>`· المسموح ${n===2?'غلطتين':n+' غلطات'}`,symSet:n=>`الرموز لهذا العدد: ${n===2?'لونين × شكلين':`${n} ألوان × ${n} أشكال`}`,remove:'شيله',removeAria:n=>`شيل ${n}`,waitSlot:'بانتظار لاعب…',deal:'وزّع الرموز',need2:'لازم لاعبين اثنين على الأقل',
   whoFirst:'مين يخمّن أول؟',whoFirstP:'كل واحد عنده رمزه. دوّر العجلة!',spin:'دوّر العجلة',
   nowGuessing:'الدور على',pickOnPhone:n=>`${n}، اختر خصم وخمّن من جوالك.`,
   again:'العب مرة ثانية بنفس اللاعبين',newPlayers:'لعبة جديدة بلاعبين جدد',
@@ -384,13 +396,13 @@ ar:{
   sent:'وصل تخمينك',sentP:'شوف النتيجة على الشاشة الكبيرة.',yourTurn:'دورك!',step1:'1. اختر خصم',notLbl:'مو:',step2:'2. خمّن لونه',step3:'3. خمّن شكله',
   previewIs:t=>`رمز <b>${t}</b> `,previewPickOpp:'اختر خصم، ',previewPickSym:'واختر لون وشكل',makeGuess:'خمّن',
   noGame:'ما فيه لعبة مفتوحة',noGameP:'بانتظار المضيف يفتح لعبة على الشاشة الكبيرة.',
-  inAs:'دخلت باسم',waitDeal:n=>`بانتظار المضيف يوزّع الرموز. دخل ${n}/12 لاعب لين الحين.`,
-  changeName:'غيّر اسمي أو حيواني',pickAvLbl:'اختر حيوانك',pickAv:'اختر حيوان أول.',avTaken:'فيه أحد أخذ هذا الحيوان. اختر غيره.',yourName:'اسمك',updateName:'احفظ',full:'اللعبة مليانة',fullP:'دخل 12 لاعب.',
+  inAs:'دخلت باسم',waitDeal:n=>`بانتظار المضيف يوزّع الرموز. دخل ${n}/${maxPlayers()} لاعب لين الحين.`,
+  changeName:'غيّر اسمي أو حيواني',pickAvLbl:'اختر حيوانك',pickAv:'اختر حيوان أول.',avTaken:'فيه أحد أخذ هذا الحيوان. اختر غيره.',yourName:'اسمك',updateName:'احفظ',full:'اللعبة مليانة',fullP:'كل أماكن اللاعبين انحجزت.',
   removed:'المضيف شالك',removedP:'المضيف شالك من هذي اللعبة.',joinGame:'ادخل اللعبة',namePh:'اختر أي اسم',join:'ادخل',
   running:'فيه لعبة شغالة الحين',runningP:'تقدر تدخل اللعبة الجاية لما يفتحها المضيف.',
   lookBig:'شوف الشاشة الكبيرة',lookBigP:'العجلة تحدد مين يخمّن أول.',
   youLeft:'طلعت من اللعبة',youLeftP:'تقدر تتابع لين تخلص.',youOut:'خسرت',youOutP:w=>`طلعت: ${w}. خلك وتابع مين يفوز!`,
-  closedH:'هذي اللعبة تسكّرت',closedP:'امسح كود QR الجديد اللي على الشاشة الكبيرة عشان تدخل اللعبة الجاية.',youWin:'فزت!',wins:n=>`${n} فاز`,gameOver:'انتهت اللعبة!',winsBig:n=>`${n} هو الفائز!`,place:['الفائز','الثاني','الثالث'],ranking:'الترتيب النهائي',
+  cusBtn:'تخصيص',cusH:'خصّص اللعبة',cusAuto:'عادي',cusOn:'مخصص',cusAutoP:'القواعد العادية: الألوان والأشكال تزيد مع عدد اللاعبين (لين 12).',cusPlayers:'أكثر عدد لاعبين',cusColors:'الألوان',cusShapes:'الأشكال',cusSum:(k,n)=>`${k} ${k<11?'رموز مختلفة':'رمز مختلف'} لين ${n} ${n<11?'لاعبين':'لاعب'}.`,cusBad:(k,n)=>`فيه ${k} ${k<11?'رموز':'رمز'} بس لـ ${n} ${n<11?'لاعبين':'لاعب'}. اختر ألوان أو أشكال أكثر، أو قلّل عدد اللاعبين.`,cusMin:'اختر 2 على الأقل.',cusTooFew:n=>`دخل ${n} لاعبين، فما تقدر تنزّل العدد أقل من كذا.`,save:'احفظ',cancel:'إلغاء',closedH:'هذي اللعبة تسكّرت',closedP:'امسح كود QR الجديد اللي على الشاشة الكبيرة عشان تدخل اللعبة الجاية.',youWin:'فزت!',wins:n=>`${n} فاز`,gameOver:'انتهت اللعبة!',winsBig:n=>`${n} هو الفائز!`,place:['الفائز','الثاني','الثالث'],ranking:'الترتيب النهائي',
   subs:{lobby:'بانتظار اللاعبين',wheel:'دوّر العجلة لأول تخمين',play:'اكشف رموز الكل السرية',over:'انتهت اللعبة'},
   subPhone:'جوالك · ',subBig:'الشاشة الكبيرة · ',subNone:'ما فيه لعبة',
   typeName:'اكتب اسمك أول.',nameTaken:'فيه أحد أخذ هذا الاسم. اختر غيره.',
@@ -552,7 +564,7 @@ function freshGame(lang){
   hideOutro();fxHide();hideIntro();
   newGame(lang);hostStart();
 }
-function newGame(lang){lang=lang||L();setLang(lang);G={lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
+function newGame(lang){lang=lang||L();setLang(lang);const keepC=G?.custom||store.get('seedny-custom')||null;G={custom:keepC,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
 function hostMsg(id,d){
   if(d.type==='ping')return;
   if(d.type==='hello'){
@@ -564,7 +576,7 @@ function hostMsg(id,d){
       else if(players().some(p=>p.pid!==id&&p.name.toLowerCase()===name.toLowerCase()))hostErr(id,'nameTaken');
       else if(players().some(p=>p.pid!==id&&p.av===av))hostErr(id,'avTaken');
       else if(me){me.name=name;me.av=av}
-      else if(players().length>=MAXP)hostErr(id,'full');
+      else if(players().length>=maxPlayers())hostErr(id,'full');
       else{G.players.push({pid:id,name,av,strikes:0,out:false,why:'',by:'',rev:null});sfx('join')}
     }
     push();return;
@@ -608,8 +620,8 @@ function hostLeave(id){
 }
 function deal(){
   const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0}));G.outN=0;
-  const nsym=tierFor(G.players.length).n;G.nsym=nsym;G.lives=livesFor(G.players.length);
-  const combos=shuffle(COLORS.slice(0,nsym).flatMap(c=>SHAPES.slice(0,nsym).map(s=>({c:c.id,s}))));
+  const set=setFor(G.players.length);G.colors=set.colors;G.shapes=set.shapes;G.nsym=null;G.lives=livesFor(G.players.length);
+  const combos=shuffle(set.colors.flatMap(c=>set.shapes.map(s=>({c,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   Object.assign(G,{deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
   push();playIntro();
@@ -762,15 +774,46 @@ function netCard(){
   }
   return '';
 }
+const GEAR='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+function symsetHTML(k){
+  const set=setFor(k),c=CUS();
+  const txt=c?t('symSetC',set.colors.length,set.shapes.length):t('symSet',set.colors.length);
+  return `<p class="symset">${txt} ${t('livesN',livesFor(Math.max(2,k)))} <span class="setrow">${set.colors.map(id=>`<span class="sw" style="background:${hexOf(id)}" title="${t('colors')[id]}"></span>`).join('')}</span><span class="setrow shp">${set.shapes.map(s=>icon(s)).join('')}</span></p>`;
+}
+/* ---------- Customize dialog (big screen only) ---------- */
+let cdraft=null;
+function openCustom(){const c=CUS();cdraft={on:!!c,maxP:c?.maxP||Math.max(6,players().length),colors:(c?.colors||COLORS.slice(0,3).map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice(0,3)).slice()};openModal(customHTML())}
+function customHTML(){
+  const d=cdraft,k=d.colors.length*d.shapes.length,joined=players().length,ok=!d.on||(k>=d.maxP&&d.colors.length>=2&&d.shapes.length>=2&&d.maxP>=Math.max(2,joined));
+  const body=d.on?`<p class="step">${t('cusPlayers')}</p><div class="stepper" dir="ltr"><button class="ghost" data-c="p-" ${d.maxP<=Math.max(2,joined)?'disabled':''} aria-label="−">−</button><b aria-live="polite">${d.maxP}</b><button class="ghost" data-c="p+" ${d.maxP>=MAXP?'disabled':''} aria-label="+">+</button></div>${joined>2&&d.maxP<=joined?`<p class="small-note">${t('cusTooFew',joined)}</p>`:''}
+    <p class="step">${t('cusColors')} (${d.colors.length})</p><div class="pick">${COLORS.map(c=>`<button data-c="c" data-v="${c.id}" aria-pressed="${d.colors.includes(c.id)}"><span class="sw" style="background:${c.hex}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
+    <p class="step">${t('cusShapes')} (${d.shapes.length})</p><div class="pick">${SHAPES.map(s=>`<button data-c="s" data-v="${s}" aria-pressed="${d.shapes.includes(s)}">${icon(s)}${t('shapes')[s]}</button>`).join('')}</div>
+    ${d.colors.length<2||d.shapes.length<2?`<p class="err">${t('cusMin')}</p>`:k<d.maxP?`<p class="err">${t('cusBad',k,d.maxP)}</p>`:`<p class="cussum">${t('cusSum',k,d.maxP)}</p>`}`
+    :`<p>${t('cusAutoP')}</p>`;
+  return `<h2 id="mt">${t('cusH')}</h2><div class="seg" role="group"><button data-c="off" aria-pressed="${!d.on}">${t('cusAuto')}</button><button data-c="on" aria-pressed="${d.on}">${t('cusOn')}</button></div>${body}
+    <div class="btns"><button class="big" data-c="save" ${ok?'':'disabled'}>${t('save')}</button><button class="ghost" data-c="cancel">${t('cancel')}</button></div>`;
+}
+document.getElementById('mbody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]');if(!b||!cdraft)return;const d=cdraft,a=b.dataset.c;
+  if(a==='cancel'){cdraft=null;closeModal();return}
+  if(a==='save'){
+    G.custom=d.on?{maxP:d.maxP,colors:COLORS.map(x=>x.id).filter(id=>d.colors.includes(id)),shapes:SHAPES.filter(x=>d.shapes.includes(x))}:null;
+    store.set('seedny-custom',G.custom);cdraft=null;closeModal();push();return}
+  if(a==='on')d.on=true;else if(a==='off')d.on=false;
+  else if(a==='p-')d.maxP=Math.max(2,players().length,d.maxP-1);else if(a==='p+')d.maxP=Math.min(MAXP,d.maxP+1);
+  else if(a==='c'){const v=b.dataset.v;d.colors=d.colors.includes(v)?d.colors.filter(x=>x!==v):d.colors.concat(v)}
+  else if(a==='s'){const v=b.dataset.v;d.shapes=d.shapes.includes(v)?d.shapes.filter(x=>x!==v):d.shapes.concat(v)}
+  const foc=a;mbody.innerHTML=customHTML();(mbody.querySelector(`[data-c="${foc}"]${b.dataset.v?`[data-v="${b.dataset.v}"]`:''}`)||mbody.querySelector('[data-c]'))?.focus();
+});
 function hostView(){
   if(!G)return `<section class="card hand"><h2>${TX.en.ready}</h2><h2 lang="ar" dir="rtl">${TX.ar.ready}</h2><p>${TX.en.readyP}</p><p lang="ar" dir="rtl">${TX.ar.readyP}</p>
     <div class="btns langs"><button class="big" data-a="new" data-l="en">Start in English</button><button class="big" data-a="new" data-l="ar" lang="ar" dir="rtl">ابدأ بالعربي</button></div></section>`;
   const nc=netCard();
   if(G.phase==='lobby'){
-    const ps=players(),slots=Array.from({length:Math.min(MAXP,Math.max(2,ps.length+1))},(_,i)=>ps[i]);
+    const ps=players(),slots=Array.from({length:Math.min(maxPlayers(),Math.max(2,ps.length+1))},(_,i)=>ps[i]);
     return `${nc}<div class="stage"><section class="card qrwrap"><h2>${t('scan')}</h2><div class="qr" id="qr" aria-label="${t('qrAria')}"></div><p class="codebig" dir="ltr"><span>${t('codeIs')}</span> ${esc(code)}</p><p class="url" dir="ltr">${esc(joinUrl())}</p></section>
-    <section class="card"><h2>${t('playersN',ps.length)}</h2><p class="symset">${t('symSet',tierFor(Math.max(2,ps.length)).n)} ${t('livesN',livesFor(Math.max(2,ps.length)))} <span class="setrow">${COLORS.slice(0,tierFor(Math.max(2,ps.length)).n).map((c,i)=>`<span class="mini">${sym(c.id,SHAPES[i])}</span>`).join('')}</span></p><ul class="plist">${slots.map(p=>p?`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`:`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>
-    <button class="big" data-a="deal" ${ps.length>=2?'':'disabled'}>${ps.length>=2?t('deal'):t('need2')}</button></section></div>`;
+    <section class="card"><h2>${t('playersN',ps.length)}</h2>${symsetHTML(ps.length)}<ul class="plist">${slots.map(p=>p?`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`:`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>
+    <div class="dealrow"><button class="big" data-a="deal" ${ps.length>=2?'':'disabled'}>${ps.length>=2?t('deal'):t('need2')}</button><button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button></div></section></div>`;
   }
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
   if(G.phase==='play'){const c=players()[G.cur];
@@ -805,7 +848,7 @@ function phoneView(){
   if(G.phase==='lobby'){
     if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>
       <details><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`;
-    if(players().length>=MAXP)return `${nc}<section class="card hand"><h2>${t('full')}</h2><p>${t('fullP')}</p></section>`;
+    if(players().length>=maxPlayers())return `${nc}<section class="card hand"><h2>${t('full')}</h2><p>${t('fullP')}</p></section>`;
     return `${nc}<section class="card"><h2>${t('joinGame')}</h2><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
       ${avPicker()}<button class="big" style="margin-top:16px">${t('join')}</button></form></section>`;
   }
@@ -1028,6 +1071,7 @@ app.addEventListener('click',e=>{
   else if(a==='retry')hostStart();
   else if(a==='kick'){const id=b.dataset.u;G.players=G.players.filter(p=>p.pid!==id);push()}
   else if(a==='deal')deal();
+  else if(a==='custom')openCustom();
   else if(a==='spin')spin();
   else if(a==='again')deal();
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
