@@ -22,7 +22,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-
 header{text-align:center;padding:24px 16px 4px}
 h1{font:400 clamp(38px,6vw,56px)/1.05 'Lilita One',Nunito,sans-serif;margin:0;letter-spacing:.5px}
 h1 b{color:var(--blue2);font-weight:400}
-#sub{margin:6px 0 0;color:var(--mut);font-weight:700}
+#sub{display:none}
+p:empty,.small-note:empty,.otap:empty,.url:empty{display:none}
+body[data-role=phone] header{padding:10px 16px 0}body[data-role=phone] header h1{font-size:30px}
+body[data-role=phone] #fsBtn{display:none!important}
+.logd{margin-top:12px}.logd summary{cursor:pointer;font-weight:800;color:var(--mut);padding:6px 0}.logd[open] summary{margin-bottom:6px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px}.gbtn .mini{width:30px;height:30px;background:#fff;border-radius:8px;padding:2px;display:inline-block}
+.cardtile .cic{flex:none;width:52px;text-align:center}
+.plist [data-a=kick]{min-height:32px;width:32px;padding:0;border-radius:50%;font-size:18px;line-height:1}
+.slide .dic{font:400 40px/1 'Lilita One',Nunito,sans-serif;color:var(--blue2)}
 h2{font:400 clamp(24px,3.6vw,34px)/1.1 'Lilita One',Nunito,sans-serif;margin:0 0 10px}
 main{max-width:1240px;margin:0 auto;padding:14px max(16px,4vw) 56px}
 main.phone{max-width:560px}
@@ -176,7 +184,7 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
 .editme{margin-top:16px;background:#3b2a0e;border:2px solid #a8741f;border-radius:16px;padding:10px 14px;text-align:start}
 :root[data-mode=light] .editme{background:#fff3d6;border-color:#f3c46b}
 .editme summary{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);list-style:none}
-.editme summary::-webkit-details-marker{display:none}.editme summary::before{content:'✏️'}
+.editme summary::-webkit-details-marker{display:none}.editme summary::before{content:none}
 .editme[open] summary{margin-bottom:8px}
 .editme input{background:var(--panel)}.editme .avs button:not([aria-pressed=true]){background:var(--panel)}
 ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
@@ -636,6 +644,51 @@ Object.assign(TX.ar,{
   noteSd:'جولة حاسمة! رموز جديدة للكل، وأول فريق يكشف خصم واحد يفوز.',
   tYouWin:'فريقك فاز!',tWins:n=>`فاز ${n}!`,tWhyBoth:'كشفوا الخصمين.',tWhyHearts:n=>`${n} خلصت قلوبه.`,
   tWhyLeft:n=>`${n} طلع من اللعبة.`,tScoreNote:'تكشف خصم: نقطة. فريقك يفوز: 3 نقاط لكل واحد. النقاط تتجمع إذا لعبتوا مرة ثانية.',tWhySd:'فازوا بالجولة الحاسمة.',tMateSym:n=>`رمز شريكك ${n}`
+});
+/* plain, short wording: overrides the longer first drafts above */
+Object.assign(TX.en,{
+  leaveBtn:'Leave',end:'New game',endArm:'Tap again to confirm',playToo:'Play here too',tapClose:'',qrNone:'Open the link below on your phone.',
+  symSet:n=>`${n} colours × ${n} shapes`,livesN:n=>`· ${n} ${n===1?'heart':'hearts'}`,symSetC:(c,s)=>`Custom: ${c} colours × ${s} shapes`,remove:'×',
+  whoFirstP:'',pickOnPhone:()=>'',again:'Play again',newPlayers:'New players',gettingSym:'One moment…',yourSym:'Your symbol',cover:'Hides when you let go',
+  sent:'Sent',sentP:'Watch the big screen.',yourTurn:'Your turn',step1:'Pick an opponent',step2:'Colour',step3:'Shape',guessOn:n=>`Guess ${n}'s symbol`,
+  noGameP:'Waiting for the host…',inAs:'',waitDeal:()=>'Waiting for the host to start…',changeName:'Edit',fullP:'',runningP:'Join the next one.',lookBigP:'',youLeftP:'',youOutP:w=>w,
+  bellOn:'Turn on the bell',bellOnP:"So your phone rings when you're picked",themeP:'',cusAutoP:'Colours and shapes grow with the number of players.',cusLives:'Hearts',
+  waitAns:n=>`${n}: agree or discuss?`,youChosenP:'Agree or discuss?',talkNowP:()=>'You have one minute.',stGuess:g=>`${g} is guessing…`,closedP:'Scan the new code on the big screen.',
+  cardTurn:'You have a card',cardP_shield:'Protects you for one turn.',cardP_swap:'Your symbol changes to a new one.',cardP_peek:"See one opponent's colour.",
+  use_shield:'Use the shield',use_swap:'Swap my symbol',usePeek:n=>`See ${n}'s colour`,pickPeekFirst:'Pick an opponent',cardSkip:'Not now',cardOnce:'',pickPeek:'',
+  cardWait:n=>`${n} has a card…`,noteSkip:n=>`${n} has nobody to guess, next player`,noteShield:n=>`${n} used the shield`,noteSwap:n=>`${n} swapped their symbol`,notePeek:(n,tn)=>`${n} saw ${tn}'s colour`,
+  shieldNo:"You're already safe, so not now.",swappedP:'Hold your symbol to see it.',
+  voteP:'Who do you think will win?',voted:n=>`You voted for ${n}`,votedP:'',ghostVoted:'voted',scoreNote:'',tScoreNote:'',tableNote:'',
+  ready:'Ready?',readyP:'',homeJoinP:'Scan the code on the big screen or type it here.',leaveP:'Your symbol will be shown to everyone.',leavePLobby:'',
+  gmClassicP:'2 to 12 players, everyone for themselves',gmTeamsP:'4 players, two teams',tSet:'3 colours × 6 shapes · 4 hearts per team',
+  tStProbe:n=>`${n} is checking…`,tStSig:n=>`${n} is picking a signal…`,tStHunt:n=>`${n} is guessing…`,tNote:'',
+  tPlanP:'Agree what each signal means. Quietly.',tPlanMate:n=>`Your partner: ${n}. Agree what each signal means.`,tPlanTip:'No talking after this.',tWhoFirstP:'',
+  tYouScoutP:n=>`Check an opponent, then signal ${n}`,tStep2:'Find out',tKindC:'Colour',tKindS:'3 shapes',tSigP:n=>`One signal for ${n}`,tNoTalk:'',
+  tMyInfo:'What you know',tWaitScout:n=>`${n} is checking. Watch for the signal.`,tDefendP:'Watch their signals.',tJamP:'Once per game',tJamUsed:'Jam used',
+  tJamOk:'Jam ready',tJamDone:'Jam used',tPass:'Pass',noteFinal:n=>`Last turn for ${n}`,noteSd:'Decider! New symbols for everyone.',tMateSym:n=>`${n}'s symbol`,
+  tResSY:(n,l)=>`Yes, ${n} is one of: ${l}`,tStep1:'Pick an opponent',tStepT:'Pick an opponent',tPick3:n=>`Pick 3 (${n}/3)`,tResSN:(n,l)=>`No, ${n} is not: ${l}`
+});
+Object.assign(TX.ar,{
+  leaveBtn:'اطلع',end:'لعبة جديدة',endArm:'اضغط مرة ثانية للتأكيد',playToo:'العب من هنا',tapClose:'',qrNone:'افتح الرابط اللي تحت من جوالك.',
+  symSet:n=>n===2?'لونين × شكلين':`${n} ألوان × ${n} أشكال`,livesN:n=>`· ${n===1?'قلب واحد':n===2?'قلبين':n<11?n+' قلوب':n+' قلب'}`,symSetC:(c,s)=>`مخصصة: ${c} ألوان × ${s} أشكال`,remove:'×',
+  whoFirstP:'',pickOnPhone:()=>'',again:'العب مرة ثانية',newPlayers:'لاعبين جدد',gettingSym:'لحظة…',yourSym:'رمزك',cover:'يختفي أول ما تشيل إصبعك',
+  sent:'وصل',sentP:'شوف الشاشة الكبيرة.',yourTurn:'دورك',step1:'اختر خصم',step2:'اللون',step3:'الشكل',guessOn:n=>`خمّن رمز ${n}`,
+  noGameP:'بانتظار المضيف…',inAs:'',waitDeal:()=>'بانتظار المضيف يبدأ…',changeName:'تعديل',fullP:'',runningP:'تقدر تدخل الجاية.',lookBigP:'',youLeftP:'',youOutP:w=>w,
+  bellOn:'شغّل الجرس',bellOnP:'عشان يرن جوالك لما أحد يختارك',themeP:'',cusAutoP:'الألوان والأشكال تزيد مع عدد اللاعبين.',cusLives:'القلوب',
+  waitAns:n=>`${n}: يوافق ولا يناقش؟`,youChosenP:'توافق ولا تناقش؟',talkNowP:()=>'عندك دقيقة.',stGuess:g=>`${g} يخمّن…`,closedP:'امسح الكود الجديد على الشاشة الكبيرة.',
+  cardTurn:'عندك كرت',cardP_shield:'يحميك دور واحد.',cardP_swap:'رمزك يتغيّر لرمز جديد.',cardP_peek:'تشوف لون خصم واحد.',
+  use_shield:'استخدم الدرع',use_swap:'بدّل رمزي',usePeek:n=>`شوف لون ${n}`,pickPeekFirst:'اختر خصم',cardSkip:'مو الحين',cardOnce:'',pickPeek:'',
+  cardWait:n=>`${n} عنده كرت…`,noteSkip:n=>`${n} ما عنده أحد يخمّن عليه، الدور للي بعده`,noteShield:n=>`${n} استخدم الدرع`,noteSwap:n=>`${n} بدّل رمزه`,notePeek:(n,tn)=>`${n} شاف لون ${tn}`,
+  shieldNo:'أنت محمي الحين، خلّه لبعدين.',swappedP:'اضغط مطوّل على رمزك تشوفه.',
+  voteP:'مين تتوقع يفوز؟',voted:n=>`صوّتت لـ${n}`,votedP:'',ghostVoted:'صوّت',scoreNote:'',tScoreNote:'',tableNote:'',
+  ready:'جاهزين؟',readyP:'',homeJoinP:'امسح الكود اللي على الشاشة الكبيرة أو اكتبه هنا.',leaveP:'رمزك بينكشف للكل.',leavePLobby:'',
+  gmClassicP:'من 2 إلى 12 لاعب، كل واحد لنفسه',gmTeamsP:'4 لاعبين، فريقين',tSet:'3 ألوان × 6 أشكال · 4 قلوب لكل فريق',
+  tStProbe:n=>`${n} يفحص…`,tStSig:n=>`${n} يختار إشارة…`,tStHunt:n=>`${n} يخمّن…`,tNote:'',
+  tPlanP:'اتفقوا على معنى الإشارات. بصوت واطي.',tPlanMate:n=>`شريكك ${n}. اتفقوا على معنى الإشارات.`,tPlanTip:'بعدها الكلام ممنوع.',tWhoFirstP:'',
+  tYouScoutP:n=>`افحص خصم، وبعدها أرسل إشارة لـ${n}`,tStep2:'وش تبي تعرف؟',tKindC:'لونه',tKindS:'3 أشكال',tSigP:n=>`إشارة وحدة لـ${n}`,tNoTalk:'',
+  tMyInfo:'اللي تعرفه',tWaitScout:n=>`${n} يفحص. انتبه للإشارة.`,tDefendP:'راقبوا إشاراتهم.',tJamP:'مرة وحدة باللعبة',tJamUsed:'استخدمتوا التشويش',
+  tJamOk:'التشويش متاح',tJamDone:'التشويش مستخدم',tPass:'مرّر',noteFinal:n=>`دور أخير لـ${n}`,noteSd:'جولة حاسمة! رموز جديدة للكل.',tMateSym:n=>`رمز ${n}`,
+  tResSY:(n,l)=>`إيه، رمز ${n} من: ${l}`,tStep1:'اختر خصم',tStepT:'اختر الخصم',tPick3:n=>`اختر 3 (${n}/3)`,tResSN:(n,l)=>`لا، رمز ${n} مو من: ${l}`
 });
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
@@ -1169,14 +1222,14 @@ function lastHTML(){
     :`<strong class="bad">${t('wrong')}</strong>${t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}`;
   return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span><div><span>${t('guessed',gn,tn)}</span>${line}${Ls.ok?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
 }
-const scoreTag=p=>G.score&&Object.keys(G.score).length?`<span class="tag star">⭐ ${G.score[p.pid]||0}</span>`:'';
-const peekTag=p=>role==='phone'&&myCard?.pk?.t===p.pid&&okC(myCard.pk.c)?`<span class="tag peek" title="${t('peekTitle')}">👁️ <span class="sw" style="background:${hexOf(myCard.pk.c)}"></span>${t('colors')[myCard.pk.c]}</span>`:'';
+const scoreTag=p=>G.phase==='over'&&G.score&&Object.keys(G.score).length?`<span class="tag star">⭐ ${G.score[p.pid]||0}</span>`:'';
+const peekTag=p=>role==='phone'&&myCard?.pk?.t===p.pid&&okC(myCard.pk.c)?`<span class="tag peek" title="${t('peekTitle')}"><span class="sw" style="background:${hexOf(myCard.pk.c)}"></span>${t('colors')[myCard.pk.c]}</span>`:'';
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
-    <span class="nm">${nmRow(p,(p.out&&p.why!=='left'?' 👻':'')+(p.pid===pid&&role==='phone'?t('you'):''))}</span>
+    <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''))}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
-      :`<span class="nots">${peekTag(p)}${shieldOn(p)?`<span class="tag safe">🛡️ ${t('safe')}</span>`:p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
-    ${G.log?.length?`<p class="step">${t('logHead')}</p><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),lab(l.c,l.s),l.ok)}${l.ok?'':' '+hintHTML(l)}</li>`).join('')}</ul>`:''}
+      :`<span class="nots">${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
+    ${G.log?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('logHead')} (${G.log.length})</summary><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),lab(l.c,l.s),l.ok)}${l.ok?'':' '+hintHTML(l)}</li>`).join('')}</ul></details>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
 /* final ranking: the last one standing first, then whoever was knocked out latest */
@@ -1269,7 +1322,7 @@ function noteHTML(){
   const n=G?.note;if(!n||n.at!==G.turn)return '';
   const pn=esc(nameOf(n.p)),tn=esc(nameOf(n.t));
   const txt=n.k==='pass'?t('notePass',pn):n.k==='final'?t('noteFinal',esc(tName(G.tt?.team??0))):n.k==='sd'?t('noteSd'):n.k==='skip'?t('noteSkip',pn):n.k==='shield'?t('noteShield',pn):n.k==='swap'?t('noteSwap',pn):t('notePeek',pn,tn);
-  return `<div class="note n-${n.k}"><span class="nic">${{skip:'⏭️',pass:'⏭️',final:'⏳',sd:'⚔️'}[n.k]||CARDIC[n.k]}</span><span>${txt}</span></div>`;
+  return `<div class="note n-${n.k}">${CARDIC[n.k]?`<span class="nic">${CARDIC[n.k]}</span>`:''}<span>${txt}</span></div>`;
 }
 function cardWaitHTML(){const cp=G.cardP,pn=esc(nameOf(cp.pid));
   return `<div class="stepinfo">${avTag(pOf(cp.pid),'lg')}<p><b>${t('cardWait',pn)}</b></p>${cardCdHTML(role==='host')}</div>`}
@@ -1280,7 +1333,7 @@ function cardUI(){
   if(pick.pk&&!opps.some(p=>p.pid===pick.pk))pick.pk=null;
   const ready=!noSh&&(k!=='peek'||pick.pk);
   const label=k==='peek'?(pick.pk?t('usePeek',esc(nameOf(pick.pk))):t('pickPeekFirst')):t('use_'+k);
-  return `<section class="card pcard k-${k}"><div class="phead"><h2>${t('cardTurn')}</h2><span class="tpill" role="timer">⏱ <b data-ccd>${Math.ceil(cardLeft()/1000)}</b></span></div>
+  return `<section class="card pcard k-${k}"><div class="phead"><h2>${t('cardTurn')}</h2><span class="tpill" role="timer"><b data-ccd>${Math.ceil(cardLeft()/1000)}</b></span></div>
   <div class="cardtile"><span class="cic">${CARDIC[k]}</span><span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></span></div>
   ${k==='peek'?`<p class="step">${t('pickPeek')}</p><div class="pkgrid">${opps.map(p=>`<button type="button" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}">${avTag(p,'lg')}<span>${esc(p.name)}</span></button>`).join('')}</div>`:''}
   ${noSh?`<p class="err">${t('shieldNo')}</p>`:''}
@@ -1298,7 +1351,7 @@ function ghostUI(mine){
 function scoreHTML(){
   const sc=G.score||{},pt=G.pts||{};if(!Object.keys(sc).length&&!Object.keys(pt).length)return '';
   const rows=players().slice().sort((a,b)=>(sc[b.pid]||0)-(sc[a.pid]||0));
-  return `<section class="card"><h2>${t('scoreH')}</h2><div class="scores">${rows.map(p=>{const v=G.votes?.[p.pid];return `<div class="srow">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}<span class="sv">${v?`<span class="tag">👻 ${t('votedFor',esc(nameOf(v)))}</span>`:''}${pt[p.pid]?`<span class="tag plus" dir="ltr">+${pt[p.pid]}</span>`:''}<b>⭐ ${sc[p.pid]||0}</b></span></div>`}).join('')}</div><p class="step">${TEAMS()&&G.teams?t('tScoreNote'):t('scoreNote')}</p></section>`;
+  return `<section class="card"><h2>${t('scoreH')}</h2><div class="scores">${rows.map(p=>{const v=G.votes?.[p.pid];return `<div class="srow">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}<span class="sv">${v?`<span class="tag">${t('votedFor',esc(nameOf(v)))}</span>`:''}${pt[p.pid]?`<span class="tag plus" dir="ltr">+${pt[p.pid]}</span>`:''}<b>⭐ ${sc[p.pid]||0}</b></span></div>`}).join('')}</div><p class="step">${TEAMS()&&G.teams?t('tScoreNote'):t('scoreNote')}</p></section>`;
 }
 function cdHTML(big){const st=G.step,ms=stepLeft(),C=276.5;
   return `<div class="cdw${big?' huge':''}${st.stage==='talk'?' talk':''}${st.paused?' paused':''}" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" data-ring style="stroke-dasharray:${C};stroke-dashoffset:${(C*(1-ms/(st.total||1))).toFixed(1)}"/></svg><span class="cdn" data-cd>${Math.ceil(ms/1000)}</span></div>`}
@@ -1335,9 +1388,9 @@ const sigShow=tt=>tt.jam?`<div class="sigbig jam" aria-hidden="true">🌫️</di
 function tTurnHTML(){
   const tt=G.tt;if(!tt)return '';const sc=pOf(tt.sc),hu=pOf(tt.hu),a=tt.team;
   const stg=tt.stage==='probe'?t('tStProbe',esc(sc?.name)):tt.stage==='signal'?t('tStSig',esc(sc?.name)):t('tStHunt',esc(hu?.name));
-  return `<div class="tturn" style="--tc:${tColor(a)}"><div class="tthead">${G.final?`<span class="tag fin">⏳ ${t('tFinalTag')}</span>`:''}${G.sd?`<span class="tag sdt">⚔️ ${t('tSdTag')}</span>`:''}<h2>${t('tTurnOf',esc(tName(a)))}</h2></div>
-   <div class="troles"><div>${avTag(sc,'lg')}<b>🔎 ${t('tScout')}</b><span>${esc(sc?.name)}</span></div><div>${avTag(hu,'lg')}<b>🎯 ${t('tHunter')}</b><span>${esc(hu?.name)}</span></div></div>
-   <p class="tstage">${stg}</p>${tt.probe?`<p class="tprobe">🔎 ${probePub(tt.probe,tt.sc)}</p>`:''}${tt.stage==='hunt'||tt.jam?sigShow(tt):''}</div>`;
+  return `<div class="tturn" style="--tc:${tColor(a)}"><div class="tthead">${G.final?`<span class="tag fin">${t('tFinalTag')}</span>`:''}${G.sd?`<span class="tag sdt">${t('tSdTag')}</span>`:''}<h2>${t('tTurnOf',esc(tName(a)))}</h2></div>
+   <div class="troles"><div>${avTag(sc,'lg')}<b>${t('tScout')}</b><span>${esc(sc?.name)}</span></div><div>${avTag(hu,'lg')}<b>${t('tHunter')}</b><span>${esc(hu?.name)}</span></div></div>
+   <p class="tstage">${stg}</p>${tt.probe?`<p class="tprobe">${probePub(tt.probe,tt.sc)}</p>`:''}${tt.stage==='hunt'||tt.jam?sigShow(tt):''}</div>`;
 }
 function tlogLine(r){
   const e=r.e===-1?'🌫️':r.e!=null?SIGS[r.e]:'–';
@@ -1348,16 +1401,16 @@ function tTableHTML(){
   const T=teamsOf();if(!T)return '';const tt=G.tt;
   const col=i=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b>${G.T?tHearts(i):''}</div>
    ${T[i].map(id=>{const p=pOf(id);if(!p)return '';
-     const rl=tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?'🔎 '+t('tScout'):'🎯 '+t('tHunter')}</span>`:'';
+     const rl=tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?t('tScout'):t('tHunter')}</span>`:'';
      return `<div class="trow2${p.found?' found':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}</span><span class="nots">${rl}${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:notsFor(id).map(notChip).join('')}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span></div>`}).join('')}
    ${G.T?`<span class="tag jamt${G.T[i].jam?'':' used'}">${G.T[i].jam?t('tJamOk'):t('tJamDone')}</span>`:''}</div>`;
   return `<section class="card"><h2>${t('tTeamsH')}</h2><div class="tcols">${col(0)}${col(1)}</div>
-   ${G.tlog?.length?`<p class="step">${t('tLogH')}</p><ul class="log tlog">${G.tlog.slice().reverse().map(tlogLine).join('')}</ul>`:''}
+   ${G.tlog?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('tLogH')} (${G.tlog.length})</summary><ul class="log tlog">${G.tlog.slice().reverse().map(tlogLine).join('')}</ul></details>`:''}
    ${G.phase==='play'?`<p class="step">${t('tNote')}</p>`:''}</section>`;
 }
 function tPlanHTML(ph){
   const my=teamOf(pid);
-  return `<h2>🤫 ${t('tPlanH')}</h2><p>${ph&&my>=0?t('tPlanMate',esc(nameOf(mateOf(pid)))):t('tPlanP')}</p>${G.plan?planCd(!ph):''}
+  return `<h2>${t('tPlanH')}</h2><p>${ph&&my>=0?t('tPlanMate',esc(nameOf(mateOf(pid)))):t('tPlanP')}</p>${G.plan?planCd(!ph):''}
    <div class="sigs show" aria-hidden="true">${SIGS.map(e=>`<span>${e}</span>`).join('')}</div><p class="url">${t('tPlanTip')}</p>`;
 }
 function tOverHTML(){
@@ -1380,15 +1433,15 @@ function probeUI(){
   const opps=oppsOf(pid).map(pOf).filter(p=>p&&!p.found);
   if(pick.pt&&!opps.some(p=>p.pid===pick.pt))pick.pt=null;if(opps.length===1)pick.pt=opps[0].pid;
   pick.px=pick.px||[];const ready=pick.pt&&(pick.pk2==='c'||(pick.pk2==='s'&&pick.px.length===3));
-  return `<section class="card"><h2>🔎 ${t('tYouScout')}</h2><p>${t('tYouScoutP',esc(nameOf(mateOf(pid))))}</p>
+  return `<section class="card"><h2>${t('tYouScout')}</h2><p>${t('tYouScoutP',esc(nameOf(mateOf(pid))))}</p>
    <p class="step">${t('tStep1')}</p><div class="opps">${opps.map(p=>`<button class="opp" data-a="pt" data-u="${esc(p.pid)}" aria-pressed="${pick.pt===p.pid}"><span class="nm">${nmRow(p)}</span>${notsFor(p.pid).length?`<span class="nots">${notsFor(p.pid).map(notChip).join('')}</span>`:''}</button>`).join('')}</div>
-   <p class="step">${t('tStep2')}</p><div class="seg" role="group"><button data-a="pk2" data-v="c" aria-pressed="${pick.pk2==='c'}">🎨 ${t('tKindC')}</button><button data-a="pk2" data-v="s" aria-pressed="${pick.pk2==='s'}">🔷 ${t('tKindS')}</button></div>
+   <p class="step">${t('tStep2')}</p><div class="seg" role="group"><button data-a="pk2" data-v="c" aria-pressed="${pick.pk2==='c'}">${t('tKindC')}</button><button data-a="pk2" data-v="s" aria-pressed="${pick.pk2==='s'}">${t('tKindS')}</button></div>
    ${pick.pk2==='s'?`<p class="step">${t('tPick3',pick.px.length)}</p><div class="pick">${G.shapes.map((s,i)=>`<button data-a="px" data-v="${i}" aria-pressed="${pick.px.includes(i)}" ${!pick.px.includes(i)&&pick.px.length>=3?'disabled':''}>${icon(s)}${shName(s)}</button>`).join('')}</div>`:''}
    <button class="big" data-a="probe" ${ready?'':'disabled'}>${t('tProbeBtn')}</button></section>`;
 }
 function signalUI(){
   const r=myProbes().slice(-1)[0],tt=G.tt;
-  return `<section class="card"><h2>📡 ${t('tSigH')}</h2>${r&&r.n===tt.id?`<div class="presult">${probeRes(r)}</div>`:`<p>${t('gettingRes')}</p>`}
+  return `<section class="card"><h2>${t('tSigH')}</h2>${r&&r.n===tt.id?`<div class="presult">${probeRes(r)}</div>`:`<p>${t('gettingRes')}</p>`}
    <p class="step">${t('tSigP',esc(nameOf(tt.hu)))}</p><div class="sigs">${SIGS.map((e,i)=>`<button data-a="sg" data-v="${i}" aria-pressed="${pick.sg===i}">${e}</button>`).join('')}</div>
    <button class="big" data-a="sig" ${pick.sg!=null?'':'disabled'}>${pick.sg!=null?t('tSendSig',SIGS[pick.sg]):t('tPickSig')}</button><p class="url">${t('tNoTalk')}</p></section>`;
 }
@@ -1397,17 +1450,16 @@ function huntUI(){
   if(sentTurn===G.turn)return `<section class="card hand"><h2>${t('sent')}</h2><p>${t('sentP')}</p></section>`;
   if(pick.t&&!opps.some(p=>p.pid===pick.t))pick.t=null;if(opps.length===1)pick.t=opps[0].pid;
   const tp=pOf(pick.t),ready=pick.t&&pick.c&&pick.s;
-  return `<section class="card"><h2>🎯 ${t('tYouHunt')}</h2>
-   <div class="sigbox"><span>${t('tMateSig',esc(nameOf(tt.sc)))}</span>${tt.jam?`<div class="sigbig jam" aria-hidden="true">🌫️</div><b>${t('tJammedShort')}</b>`:`<div class="sigbig">${SIGS[tt.sig]??'–'}</div>`}${tt.probe?`<small>🔎 ${probePub(tt.probe,tt.sc)}</small>`:''}</div>
+  return `<section class="card"><h2>${t('tYouHunt')}</h2>
+   <div class="sigbox"><span>${t('tMateSig',esc(nameOf(tt.sc)))}</span>${tt.jam?`<div class="sigbig jam" aria-hidden="true">🌫️</div><b>${t('tJammedShort')}</b>`:`<div class="sigbig">${SIGS[tt.sig]??'–'}</div>`}${tt.probe?`<small>${probePub(tt.probe,tt.sc)}</small>`:''}</div>
    <p class="step">${t('tStepT')}</p><div class="opps">${opps.map(p=>`<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}"><span class="nm">${nmRow(p)}</span>${notsFor(p.pid).length?`<span class="nots">${t('notLbl')} ${notsFor(p.pid).map(notChip).join('')}</span>`:''}</button>`).join('')}</div>
    <p class="step">${t('step2')}</p><div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${c.hex}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
    <p class="step">${t('step3')}</p><div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
-   <div class="preview">${pick.c&&pick.s?`<span class="mini">${sym(pick.c,pick.s)}</span>`:''}<span>${tp?t('previewIs',esc(tp.name)):''}${pick.c&&pick.s?`<b>${lab(pick.c,pick.s)}</b>`:t('previewPickSym')}</span></div>
-   <button class="big" data-a="tguess" ${ready?'':'disabled'}>${t('makeGuess')}</button><button class="ghost skipbtn" data-a="tpass">${t('tPass')}</button></section>`;
+   <button class="big gbtn" data-a="tguess" ${ready?'':'disabled'}>${pick.c&&pick.s?`<span class="mini">${sym(pick.c,pick.s)}</span>${t('makeGuess')}: ${lab(pick.c,pick.s)}`:t('makeGuess')}</button><button class="ghost skipbtn" data-a="tpass">${t('tPass')}</button></section>`;
 }
 function defendUI(){
   const tt=G.tt,my=teamOf(pid),can=G.T[my]?.jam&&!tt.jam&&tt.stage!=='hunt';
-  return `<section class="card hand">${tTurnHTML()}<p>${t('tDefendP')}</p>${can?`<button class="big jambtn" data-a="jam">🌫️ ${t('tJamBtn')}</button><p class="url">${t('tJamP')}</p>`:G.T[my]?.jam?'':`<p class="url">${t('tJamUsed')}</p>`}</section>`;
+  return `<section class="card hand">${tTurnHTML()}<p>${t('tDefendP')}</p>${can?`<button class="big jambtn" data-a="jam">${t('tJamBtn')}</button><p class="url">${t('tJamP')}</p>`:G.T[my]?.jam?'':`<p class="url">${t('tJamUsed')}</p>`}</section>`;
 }
 function tPhoneView(nc,mine){
   const my=teamOf(pid),tt=G.tt;let main='';
@@ -1427,7 +1479,7 @@ function tPhoneView(nc,mine){
   return nc+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+info+(G.phase==='play'&&G.last?`<section class="card">${lastHTML()}</section>`:'')+tTableHTML()+symCard()+'<div class="fabspace"></div>';
 }
 function gmodeHTML(){
-  const row=(k,ic,h,p)=>`<button class="throw gmrow" data-gm="${k}" aria-pressed="${(G.mode||'classic')===k}"><b>${ic} ${h}</b><small>${p}</small></button>`;
+  const row=(k,ic,h,p)=>`<button class="throw gmrow" data-gm="${k}" aria-pressed="${(G.mode||'classic')===k}"><b>${h}</b><small>${p}</small></button>`;
   return `<h2 id="mt">${t('gmH')}</h2><div class="thlist gml">${row('classic','👤',t('gmClassic'),t('gmClassicP'))}${row('teams','🤝',t('gmTeams'),t('gmTeamsP'))}</div><div class="btns"><button class="ghost" data-m="close">${t('close')}</button></div>`;
 }
 function hostView(){
@@ -1438,8 +1490,8 @@ function hostView(){
     const ps=players(),slots=Array.from({length:Math.min(maxPlayers(),Math.max(2,ps.length+1))},(_,i)=>ps[i]),tmL=TEAMS(),okN=tmL?ps.length===4:ps.length>=2,TP=tmL?tPairs():null;
     const prow=p=>`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`;
     return `${nc}<div class="stage"><section class="card qrwrap"><h2>${t('scan')}</h2><div class="qr" id="qr" aria-label="${t('qrAria')}"></div><p class="codebig" dir="ltr"><span>${t('codeIs')}</span> ${esc(code)}</p><p class="url" dir="ltr">${esc(joinUrl())}</p></section>
-    <section class="card"><h2>${t('playersN',ps.length)}</h2>${tmL?`<p class="symset">${t('tSet')}</p>`:symsetHTML(ps.length)}${TP?`<div class="tcols lob">${TP.map((m,i)=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b></div><ul class="plist">${m.map(id=>prow(pOf(id))).join('')}</ul></div>`).join('')}</div><button class="ghost small tpairbtn" data-a="tpair">🔀 ${t('tPairBtn')}</button>`:`<ul class="plist">${slots.map(p=>p?prow(p):`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>`}
-    <div class="dealrow"><button class="big" data-a="deal" ${okN?'':'disabled'}>${okN?t('deal'):tmL?t('need4'):t('need2')}</button><button class="ghost cusbtn gmbtn${tmL?' on':''}" data-a="gmode"><span aria-hidden="true">🎮</span>${t('gmBtn')}: ${tmL?t('gmTeams'):t('gmClassic')}</button>${tmL?'':`<button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button>`}<button class="ghost cusbtn thbtn${TH()?' on':''}" data-a="theme"><span aria-hidden="true">🎨</span>${t('themeBtn')}: ${esc(TH()?TH()[L()]:THEME_CLASSIC[L()])}</button></div></section></div>`;
+    <section class="card"><h2>${t('playersN',ps.length)}</h2>${tmL?`<p class="symset">${t('tSet')}</p>`:symsetHTML(ps.length)}${TP?`<div class="tcols lob">${TP.map((m,i)=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b></div><ul class="plist">${m.map(id=>prow(pOf(id))).join('')}</ul></div>`).join('')}</div><button class="ghost small tpairbtn" data-a="tpair">${t('tPairBtn')}</button>`:`<ul class="plist">${slots.map(p=>p?prow(p):`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>`}
+    <div class="dealrow"><button class="big" data-a="deal" ${okN?'':'disabled'}>${okN?t('deal'):tmL?t('need4'):t('need2')}</button><button class="ghost cusbtn gmbtn${tmL?' on':''}" data-a="gmode">${t('gmBtn')}: ${tmL?t('gmTeams'):t('gmClassic')}</button>${tmL?'':`<button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button>`}<button class="ghost cusbtn thbtn${TH()?' on':''}" data-a="theme">${t('themeBtn')}: ${esc(TH()?TH()[L()]:THEME_CLASSIC[L()])}</button></div></section></div>`;
   }
   if(TEAMS()&&G.teams)return tHostView(nc);
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
@@ -1451,11 +1503,11 @@ function hostView(){
 function symCard(){
   // a small floating button in the corner: hold it to see your symbol, let go to hide it
   if(!mySym)return `<div class="symfab wait" aria-live="polite"><span class="fabic">${LOCK}</span><span class="fablbl">${t('gettingSym')}</span></div>`;
-  return `<div class="sympop symwrap${showSym?' on':''}" aria-hidden="${!showSym}"><div class="symbox shown">${sym(mySym.c,mySym.s)}</div><div class="who shown">${lab(mySym.c,mySym.s)}</div>${myMate&&mateOf(pid)?`<p class="mycard mate shown">🤝 ${t('tMateSym',esc(nameOf(mateOf(pid))))}: <span class="mini">${sym(myMate.c,myMate.s)}</span><b>${lab(myMate.c,myMate.s)}</b></p>`:''}${myCard?`<p class="mycard shown">${CARDIC[myCard.k]} ${t('yourCard')}: <b>${t('card_'+myCard.k)}</b>${myCard.u?` (${t('cardUsed')})`:''}</p>`:''}<p class="url shown">${t('cover')}</p></div>
+  return `<div class="sympop symwrap${showSym?' on':''}" aria-hidden="${!showSym}"><div class="symbox shown">${sym(mySym.c,mySym.s)}</div><div class="who shown">${lab(mySym.c,mySym.s)}</div>${myMate&&mateOf(pid)?`<p class="mycard mate shown">${t('tMateSym',esc(nameOf(mateOf(pid))))}: <span class="mini">${sym(myMate.c,myMate.s)}</span><b>${lab(myMate.c,myMate.s)}</b></p>`:''}${myCard?`<p class="mycard shown">${CARDIC[myCard.k]} ${t('yourCard')}: <b>${t('card_'+myCard.k)}</b>${myCard.u?` (${t('cardUsed')})`:''}</p>`:''}<p class="url shown">${t('cover')}</p></div>
   <button type="button" class="symfab hold${showSym?' down':''}" data-hold="sym" aria-label="${t('show')}"><span class="fabic">${LOCK}</span><span class="fablbl">${t('yourSym')}<small>${t('holdShort')}</small></span></button>`;
 }
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5Zm0 11.2A4.2 4.2 0 1 1 12 7.8a4.2 4.2 0 0 1 0 8.4Zm0-6.4a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z" fill="currentColor"/></svg>';
-const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${protOf(p)?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${shieldOn(p)?`<span class="tag safe">🛡️ ${t('safe')}</span>`:p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${peekTag(p)}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(notChip).join('')}</span>`:''}</button>`}).join('')}`;
+const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${protOf(p)?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${peekTag(p)}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(notChip).join('')}</span>`:''}</button>`}).join('')}`;
 function targetUI(){
   const st=G.step,g=esc(nameOf(st.g));
   if(st.stage==='ask')return `<section class="card hand chosen">${avTag(pOf(st.g),'lg')}<h2>${t('youChosen',g)}</h2><p>${t('youChosenP')}</p>${cdHTML(false)}
@@ -1480,19 +1532,18 @@ function guessUI(){
   <div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${c.hex}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
   <p class="step">${t('step3')}</p>
   <div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
-  <div class="preview">${pick.c&&pick.s?`<span class="mini">${sym(pick.c,pick.s)}</span>`:''}<span>${t('previewIs',esc(tp2?.name||''))}${pick.c&&pick.s?`<b>${lab(pick.c,pick.s)}</b>`:t('previewPickSym')}</span></div>
-  <button class="big" data-a="guess" ${ready?'':'disabled'}>${t('makeGuess')}</button></section>`;
+  <button class="big gbtn" data-a="guess" ${ready?'':'disabled'}>${ready?`<span class="mini">${sym(pick.c,pick.s)}</span>${t('makeGuess')}: ${lab(pick.c,pick.s)}`:t('makeGuess')}</button></section>`;
 }
 function bellBar(){
   if(role!=='phone'||bellOk||!G||G.phase==='over'||meIdx()<0)return '';
-  return `<button type="button" class="bellbar" data-a="bellon"><span aria-hidden="true">🔔</span><span><b>${t('bellOn')}</b><small>${t('bellOnP')}</small></span></button>`;
+  return `<button type="button" class="bellbar" data-a="bellon"><span><b>${t('bellOn')}</b><small>${t('bellOnP')}</small></span></button>`;
 }
 function phoneView(){
   const nc=netCard()+bellBar();
   if(!G)return nc||`<section class="card hand"><h2>${t('noGame')}</h2><p>${t('noGameP')}</p></section>`;
   const mi=meIdx(),mine=players()[mi];
   if(G.phase==='lobby'){
-    if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>${TEAMS()?`<p><span class="tag">🤝 ${t('tModeLobby')}</span>${mateOf(pid)?` <span class="tag">${t('tMateLobby',esc(nameOf(mateOf(pid))))}</span>`:''}</p>`:''}
+    if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>${TEAMS()?`<p><span class="tag">${t('tModeLobby')}</span>${mateOf(pid)?` <span class="tag">${t('tMateLobby',esc(nameOf(mateOf(pid))))}</span>`:''}</p>`:''}
       <details class="editme"><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`;
     if(players().length>=maxPlayers())return `${nc}<section class="card hand"><h2>${t('full')}</h2><p>${t('fullP')}</p></section>`;
     return `${nc}<section class="card"><h2>${t('joinGame')}</h2><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
@@ -1513,7 +1564,7 @@ function phoneView(){
     else main=`<section class="card hand"><p>${t('nowGuessing')}</p>${avTag(players()[G.cur],'lg')}<div class="who">${esc(players()[G.cur]?.name)}</div>${lastHTML()}</section>`;
   }
   else if(G.phase==='over'){const w=alive()[0];return `${nc}<section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div>${lastHTML()}</section>`+scoreHTML()+revealHTML()}
-  const sw=swapped&&!mine.out?`<section class="card swapc"><b>🔄 ${t('swappedH')}</b><p>${t('swappedP')}</p><button class="ghost small" data-a="swapOk">${t('gotIt')}</button></section>`:'';
+  const sw=swapped&&!mine.out?`<section class="card swapc"><b>${t('swappedH')}</b><p>${t('swappedP')}</p><button class="ghost small" data-a="swapOk">${t('gotIt')}</button></section>`:'';
   return nc+sw+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+tableHTML()+(mine.out?'':symCard()+'<div class="fabspace"></div>');
 }
 
@@ -1764,7 +1815,7 @@ function render(){
   const f=document.activeElement?.id,pos=document.activeElement?.selectionStart;
   app.className=role==='host'?'':'phone';
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);
-   const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();
+   const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;
    const eb=document.getElementById('endBtn');eb.textContent=endArm?t('endArm'):t('end');eb.classList.toggle('armed',endArm)}
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
@@ -1883,7 +1934,7 @@ function deckVis(v){
 function deckHTML(){
   const D=DECK[L()]||DECK.en,i=Math.max(0,Math.min(deckI,D.length-1)),sl=D[i],last=i===D.length-1;
   return `<div class="deck" data-deck><div class="dtop"><h2 id="mt">${t('howTo')}</h2><span class="dnum" dir="ltr">${i+1} / ${D.length}</span></div>
-  <div class="slide" aria-live="polite"><div class="dic" aria-hidden="true">${sl.ic}</div><h3>${sl.h}</h3><ul>${sl.p.map(x=>`<li>${x}</li>`).join('')}</ul>${sl.v?deckVis(sl.v):''}</div>
+  <div class="slide" aria-live="polite"><div class="dic" aria-hidden="true">${i+1}</div><h3>${sl.h}</h3><ul>${sl.p.map(x=>`<li>${x}</li>`).join('')}</ul>${sl.v?deckVis(sl.v):''}</div>
   <div class="dots">${D.map((_,k)=>`<button data-d="${k}" aria-label="${k+1}" aria-current="${k===i}"></button>`).join('')}</div>
   <div class="dnav"><button class="ghost" data-d="prev" ${i?'':'disabled'} aria-label="${L()==='ar'?'السابق':'Previous'}">${L()==='ar'?'→':'←'}</button>
   ${last?`<button class="big" data-m="close">${t('letsPlay')}</button>`:`<button class="big" data-d="next">${L()==='ar'?'التالي':'Next'}</button>`}</div></div>`;
