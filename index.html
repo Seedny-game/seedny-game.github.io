@@ -246,6 +246,9 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 @keyframes fall{to{transform:translateY(115vh) rotate(800deg)}}
 @media(prefers-reduced-motion:reduce){.fx *,.conf{animation:none!important}}
 
+/* ---------- distract: the claimed symbol ---------- */
+.claim{display:flex;align-items:center;gap:10px;justify-content:center;padding:10px 14px;margin:6px 0 10px;border-radius:16px;background:#ffe4ea;color:#8a1538;font-weight:800;text-align:start}
+.claim .mini{width:38px;height:38px;flex:none;background:#fff;border-radius:10px;padding:3px}.claim.cbig{font-size:clamp(20px,2.6vw,30px)}.claim.cbig .mini{width:64px;height:64px}
 /* ---------- break screen ---------- */
 .brk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 40%,#3b6ff6 0%,#1e2a78 55%,#0d1240 100%)}
 .brk[hidden]{display:none}.brk h2{font-size:clamp(48px,10vw,120px);margin:0}.brk p{font-size:clamp(18px,3vw,30px);font-weight:700;margin:0;opacity:.9}
@@ -700,6 +703,14 @@ Object.assign(TX.ar,{
 });
 Object.assign(TX.en,{brkBtn:'Break',brkH:'Break',brkP:'Back in a bit',brkDone:"Break's over",brkEnd:"We're back",brkMin:n=>`${n} minutes`,brkQuarter:'15 minutes',brkNoTimer:'No timer'});
 Object.assign(TX.ar,{brkBtn:'استراحة',brkH:'استراحة',brkP:'راجعين بعد شوي',brkDone:'خلصت الاستراحة',brkEnd:'رجعنا',brkMin:n=>n===2?'دقيقتين':`${n} دقايق`,brkQuarter:'ربع ساعة',brkNoTimer:'بدون تايمر'});
+Object.assign(TX.en,{discuss:'Distract',youChosenP:'Agree or distract?',waitAns:n=>`${n}: agree or distract?`,stAsk:n=>`${n}: agree or distract?`,
+  talkNow:'Distract them!',talkNowP:n=>`Tell ${n} your symbol. The truth or a bluff, your call.`,stTalk:n=>`${n} is choosing what to say…`,talking:n=>`${n} is trying to distract you…`,
+  claimPick:'Pick a colour and a shape',claimSend:s=>`Say: ${s}`,claimSays:(n,s)=>`${n} says: "My symbol is ${s}"`,
+  claimTrue:(n,s)=>`${n} said ${s}, and it was true`,claimLie:(n,s)=>`${n} said ${s}, it was a bluff`,claimSaid:(n,s)=>`${n} said ${s}`});
+Object.assign(TX.ar,{discuss:'شتّت',youChosenP:'توافق ولا تشتّت؟',waitAns:n=>`${n}: يوافق ولا يشتّت؟`,stAsk:n=>`${n}: يوافق ولا يشتّت؟`,
+  talkNow:'شتّته!',talkNowP:n=>`قول لـ${n} رمزك. صج ولا كذب، بكيفك.`,stTalk:n=>`${n} يختار وش يقول…`,talking:n=>`${n} يحاول يشتّتك…`,
+  claimPick:'اختر لون وشكل',claimSend:s=>`قول: ${s}`,claimSays:(n,s)=>`${n} يقول: «رمزي ${s}»`,
+  claimTrue:(n,s)=>`${n} قال ${s}، وطلع صادق`,claimLie:(n,s)=>`${n} قال ${s}، وطلع يكذب`,claimSaid:(n,s)=>`${n} قال إن رمزه ${s}`});
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
@@ -889,14 +900,14 @@ function hostMsg(id,d){
   if(!G)return;
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='target')hostTarget(id,d);
-  else if(['agree','discuss','endtalk'].includes(d.type))hostStepMsg(id,d);
+  else if(['agree','discuss','endtalk','claim'].includes(d.type))hostStepMsg(id,d);
   else if(d.type==='card')hostCard(id,d);
   else if(d.type==='vote')hostVote(id,d);
   else if(d.type==='leave')hostLeave(id);
   else if(['probe','sig','jam','pass','tguess'].includes(d.type)){if(TEAMS())hostTeams(id,d)}
 }
 /* ---------- turn steps: pick a target -> target agrees or discusses (30 s) -> optional 60 s talk -> guess ---------- */
-const ASK_MS=window.SEEDNY_ASK_MS||30000,TALK_MS=60000;let stepT=0,lastTick=-1;
+const ASK_MS=window.SEEDNY_ASK_MS||30000,TALK_MS=window.SEEDNY_TALK_MS||30000;let stepT=0,lastTick=-1;
 function stepArm(){clearTimeout(stepT);const st=G?.step;if(!st||st.paused||!st.end)return;stepT=setTimeout(stepTimeout,Math.max(0,st.end-Date.now()))}
 function stepTimeout(){const st=G?.step;if(!st)return;if(st.stage==='ask')stepTo('guess','auto');else if(st.stage==='talk'){sfx('buzzer');stepTo('guess','time')}}
 function stepTo(stage,how){
@@ -916,6 +927,7 @@ function hostStepMsg(id,d){
   const st=G.step;if(!st||id!==st.t)return;
   if(d.type==='agree'&&st.stage==='ask')stepTo('guess','agree');
   else if(d.type==='discuss'&&st.stage==='ask')stepTo('talk');
+  else if(d.type==='claim'&&st.stage==='talk'&&actC().some(x=>x.id===d.c)&&actS().includes(d.s)){st.claim={c:d.c,s:d.s};sfx('card');stepTo('guess','claim')}
   else if(d.type==='endtalk'&&st.stage==='talk'){sfx('buzzer');stepTo('guess','ended')}
 }
 function adminTime(a){
@@ -975,7 +987,7 @@ function hostGuess(id,m){
   const g=G.players[G.cur];if(!g||g.pid!==id||m.seq!==G.turn)return;
   const ti=G.players.findIndex(p=>p.pid===m.t);
   if(ti<0||ti===G.cur||G.players[ti].out||G.players[ti].pid===safeId()||!actC().some(x=>x.id===m.c)||!actS().includes(m.s))return;
-  stepClear();G.rid=(G.rid||0)+1;G.pending={g:g.pid,t:G.players[ti].pid,c:m.c,s:m.s,id:G.rid};
+  const cl=G.step?.claim||null;stepClear();G.rid=(G.rid||0)+1;G.pending={g:g.pid,t:G.players[ti].pid,c:m.c,s:m.s,id:G.rid,cl};
   push();setTimeout(resolvePending,SUSPENSE);
 }
 function resolvePending(){
@@ -989,7 +1001,7 @@ function resolvePending(){
   if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret;tp.outAt=G.outN=(G.outN||0)+1;award(g.pid,1)}
   else{g.strikes++;if(g.strikes>=maxL()){g.out=true;gOut=true;g.why='strikes';g.rev=SEC[g.pid];g.outAt=G.outN=(G.outN||0)+1}}
   const h=ok?'':secret.c===m.c?'c':secret.s===m.s?'s':'n';
-  const entry={g:g.pid,t:tp.pid,c:m.c,s:m.s,ok,gOut,h,id:P.id,k:g.strikes,m:maxL()};
+  const entry={g:g.pid,t:tp.pid,c:m.c,s:m.s,ok,gOut,h,id:P.id,k:g.strikes,m:maxL(),cl:P.cl||null,tr:P.cl&&ok?(P.cl.c===secret.c&&P.cl.s===secret.s?1:0):null};
   G.log.push(entry);G.last=entry;G.turn++;
   if(alive().length===1)finish();
   else{G.cur=ok?nextAlive(ti):ti;turnStart()}
@@ -1176,7 +1188,7 @@ async function loadIdent(){
   }
   pid=await idOf(ident.k);
 }
-let rungKey='',myCard=null,swapped=false,cardEndLocal=0,rungId=0,stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
+let cl={c:null,s:null},rungKey='',myCard=null,swapped=false,cardEndLocal=0,rungId=0,stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
 function applySym(){const ok=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid);mySym=ok?symBox.sym:null;myMate=ok&&symBox.m&&okC(symBox.m.c)&&okS(symBox.m.s)?symBox.m:null;myCard=ok&&symBox.card?{k:symBox.card,u:!!symBox.u,pk:symBox.pk||null}:null}
 function phoneNet(){
   const was=net;
@@ -1269,7 +1281,8 @@ function lastHTML(){
     :Ls.ok?`<strong class="good">${t('correct')}</strong>${t('correctLine',tn,s)}`
     :Ls.gOut?`<strong class="bad">${t('wrong2')}</strong>${t('wrong2Line',tn,s,gn)}`
     :`<strong class="bad">${t('wrong')}</strong>${t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}`;
-  return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span><div><span>${t('guessed',gn,tn)}</span>${line}${Ls.ok?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
+  const clL=Ls.cl?`<div class="small-note">${t(Ls.tr==null?'claimSaid':Ls.tr?'claimTrue':'claimLie',tn,lab(Ls.cl.c,Ls.cl.s))}</div>`:'';
+  return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span><div><span>${t('guessed',gn,tn)}</span>${line}${clL}${Ls.ok?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
 }
 const scoreTag=p=>G.phase==='over'&&G.score&&Object.keys(G.score).length?`<span class="tag star">⭐ ${G.score[p.pid]||0}</span>`:'';
 const peekTag=p=>role==='phone'&&myCard?.pk?.t===p.pid&&okC(myCard.pk.c)?`<span class="tag peek" title="${t('peekTitle')}"><span class="sw" style="background:${hexOf(myCard.pk.c)}"></span>${t('colors')[myCard.pk.c]}</span>`:'';
@@ -1411,11 +1424,12 @@ setInterval(()=>{
   document.querySelectorAll('[data-ring]').forEach(e=>e.style.strokeDashoffset=(C*(1-ms/(st.total||1))).toFixed(1));
   if(role==='host'&&st.stage==='talk'&&!st.paused&&sec<=5&&sec>0&&sec!==lastTick){lastTick=sec;sfx('tick')}
 },200);
+const claimHTML=(st,big)=>st?.claim?`<div class="claim${big?' cbig':''}"><span class="mini">${sym(st.claim.c,st.claim.s)}</span><span>${t('claimSays',esc(nameOf(st.t)),lab(st.claim.c,st.claim.s))}</span></div>`:'';
 function stepInfoHTML(){
   const st=G.step;if(!st)return '';const g=esc(nameOf(st.g)),tn=esc(nameOf(st.t));
   const line=st.stage==='ask'?t('stAsk',tn):st.stage==='talk'?t('stTalk',tn):t('stGuess',g,tn);
   const adm=role==='host'&&st.stage==='talk'?`<div class="tbtns"><button class="ghost" data-a="tPause">${st.paused?t('tResume'):t('tPause')}</button><button class="ghost" data-a="tRestart">${t('tRestart')}</button><button class="ghost danger" data-a="tEnd">${t('tEnd')}</button></div>`:'';
-  return `<div class="stepinfo"><div class="fxrow">${avTag(pOf(st.g),'lg')}<span class="arrow">${L()==='ar'?'←':'→'}</span>${avTag(pOf(st.t),'lg')}</div><p><b>${t('chose',g,tn)}</b></p><p>${line}${st.paused?` <span class="tag">${t('pausedT')}</span>`:''}</p>${st.stage==='ask'||st.stage==='talk'?cdHTML(role==='host'):''}${adm}</div>`;
+  return `<div class="stepinfo"><div class="fxrow">${avTag(pOf(st.g),'lg')}<span class="arrow">${L()==='ar'?'←':'→'}</span>${avTag(pOf(st.t),'lg')}</div><p><b>${t('chose',g,tn)}</b></p><p>${line}${st.paused?` <span class="tag">${t('pausedT')}</span>`:''}</p>${claimHTML(st,role==='host')}${st.stage==='ask'||st.stage==='talk'?cdHTML(role==='host'):''}${adm}</div>`;
 }
 /* ---------- teams mode screens ---------- */
 let planEndLocal=0,myMate=null;
@@ -1561,8 +1575,12 @@ function targetUI(){
   const st=G.step,g=esc(nameOf(st.g));
   if(st.stage==='ask')return `<section class="card hand chosen">${avTag(pOf(st.g),'lg')}<h2>${t('youChosen',g)}</h2><p>${t('youChosenP')}</p>${cdHTML(false)}
     <div class="btns"><button class="big" data-a="agree">${t('agree')}</button><button class="big talkbtn" data-a="discuss">${t('discuss')}</button></div></section>`;
-  if(st.stage==='talk')return `<section class="card hand chosen"><h2>${t('talkNow')}</h2><p>${t('talkNowP',g)}</p>${cdHTML(false)}${st.paused?`<p><span class="tag">${t('pausedT')}</span></p>`:''}
-    <button class="big" data-a="endtalk">${t('endTime')}</button></section>`;
+  if(st.stage==='talk'){const ok=cl.c&&cl.s;
+    return `<section class="card chosen"><div class="phead"><h2>${t('talkNow')}</h2><span class="tpill" role="timer"><b data-cd>${Math.ceil(stepLeft()/1000)}</b></span></div><p>${t('talkNowP',g)}</p>${st.paused?`<p><span class="tag">${t('pausedT')}</span></p>`:''}
+    <p class="step">${t('step2')}</p><div class="pick">${actC().map(c=>`<button data-a="clc" data-v="${c.id}" aria-pressed="${cl.c===c.id}"><span class="sw" style="background:${c.hex}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
+    <p class="step">${t('step3')}</p><div class="pick">${actS().map(s=>`<button data-a="cls" data-v="${s}" aria-pressed="${cl.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
+    <button class="big gbtn talkbtn" data-a="claim" ${ok?'':'disabled'}>${ok?`<span class="mini">${sym(cl.c,cl.s)}</span>${t('claimSend',lab(cl.c,cl.s))}`:t('claimPick')}</button></section>`}
+  if(st.claim)return `<section class="card hand">${avTag(pOf(st.g),'lg')}<p>${t('beingGuessed',g)}</p>${claimHTML(st)}</section>`;
   return `<section class="card hand">${avTag(pOf(st.g),'lg')}<p>${t('beingGuessed',g)}</p></section>`;
 }
 function guessUI(){
@@ -1577,7 +1595,7 @@ function guessUI(){
   if(st.stage!=='guess')return `<section class="card hand">${stepInfoHTML()}<p>${st.stage==='ask'?t('waitAns',esc(nameOf(st.t))):t('talking',esc(nameOf(st.t)))}</p></section>`;
   pick.t=st.t;const tp2=pOf(st.t),ready=pick.c&&pick.s;
   return `<section class="card"><h2>${t('guessOn',esc(tp2?.name||''))}</h2>${avTag(tp2,'lg')}${strikes(tp2)}${notsFor(st.t).length?`<p class="nots">${t('notLbl')} ${notsFor(st.t).map(notChip).join('')}</p>`:''}
-  <p class="step">${t('step2')}</p>
+  ${claimHTML(st)}<p class="step">${t('step2')}</p>
   <div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${c.hex}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
   <p class="step">${t('step3')}</p>
   <div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
@@ -1925,7 +1943,10 @@ app.addEventListener('click',e=>{
   else if(a==='vote'){const v=b.dataset.u;send({type:'vote',t:v});const m=store.get('seedny-vote')||{};m[G.deal]=v;store.set('seedny-vote',m);render()}
   else if(a==='swapOk'){swapped=false;render()}
   else if(a==='choose'){if(!pick.t)return;send({type:'target',seq:G.turn,t:pick.t});render()}
-  else if(['agree','discuss','endtalk'].includes(a)){send({type:a});b.disabled=true}
+  else if(['agree','discuss','endtalk'].includes(a)){if(a==='discuss')cl={c:null,s:null};send({type:a});b.disabled=true}
+  else if(a==='clc'){cl.c=b.dataset.v;render()}
+  else if(a==='cls'){cl.s=b.dataset.v;render()}
+  else if(a==='claim'){if(!cl.c||!cl.s)return;send({type:'claim',c:cl.c,s:cl.s});b.disabled=true}
   else if(['tEnd','tRestart','tPause'].includes(a)){if(role==='host')adminTime(a)}
   else if(a==='guess'){if(!pick.t||!pick.c||!pick.s)return;send({type:'guess',seq:G.turn,t:pick.t,c:pick.c,s:pick.s});sentTurn=G.turn;pick={t:null,c:null,s:null};render()}
 });
@@ -1951,7 +1972,7 @@ const DECK={
   {ic:'🎯',h:'The idea',p:['Everyone gets a secret symbol: a colour and a shape.','Work out the others\' symbols and knock them out.','The last player standing wins.'],v:'syms'},
   {ic:'📱',h:'Join in',p:['Scan the QR code on the big screen.','Type your name and pick an animal. 2 to 12 players.','Hold "Your secret symbol" to peek. Let go and it hides.']},
   {ic:'🧩',h:'Symbols and lives',p:['No two players ever share a symbol.','More players means more colours and shapes, and an extra life from 7 players.'],v:'tiers'},
-  {ic:'🔁',h:'Your turn',p:['Choose an opponent.','They agree, or discuss for up to one minute to throw you off. 30 seconds with no answer counts as agree.','Then guess their colour and shape.'],v:'flow'},
+  {ic:'🔁',h:'Your turn',p:['Choose an opponent.','They agree, or distract you: they tell you a symbol, the truth or a bluff. 30 seconds with no answer counts as agree.','Then guess their colour and shape.'],v:'flow'},
   {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point.','Wrong: you lose a heart, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
   {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them straight back.','When only two players are left, they guess each other turn by turn.']},
   {ic:'🃏',h:'Secret cards',p:['Everyone gets one secret card to use once, at the start of a turn (30 seconds to decide).'],v:'cards'},
@@ -1959,12 +1980,12 @@ const DECK={
   {ic:'🤝',h:'Teams 2 v 2',p:['4 players in two teams. Each player gets one of 18 symbols (3 colours × 6 shapes), and you see your partner\'s symbol on your phone.','Each team shares 4 hearts, and gets 30 seconds at the start to agree on a code.','Roles swap every turn: the scout finds things out, the hunter decides and guesses. Neither can play without the other.']},
   {ic:'📡',h:'A team turn',p:['The scout secretly checks one opponent: their colour, or whether their shape is one of 3. Only the scout sees the result.','The scout sends one signal on the big screen, like 🌊 🔥 🌙. Everyone sees it. No talking.','The hunter guesses or passes. A wrong guess costs a heart and gives a hint.','Once per game the other team can jam: the signal disappears that turn.']},
   {ic:'🏆',h:'Winning as a team',p:['First team to uncover both opponents wins, or when the other team runs out of hearts.','An uncovered player stays in: they scout for good and their partner hunts.','Equal turns: if the team that started wins, the other team gets a last turn. If they uncover both too, a decider round starts.']},
-  {ic:'🎨',h:'Extras for the host',p:['Choose the game mode: classic or teams 2 v 2.','Pick a theme: sea, majlis, desert, Garangao, food or neighbourhood games.','Customize players, colours, shapes and lives.','Pause, restart or end a discussion from the big screen.']}],
+  {ic:'🎨',h:'Extras for the host',p:['Choose the game mode: classic or teams 2 v 2.','Pick a theme: sea, majlis, desert, Garangao, food or neighbourhood games.','Customize players, colours, shapes and lives.','Pause, restart or end the distract time from the big screen.']}],
  ar:[
   {ic:'🎯',h:'الفكرة',p:['كل لاعب عنده رمز سري: لون وشكل.','اكشف رموز الباقين وطلّعهم من اللعبة.','آخر واحد يبقى هو الفايز.'],v:'syms'},
   {ic:'📱',h:'الدخول',p:['امسح كود QR اللي على الشاشة الكبيرة.','اكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.','اضغط مطوّل على «رمزك السري» عشان تشوفه، وشيل إصبعك يختفي.']},
   {ic:'🧩',h:'الرموز والغلطات',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل ما زاد العدد زادت الألوان والأشكال، ومن 7 لاعبين تزيد غلطة.'],v:'tiers'},
-  {ic:'🔁',h:'دورك',p:['اختر خصم.','هو يوافق، أو يناقش دقيقة وحدة يحاول يشتتك. إذا ما رد خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله.'],v:'flow'},
+  {ic:'🔁',h:'دورك',p:['اختر خصم.','هو يوافق، أو يشتّتك: يقول لك رمز، صج ولا كذب. إذا ما رد خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله.'],v:'flow'},
   {ic:'💡',h:'صح أو غلط',p:['صح: يطلع من اللعبة وتاخذ نقطة.','غلط: تخسر قلب، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
   {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يرد عليه على طول.','إذا بقى لاعبين بس، يخمّنون على بعض دور بدور.']},
   {ic:'🃏',h:'الكروت السرية',p:['كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية دوره (عنده 30 ثانية يقرر).'],v:'cards'},
@@ -1972,12 +1993,12 @@ const DECK={
   {ic:'🤝',h:'وضع الفرق 2 ضد 2',p:['4 لاعبين في فريقين. كل لاعب له رمز من 18 (3 ألوان × 6 أشكال)، وتشوف رمز شريكك على جوالك.','لكل فريق 4 قلوب مشتركة، و30 ثانية في البداية تتفقون فيها على شفرة.','الأدوار تتبدل كل دور: الكشّاف يجيب المعلومة، والصيّاد يقرر ويخمّن. وما يقدر واحد منهم يلعب بدون الثاني.']},
   {ic:'📡',h:'دور الفريق',p:['الكشّاف يفحص خصم بالسر: يا يعرف لونه، يا يختار 3 أشكال ويعرف إذا رمزه واحد منها. النتيجة تطلع على جواله بس.','يرسل إشارة وحدة على الشاشة الكبيرة، مثل 🌊 أو 🔥 أو 🌙. الكل يشوفها، والكلام ممنوع.','الصيّاد يخمّن أو يمرّر. الغلط ينقص قلب ويطلع تلميح.','الفريق الثاني يقدر يشوّش مرة وحدة في اللعبة، فتختفي الإشارة ذاك الدور.']},
   {ic:'🏆',h:'الفوز في الفرق',p:['أول فريق يكشف الخصمين، أو إذا خلصت قلوب الفريق الثاني.','اللي ينكشف ما يطلع: يصير كشّاف دائم، وشريكه صيّاد دائم.','أدوار متساوية: إذا فاز الفريق اللي بدأ، ياخذ الثاني دور أخير. وإذا كشف هو بعد الخصمين، تصير جولة حاسمة.']},
-  {ic:'🎨',h:'إضافات للمضيف',p:['اختر طريقة اللعب: كلاسيك أو فرق 2 ضد 2.','اختر ثيم: البحر، المجلس، البر، القرنقعوه، الأكل الشعبي أو ألعاب الفريج.','خصّص عدد اللاعبين والألوان والأشكال والغلطات.','وقّف النقاش أو أعده أو انهِه من الشاشة الكبيرة.']}]};
+  {ic:'🎨',h:'إضافات للمضيف',p:['اختر طريقة اللعب: كلاسيك أو فرق 2 ضد 2.','اختر ثيم: البحر، المجلس، البر، القرنقعوه، الأكل الشعبي أو ألعاب الفريج.','خصّص عدد اللاعبين والألوان والأشكال والغلطات.','وقّف وقت التشتيت أو أعده أو انهِه من الشاشة الكبيرة.']}]};
 function deckVis(v){
   if(v==='syms')return `<div class="dv syms">${[['red','square'],['blue','circle'],['green','triangle']].map(([c,sh])=>`<span class="dsym">${sym(c,sh)}</span>`).join('')}</div>`;
   if(v==='tiers'){const R=L()==='ar'?[['2–6','3 × 3','3'],['7–9','4 × 4','4'],['10–12','5 × 5','4']]:[['2–6','3 × 3','3'],['7–9','4 × 4','4'],['10–12','5 × 5','4']];
     return `<div class="dv tiers">${R.map(r=>`<div><b dir="ltr">${r[0]}</b><small>${L()==='ar'?'لاعب':'players'}</small><span dir="ltr">${r[1]}</span><em>${'❤️'.repeat(+r[2])}</em></div>`).join('')}</div>`}
-  if(v==='flow'){const a=L()==='ar'?['اختر','يوافق / يناقش','خمّن']:['Choose','Agree / discuss','Guess'];return `<div class="dv flow">${a.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join(`<b aria-hidden="true">${L()==='ar'?'←':'→'}</b>`)}</div>`}
+  if(v==='flow'){const a=L()==='ar'?['اختر','يوافق / يشتّت','خمّن']:['Choose','Agree / distract','Guess'];return `<div class="dv flow">${a.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join(`<b aria-hidden="true">${L()==='ar'?'←':'→'}</b>`)}</div>`}
   if(v==='hints')return `<div class="dv hints">${hintHTML({h:'c'})}${hintHTML({h:'s'})}${hintHTML({h:'n'})}</div>`;
   if(v==='cards')return `<div class="dv dcards">${['shield','swap','peek'].map(k=>`<div class="k-${k}"><span>${CARDIC[k]}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>`).join('')}</div>`;
   return '';
