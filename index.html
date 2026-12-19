@@ -96,6 +96,18 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .strikes{gap:3px}.strikes svg{width:15px;height:15px;display:block}
 .strikes .full path{fill:#ff3b5c;stroke:#e0234a}
 .strikes .lost path{fill:none;stroke:var(--mut);opacity:.55}
+.tag.shield{background:#dbe6ff;color:#1e3a8a}.tag.star{background:#fff1c2;color:#7a5200}.tag.peek{background:#efe6ff;color:#4c1d95;display:inline-flex;align-items:center;gap:4px}.tag.peek .sw{width:12px;height:12px;border-radius:50%;display:inline-block}.tag.plus{background:#ddf7e6;color:#0d6b3a}
+.note{display:flex;align-items:center;gap:10px;justify-content:center;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:#efe6ff;color:#3b1d80;font-weight:800;text-align:start}.note .nic{font-size:26px}
+.note.n-shield{background:#dbe6ff;color:#1e3a8a}.note.n-swap{background:#fff1c2;color:#6b4700}.note.n-skip{background:var(--panel2);color:var(--mut)}
+.pnote:empty{display:none}.pnote .note{margin:0 0 14px}
+.pcard .cardbig{display:grid;justify-items:center;gap:4px;margin:6px auto 4px;padding:18px;border-radius:20px;width:min(260px,80%);background:linear-gradient(160deg,#7c4dff,#4f7dff);color:#fff;box-shadow:0 8px 0 -2px #2b47b8}
+.pcard .cardbig span{font-size:44px}.pcard .cardbig b{font-size:22px}.pcard .cardbig small{font-size:14px;font-weight:700;opacity:.92}
+.pcard.k-shield .cardbig{background:linear-gradient(160deg,#3b6ff6,#1e3a8a)}.pcard.k-swap .cardbig{background:linear-gradient(160deg,#f7931e,#d9480f);box-shadow:0 8px 0 -2px #9a3412}.pcard.k-peek .cardbig{background:linear-gradient(160deg,#a855f7,#6d28d9);box-shadow:0 8px 0 -2px #4c1d95}
+.cdw.cardt .fg{stroke:#a855f7}
+.mycard{margin:0;font-size:14px}
+.ghostc .ghostic{font-size:54px;line-height:1;animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
+.swapc{background:#fff3d6;border-color:#f3c46b;color:#5a3d00}.swapc p{margin:4px 0 8px}
+.scores{display:grid;gap:8px}.srow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:14px;background:var(--panel2)}.srow .sv{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.srow b{font-size:18px;white-space:nowrap}
 .hint{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
 .hint.h-c,.hint.h-s{background:#ddf7e6;color:#0d6b3a}.hint.h-n{background:#ffe0e7;color:#9b1e3a}
 .hint.hbig{font-size:clamp(18px,3vw,28px);padding:6px 18px;margin:6px 0}
@@ -310,7 +322,7 @@ const COLORS=[{id:'red',hex:'#ef4444'},{id:'blue',hex:'#3b6ff6'},{id:'green',hex
 const SHAPES=['square','circle','triangle','star','diamond','rectangle'];
 const MAXP=12,MAXL=10;
 /* how many colours and shapes are in play depends on the number of players */
-const TIERS=[{max:2,n:2},{max:6,n:3},{max:9,n:4},{max:12,n:5}];
+const TIERS=[{max:6,n:3},{max:9,n:4},{max:12,n:5}];
 const tierFor=k=>TIERS.find(x=>k<=x.max)||TIERS[TIERS.length-1];
 /* the player who made the last guess can't be guessed on the next turn, unless only two players are left */
 const safeId=()=>{const g=G?.last?.g;if(!g||G.phase!=='play'||alive().length<=2)return null;const p=players().find(x=>x.pid===g);return p&&!p.out?g:null};
@@ -341,7 +353,7 @@ let pid='',ident=null;
 let draftAv=store.get('seedny-av')||'',draftName=store.get('seedny-name')||'',savedLang=store.get('seedny-lang')==='ar'?'ar':'en',mode=store.get('seedny-mode')==='dark'?'dark':'light';
 
 /* ---------- shared state ---------- */
-let G=null,SEC=null,clis=[],cli=null,seen={},KEYS={},LASTN={},ENC={},net='idle',err='',spinning=false,showSym=false,symTimer=0,
+let HID={cards:{},votes:{}},G=null,SEC=null,clis=[],cli=null,seen={},KEYS={},LASTN={},ENC={},net='idle',err='',spinning=false,showSym=false,symTimer=0,
     mySym=null,pick={t:null,c:null,s:null},sentTurn=-1,endArm=false,qrData='',qrFor='',retryT=0,homeCode='';
 
 /* ---------- language ---------- */
@@ -359,15 +371,26 @@ en:{
   table:'The table',you:' (you)',out:'Out, ',guessing:'Guessing',safe:'Safe this turn',offline:'Offline',not:s=>`Not ${s}`,
   why:{found:b=>`found by ${b}`,strikes:(b,m)=>m===1?'a wrong guess':`${m} wrong guesses`,left:()=>'left the game'},
   hintC:'The colour is right',hintS:'The shape is right',hintN:'Neither is right',tagC:'colour✓',tagS:'shape✓',
+  card_shield:'Shield',card_swap:'Swap symbol',card_peek:'Peek',
+  cardP_shield:'Nobody can guess you until your next turn.',cardP_swap:'Your symbol changes to a new random one. Old hints about you stop counting.',cardP_peek:'Pick one opponent and see their colour, on your phone only.',
+  cardUse:'Use it',cardSkip:'Not now',cardOnce:'You can use your secret card once, at the start of one of your turns. No answer in 15 seconds counts as Not now.',
+  pickPeek:'Whose colour do you want to see?',cardWait:n=>`${n} is deciding whether to use a secret card…`,yourCard:'Your secret card',cardUsed:'used',
+  noteSkip:n=>`${n} has nobody to guess, so the turn passes on.`,noteShield:n=>`${n} used a Shield: nobody can guess them until their next turn.`,
+  noteSwap:n=>`${n} swapped their symbol! Old hints about them no longer count.`,notePeek:(n,tn)=>`${n} took a secret peek at ${tn}'s colour.`,
+  shieldTag:'Shield',peekTitle:'Only you can see this',swappedH:'Your symbol changed!',swappedP:'Hold "Your secret symbol" to see the new one.',gotIt:'Got it',
+  ghostH:'You are a ghost now',voteP:'Vote for who you think will win. If they win, you get 1 point.',voted:n=>`You voted for ${n}.`,votedP:'If they win, you get a point.',ghostVoted:'👻 voted',votedFor:n=>`voted ${n}`,
+  scoreH:'Points',scoreNote:'Knock a player out: 1 point. Win: 3 points. A ghost whose vote wins: 1 point. Points add up while you keep playing again.',
   logHead:'Guesses so far',logLine:(g,t,s,ok)=>`<b>${g}</b> guessed <b>${t}</b> is ${s}: <span class="${ok?'good':'bad'}">${ok?'correct':'wrong'}</span>`,
   tableNote:'Small symbols next to a name are guesses already proven wrong for that player. The tag beside each one says whether its colour or shape was right.',
   lastOne:'The last one standing is',everyone:"Everyone's symbols",
   rules:['Scan the QR code on the big screen, type your name and pick an animal. 2 to 12 players.',
     'Your phone shows your secret symbol: a colour and a shape. No two players share one. Only you can see it: press and hold to peek.',
-    'The more players, the more symbols: 2 players use 2 colours × 2 shapes (red, blue; square, circle). 3 to 6 players add green and the triangle (3 × 3). 7 to 9 add purple and the star (4 × 4). 10 to 12 add pink and the diamond (5 × 5).',
+    'The more players, the more symbols: 2 to 6 players use 3 colours × 3 shapes (red, blue, green; square, circle, triangle). 7 to 9 add purple and the star (4 × 4). 10 to 12 add pink and the diamond (5 × 5).',
     'The wheel on the big screen picks who guesses first.',
     'On your turn, pick an opponent on your phone and guess their colour and shape.',
     'Guess right and they are out. Guess wrong and you lose a try. You get 3 wrong guesses with 2 to 6 players, and 4 with 7 to 12 players. Use them all up and you are out.',
+    'Secret cards: everyone gets one secret card to use once, at the start of one of their turns (15 seconds to decide). Shield: nobody can guess you until your next turn. Swap: your symbol changes to a new random one. Peek: see one opponent\'s colour on your phone only.',
+    'Points: knock a player out for 1 point, win for 3 points. Knocked-out players become ghosts and vote once for who will win; if that player wins, the ghost gets 1 point.',
     'After a wrong guess everyone sees a hint: the colour is right, the shape is right, or neither. Every guess is a clue for the whole table.',
     'The turn then passes to the player you guessed. If they were knocked out, it passes to the next player still in.',
     'The player who just guessed is safe on the next turn: nobody can guess them back straight away. Once only two players are left, they guess each other turn by turn.',
@@ -417,15 +440,26 @@ ar:{
   table:'اللاعبين',you:' (أنت)',out:'طلع، ',guessing:'يخمّن',safe:'محمي هالدور',offline:'غير متصل',not:s=>`مو ${s}`,
   why:{found:b=>`كشفه ${b}`,strikes:(b,m)=>m===1?'غلط مرة':m===2?'غلط مرتين':`غلط ${m} مرات`,left:()=>'طلع بنفسه'},
   hintC:'اللون صح',hintS:'الشكل صح',hintN:'ولا شي صح',tagC:'لون✓',tagS:'شكل✓',
+  card_shield:'درع',card_swap:'تبديل الرمز',card_peek:'نظرة',
+  cardP_shield:'محد يقدر يخمّن عليك لين يرجع لك الدور.',cardP_swap:'رمزك يتغيّر تلقائياً لرمز جديد، والتلميحات القديمة عليك تروح.',cardP_peek:'اختر خصم واحد وتشوف لونه في جوالك بس.',
+  cardUse:'استخدمه',cardSkip:'مو الحين',cardOnce:'تقدر تستخدم كرتك السري مرة وحدة بس، في بداية واحد من أدوارك. إذا ما اخترت خلال 15 ثانية ينحسب «مو الحين».',
+  pickPeek:'لون مين تبي تشوف؟',cardWait:n=>`${n} يفكر يستخدم كرت سري…`,yourCard:'كرتك السري',cardUsed:'مستخدم',
+  noteSkip:n=>`${n} ما عنده أحد يخمّن عليه، فالدور راح للي بعده.`,noteShield:n=>`${n} استخدم الدرع: محد يقدر يخمّن عليه لين يرجع دوره.`,
+  noteSwap:n=>`${n} بدّل رمزه! التلميحات القديمة عليه ما عادت تنفع.`,notePeek:(n,tn)=>`${n} ألقى نظرة سرية على لون ${tn}.`,
+  shieldTag:'درع',peekTitle:'أنت بس تشوف هذا',swappedH:'رمزك تغيّر!',swappedP:'اضغط مطوّل على «رمزك السري» عشان تشوف الجديد.',gotIt:'تمام',
+  ghostH:'صرت شبح',voteP:'صوّت للي تتوقع بيفوز. إذا فاز تاخذ نقطة.',voted:n=>`صوّت لـ ${n}.`,votedP:'إذا فاز تاخذ نقطة.',ghostVoted:'👻 صوّت',votedFor:n=>`صوّت لـ ${n}`,
+  scoreH:'النقاط',scoreNote:'تطلّع لاعب: نقطة. تفوز: 3 نقاط. الشبح اللي يفوز اللي صوّت له: نقطة. النقاط تتجمع إذا لعبتوا مرة ثانية.',
   logHead:'التخمينات',logLine:(g,t,s,ok)=>`<b>${g}</b> خمّن إن رمز <b>${t}</b> ${s}: <span class="${ok?'good':'bad'}">${ok?'صح':'غلط'}</span>`,
   tableNote:'الرموز الصغيرة جنب الاسم هي تخمينات طلعت غلط لهذا اللاعب، والعلامة اللي جنبها تقول إذا كان اللون صح أو الشكل صح.',
   lastOne:'آخر واحد باقي في اللعبة',everyone:'رموز الكل',
   rules:['امسح كود QR اللي على الشاشة الكبيرة، واكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.',
     'جوالك يعرض رمزك السري: لون وشكل. ما فيه لاعبين لهم نفس الرمز، ومحد يشوف رمزك غيرك: اضغط مطوّلاً عشان تشوفه.',
-    'كل ما زاد عدد اللاعبين زادت الرموز: لاعبين اثنين يلعبون بلونين × شكلين (أحمر وأزرق؛ مربع ودائرة). من 3 إلى 6 ينضاف الأخضر والمثلث (3 × 3). من 7 إلى 9 ينضاف البنفسجي والنجمة (4 × 4). من 10 إلى 12 ينضاف الوردي والدايموند (5 × 5).',
+    'كل ما زاد عدد اللاعبين زادت الرموز: من 2 إلى 6 لاعبين يلعبون بـ 3 ألوان × 3 أشكال (أحمر وأزرق وأخضر؛ مربع ودائرة ومثلث). من 7 إلى 9 ينضاف البنفسجي والنجمة (4 × 4). من 10 إلى 12 ينضاف الوردي والدايموند (5 × 5).',
     'العجلة على الشاشة الكبيرة تختار مين يخمّن أول.',
     'في دورك، اختر خصم من جوالك وخمّن لونه وشكله.',
     'إذا خمّنت صح، الخصم يطلع من اللعبة. وإذا خمّنت غلط تنحسب عليك غلطة. المسموح: 3 غلطات من 2 إلى 6 لاعبين، و4 غلطات من 7 إلى 12 لاعب. إذا خلصت غلطاتك تطلع.',
+    'الكروت السرية: كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية واحد من أدواره (عنده 15 ثانية يقرر). الدرع: محد يقدر يخمّن عليك لين يرجع دورك. التبديل: رمزك يتغيّر تلقائياً لرمز جديد. النظرة: تشوف لون خصم واحد في جوالك بس.',
+    'النقاط: تطلّع لاعب تاخذ نقطة، وتفوز تاخذ 3 نقاط. اللي يطلعون يصيرون أشباح ويصوّتون مرة وحدة على مين بيفوز، وإذا فاز ياخذ الشبح نقطة.',
     'بعد كل تخمين غلط يطلع تلميح للكل: «اللون صح» أو «الشكل صح» أو «ولا شي صح». كل تخمين يصير معلومة للكل.',
     'بعدها ينتقل الدور للاعب اللي خمّنت رمزه. وإذا طلع من اللعبة، ينتقل للي بعده من اللاعبين الباقين.',
     'اللي خمّن توه يكون محمي في الدور اللي بعده: محد يقدر يخمّن عليه على طول. وإذا بقى لاعبين بس، يخمّنون على بعض دور بدور.',
@@ -533,7 +567,7 @@ const nextAlive=from=>{const n=players().length;for(let k=1;k<=n;k++){const j=(f
 const HEART='<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" stroke-width="2" stroke-linejoin="round"/>';
 // one heart per allowed wrong guess: red while still available, an empty outline once used
 const strikes=p=>`<span class="strikes" aria-label="${t('strikesAria',p.strikes,maxL())}">${Array.from({length:maxL()},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<maxL()-p.strikes?'full':'lost'}">${HEART}</svg>`).join('')}</span>`;
-const notsFor=id=>(G?.log||[]).filter(l=>l.t===id&&!l.ok);
+const notsFor=id=>{const from=players().find(p=>p.pid===id)?.swapAt||0;return (G?.log||[]).filter((l,i)=>i>=from&&l.t===id&&!l.ok)};
 // after a wrong guess everyone learns a hint: the colour was right, the shape was right, or neither
 const hintTxt=l=>l.h==='c'?t('hintC'):l.h==='s'?t('hintS'):l.h==='n'?t('hintN'):'';
 const hintHTML=(l,big)=>l.h?`<span class="hint h-${l.h}${big?' hbig':''}">${l.h==='n'?'✗':'✓'} ${hintTxt(l)}</span>`:'';
@@ -548,10 +582,11 @@ const idOf=async k=>(await sha(k.x+'.'+k.y)).slice(0,16);
 
 /* ================= HOST (admin's big screen) ================= */
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',te.encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
-function hostSave(){store.set('seedny-host',{code,G,SEC,KEYS,LASTN})}
+function hostSave(){store.set('seedny-host',{code,G,SEC,KEYS,LASTN,HID})}
 function pubAll(topic,msg,opt){for(const c of clis)if(c.connected)try{c.publish(topic,msg,opt)}catch(e){}}
 function push(){
   if(G?.step){const st=G.step;if(!st.paused&&st.end)st.left=Math.max(0,st.end-Date.now())}
+  if(G?.cardP)G.cardP.left=Math.max(0,G.cardP.end-Date.now());
   hostSave();
   pubAll(TOP()+'s',JSON.stringify({type:'state',G}),{retain:true,qos:1});
   pubSyms();render();
@@ -560,10 +595,11 @@ async function pubSyms(only){
   if(!G||!SEC||G.phase==='lobby')return;
   for(const p of G.players){
     const id=p.pid,sym=SEC[id],k=KEYS[id];if(!sym||!k)continue;
-    const sig=G.deal+'|'+sym.c+sym.s+'|'+k.n;
+    const cd=HID.cards?.[id],body={deal:G.deal,sym,card:cd?.k||null,u:cd?.used?1:0,pk:cd?.pk||null};
+    const sig=JSON.stringify(body)+'|'+k.n;
     if(ENC[id]?.sig!==sig){
       try{const key=await crypto.subtle.importKey('jwk',{kty:'RSA',n:k.n,e:k.e,alg:'RSA-OAEP-256',ext:true},RSA,false,['encrypt']);
-        ENC[id]={sig,msg:JSON.stringify({type:'you',enc:b64(await crypto.subtle.encrypt(RSA,key,te.encode(JSON.stringify({deal:G.deal,sym}))))}),sent:new Set()};
+        ENC[id]={sig,msg:JSON.stringify({type:'you',enc:b64(await crypto.subtle.encrypt(RSA,key,te.encode(JSON.stringify(body))))}),sent:new Set()};
       }catch(e){continue}
     }
     for(const c of clis)if(c.connected&&(only===c||!ENC[id].sent.has(c))){ENC[id].sent.add(c);try{c.publish(TOP()+'p/'+id,ENC[id].msg,{retain:true,qos:1})}catch(e){}}
@@ -621,7 +657,7 @@ function freshGame(lang){
   hideOutro();fxHide();hideIntro();
   newGame(lang);hostStart();
 }
-function newGame(lang){lang=lang||L();setLang(lang);const keepC=G?.custom||store.get('seedny-custom')||null;G={custom:keepC,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
+function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null;G={custom:keepC,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
 function hostMsg(id,d){
   if(d.type==='ping')return;
   if(d.type==='hello'){
@@ -642,6 +678,8 @@ function hostMsg(id,d){
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='target')hostTarget(id,d);
   else if(['agree','discuss','endtalk'].includes(d.type))hostStepMsg(id,d);
+  else if(d.type==='card')hostCard(id,d);
+  else if(d.type==='vote')hostVote(id,d);
   else if(d.type==='leave')hostLeave(id);
 }
 /* ---------- turn steps: pick a target -> target agrees or discusses (30 s) -> optional 60 s talk -> guess ---------- */
@@ -655,9 +693,9 @@ function stepTo(stage,how){
 }
 function stepClear(){clearTimeout(stepT);if(G)G.step=null}
 function hostTarget(id,m){
-  if(G.phase!=='play'||!SEC||G.pending||G.step)return;
+  if(G.phase!=='play'||!SEC||G.pending||G.step||G.cardP)return;
   const g=G.players[G.cur];if(!g||g.pid!==id||m.seq!==G.turn)return;
-  const tp=G.players.find(p=>p.pid===m.t);if(!tp||tp.pid===id||tp.out||tp.pid===safeId())return;
+  const tp=G.players.find(p=>p.pid===m.t);if(!tp||tp.pid===id||tp.out||tp.pid===safeId()||tp.shield)return;
   G.sid=(G.sid||0)+1;G.step={id:G.sid,g:id,t:tp.pid,stage:'ask',end:Date.now()+ASK_MS,total:ASK_MS,paused:false};
   sfx('ping');push();stepArm();
 }
@@ -673,6 +711,46 @@ function adminTime(a){
   if(a==='tRestart'){st.end=Date.now()+TALK_MS;st.paused=false;lastTick=-1}
   else if(a==='tPause'){if(st.paused){st.end=Date.now()+(st.left||0);st.paused=false}else{st.left=Math.max(0,st.end-Date.now());st.paused=true;clearTimeout(stepT)}}
   push();stepArm();
+}
+/* ---------- power cards: each player gets one secret card, offered for 15 s at the start of each of their turns until used ---------- */
+const CARD_MS=window.SEEDNY_CARD_MS||15000;let cardT=0;
+const rndI=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+function freeSyms(){const used=new Set(Object.values(SEC||{}).map(x=>x.c+'|'+x.s));return (G.colors||[]).flatMap(c=>(G.shapes||[]).map(s=>({c,s}))).filter(x=>!used.has(x.c+'|'+x.s))}
+const targetsFor=id=>alive().filter(p=>p.pid!==id&&p.pid!==safeId()&&!p.shield);
+function turnStart(n=0){
+  clearTimeout(cardT);G.cardP=null;
+  if(G.phase!=='play')return;
+  const p=G.players[G.cur];if(!p||p.out)return;
+  if(p.shield)p.shield=false;            // a shield lasts until its owner's next turn
+  if(!targetsFor(p.pid).length&&n<G.players.length){
+    G.nid=(G.nid||0)+1;G.turn++;G.note={k:'skip',p:p.pid,id:G.nid,at:G.turn};G.cur=nextAlive(G.cur);return turnStart(n+1)}
+  const c=HID.cards?.[p.pid];
+  if(c&&!c.used){G.cardP={pid:p.pid,end:Date.now()+CARD_MS,total:CARD_MS};cardArm()}
+}
+function cardArm(){clearTimeout(cardT);const c=G?.cardP;if(!c)return;cardT=setTimeout(()=>{if(G?.cardP){G.cardP=null;push()}},Math.max(0,c.end-Date.now()))}
+function hostCard(id,d){
+  const cp=G.cardP;if(G.phase!=='play'||!cp||cp.pid!==id||d.seq!==G.turn)return;
+  const c=HID.cards?.[id],p=pOf(id);
+  if(d.skip||!c||c.used||!p){G.cardP=null;clearTimeout(cardT);push();return}
+  let t=null;
+  if(c.k==='shield')p.shield=true;
+  else if(c.k==='swap'){const f=freeSyms();if(!f.length){G.cardP=null;clearTimeout(cardT);push();return}SEC[id]=f[rndI(f.length)];p.swapAt=G.log.length}
+  else if(c.k==='peek'){const tp=pOf(d.t);if(!tp||tp.out||tp.pid===id)return;t=tp.pid;c.pk={t,c:SEC[t].c}}
+  c.used=true;p.cu=c.k;G.nid=(G.nid||0)+1;G.note={k:c.k,p:id,t,id:G.nid,at:G.turn};
+  G.cardP=null;clearTimeout(cardT);sfx('card');push();
+}
+/* ---------- ghosts and points ---------- */
+function award(id,n){G.pts=G.pts||{};G.score=G.score||{};G.pts[id]=(G.pts[id]||0)+n;G.score[id]=(G.score[id]||0)+n}
+function hostVote(id,d){
+  const p=pOf(id),tp=pOf(d.t);
+  if(G.phase!=='play'||!p||!p.out||p.why==='left'||HID.votes[id]||!tp||tp.out)return;
+  HID.votes[id]=tp.pid;p.voted=1;push();
+}
+function finish(){
+  G.phase='over';G.reveal=SEC;clearTimeout(cardT);G.cardP=null;stepClear();
+  const w=alive()[0];
+  if(w){award(w.pid,3);for(const [gh,v] of Object.entries(HID.votes||{}))if(v===w.pid)award(gh,1)}
+  G.votes={...(HID.votes||{})};
 }
 const SUSPENSE=3500;
 function hostGuess(id,m){
@@ -691,13 +769,13 @@ function resolvePending(){
   if(G.phase!=='play'||!g||g.pid!==P.g||g.out||ti<0||G.players[ti].out){push();return}
   const m=P;
   const tp=G.players[ti],secret=SEC[tp.pid],ok=secret.c===m.c&&secret.s===m.s;let gOut=false;
-  if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret;tp.outAt=G.outN=(G.outN||0)+1}
+  if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret;tp.outAt=G.outN=(G.outN||0)+1;award(g.pid,1)}
   else{g.strikes++;if(g.strikes>=maxL()){g.out=true;gOut=true;g.why='strikes';g.rev=SEC[g.pid];g.outAt=G.outN=(G.outN||0)+1}}
   const h=ok?'':secret.c===m.c?'c':secret.s===m.s?'s':'n';
   const entry={g:g.pid,t:tp.pid,c:m.c,s:m.s,ok,gOut,h,id:P.id,k:g.strikes,m:maxL()};
   G.log.push(entry);G.last=entry;G.turn++;
-  if(alive().length===1){G.phase='over';G.reveal=SEC}
-  else G.cur=ok?nextAlive(ti):ti;
+  if(alive().length===1)finish();
+  else{G.cur=ok?nextAlive(ti):ti;turnStart()}
   push();
 }
 function hostLeave(id){
@@ -706,16 +784,18 @@ function hostLeave(id){
   const p=G.players[i];if(p.out||G.phase==='over')return;
   if(G.step&&(G.step.t===id||G.step.g===id))stepClear();
   p.out=true;p.why='left';p.rev=SEC?.[id]||null;p.outAt=G.outN=(G.outN||0)+1;
-  if(alive().length===1){G.phase='over';G.reveal=SEC;G.last=null}
-  else if(G.phase==='play'&&G.cur===i){G.cur=nextAlive(i);G.turn++}
+  if(alive().length===1){finish();G.last=null}
+  else if(G.phase==='play'&&G.cur===i){G.cur=nextAlive(i);G.turn++;turnStart()}
   push();
 }
 function deal(){
-  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0}));G.outN=0;
+  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,swapAt:0,cu:'',voted:0}));G.outN=0;
   const set=setFor(G.players.length);G.colors=set.colors;G.shapes=set.shapes;G.nsym=null;G.lives=CUS()?.lives||livesFor(G.players.length);
   const combos=shuffle(set.colors.flatMap(c=>set.shapes.map(s=>({c,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
-  stepClear();Object.assign(G,{step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
+  stepClear();clearTimeout(cardT);G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;
+  {const free=combos.length>ps.length,kinds=free?['shield','swap','peek']:['shield','peek'];HID={cards:{},votes:{}};ps.forEach(p=>HID.cards[p.pid]={k:kinds[crypto.getRandomValues(new Uint32Array(1))[0]%kinds.length],used:false})}
+  Object.assign(G,{step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
   push();playIntro();
 }
 function spin(){
@@ -726,7 +806,7 @@ function spin(){
   document.getElementById('spinBtn').disabled=true;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   sfx('spin',{from:G.rot||0,to:rot,n,reduce});
-  setTimeout(()=>{spinning=false;Object.assign(G,{rot,cur:i,phase:'play'});G.turn++;push()},reduce?400:4500);
+  setTimeout(()=>{spinning=false;Object.assign(G,{rot,cur:i,phase:'play'});G.turn++;turnStart();push()},reduce?400:4500);
 }
 
 /* ================= PHONE ================= */
@@ -742,8 +822,8 @@ async function loadIdent(){
   }
   pid=await idOf(ident.k);
 }
-let rungId=0,stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
-function applySym(){mySym=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid)?symBox.sym:null}
+let myCard=null,swapped=false,cardEndLocal=0,rungId=0,stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
+function applySym(){const ok=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid);mySym=ok?symBox.sym:null;myCard=ok&&symBox.card?{k:symBox.card,u:!!symBox.u,pk:symBox.pk||null}:null}
 function phoneNet(){
   const was=net;
   if(!cli?.connected)net=gotState?'lost':tries>=Math.min(2,BROKERS.length)?'notfound':'connecting';
@@ -781,6 +861,7 @@ async function phoneMsg(k,raw){
     else if(d.G&&typeof d.G==='object'){
       const prev=G;G=d.G;
       if(G.step&&!G.step.paused)stepEndLocal=Date.now()+(G.step.left||0);
+      if(G.cardP)cardEndLocal=Date.now()+(G.cardP.left||0);
       if(G.step&&G.step.t===pid&&G.step.stage==='ask'&&G.step.id!==rungId){rungId=G.step.id;chosenBell()}
       if(prev&&G.phase==='wheel'&&G.deal!==prev.deal&&players().some(p=>p.pid===pid))playIntro();
       if(G.lang&&G.lang!==savedLang)setLang(G.lang);
@@ -793,7 +874,7 @@ async function phoneMsg(k,raw){
   }
   else if(k==='p/'+pid&&d.type==='you'&&typeof d.enc==='string'){
     try{const o=JSON.parse(td.decode(await crypto.subtle.decrypt(RSA,ident.dk,unb64(d.enc))));
-      if(o?.sym&&okC(o.sym.c)&&okS(o.sym.s)){symBox=o;applySym();render()}}catch(e){}
+      if(o?.sym&&okC(o.sym.c)&&okS(o.sym.s)){if(symBox&&symBox.deal===o.deal&&(symBox.sym.c!==o.sym.c||symBox.sym.s!==o.sym.s))swapped=true;if(symBox?.deal!==o.deal)swapped=false;symBox=o;applySym();render()}}catch(e){}
   }
   else if(k==='p/'+pid&&d.type==='err'&&['typeName','nameTaken','full','pickAv','avTaken'].includes(d.k)){err=t(d.k==='full'?'fullP':d.k);render()}
 }
@@ -830,11 +911,13 @@ function lastHTML(){
     :`<strong class="bad">${t('wrong')}</strong>${t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}`;
   return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span><div><span>${t('guessed',gn,tn)}</span>${line}${Ls.ok?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
 }
+const scoreTag=p=>G.score&&Object.keys(G.score).length?`<span class="tag star">⭐ ${G.score[p.pid]||0}</span>`:'';
+const peekTag=p=>role==='phone'&&myCard?.pk?.t===p.pid&&okC(myCard.pk.c)?`<span class="tag peek" title="${t('peekTitle')}">👁️ <span class="sw" style="background:${hexOf(myCard.pk.c)}"></span>${t('colors')[myCard.pk.c]}</span>`:'';
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
-    <span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}</span>
-    ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span></span>`
-      :`<span class="nots">${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
+    <span class="nm">${nmRow(p,(p.out&&p.why!=='left'?' 👻':'')+(p.pid===pid&&role==='phone'?t('you'):''))}</span>
+    ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
+      :`<span class="nots">${peekTag(p)}${p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
     ${G.log?.length?`<p class="step">${t('logHead')}</p><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),lab(l.c,l.s),l.ok)}${l.ok?'':' '+hintHTML(l)}</li>`).join('')}</ul>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
@@ -903,6 +986,41 @@ document.getElementById('mbody').addEventListener('click',e=>{
 });
 /* ---------- countdowns (30 s answer, 60 s discussion) ---------- */
 const stepLeft=()=>{const st=G?.step;if(!st||!(st.stage==='ask'||st.stage==='talk'))return 0;if(st.paused)return st.left||0;return Math.max(0,(role==='host'?st.end:stepEndLocal)-Date.now())};
+const cardLeft=()=>{const c=G?.cardP;if(!c)return 0;return Math.max(0,(role==='host'?c.end:cardEndLocal)-Date.now())};
+function cardCdHTML(big){const ms=cardLeft(),C=276.5;
+  return `<div class="cdw cardt${big?' huge':''}" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" data-cring style="stroke-dasharray:${C};stroke-dashoffset:${(C*(1-ms/(G.cardP.total||1))).toFixed(1)}"/></svg><span class="cdn" data-ccd>${Math.ceil(ms/1000)}</span></div>`}
+setInterval(()=>{const c=G?.cardP;if(!c)return;const ms=cardLeft(),sec=Math.ceil(ms/1000),C=276.5;
+  document.querySelectorAll('[data-ccd]').forEach(e=>{if(e.textContent!==String(sec))e.textContent=sec});
+  document.querySelectorAll('[data-cring]').forEach(e=>e.style.strokeDashoffset=(C*(1-ms/(c.total||1))).toFixed(1))},200);
+const CARDIC={shield:'🛡️',swap:'🔄',peek:'👁️'};
+function noteHTML(){
+  const n=G?.note;if(!n||n.at!==G.turn)return '';
+  const pn=esc(nameOf(n.p)),tn=esc(nameOf(n.t));
+  const txt=n.k==='skip'?t('noteSkip',pn):n.k==='shield'?t('noteShield',pn):n.k==='swap'?t('noteSwap',pn):t('notePeek',pn,tn);
+  return `<div class="note n-${n.k}"><span class="nic">${n.k==='skip'?'⏭️':CARDIC[n.k]}</span><span>${txt}</span></div>`;
+}
+function cardWaitHTML(){const cp=G.cardP,pn=esc(nameOf(cp.pid));
+  return `<div class="stepinfo">${avTag(pOf(cp.pid),'lg')}<p><b>${t('cardWait',pn)}</b></p>${cardCdHTML(role==='host')}</div>`}
+function cardUI(){
+  if(!myCard)return `<section class="card hand"><p>${t('gettingSym')}</p></section>`;
+  const k=myCard.k,opps=players().filter(p=>!p.out&&p.pid!==pid),ready=k!=='peek'||(pick.pk&&opps.some(p=>p.pid===pick.pk));
+  return `<section class="card hand pcard k-${k}"><p class="step">${t('yourTurn')}</p><div class="cardbig"><span>${CARDIC[k]}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>
+  ${cardCdHTML(false)}
+  ${k==='peek'?`<p class="step">${t('pickPeek')}</p><div class="opps">${opps.map(p=>`<button class="opp" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}"><span class="nm">${nmRow(p)}</span></button>`).join('')}</div>`:''}
+  <div class="btns"><button class="big" data-a="cardUse" ${ready?'':'disabled'}>${t('cardUse')}</button><button class="ghost" data-a="cardSkip">${t('cardSkip')}</button></div><p class="url">${t('cardOnce')}</p></section>`;
+}
+function ghostUI(mine){
+  const vt=G.votes?.[pid]||store.get('seedny-vote')?.[G.deal];
+  const opts=alive();
+  return `<section class="card hand ghostc"><div class="ghostic">👻</div><h2>${t('ghostH')}</h2><p>${t('youOutP',esc(whyText(mine)))}</p>
+  ${mine.voted||vt?`<p><b>${t('voted',esc(nameOf(vt)))}</b></p><p class="url">${t('votedP')}</p>`
+   :`<p>${t('voteP')}</p><div class="opps">${opts.map(p=>`<button class="opp" data-a="vote" data-u="${esc(p.pid)}"><span class="nm">${nmRow(p)}</span></button>`).join('')}</div>`}</section>`;
+}
+function scoreHTML(){
+  const sc=G.score||{},pt=G.pts||{};if(!Object.keys(sc).length&&!Object.keys(pt).length)return '';
+  const rows=players().slice().sort((a,b)=>(sc[b.pid]||0)-(sc[a.pid]||0));
+  return `<section class="card"><h2>${t('scoreH')}</h2><div class="scores">${rows.map(p=>{const v=G.votes?.[p.pid];return `<div class="srow">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}<span class="sv">${v?`<span class="tag">👻 ${t('votedFor',esc(nameOf(v)))}</span>`:''}${pt[p.pid]?`<span class="tag plus" dir="ltr">+${pt[p.pid]}</span>`:''}<b>⭐ ${sc[p.pid]||0}</b></span></div>`}).join('')}</div><p class="step">${t('scoreNote')}</p></section>`;
+}
 function cdHTML(big){const st=G.step,ms=stepLeft(),C=276.5;
   return `<div class="cdw${big?' huge':''}${st.stage==='talk'?' talk':''}${st.paused?' paused':''}" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" data-ring style="stroke-dasharray:${C};stroke-dashoffset:${(C*(1-ms/(st.total||1))).toFixed(1)}"/></svg><span class="cdn" data-cd>${Math.ceil(ms/1000)}</span></div>`}
 setInterval(()=>{
@@ -930,18 +1048,18 @@ function hostView(){
   }
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
   if(G.phase==='play'){const c=players()[G.cur];
-    return `${nc}<div class="stage"><section class="card hand">${G.step?stepInfoHTML():`<p>${t('nowGuessing')}</p>${avTag(c,'lg')}<div class="who">${esc(c?.name)}</div><p>${t('pickOnPhone',esc(c?.name))}</p>${lastHTML()}`}</section>${tableHTML()}</div>`}
-  if(G.phase==='over')return `${nc}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${revealHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>`;
+    return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<p>${t('nowGuessing')}</p>${avTag(c,'lg')}<div class="who">${esc(c?.name)}</div><p>${t('pickOnPhone',esc(c?.name))}</p>${lastHTML()}`}</section>${tableHTML()}</div>`}
+  if(G.phase==='over')return `${nc}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${revealHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>`;
   return '';
 }
 function symCard(){
   // a small floating button in the corner: hold it to see your symbol, let go to hide it
   if(!mySym)return `<div class="symfab wait" aria-live="polite"><span class="fabic">${LOCK}</span><span class="fablbl">${t('gettingSym')}</span></div>`;
-  return `<div class="sympop symwrap${showSym?' on':''}" aria-hidden="${!showSym}"><div class="symbox shown">${sym(mySym.c,mySym.s)}</div><div class="who shown">${lab(mySym.c,mySym.s)}</div><p class="url shown">${t('cover')}</p></div>
+  return `<div class="sympop symwrap${showSym?' on':''}" aria-hidden="${!showSym}"><div class="symbox shown">${sym(mySym.c,mySym.s)}</div><div class="who shown">${lab(mySym.c,mySym.s)}</div>${myCard?`<p class="mycard shown">${CARDIC[myCard.k]} ${t('yourCard')}: <b>${t('card_'+myCard.k)}</b>${myCard.u?` (${t('cardUsed')})`:''}</p>`:''}<p class="url shown">${t('cover')}</p></div>
   <button type="button" class="symfab hold${showSym?' down':''}" data-hold="sym" aria-label="${t('show')}"><span class="fabic">${LOCK}</span><span class="fablbl">${t('yourSym')}<small>${t('holdShort')}</small></span></button>`;
 }
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5Zm0 11.2A4.2 4.2 0 1 1 12 7.8a4.2 4.2 0 0 1 0 8.4Zm0-6.4a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z" fill="currentColor"/></svg>';
-const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${p.pid===safeId()?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(notChip).join('')}</span>`:''}</button>`}).join('')}`;
+const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${p.pid===safeId()||p.shield?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${peekTag(p)}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(notChip).join('')}</span>`:''}</button>`}).join('')}`;
 function targetUI(){
   const st=G.step,g=esc(nameOf(st.g));
   if(st.stage==='ask')return `<section class="card hand chosen">${avTag(pOf(st.g),'lg')}<h2>${t('youChosen',g)}</h2><p>${t('youChosenP')}</p>${cdHTML(false)}
@@ -951,7 +1069,7 @@ function targetUI(){
   return `<section class="card hand">${avTag(pOf(st.g),'lg')}<p>${t('beingGuessed',g)}</p></section>`;
 }
 function guessUI(){
-  if(pick.t&&pick.t===safeId())pick.t=null;
+  if(pick.t&&(pick.t===safeId()||pOf(pick.t)?.shield))pick.t=null;
   const opps=players().filter(p=>!p.out&&p.pid!==pid),tp=pick.t?players().find(p=>p.pid===pick.t):null;
   if(sentTurn===G.turn)return `<section class="card hand"><h2>${t('sent')}</h2><p>${t('sentP')}</p></section>`;
   const st=G.step;
@@ -988,14 +1106,18 @@ function phoneView(){
   let main='';
   if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('lookBigP')}</p></section>`;
   else if(G.phase==='play'){
-    if(mine.out)main=`<section class="card hand"><h2>${mine.why==='left'?t('youLeft'):t('youOut')}</h2><p>${mine.why==='left'?t('youLeftP'):t('youOutP',esc(whyText(mine)))}</p>${lastHTML()}</section>`;
+    if(mine.out&&mine.why!=='left')main=ghostUI(mine)+`<section class="card">${lastHTML()}</section>`;
+    else if(mine.out)main=`<section class="card hand"><h2>${t('youLeft')}</h2><p>${t('youLeftP')}</p>${lastHTML()}</section>`;
+    else if(G.cardP&&G.cardP.pid===pid)main=cardUI();
+    else if(G.cardP)main=`<section class="card hand">${cardWaitHTML()}</section>`;
     else if(G.cur===mi)main=guessUI()+(G.last?`<section class="card">${lastHTML()}</section>`:'');
     else if(G.step&&G.step.t===pid)main=targetUI();
     else if(G.step)main=`<section class="card hand">${stepInfoHTML()}</section>`;
     else main=`<section class="card hand"><p>${t('nowGuessing')}</p>${avTag(players()[G.cur],'lg')}<div class="who">${esc(players()[G.cur]?.name)}</div>${lastHTML()}</section>`;
   }
-  else if(G.phase==='over'){const w=alive()[0];return `${nc}<section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div>${lastHTML()}</section>`+revealHTML()}
-  return nc+main+tableHTML()+(mine.out?'':symCard()+'<div class="fabspace"></div>');
+  else if(G.phase==='over'){const w=alive()[0];return `${nc}<section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div>${lastHTML()}</section>`+scoreHTML()+revealHTML()}
+  const sw=swapped&&!mine.out?`<section class="card swapc"><b>🔄 ${t('swappedH')}</b><p>${t('swappedP')}</p><button class="ghost small" data-a="swapOk">${t('gotIt')}</button></section>`:'';
+  return nc+sw+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+tableHTML()+(mine.out?'':symCard()+'<div class="fabspace"></div>');
 }
 
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>';
@@ -1099,6 +1221,7 @@ function sfx(k,o){
       // sparkles
       for(let i=0;i<24;i++)osc('sine',1800+Math.random()*2600,w+1.5+i*.06,.18,.06,0,.005);
     }
+    else if(k==='card'){[1047,1319,1568,2093,2637].forEach((f,i)=>tone(f,n+i*.07,.5,'sine',.13));noise(n,.5,.08,6000)}
     else if(k==='ping'){tone(880,n,.12,'triangle',.25);tone(1320,n+.1,.25,'triangle',.22)}
     else if(k==='bell'){[0,.22].forEach(d=>{tone(988,n+d,1.2,'sine',.3);tone(1976,n+d,.8,'sine',.08)})}
     else if(k==='tick'){tone(1200,n,.06,'square',.12)}
@@ -1254,6 +1377,11 @@ app.addEventListener('click',e=>{
   else if(a==='c'){pick.c=b.dataset.v;render()}
   else if(a==='s'){pick.s=b.dataset.v;render()}
   else if(a==='bellon'){unlockPhone(true)}
+  else if(a==='pk'){pick.pk=b.dataset.u;render()}
+  else if(a==='cardUse'){if(myCard?.k==='peek'&&!pick.pk)return;send({type:'card',seq:G.turn,t:pick.pk||null});b.disabled=true}
+  else if(a==='cardSkip'){send({type:'card',seq:G.turn,skip:1});b.disabled=true}
+  else if(a==='vote'){const v=b.dataset.u;send({type:'vote',t:v});const m=store.get('seedny-vote')||{};m[G.deal]=v;store.set('seedny-vote',m);render()}
+  else if(a==='swapOk'){swapped=false;render()}
   else if(a==='choose'){if(!pick.t)return;send({type:'target',seq:G.turn,t:pick.t});render()}
   else if(['agree','discuss','endtalk'].includes(a)){send({type:a});b.disabled=true}
   else if(['tEnd','tRestart','tPause'].includes(a)){if(role==='host')adminTime(a)}
@@ -1294,7 +1422,7 @@ document.getElementById('langBtn').addEventListener('click',()=>{const nl=L()===
     if(qs.has('admin'))history.replaceState(null,'',location.pathname);
     role='host';
     const s=store.get('seedny-host');
-    if(s?.code){code=s.code;G=s.KEYS?s.G||null:null;SEC=s.SEC||null;KEYS=s.KEYS||{};LASTN=s.LASTN||{};if(G?.pending)setTimeout(resolvePending,1000);if(G?.step)setTimeout(stepArm,500)}else code=newCode();
+    if(s?.code){code=s.code;G=s.KEYS?s.G||null:null;SEC=s.SEC||null;HID=s.HID||{cards:{},votes:{}};KEYS=s.KEYS||{};LASTN=s.LASTN||{};if(G?.pending)setTimeout(resolvePending,1000);if(G?.step)setTimeout(stepArm,500);if(G?.cardP)setTimeout(cardArm,500)}else code=newCode();
     hostSave();render();hostStart();return;
   }
   role='home';render();
