@@ -43,6 +43,9 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .who{font:400 clamp(34px,6vw,60px)/1.05 'Lilita One',sans-serif;color:var(--blue2);overflow-wrap:anywhere}
 .symbox{background:var(--card);border-radius:28px;padding:18px;width:min(200px,56vw);aspect-ratio:1;display:grid;place-items:center;box-shadow:0 12px 0 -4px var(--shadow)}
 .symbox svg{width:100%;height:100%}
+.symwrap{display:grid;justify-items:center;gap:8px}.symwrap:not(.on) .shown,.symwrap.on .hidden{display:none}
+.hold{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.hold.down{transform:translateY(3px);filter:brightness(.92)}
 .hidden{background:var(--panel2);color:var(--mut);font:400 22px/1.2 'Lilita One',sans-serif;text-align:center;border:3px dashed var(--line);box-shadow:none}
 .qrwrap{display:grid;gap:14px;justify-items:center;text-align:center}
 .qr{background:#fff;border-radius:22px;padding:16px;width:min(320px,80vw);aspect-ratio:1;display:grid;place-items:center}
@@ -234,7 +237,7 @@ en:{
   whoFirst:'Who guesses first?',whoFirstP:'Everyone has their symbol. Spin the wheel!',spin:'Spin the wheel',
   nowGuessing:'Now guessing',pickOnPhone:n=>`${n}, pick an opponent and make your guess on your phone.`,
   again:'Play again, same players',newPlayers:'New game with new players',
-  gettingSym:'Getting your symbol…',yourSym:'Your secret symbol',hidden:'Hidden',hide:'Hide it',show:'Show my symbol',cover:'Cover your screen. It hides again after 5 seconds.',
+  gettingSym:'Getting your symbol…',yourSym:'Your secret symbol',hidden:'Hidden',show:'Press and hold to see your symbol',cover:'Cover your screen. It hides as soon as you let go.',
   sent:'Guess sent',sentP:'Look at the big screen for the result.',yourTurn:'Your turn!',step1:'1. Pick an opponent',notLbl:'Not:',step2:'2. Guess their colour',step3:'3. Guess their shape',
   previewIs:t=>`<b>${t}</b> is `,previewPickOpp:'Pick an opponent, ',previewPickSym:'pick a colour and a shape',makeGuess:'Make the guess',
   noGame:'No game open yet',noGameP:'Waiting for the host to open a game on the big screen.',
@@ -284,7 +287,7 @@ ar:{
   whoFirst:'مين يخمّن أول؟',whoFirstP:'كل واحد عنده رمزه. دوّر العجلة!',spin:'دوّر العجلة',
   nowGuessing:'الدور على',pickOnPhone:n=>`${n}، اختر خصم وخمّن من جوالك.`,
   again:'العب مرة ثانية بنفس اللاعبين',newPlayers:'لعبة جديدة بلاعبين جدد',
-  gettingSym:'جاري جلب رمزك…',yourSym:'رمزك السري',hidden:'مخفي',hide:'أخفه',show:'اعرض رمزي',cover:'غطّ شاشتك. الرمز يختفي بعد 5 ثواني.',
+  gettingSym:'جاري جلب رمزك…',yourSym:'رمزك السري',hidden:'مخفي',show:'اضغط مطوّلاً عشان تشوف رمزك',cover:'غطّ شاشتك. الرمز يختفي أول ما تشيل إصبعك.',
   sent:'وصل تخمينك',sentP:'شوف النتيجة على الشاشة الكبيرة.',yourTurn:'دورك!',step1:'1. اختر خصم',notLbl:'مو:',step2:'2. خمّن لونه',step3:'3. خمّن شكله',
   previewIs:t=>`رمز <b>${t}</b> `,previewPickOpp:'اختر خصم، ',previewPickSym:'واختر لون وشكل',makeGuess:'خمّن',
   noGame:'ما فيه لعبة مفتوحة',noGameP:'بانتظار المضيف يفتح لعبة على الشاشة الكبيرة.',
@@ -636,8 +639,8 @@ function hostView(){
 }
 function symCard(){
   if(!mySym)return `<section class="card hand"><p>${t('gettingSym')}</p></section>`;
-  return `<section class="card hand"><p>${t('yourSym')}</p>${showSym?`<div class="symbox">${sym(mySym.c,mySym.s)}</div><div class="who">${lab(mySym.c,mySym.s)}</div>`:`<div class="symbox hidden">${t('hidden')}</div>`}
-  <button class="${showSym?'ghost':'big'}" data-a="peek">${showSym?t('hide'):t('show')}</button><p class="url">${t('cover')}</p></section>`;
+  return `<section class="card hand"><p>${t('yourSym')}</p><div class="symwrap${showSym?' on':''}"><div class="symbox shown">${sym(mySym.c,mySym.s)}</div><div class="who shown">${lab(mySym.c,mySym.s)}</div><div class="symbox hidden" aria-hidden="true">${t('hidden')}</div></div>
+  <button type="button" class="big hold${showSym?' down':''}" data-hold="sym">${t('show')}</button><p class="url">${t('cover')}</p></section>`;
 }
 function guessUI(){
   const opps=players().filter(p=>!p.out&&p.pid!==pid),tp=pick.t?players().find(p=>p.pid===pick.t):null;
@@ -796,13 +799,22 @@ app.addEventListener('click',e=>{
   else if(a==='spin')spin();
   else if(a==='again')deal();
   else if(a==='end'){if(endArm){endArm=false;newGame()}else{endArm=true;render()}}
-  else if(a==='peek'){showSym=!showSym;clearTimeout(symTimer);if(showSym)symTimer=setTimeout(()=>{showSym=false;render()},5000);render()}
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
   else if(a==='t'){pick.t=b.dataset.u;render()}
   else if(a==='c'){pick.c=b.dataset.v;render()}
   else if(a==='s'){pick.s=b.dataset.v;render()}
   else if(a==='guess'){if(!pick.t||!pick.c||!pick.s)return;send({type:'guess',seq:G.turn,t:pick.t,c:pick.c,s:pick.s});sentTurn=G.turn;pick={t:null,c:null,s:null};render()}
 });
+/* ---------- press and hold to see your symbol ---------- */
+function setPeek(on){showSym=on;document.querySelector('.symwrap')?.classList.toggle('on',on);document.querySelector('[data-hold]')?.classList.toggle('down',on)}
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hold]');if(!b)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}setPeek(true)});
+for(const ev of ['pointerup','pointercancel'])addEventListener(ev,()=>{if(showSym)setPeek(false)});
+app.addEventListener('lostpointercapture',e=>{if(e.target.closest?.('[data-hold]')&&showSym)setPeek(false)});
+app.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});
+app.addEventListener('keydown',e=>{if(e.target.closest?.('[data-hold]')&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)setPeek(true)}});
+app.addEventListener('keyup',e=>{if(e.target.closest?.('[data-hold]')&&(e.key===' '||e.key==='Enter'))setPeek(false)});
+for(const ev of ['blur','pagehide'])addEventListener(ev,()=>{if(showSym)setPeek(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&showSym)setPeek(false)});
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');let lastFocus=null;
 function openModal(html){lastFocus=document.activeElement;mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
 function closeModal(){modal.hidden=true;lastFocus?.focus?.()}
