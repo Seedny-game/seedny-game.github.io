@@ -219,9 +219,9 @@ const COLORS=[{id:'red',hex:'#ef4444'},{id:'blue',hex:'#3b6ff6'},{id:'green',hex
 const SHAPES=['square','circle','triangle','star','diamond','rectangle'];
 const MAXP=12;
 /* how many colours and shapes are in play depends on the number of players */
-const TIERS=[{max:2,n:3},{max:6,n:4},{max:9,n:5},{max:12,n:6}];
+const TIERS=[{max:2,n:2},{max:6,n:3},{max:9,n:4},{max:12,n:5}];
 const tierFor=k=>TIERS.find(x=>k<=x.max)||TIERS[TIERS.length-1];
-const gameN=()=>G?.nsym||3;
+const gameN=()=>G?.nsym||tierFor(Math.max(2,G?.players?.length||2)).n;
 const actC=()=>COLORS.slice(0,gameN()),actS=()=>SHAPES.slice(0,gameN());
 const WHEEL=['#4f7dff','#7c4dff','#3553d6','#9a6bff','#5f8bff','#6436de','#4a6cf0','#8a5cf6','#2f4fc9','#a77bff','#6a94ff','#5a34c8'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -264,7 +264,7 @@ en:{
   lastOne:'The last one standing is',everyone:"Everyone's symbols",
   rules:['Scan the QR code on the big screen, type your name and pick an animal. 2 to 12 players.',
     'Your phone shows your secret symbol: a colour and a shape. No two players share one. Only you can see it: press and hold to peek.',
-    'The more players, the more symbols: 2 players use 3 colours × 3 shapes (red, blue, green; square, circle, triangle). 3 to 6 players add purple and the star (4 × 4). 7 to 9 add pink and the diamond (5 × 5). 10 to 12 add orange and the rectangle (6 × 6).',
+    'The more players, the more symbols: 2 players use 2 colours × 2 shapes (red, blue; square, circle). 3 to 6 players add green and the triangle (3 × 3). 7 to 9 add purple and the star (4 × 4). 10 to 12 add pink and the diamond (5 × 5).',
     'The wheel on the big screen picks who guesses first.',
     'On your turn, pick an opponent on your phone and guess their colour and shape.',
     'Guess right and they are out. Guess wrong and you get a strike; two strikes and you are out.',
@@ -315,7 +315,7 @@ ar:{
   lastOne:'آخر واحد باقي في اللعبة',everyone:'رموز الكل',
   rules:['امسح كود QR اللي على الشاشة الكبيرة، واكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.',
     'جوالك يعرض رمزك السري: لون وشكل. ما فيه لاعبين لهم نفس الرمز، ومحد يشوف رمزك غيرك: اضغط مطوّلاً عشان تشوفه.',
-    'كل ما زاد عدد اللاعبين زادت الرموز: لاعبين اثنين يلعبون بـ 3 ألوان × 3 أشكال (أحمر وأزرق وأخضر؛ مربع ودائرة ومثلث). من 3 إلى 6 ينضاف البنفسجي والنجمة (4 × 4). من 7 إلى 9 ينضاف الوردي والدايموند (5 × 5). من 10 إلى 12 ينضاف البرتقالي والمستطيل (6 × 6).',
+    'كل ما زاد عدد اللاعبين زادت الرموز: لاعبين اثنين يلعبون بلونين × شكلين (أحمر وأزرق؛ مربع ودائرة). من 3 إلى 6 ينضاف الأخضر والمثلث (3 × 3). من 7 إلى 9 ينضاف البنفسجي والنجمة (4 × 4). من 10 إلى 12 ينضاف الوردي والدايموند (5 × 5).',
     'العجلة على الشاشة الكبيرة تختار مين يخمّن أول.',
     'في دورك، اختر خصم من جوالك وخمّن لونه وشكله.',
     'إذا خمّنت صح، الخصم يطلع من اللعبة. وإذا خمّنت غلط تنحسب عليك غلطة، وإذا غلطت مرتين تطلع أنت.',
@@ -327,7 +327,7 @@ ar:{
   endArm:'اضغط مرة ثانية عشان تسكّر اللعبة',end:'سكّر اللعبة وابدأ من جديد',playToo:'العب من هذا الجهاز بعد',otherLang:'English',otherLangAria:'حوّل اللعبة للإنجليزي',
   toLight:'حوّل للوضع الفاتح',fsOn:'ملء الشاشة',fsOff:'الخروج من ملء الشاشة',sndOff:'اطفي الصوت',sndOn:'شغّل الصوت',thinks:(g,t)=>`${g} يقول إن رمز ${t}…`,tapClose:'اضغط للإغلاق',toDark:'حوّل للوضع الداكن',
   scan:'امسح الكود وادخل',codeIs:'كود اللعبة',qrAria:'كود QR للدخول للعبة',qrAlt:'كود QR يفتح صفحة الدخول',qrNone:'كود QR مو متوفر: افتح الرابط اللي تحت من جوالك.',
-  playersN:n=>`اللاعبين ${n}/12`,symSet:n=>`الرموز لهذا العدد: ${n} ألوان × ${n} أشكال`,remove:'شيله',removeAria:n=>`شيل ${n}`,waitSlot:'بانتظار لاعب…',deal:'وزّع الرموز',need2:'لازم لاعبين اثنين على الأقل',
+  playersN:n=>`اللاعبين ${n}/12`,symSet:n=>`الرموز لهذا العدد: ${n===2?'لونين × شكلين':`${n} ألوان × ${n} أشكال`}`,remove:'شيله',removeAria:n=>`شيل ${n}`,waitSlot:'بانتظار لاعب…',deal:'وزّع الرموز',need2:'لازم لاعبين اثنين على الأقل',
   whoFirst:'مين يخمّن أول؟',whoFirstP:'كل واحد عنده رمزه. دوّر العجلة!',spin:'دوّر العجلة',
   nowGuessing:'الدور على',pickOnPhone:n=>`${n}، اختر خصم وخمّن من جوالك.`,
   again:'العب مرة ثانية بنفس اللاعبين',newPlayers:'لعبة جديدة بلاعبين جدد',
