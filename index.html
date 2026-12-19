@@ -85,7 +85,7 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .trow.cur{outline:3px solid var(--blue2)}
 .trow .nm{font-weight:800;font-size:18px}
 .tag{font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--line)}
-.tag.cur{background:var(--blue);color:#fff}
+.tag.cur{background:var(--blue);color:#fff}.tag.safe{background:#22b35e;color:#fff}.opp:disabled{opacity:.5;cursor:not-allowed}
 .tag.x{background:var(--xbg);color:var(--xink)}
 .log{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px;color:var(--mut)}
 .log b{color:var(--ink)}
@@ -224,6 +224,8 @@ const MAXP=12;
 /* how many colours and shapes are in play depends on the number of players */
 const TIERS=[{max:2,n:2},{max:6,n:3},{max:9,n:4},{max:12,n:5}];
 const tierFor=k=>TIERS.find(x=>k<=x.max)||TIERS[TIERS.length-1];
+/* the player who made the last guess can't be guessed on the next turn, unless only two players are left */
+const safeId=()=>{const g=G?.last?.g;if(!g||G.phase!=='play'||alive().length<=2)return null;const p=players().find(x=>x.pid===g);return p&&!p.out?g:null};
 const livesFor=k=>k<=2?2:k<=6?3:4;
 const maxL=()=>G?.lives||2;
 const gameN=()=>G?.nsym||tierFor(Math.max(2,G?.players?.length||2)).n;
@@ -262,7 +264,7 @@ en:{
   correct:'Correct!',correctLine:(t,s)=>`${t} was ${s} and is out.`,
   wrong2:'Wrong, and no guesses left',wrong2Line:(t,s,g)=>`${t} is not ${s}. ${g} is out.`,
   wrong:'Wrong',wrongLine:(t,s,g,k,m)=>`${t} is not ${s}. ${g} has ${k} of ${m} wrong guesses.`,
-  table:'The table',you:' (you)',out:'Out, ',guessing:'Guessing',offline:'Offline',not:s=>`Not ${s}`,
+  table:'The table',you:' (you)',out:'Out, ',guessing:'Guessing',safe:'Safe this turn',offline:'Offline',not:s=>`Not ${s}`,
   why:{found:b=>`found by ${b}`,strikes:(b,m)=>`${m} wrong guesses`,left:()=>'left the game'},
   logHead:'Guesses so far',logLine:(g,t,s,ok)=>`<b>${g}</b> guessed <b>${t}</b> is ${s}: <span class="${ok?'good':'bad'}">${ok?'correct':'wrong'}</span>`,
   tableNote:'Small symbols next to a name are guesses already proven wrong for that player.',
@@ -274,6 +276,7 @@ en:{
     'On your turn, pick an opponent on your phone and guess their colour and shape.',
     'Guess right and they are out. Guess wrong and you lose a try. You get 2 wrong guesses with 2 players, 3 with 3 to 6 players, and 4 with 7 to 12 players. Use them all up and you are out.',
     'The turn then passes to the player you guessed. If they were knocked out, it passes to the next player still in.',
+    'The player who just guessed is safe on the next turn: nobody can guess them back straight away. Once only two players are left, they guess each other turn by turn.',
     'Tap Leave game to quit. You are out and your symbol is shown to everyone; if it was your turn, it passes on.',
     'The last player standing wins.'],
   ready:'Ready to host?',readyP:"Put this screen where everyone can see it, then choose the game's language.",
@@ -313,7 +316,7 @@ ar:{
   correct:'صح!',correctLine:(t,s)=>`رمز ${t} كان ${s}، وطلع من اللعبة.`,
   wrong2:'غلط، وخلصت محاولاته',wrong2Line:(t,s,g)=>`رمز ${t} مو ${s}. ${g} طلع من اللعبة.`,
   wrong:'غلط',wrongLine:(t,s,g,k,m)=>`رمز ${t} مو ${s}. ${g} عليه ${k} من ${m} غلطات.`,
-  table:'اللاعبين',you:' (أنت)',out:'طلع، ',guessing:'يخمّن',offline:'غير متصل',not:s=>`مو ${s}`,
+  table:'اللاعبين',you:' (أنت)',out:'طلع، ',guessing:'يخمّن',safe:'محمي هالدور',offline:'غير متصل',not:s=>`مو ${s}`,
   why:{found:b=>`كشفه ${b}`,strikes:(b,m)=>m===2?'غلط مرتين':`غلط ${m} مرات`,left:()=>'طلع بنفسه'},
   logHead:'التخمينات',logLine:(g,t,s,ok)=>`<b>${g}</b> خمّن إن رمز <b>${t}</b> ${s}: <span class="${ok?'good':'bad'}">${ok?'صح':'غلط'}</span>`,
   tableNote:'الرموز الصغيرة جنب الاسم هي تخمينات طلعت غلط لهذا اللاعب.',
@@ -325,6 +328,7 @@ ar:{
     'في دورك، اختر خصم من جوالك وخمّن لونه وشكله.',
     'إذا خمّنت صح، الخصم يطلع من اللعبة. وإذا خمّنت غلط تنحسب عليك غلطة. المسموح: غلطتين للاعبين اثنين، و3 غلطات من 3 إلى 6 لاعبين، و4 غلطات من 7 إلى 12 لاعب. إذا خلصت غلطاتك تطلع.',
     'بعدها ينتقل الدور للاعب اللي خمّنت رمزه. وإذا طلع من اللعبة، ينتقل للي بعده من اللاعبين الباقين.',
+    'اللي خمّن توه يكون محمي في الدور اللي بعده: محد يقدر يخمّن عليه على طول. وإذا بقى لاعبين بس، يخمّنون على بعض دور بدور.',
     'اضغط "اطلع من اللعبة" إذا تبي تطلع. تصير خارج اللعبة ورمزك ينكشف للكل، وإذا كان دورك ينتقل للي بعدك.',
     'آخر لاعب يبقى في اللعبة هو الفايز.'],
   ready:'جاهز تستضيف؟',readyP:'حط هذي الشاشة في مكان يشوفه الكل، وبعدين اختر لغة اللعبة.',
@@ -520,7 +524,7 @@ function hostGuess(id,m){
   if(G.phase!=='play'||!SEC||G.pending)return;
   const g=G.players[G.cur];if(!g||g.pid!==id||m.seq!==G.turn)return;
   const ti=G.players.findIndex(p=>p.pid===m.t);
-  if(ti<0||ti===G.cur||G.players[ti].out||!actC().some(x=>x.id===m.c)||!actS().includes(m.s))return;
+  if(ti<0||ti===G.cur||G.players[ti].out||G.players[ti].pid===safeId()||!actC().some(x=>x.id===m.c)||!actS().includes(m.s))return;
   G.rid=(G.rid||0)+1;G.pending={g:g.pid,t:G.players[ti].pid,c:m.c,s:m.s,id:G.rid};
   push();setTimeout(resolvePending,SUSPENSE);
 }
@@ -669,7 +673,7 @@ function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
     <span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span></span>`
-      :`<span class="nots">${notsFor(p.pid).map(l=>`<span class="mini" title="${t('not',lab(l.c,l.s))}">${sym(l.c,l.s)}</span>`).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}</span>`}</div>`).join('')}</div>
+      :`<span class="nots">${notsFor(p.pid).map(l=>`<span class="mini" title="${t('not',lab(l.c,l.s))}">${sym(l.c,l.s)}</span>`).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
     ${G.log?.length?`<p class="step">${t('logHead')}</p><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),lab(l.c,l.s),l.ok)}</li>`).join('')}</ul>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
@@ -716,12 +720,13 @@ function symCard(){
   <button type="button" class="big hold${showSym?' down':''}" data-hold="sym">${t('show')}</button><p class="url">${t('cover')}</p></section>`;
 }
 function guessUI(){
+  if(pick.t&&pick.t===safeId())pick.t=null;
   const opps=players().filter(p=>!p.out&&p.pid!==pid),tp=pick.t?players().find(p=>p.pid===pick.t):null;
   if(sentTurn===G.turn)return `<section class="card hand"><h2>${t('sent')}</h2><p>${t('sentP')}</p></section>`;
   const ready=tp&&pick.c&&pick.s;
   return `<section class="card"><h2>${t('yourTurn')}</h2>
   <p class="step">${t('step1')}</p>
-  <div class="opps">${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}"><span class="nm">${nmRow(p)}</span>${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(l=>`<span class="mini">${sym(l.c,l.s)}</span>`).join('')}</span>`:''}</button>`}).join('')}</div>
+  <div class="opps">${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${p.pid===safeId()?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(l=>`<span class="mini">${sym(l.c,l.s)}</span>`).join('')}</span>`:''}</button>`}).join('')}</div>
   <p class="step">${t('step2')}</p>
   <div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${c.hex}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
   <p class="step">${t('step3')}</p>
