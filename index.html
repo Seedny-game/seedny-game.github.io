@@ -43,7 +43,20 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .who{font:400 clamp(34px,6vw,60px)/1.05 'Lilita One',sans-serif;color:var(--blue2);overflow-wrap:anywhere}
 .symbox{background:var(--card);border-radius:28px;padding:18px;width:min(200px,56vw);aspect-ratio:1;display:grid;place-items:center;box-shadow:0 12px 0 -4px var(--shadow)}
 .symbox svg{width:100%;height:100%}
-.symwrap{display:grid;justify-items:center;gap:8px}.symwrap:not(.on) .shown,.symwrap.on .hidden{display:none}
+.symwrap{display:grid;justify-items:center;gap:8px}
+.symfab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-end:14px;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;
+  background:var(--blue);color:#fff;border:0;box-shadow:0 5px 0 #2b47b8,0 10px 24px rgba(20,10,60,.3);font:800 15px/1.15 Nunito,Cairo,sans-serif;text-align:start;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-height:56px}
+[dir=rtl] .symfab{padding:8px 8px 8px 16px}
+.symfab .fabic{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}.symfab .fabic svg{width:24px;height:24px}
+.symfab small{display:block;font-size:12px;font-weight:700;opacity:.85}
+.symfab.down{transform:translateY(3px);box-shadow:0 2px 0 #2b47b8}
+.symfab.wait{background:var(--panel2);color:var(--mut);box-shadow:0 6px 18px rgba(20,10,60,.18)}
+.sympop{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:31;width:min(300px,86vw);padding:18px;border-radius:24px;
+  background:var(--panel);border:2px solid var(--line);box-shadow:0 18px 50px rgba(20,10,60,.35);pointer-events:none}
+.sympop:not(.on){display:none!important}
+.sympop .symbox{width:min(170px,48vw);box-shadow:none}
+.fabspace{height:84px}.symwrap:not(.on) .shown,.symwrap.on .hidden{display:none}
 .hold{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
 .hold.down{transform:translateY(3px);filter:brightness(.92)}
 .hidden{background:var(--panel2);color:var(--mut);font:400 22px/1.2 'Lilita One',sans-serif;text-align:center;border:3px dashed var(--line);box-shadow:none}
@@ -365,7 +378,7 @@ en:{
   whoFirst:'Who guesses first?',whoFirstP:'Everyone has their symbol. Spin the wheel!',spin:'Spin the wheel',
   nowGuessing:'Now guessing',pickOnPhone:n=>`${n}, pick an opponent and make your guess on your phone.`,
   again:'Play again, same players',newPlayers:'New game with new players',
-  gettingSym:'Getting your symbol…',yourSym:'Your secret symbol',introSub:'Let the hunt begin!',hidden:'Hidden',show:'Press and hold to see your symbol',cover:'Cover your screen. It hides as soon as you let go.',
+  gettingSym:'Getting your symbol…',holdShort:'Hold to see',yourSym:'Your secret symbol',introSub:'Let the hunt begin!',hidden:'Hidden',show:'Press and hold to see your symbol',cover:'Cover your screen. It hides as soon as you let go.',
   sent:'Guess sent',sentP:'Look at the big screen for the result.',yourTurn:'Your turn!',step1:'1. Pick an opponent',notLbl:'Not:',step2:'2. Guess their colour',step3:'3. Guess their shape',
   previewIs:t=>`<b>${t}</b> is `,previewPickOpp:'Pick an opponent, ',previewPickSym:'pick a colour and a shape',makeGuess:'Make the guess',
   noGame:'No game open yet',noGameP:'Waiting for the host to open a game on the big screen.',
@@ -421,7 +434,7 @@ ar:{
   whoFirst:'مين يخمّن أول؟',whoFirstP:'كل واحد عنده رمزه. دوّر العجلة!',spin:'دوّر العجلة',
   nowGuessing:'الدور على',pickOnPhone:n=>`${n}، اختر خصم وخمّن من جوالك.`,
   again:'العب مرة ثانية بنفس اللاعبين',newPlayers:'لعبة جديدة بلاعبين جدد',
-  gettingSym:'جاري جلب رمزك…',yourSym:'رمزك السري',introSub:'يلا نبدأ الصيد!',hidden:'مخفي',show:'اضغط مطوّلاً عشان تشوف رمزك',cover:'غطّ شاشتك. الرمز يختفي أول ما تشيل إصبعك.',
+  gettingSym:'جاري جلب رمزك…',holdShort:'اضغط مطوّل',yourSym:'رمزك السري',introSub:'يلا نبدأ الصيد!',hidden:'مخفي',show:'اضغط مطوّلاً عشان تشوف رمزك',cover:'غطّ شاشتك. الرمز يختفي أول ما تشيل إصبعك.',
   sent:'وصل تخمينك',sentP:'شوف النتيجة على الشاشة الكبيرة.',yourTurn:'دورك!',step1:'1. اختر خصم',notLbl:'مو:',step2:'2. خمّن لونه',step3:'3. خمّن شكله',
   previewIs:t=>`رمز <b>${t}</b> `,previewPickOpp:'اختر خصم، ',previewPickSym:'واختر لون وشكل',makeGuess:'خمّن',
   noGame:'ما فيه لعبة مفتوحة',noGameP:'بانتظار المضيف يفتح لعبة على الشاشة الكبيرة.',
@@ -908,10 +921,12 @@ function hostView(){
   return '';
 }
 function symCard(){
-  if(!mySym)return `<section class="card hand"><p>${t('gettingSym')}</p></section>`;
-  return `<section class="card hand"><p>${t('yourSym')}</p><div class="symwrap${showSym?' on':''}"><div class="symbox shown">${sym(mySym.c,mySym.s)}</div><div class="who shown">${lab(mySym.c,mySym.s)}</div><div class="symbox hidden" aria-hidden="true">${t('hidden')}</div></div>
-  <button type="button" class="big hold${showSym?' down':''}" data-hold="sym">${t('show')}</button><p class="url">${t('cover')}</p></section>`;
+  // a small floating button in the corner: hold it to see your symbol, let go to hide it
+  if(!mySym)return `<div class="symfab wait" aria-live="polite"><span class="fabic">${LOCK}</span><span class="fablbl">${t('gettingSym')}</span></div>`;
+  return `<div class="sympop symwrap${showSym?' on':''}" aria-hidden="${!showSym}"><div class="symbox shown">${sym(mySym.c,mySym.s)}</div><div class="who shown">${lab(mySym.c,mySym.s)}</div><p class="url shown">${t('cover')}</p></div>
+  <button type="button" class="symfab hold${showSym?' down':''}" data-hold="sym" aria-label="${t('show')}"><span class="fabic">${LOCK}</span><span class="fablbl">${t('yourSym')}<small>${t('holdShort')}</small></span></button>`;
 }
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5Zm0 11.2A4.2 4.2 0 1 1 12 7.8a4.2 4.2 0 0 1 0 8.4Zm0-6.4a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z" fill="currentColor"/></svg>';
 const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${p.pid===safeId()?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(l=>`<span class="mini">${sym(l.c,l.s)}</span>`).join('')}</span>`:''}</button>`}).join('')}`;
 function targetUI(){
   const st=G.step,g=esc(nameOf(st.g));
@@ -966,8 +981,7 @@ function phoneView(){
     else main=`<section class="card hand"><p>${t('nowGuessing')}</p>${avTag(players()[G.cur],'lg')}<div class="who">${esc(players()[G.cur]?.name)}</div>${lastHTML()}</section>`;
   }
   else if(G.phase==='over'){const w=alive()[0];return `${nc}<section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div>${lastHTML()}</section>`+revealHTML()}
-  if(G.step&&G.step.t===pid&&G.step.stage!=='guess')return nc+main+symCard()+tableHTML();
-  return nc+(mine.out?'':symCard())+main+tableHTML();
+  return nc+main+tableHTML()+(mine.out?'':symCard()+'<div class="fabspace"></div>');
 }
 
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>';
