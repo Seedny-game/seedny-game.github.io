@@ -160,7 +160,7 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
 </g></svg></div>
-<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button></nav>
+<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="fx" id="fx" hidden role="status" aria-live="assertive"></div>
@@ -225,7 +225,7 @@ en:{
   ready:'Ready to host?',readyP:"Put this screen where everyone can see it, then choose the game's language.",
   homeJoin:'Join a game',homeJoinP:'Scan the QR code on the big screen, or type the game code shown under it.',codeLbl:'Game code',go:'Join',badCode:'Type the 6-letter code from the big screen.',
   endArm:'Tap again to close this game',end:'Close game and start over',playToo:'Play from this device too',otherLang:'العربية',otherLangAria:'Switch the game to Arabic',
-  toLight:'Switch to light mode',sndOff:'Turn sound off',sndOn:'Turn sound on',thinks:(g,t)=>`${g} says ${t} is…`,tapClose:'Tap to close',toDark:'Switch to dark mode',
+  toLight:'Switch to light mode',fsOn:'Full screen',fsOff:'Exit full screen',sndOff:'Turn sound off',sndOn:'Turn sound on',thinks:(g,t)=>`${g} says ${t} is…`,tapClose:'Tap to close',toDark:'Switch to dark mode',
   scan:'Scan to join',codeIs:'Game code',qrAria:'QR code to join the game',qrAlt:'QR code linking to the join page',qrNone:'QR code unavailable: open the link below on your phone.',
   playersN:n=>`Players ${n}/6`,remove:'Remove',removeAria:n=>`Remove ${n}`,waitSlot:'Waiting for a player…',deal:'Deal the symbols',need2:'Need at least 2 players',
   whoFirst:'Who guesses first?',whoFirstP:'Everyone has their symbol. Spin the wheel!',spin:'Spin the wheel',
@@ -275,7 +275,7 @@ ar:{
   ready:'جاهز تستضيف؟',readyP:'حط هذي الشاشة في مكان يشوفه الكل، وبعدين اختر لغة اللعبة.',
   homeJoin:'ادخل لعبة',homeJoinP:'امسح كود QR اللي على الشاشة الكبيرة، أو اكتب كود اللعبة اللي تحته.',codeLbl:'كود اللعبة',go:'ادخل',badCode:'اكتب الكود اللي على الشاشة الكبيرة (6 حروف).',
   endArm:'اضغط مرة ثانية عشان تسكّر اللعبة',end:'سكّر اللعبة وابدأ من جديد',playToo:'العب من هذا الجهاز بعد',otherLang:'English',otherLangAria:'حوّل اللعبة للإنجليزي',
-  toLight:'حوّل للوضع الفاتح',sndOff:'اطفي الصوت',sndOn:'شغّل الصوت',thinks:(g,t)=>`${g} يقول إن رمز ${t}…`,tapClose:'اضغط للإغلاق',toDark:'حوّل للوضع الداكن',
+  toLight:'حوّل للوضع الفاتح',fsOn:'ملء الشاشة',fsOff:'الخروج من ملء الشاشة',sndOff:'اطفي الصوت',sndOn:'شغّل الصوت',thinks:(g,t)=>`${g} يقول إن رمز ${t}…`,tapClose:'اضغط للإغلاق',toDark:'حوّل للوضع الداكن',
   scan:'امسح الكود وادخل',codeIs:'كود اللعبة',qrAria:'كود QR للدخول للعبة',qrAlt:'كود QR يفتح صفحة الدخول',qrNone:'كود QR مو متوفر: افتح الرابط اللي تحت من جوالك.',
   playersN:n=>`اللاعبين ${n}/6`,remove:'شيله',removeAria:n=>`شيل ${n}`,waitSlot:'بانتظار لاعب…',deal:'وزّع الرموز',need2:'لازم لاعبين اثنين على الأقل',
   whoFirst:'مين يخمّن أول؟',whoFirstP:'كل واحد عنده رمزه. دوّر العجلة!',spin:'دوّر العجلة',
@@ -619,6 +619,12 @@ function sfx(k){
 }
 const SPK_ON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const SPK_OFF='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const FS_ON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const FS_OFF='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fsOk=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+function applyFs(){const b=document.getElementById('fsBtn');b.hidden=!fsOk;if(!fsOk)return;const on=!!fsEl(),lbl=t(on?'fsOff':'fsOn');b.innerHTML=on?FS_OFF:FS_ON;b.setAttribute('aria-label',lbl);b.title=lbl;b.setAttribute('aria-pressed',String(on))}
+async function toggleFs(){try{if(fsEl())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=document.documentElement;await (r.requestFullscreen||r.webkitRequestFullscreen).call(r)}}catch(e){}applyFs()}
 function applySnd(){const b=document.getElementById('sndBtn'),lbl=t(soundOn?'sndOff':'sndOn');b.innerHTML=soundOn?SPK_ON:SPK_OFF;b.setAttribute('aria-label',lbl);b.title=lbl;b.setAttribute('aria-pressed',String(!soundOn))}
 
 /* ---------- guess effects: suspense, then red X or celebration ---------- */
@@ -668,7 +674,7 @@ function render(){
   document.querySelector('nav.top').setAttribute('aria-label',t('menu'));
   document.getElementById('rulesBtn').textContent=t('rulesBtn');
   {const lg=document.getElementById('langBtn');lg.hidden=role==='phone';lg.textContent=t('otherLang');lg.lang=L()==='ar'?'en':'ar';lg.setAttribute('aria-label',t('otherLangAria'))}
-  applyMode();applySnd();
+  applyMode();applySnd();applyFs();
   const f=document.activeElement?.id,pos=document.activeElement?.selectionStart;
   app.className=role==='host'?'':'phone';
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
@@ -718,6 +724,8 @@ modal.addEventListener('click',e=>{if(e.target===modal)return closeModal();const
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
 document.getElementById('rulesBtn').addEventListener('click',()=>openModal(`<h2 id="mt">${t('howTo')}</h2>${rulesList()}<div class="btns"><button class="big" data-m="close">${t('gotIt')}</button></div>`));
 document.getElementById('leaveBtn').addEventListener('click',()=>openModal(`<h2 id="mt">${t('leaveQ')}</h2><p>${G&&G.phase!=='lobby'?t('leaveP'):t('leavePLobby')}</p><div class="btns"><button class="big" data-m="close">${t('stay')}</button><button class="ghost danger" data-m="leave">${t('leave')}</button></div>`));
+document.getElementById('fsBtn').addEventListener('click',toggleFs);
+for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,applyFs);
 document.getElementById('sndBtn').addEventListener('click',()=>{soundOn=!soundOn;store.set('seedny-sound',soundOn);applySnd();if(soundOn)sfx('join')});
 document.getElementById('modeBtn').addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';store.set('seedny-mode',mode);applyMode()});
 document.getElementById('langBtn').addEventListener('click',()=>{const nl=L()==='ar'?'en':'ar';setLang(nl);if(role==='host'&&G){G.lang=nl;push()}else render()});
