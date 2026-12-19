@@ -166,13 +166,15 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 <div class="fx" id="fx" hidden role="status" aria-live="assertive"></div>
 <div class="ov" id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt" id="mbody"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="peerjs.min.js"></script>
+<script src="mqtt.min.js"></script>
 <script>
 {
-/* Seedny: the admin's big screen runs the game; phones connect to it directly (PeerJS). */
+/* Seedny: the admin's big screen runs the game; phones talk to it through public MQTT relays over secure WebSockets.
+   Every phone message is signed (ECDSA) and each secret symbol is encrypted to its phone (RSA-OAEP). */
 const ADMIN_HASH='064613fd7da0a2c16c0972407f2049ca134a149df850edb83d982f5a9712c40f';
-const PEER_OPTS=window.SEEDNY_PEER_OPTS||{};
-const PREFIX='seedny-';
+const BROKERS=window.SEEDNY_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+const TOP=()=>'seedny/v1/'+code+'/';
+const MQ={keepalive:20,reconnectPeriod:3000,connectTimeout:9000,clean:true,protocolVersion:4};
 const COLORS=[{id:'red',hex:'#ef4444'},{id:'blue',hex:'#3b6ff6'},{id:'green',hex:'#22b35e'}];
 const SHAPES=['square','circle','triangle'];
 const WHEEL=['#4f7dff','#7c4dff','#3553d6','#9a6bff','#5f8bff','#6436de'];
@@ -190,11 +192,11 @@ const qs=new URLSearchParams(location.search);
 let role='home';            // home | host | phone
 let code=(qs.get('g')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
 let adminKey=qs.get('admin')||store.get('seedny-admin')||'';
-let pid=store.get('seedny-pid');if(!pid){pid=rid(16);store.set('seedny-pid',pid)}
+let pid='',ident=null;
 let draftAv=store.get('seedny-av')||'',draftName=store.get('seedny-name')||'',savedLang=store.get('seedny-lang')==='ar'?'ar':'en',mode=store.get('seedny-mode')==='dark'?'dark':'light';
 
 /* ---------- shared state ---------- */
-let G=null,SEC=null,peer=null,conns={},conn=null,net='idle',err='',spinning=false,showSym=false,symTimer=0,
+let G=null,SEC=null,clis=[],cli=null,seen={},KEYS={},LASTN={},ENC={},net='idle',err='',spinning=false,showSym=false,symTimer=0,
     mySym=null,pick={t:null,c:null,s:null},sentTurn=-1,endArm=false,qrData='',qrFor='',retryT=0,homeCode='';
 
 /* ---------- language ---------- */
@@ -348,54 +350,94 @@ const nameOf=id=>players().find(p=>p.pid===id)?.name||t('someone');
 const nextAlive=from=>{const n=players().length;for(let k=1;k<=n;k++){const j=(from+k)%n;if(!players()[j].out)return j}return from};
 const strikes=p=>`<span class="strikes" aria-label="${t('strikesAria',p.strikes)}"><span class="${p.strikes>0?'on':''}"></span><span class="${p.strikes>1?'on':''}"></span></span>`;
 const notsFor=id=>(G?.log||[]).filter(l=>l.t===id&&!l.ok);
-const joinUrl=()=>location.origin+location.pathname+'?g='+code;
-const online=id=>role!=='host'||!!conns[id]?.open;
+const joinUrl=()=>{const i=clis.findIndex(c=>c.connected);return location.origin+location.pathname+'?g='+code+(i>0?'&b='+i:'')};
+const online=id=>role!=='host'||Date.now()-(seen[id]||0)<30000;
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0));
+const ECDSA={name:'ECDSA',namedCurve:'P-256'},SIG={name:'ECDSA',hash:'SHA-256'},RSA={name:'RSA-OAEP',hash:'SHA-256'};
+const idOf=async k=>(await sha(k.x+'.'+k.y)).slice(0,16);
 
 /* ================= HOST (admin's big screen) ================= */
-async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
-function hostSave(){store.set('seedny-host',{code,G,SEC})}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',te.encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
+function hostSave(){store.set('seedny-host',{code,G,SEC,KEYS,LASTN})}
+function pubAll(topic,msg,opt){for(const c of clis)if(c.connected)try{c.publish(topic,msg,opt)}catch(e){}}
 function push(){
   hostSave();
-  for(const [id,c] of Object.entries(conns)){if(!c.open)continue;
-    try{c.send({type:'state',G});const s=SEC?.[id];if(s&&G.phase!=='lobby'&&players().some(p=>p.pid===id))c.send({type:'you',sym:s})}catch(e){}}
-  render();
+  pubAll(TOP()+'s',JSON.stringify({type:'state',G}),{retain:true,qos:1});
+  pubSyms();render();
 }
+async function pubSyms(only){
+  if(!G||!SEC||G.phase==='lobby')return;
+  for(const p of G.players){
+    const id=p.pid,sym=SEC[id],k=KEYS[id];if(!sym||!k)continue;
+    const sig=G.deal+'|'+sym.c+sym.s+'|'+k.n;
+    if(ENC[id]?.sig!==sig){
+      try{const key=await crypto.subtle.importKey('jwk',{kty:'RSA',n:k.n,e:k.e,alg:'RSA-OAEP-256',ext:true},RSA,false,['encrypt']);
+        ENC[id]={sig,msg:JSON.stringify({type:'you',enc:b64(await crypto.subtle.encrypt(RSA,key,te.encode(JSON.stringify({deal:G.deal,sym}))))}),sent:new Set()};
+      }catch(e){continue}
+    }
+    for(const c of clis)if(c.connected&&(only===c||!ENC[id].sent.has(c))){ENC[id].sent.add(c);try{c.publish(TOP()+'p/'+id,ENC[id].msg,{retain:true,qos:1})}catch(e){}}
+  }
+}
+function hostErr(id,k){pubAll(TOP()+'p/'+id,JSON.stringify({type:'err',k}),{qos:1})}
+let lastJU='';
+function hostNet(){const was=net;net=clis.some(c=>c.connected)?'open':net==='fail'?'fail':'connecting';const ju=joinUrl();if(was!==net||ju!==lastJU){lastJU=ju;render()}}
+let inQ=Promise.resolve(),onlineSig='';
 function hostStart(){
-  clearTimeout(retryT);net='connecting';render();
-  try{peer?.destroy()}catch(e){}
-  peer=new Peer(PREFIX+code,PEER_OPTS);
-  peer.on('open',()=>{net='open';render()});
-  peer.on('connection',c=>{
-    c.on('data',d=>hostMsg(c,d));
-    c.on('close',()=>{if(c.pid&&conns[c.pid]===c){delete conns[c.pid];render()}});
-  });
-  peer.on('disconnected',()=>{if(!peer.destroyed)try{peer.reconnect()}catch(e){}});
-  peer.on('error',e=>{
-    if(e.type==='unavailable-id'){net='connecting';retryT=setTimeout(hostStart,4000)}
-    else if(['network','server-error','socket-error','socket-closed','browser-incompatible'].includes(e.type)){net='fail';render();retryT=setTimeout(hostStart,8000)}
-  });
+  clearTimeout(retryT);
+  for(const c of clis)try{c.end(true)}catch(e){}
+  clis=[];for(const id in ENC)ENC[id].sent=new Set();
+  net='connecting';render();
+  for(const url of BROKERS){
+    let c;try{c=mqtt.connect(url,{...MQ,clientId:'sdh_'+rid(12),will:{topic:TOP()+'on',payload:'0',retain:true,qos:1}})}catch(e){continue}
+    c.on('connect',()=>{
+      c.subscribe(TOP()+'up',{qos:1});
+      c.publish(TOP()+'on','1',{retain:true,qos:1});
+      c.publish(TOP()+'s',JSON.stringify({type:'state',G}),{retain:true,qos:1});
+      for(const id in ENC)ENC[id].sent.delete(c);
+      pubSyms(c);hostNet();
+    });
+    c.on('message',(tp,buf)=>{const raw=buf.toString();inQ=inQ.then(()=>hostPkt(raw)).catch(()=>{})});
+    for(const ev of ['close','offline','error'])c.on(ev,()=>{ENC&&Object.values(ENC).forEach(e=>e.sent.delete(c));hostNet()});
+    clis.push(c);
+  }
+  retryT=setTimeout(()=>{if(!clis.some(c=>c.connected)){net='fail';render()}},15000);
 }
+const kc={};
+async function hostPkt(raw){
+  let p;try{p=JSON.parse(raw)}catch(e){return}
+  if(!p||typeof p.b!=='string'||typeof p.s!=='string'||p.b.length>3000||typeof p.k?.x!=='string'||typeof p.k?.y!=='string')return;
+  const id=await idOf(p.k);
+  try{
+    const key=kc[id]||(kc[id]=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:p.k.x,y:p.k.y,ext:true},ECDSA,false,['verify']));
+    if(!await crypto.subtle.verify(SIG,key,unb64(p.s),te.encode(p.b)))return;
+  }catch(e){return}
+  let d;try{d=JSON.parse(p.b)}catch(e){return}
+  if(!d||typeof d!=='object'||d.code!==code||!(d.n>(LASTN[id]||0)))return;
+  LASTN[id]=d.n;seen[id]=Date.now();
+  if(typeof p.e?.n==='string'&&typeof p.e?.e==='string'&&p.e.n.length<1000&&KEYS[id]?.n!==p.e.n){KEYS[id]={n:p.e.n,e:p.e.e};hostSave();pubSyms()}
+  hostMsg(id,d);
+}
+setInterval(()=>{if(role!=='host'||!G||spinning)return;const sig=players().map(p=>online(p.pid)?1:0).join('');if(sig!==onlineSig){onlineSig=sig;render()}},3000);
 function newGame(lang){lang=lang||L();setLang(lang);G={lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
-function hostMsg(c,d){
-  if(!d||typeof d!=='object')return;
-  const id=String(d.pid||'').slice(0,40);if(!id)return;
+function hostMsg(id,d){
+  if(d.type==='ping')return;
   if(d.type==='hello'){
-    if(conns[id]&&conns[id]!==c)try{conns[id].close()}catch(e){}
-    conns[id]=c;c.pid=id;
-    if(!G){try{c.send({type:'state',G:null})}catch(e){}render();return}
+    if(!G)return;
     if(d.join&&G.phase==='lobby'){
       const name=String(d.name||'').trim().slice(0,14),me=players().find(p=>p.pid===id),av=AVS.some(a=>a.id===d.av)?d.av:'';
-      if(!name)c.send({type:'err',k:'typeName'});
-      else if(!av)c.send({type:'err',k:'pickAv'});
-      else if(players().some(p=>p.pid!==id&&p.name.toLowerCase()===name.toLowerCase()))c.send({type:'err',k:'nameTaken'});
-      else if(players().some(p=>p.pid!==id&&p.av===av))c.send({type:'err',k:'avTaken'});
+      if(!name)hostErr(id,'typeName');
+      else if(!av)hostErr(id,'pickAv');
+      else if(players().some(p=>p.pid!==id&&p.name.toLowerCase()===name.toLowerCase()))hostErr(id,'nameTaken');
+      else if(players().some(p=>p.pid!==id&&p.av===av))hostErr(id,'avTaken');
       else if(me){me.name=name;me.av=av}
-      else if(players().length>=6)c.send({type:'err',k:'full'});
+      else if(players().length>=6)hostErr(id,'full');
       else{G.players.push({pid:id,name,av,strikes:0,out:false,why:'',by:'',rev:null});sfx('join')}
     }
     push();return;
   }
-  if(conns[id]!==c||!G)return;
+  if(!G)return;
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='leave')hostLeave(id);
 }
@@ -436,7 +478,7 @@ function deal(){
   const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null}));
   const combos=shuffle(COLORS.flatMap(c=>SHAPES.map(s=>({c:c.id,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
-  Object.assign(G,{players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
+  Object.assign(G,{deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
   push();
 }
 function spin(){
@@ -450,45 +492,79 @@ function spin(){
 }
 
 /* ================= PHONE ================= */
+async function loadIdent(){
+  let j=store.get('seedny-id');
+  try{if(j){ident={sk:await crypto.subtle.importKey('jwk',j.sk,ECDSA,false,['sign']),dk:await crypto.subtle.importKey('jwk',j.dk,RSA,false,['decrypt']),k:j.k,e:j.e}}}catch(e){ident=null}
+  if(!ident){
+    const s1=await crypto.subtle.generateKey(ECDSA,true,['sign','verify']);
+    const r1=await crypto.subtle.generateKey({...RSA,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['encrypt','decrypt']);
+    const spub=await crypto.subtle.exportKey('jwk',s1.publicKey),rpub=await crypto.subtle.exportKey('jwk',r1.publicKey);
+    j={sk:await crypto.subtle.exportKey('jwk',s1.privateKey),dk:await crypto.subtle.exportKey('jwk',r1.privateKey),k:{x:spub.x,y:spub.y},e:{n:rpub.n,e:rpub.e}};
+    store.set('seedny-id',j);ident={sk:s1.privateKey,dk:r1.privateKey,k:j.k,e:j.e};
+  }
+  pid=await idOf(ident.k);
+}
+let bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
+function applySym(){mySym=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid)?symBox.sym:null}
+function phoneNet(){
+  const was=net;
+  if(!cli?.connected)net=gotState?'lost':tries>=Math.min(2,BROKERS.length)?'notfound':'connecting';
+  else if(!gotState)net=tries>=Math.min(2,BROKERS.length)?'notfound':'connecting';
+  else net=hostOn===false?'lost':'open';
+  if(was!==net)render();
+}
 function phoneStart(){
   clearTimeout(retryT);
-  if(!peer||peer.destroyed){
-    net='connecting';render();
-    peer=new Peer(PEER_OPTS);
-    peer.on('open',()=>phoneConnect());
-    peer.on('disconnected',()=>{if(!peer.destroyed)try{peer.reconnect()}catch(e){}});
-    peer.on('error',e=>{
-      if(e.type==='peer-unavailable'){net='notfound';render();retryT=setTimeout(phoneConnect,3000)}
-      else if(['network','server-error','socket-error','socket-closed'].includes(e.type)){net='lost';render();retryT=setTimeout(()=>{try{peer.destroy()}catch(x){}peer=null;phoneStart()},4000)}
-    });
-  }else phoneConnect();
+  try{cli?.end(true)}catch(e){}
+  gotState=false;hostOn=null;phoneNet();
+  const T=TOP(),c=mqtt.connect(BROKERS[bi%BROKERS.length],{...MQ,clientId:'sdp_'+rid(12)});cli=c;
+  c.on('connect',()=>{c.subscribe([T+'s',T+'on',T+'p/'+pid],{qos:1});phoneNet();if(gotState)send({type:'hello'})});
+  c.on('message',(tp,buf)=>{if(cli!==c)return;phoneMsg(tp.slice(T.length),buf.toString())});
+  for(const ev of ['close','offline','error'])c.on(ev,()=>{if(cli!==c)return;
+    if(!gotState&&!c.connected){if(c.dead)return;c.dead=true;clearTimeout(retryT);tries++;bi++;setTimeout(()=>{if(cli===c)phoneStart()},400);return}
+    if(gotState&&!lostAt)lostAt=Date.now();phoneNet()});
+  c.on('connect',()=>{lostAt=0});
+  // no game found on this relay in time: try the next one
+  retryT=setTimeout(()=>{if(cli===c&&!gotState){tries++;bi++;phoneStart()}},6000);
 }
-function phoneConnect(){
-  clearTimeout(retryT);
-  if(!peer||peer.destroyed||peer.disconnected){return phoneStart()}
-  try{conn?.close()}catch(e){}
-  const c=peer.connect(PREFIX+code,{reliable:true});conn=c;
-  c.on('open',()=>{net='open';send({type:'hello'});render()});
-  c.on('data',d=>{
-    if(!d||typeof d!=='object')return;
-    if(d.type==='state'&&d.G===null){G=null;mySym=null;render()}
-    else if(d.type==='state'&&d.G&&typeof d.G==='object'){
+setInterval(()=>{
+  if(role!=='phone'||!cli)return;
+  if(cli.connected&&gotState)send({type:'ping'});
+  else if(lostAt&&Date.now()-lostAt>15000){lostAt=0;tries=0;bi++;phoneStart()}
+},10000);
+async function phoneMsg(k,raw){
+  let d;try{d=k==='on'?raw:JSON.parse(raw)}catch(e){return}
+  if(k==='on'){const was=hostOn;hostOn=d==='1';if(hostOn&&was===false&&gotState)send({type:'hello'});phoneNet();return}
+  if(!d||typeof d!=='object')return;
+  if(k==='s'&&d.type==='state'){
+    const first=!gotState;gotState=true;tries=0;store.set('seedny-b',bi%BROKERS.length);
+    if(d.G===null){G=null;mySym=null}
+    else if(d.G&&typeof d.G==='object'){
       const prev=G;G=d.G;
       if(G.lang&&G.lang!==savedLang)setLang(G.lang);
-      if(G.phase==='lobby'||!players().some(p=>p.pid===pid))mySym=null;
       if(G.turn>sentTurn)sentTurn=-1;
       if(prev&&prev.phase==='lobby'&&prev.players?.some(p=>p.pid===pid)&&G.phase==='lobby'&&!players().some(p=>p.pid===pid)&&!leaving)err=t('removedP');
-      leaving=false;render();
+      leaving=false;applySym();
     }
-    else if(d.type==='you'&&d.sym&&okC(d.sym.c)&&okS(d.sym.s)){mySym=d.sym;render()}
-    else if(d.type==='err'&&['typeName','nameTaken','full','pickAv','avTaken'].includes(d.k)){err=t(d.k==='full'?'fullP':d.k);render()}
-  });
-  c.on('close',()=>{if(conn===c){net='lost';render();retryT=setTimeout(phoneConnect,2000)}});
-  c.on('error',()=>{});
-  setTimeout(()=>{if(conn===c&&!c.open){net='notfound';render();phoneConnect()}},8000);
+    if(first)send({type:'hello'});
+    phoneNet();render();
+  }
+  else if(k==='p/'+pid&&d.type==='you'&&typeof d.enc==='string'){
+    try{const o=JSON.parse(td.decode(await crypto.subtle.decrypt(RSA,ident.dk,unb64(d.enc))));
+      if(o?.sym&&okC(o.sym.c)&&okS(o.sym.s)){symBox=o;applySym();render()}}catch(e){}
+  }
+  else if(k==='p/'+pid&&d.type==='err'&&['typeName','nameTaken','full','pickAv','avTaken'].includes(d.k)){err=t(d.k==='full'?'fullP':d.k);render()}
 }
-let leaving=false;
-function send(m){try{conn?.open&&conn.send({...m,pid})}catch(e){}}
+let leaving=false,sendQ=Promise.resolve();
+function send(m){sendQ=sendQ.then(()=>sendNow(m)).catch(()=>{})}
+async function sendNow(m){
+  if(!cli||!ident)return;
+  const n=Math.max(Date.now(),(store.get('seedny-n')||0)+1);store.set('seedny-n',n);
+  const b=JSON.stringify({...m,n,code});
+  const pkt={b,s:b64(await crypto.subtle.sign(SIG,ident.sk,te.encode(b))),k:ident.k};
+  if(m.type!=='guess')pkt.e=ident.e;
+  cli.publish(TOP()+'up',JSON.stringify(pkt),{qos:1});
+}
 
 /* ================= VIEWS ================= */
 function wheelSVG(){
@@ -732,13 +808,15 @@ document.getElementById('langBtn').addEventListener('click',()=>{const nl=L()===
 
 /* ---------- start ---------- */
 (async()=>{
-  if(code){role='phone';render();phoneStart();return}
+  if(code){role='phone';render();
+    if(!window.mqtt||!crypto?.subtle){net='notfound';render();return}
+    await loadIdent();bi=+(qs.get('b')??store.get('seedny-b')??0)||0;phoneStart();return}
   if(adminKey&&crypto?.subtle&&await sha(adminKey)===ADMIN_HASH){
     store.set('seedny-admin',adminKey);
     if(qs.has('admin'))history.replaceState(null,'',location.pathname);
     role='host';
     const s=store.get('seedny-host');
-    if(s?.code){code=s.code;G=s.G||null;SEC=s.SEC||null;if(G?.pending)setTimeout(resolvePending,1000)}else code=newCode();
+    if(s?.code){code=s.code;G=s.KEYS?s.G||null:null;SEC=s.SEC||null;KEYS=s.KEYS||{};LASTN=s.LASTN||{};if(G?.pending)setTimeout(resolvePending,1000)}else code=newCode();
     hostSave();render();hostStart();return;
   }
   role='home';render();

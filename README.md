@@ -9,6 +9,6 @@ A party guessing game for 2 to 6 players. One big screen runs the game; players 
 
 ## How it works
 
-The site is static (GitHub Pages). Phones connect directly to the big screen over WebRTC using [PeerJS](https://peerjs.com) (MIT licence, bundled as `peerjs.min.js`) and its free public connection service. The big screen holds the game and the secret symbols, and sends each phone only its own symbol.
+The site is static (GitHub Pages). The big screen and the phones talk through free public MQTT relays over secure WebSockets (EMQX, HiveMQ and Mosquitto test brokers, with automatic fallback), using [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT licence, bundled as `mqtt.min.js`). The big screen holds the game. Each phone signs its messages with its own key, and each secret symbol is encrypted so only its own phone can read it.
 
 Only the admin link can run the big screen. Everyone else who opens the site can only join a game with the code shown on the big screen.
