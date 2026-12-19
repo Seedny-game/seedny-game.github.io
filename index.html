@@ -290,7 +290,7 @@ const CUS=()=>G?.custom||null;
 const maxPlayers=()=>CUS()?.maxP||MAXP;
 const setFor=k=>{const c=CUS();if(c)return {colors:c.colors.slice(),shapes:c.shapes.slice()};const n=tierFor(Math.max(2,k)).n;return {colors:COLORS.slice(0,n).map(x=>x.id),shapes:SHAPES.slice(0,n)}};
 const actC=()=>{const ids=G?.colors||setFor(G?.players?.length||2).colors;return COLORS.filter(x=>ids.includes(x.id))},actS=()=>{const ids=G?.shapes||setFor(G?.players?.length||2).shapes;return SHAPES.filter(x=>ids.includes(x))};
-const WHEEL=['#4f7dff','#7c4dff','#3553d6','#9a6bff','#5f8bff','#6436de','#4a6cf0','#8a5cf6','#2f4fc9','#a77bff','#6a94ff','#5a34c8'];
+const WHEEL=['#ef4444','#3b6ff6','#22b35e','#f7931e','#8b45e8','#f45bb5','#0ea5b7','#ca8a04','#1e3a8a','#65a30d','#a0522d','#be123c'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okC=c=>COLORS.some(x=>x.id===c),okS=s=>SHAPES.includes(s);
 const hexOf=id=>(COLORS.find(c=>c.id===id)||COLORS[0]).hex;
@@ -769,7 +769,7 @@ function wheelSVG(){
   const n=players().length,a=360/n,r=100,pt=d=>[r*Math.sin(d*Math.PI/180),-r*Math.cos(d*Math.PI/180)].map(v=>v.toFixed(2)).join(',');
   const radial=n>6,lim=radial?9:10;
   const segs=players().map((p,i)=>{const m=(i+.5)*a,nm=p.name.length>lim?p.name.slice(0,lim-1)+'…':p.name;
-    const fill=n%2&&i===n-1?'#c084fc':WHEEL[i%WHEEL.length];
+    const fill=WHEEL[i%WHEEL.length];
     return `<path d="M0,0 L${pt(i*a)} A${r},${r} 0 0 1 ${pt((i+1)*a)} Z" fill="${fill}" stroke="#1b0e48" stroke-width="2"/>
     <text transform="rotate(${m}) translate(0,${radial?-63:-62})${radial?' rotate(-90)':''}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Nunito,Cairo,sans-serif" font-weight="800" font-size="${radial?(n>9?10:11):n>4?13:16}">${esc(nm)}</text>`}).join('');
   return `<svg class="wheel" viewBox="-116 -122 232 238" role="img" aria-label="${t('wheelAria')}">
