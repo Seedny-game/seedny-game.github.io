@@ -100,6 +100,7 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 .top button{background:var(--panel);min-height:44px;padding:8px 18px;font-size:15px}
 .top .leave{background:var(--xbg);color:var(--xink)}
 .tl{display:flex;gap:8px;flex-wrap:wrap}
+.top [hidden]{display:none!important}
 .top .icon{width:44px;height:44px;min-width:44px;padding:0;display:grid;place-items:center;line-height:0}.top .icon svg{width:22px;height:22px;display:block;margin:0}
 .ov{position:fixed;inset:0;background:var(--ov);display:grid;place-items:center;padding:16px;z-index:10}
 .ov[hidden]{display:none}
@@ -682,11 +683,11 @@ function applyMode(){document.documentElement.dataset.mode=mode;const b=document
 /* ---------- sounds (made in the browser, no files) ---------- */
 let ac=null,soundOn=store.get('seedny-sound')!==false,noiseBuf=null;
 function actx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ac=new C()}catch(e){return null}}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
-addEventListener('pointerdown',()=>{if(soundOn)actx()},{passive:true});
+addEventListener('pointerdown',()=>{if(soundOn&&role==='host')actx()},{passive:true});
 function tone(f,t0,d,type='triangle',g=.2,f2){const a=ac;const o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.01);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
 function noise(t0,d,g,fq=1800){const a=ac;if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.5,a.sampleRate);const ch=noiseBuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}const src=a.createBufferSource();src.buffer=noiseBuf;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fq;const v=a.createGain();v.gain.setValueAtTime(g,t0);v.gain.exponentialRampToValueAtTime(.0001,t0+d);src.connect(bp).connect(v).connect(a.destination);src.start(t0);src.stop(t0+d+.02)}
 function sfx(k,o){
-  if(!soundOn)return;const a=actx();if(!a)return;const n=a.currentTime+.03;
+  if(!soundOn||role!=='host')return;const a=actx();if(!a)return;const n=a.currentTime+.03;
   try{
     if(k==='join'){tone(660,n,.14,'triangle',.28);tone(990,n+.11,.28,'triangle',.28)}
     else if(k==='drum'){const D=SUSPENSE/1000-.15;for(let x=0;x<D;x+=.055)noise(n+x,.07,.04+.3*(x/D)**1.5,1200+Math.random()*500);tone(110,n,D,'sine',.05,180)}
@@ -757,6 +758,7 @@ function render(){
   document.querySelector('header h1').textContent=t('title');
   document.querySelector('nav.top').setAttribute('aria-label',t('menu'));
   document.getElementById('rulesBtn').textContent=t('rulesBtn');
+  document.getElementById('sndBtn').hidden=role!=='host';
   {const lg=document.getElementById('langBtn');lg.hidden=role==='phone';lg.textContent=t('otherLang');lg.lang=L()==='ar'?'en':'ar';lg.setAttribute('aria-label',t('otherLangAria'))}
   applyMode();applySnd();applyFs();
   const f=document.activeElement?.id,pos=document.activeElement?.selectionStart;
