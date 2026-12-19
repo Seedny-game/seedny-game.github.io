@@ -967,14 +967,41 @@ function applyMode(){document.documentElement.dataset.mode=mode;const b=document
 /* ---------- sounds (made in the browser, no files) ---------- */
 let ac=null,soundOn=store.get('seedny-sound')!==false,noiseBuf=null;
 function actx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ac=new C()}catch(e){return null}}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
-addEventListener('pointerdown',()=>{if(!soundOn)return;if(role==='host')actx();else if(role==='phone')unlockPhone()},{passive:true});
-// Phones stay silent, except for one bell when this player is chosen. Mobile browsers only allow sound after a tap, so the first tap unlocks it.
-function unlockPhone(){const a=actx();if(!a||a._unlocked)return;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);a._unlocked=true}catch(e){}}
-function chosenBell(){
-  try{navigator.vibrate?.([200,100,200])}catch(e){}
-  if(!soundOn||role!=='phone')return;const a=actx();if(!a)return;const n=a.currentTime+.03;
-  try{[0,.35].forEach(d=>{tone(1568,n+d,1.1,'sine',.32);tone(2093,n+d,.7,'sine',.14);tone(3136,n+d,.35,'sine',.06)})}catch(e){}
+addEventListener('pointerdown',()=>{if(soundOn&&role==='host')actx()},{passive:true});
+// Phones stay silent, except for one bell when this player is chosen.
+// The bell is a real audio file (built here as a WAV) played through an <audio> element: on iPhone that is not
+// muted by the silent switch the way Web Audio is. Browsers only allow it after a tap, so every tap re-arms it.
+let bellEl=null,bellOk=false;
+function bellWav(){
+  const R=22050,len=Math.floor(R*1.7),buf=new ArrayBuffer(44+len*2),v=new DataView(buf),w=(o,str)=>{for(let i=0;i<str.length;i++)v.setUint8(o+i,str.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,R,true);v.setUint32(28,R*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);
+  const parts=[[1568,.5,2.6],[2093,.22,3.6],[3136,.1,6],[4186,.05,8]];
+  for(let i=0;i<len;i++){const t=i/R;let x=0;
+    for(const st of [0,.42]){const u=t-st;if(u<0)continue;const att=Math.min(1,u/.004);for(const [f,a,dk] of parts)x+=a*att*Math.exp(-dk*u)*Math.sin(2*Math.PI*f*u)}
+    v.setInt16(44+i*2,Math.max(-1,Math.min(1,x*.8))*32767,true)}
+  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
 }
+function unlockPhone(){
+  if(role!=='phone')return;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(!bellEl){bellEl=new Audio(bellWav());bellEl.preload='auto';bellEl.setAttribute('playsinline','')}
+  if(bellOk)return;
+  bellEl.muted=true;const p=bellEl.play();
+  if(p&&p.then)p.then(()=>{bellEl.pause();bellEl.currentTime=0;bellEl.muted=false;bellOk=true}).catch(()=>{bellEl.muted=false});
+  else{bellEl.pause();bellEl.muted=false;bellOk=true}
+}
+['touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlockPhone,{passive:true}));
+function chosenBell(){
+  try{navigator.vibrate?.([250,120,250,120,250])}catch(e){}
+  if(role!=='phone')return;
+  if(!bellEl)unlockPhone();
+  try{bellEl.muted=false;bellEl.volume=1;bellEl.currentTime=0;const p=bellEl.play();if(p&&p.catch)p.catch(webBell)}catch(e){webBell()}
+}
+function webBell(){const a=actx();if(!a)return;const n=a.currentTime+.03;
+  try{[0,.42].forEach(d=>{tone(1568,n+d,1.1,'sine',.32);tone(2093,n+d,.7,'sine',.14);tone(3136,n+d,.35,'sine',.06)})}catch(e){}
+}
+
 function tone(f,t0,d,type='triangle',g=.2,f2){const a=ac;const o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.01);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
 function noise(t0,d,g,fq=1800){const a=ac;if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.5,a.sampleRate);const ch=noiseBuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}const src=a.createBufferSource();src.buffer=noiseBuf;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fq;const v=a.createGain();v.gain.setValueAtTime(g,t0);v.gain.exponentialRampToValueAtTime(.0001,t0+d);src.connect(bp).connect(v).connect(a.destination);src.start(t0);src.stop(t0+d+.02)}
 function sfx(k,o){
@@ -1121,8 +1148,8 @@ function playOutro(){
   const w=ranking()[0];
   outroEl.innerHTML=`<div class="otitle" lang="${L()}">${t('gameOver')}</div>${podiumHTML(true)}<div class="osub">${w?.pid===pid&&role==='phone'?t('youWin'):t('winsBig',esc(w?.name||''))}</div><div class="otap">${t('tapClose')}</div>`;
   outroEl.hidden=false;sfx('fanfare');
-  if(!reduceMotion())outroConf=[setTimeout(confetti,2900),setTimeout(confetti,4200)];
-  outroT=setTimeout(hideOutro,12000);
+  if(!reduceMotion())outroConf=[2900,4200,9000,14000,19000,24000].map(ms=>setTimeout(confetti,ms));
+  outroT=setTimeout(hideOutro,30000);
 }
 function hideOutro(){clearTimeout(outroT);outroConf.forEach(clearTimeout);document.querySelectorAll('.conf').forEach(c=>c.remove());outroEl.hidden=true;outroEl.innerHTML=''}
 outroEl.addEventListener('click',hideOutro);
