@@ -186,6 +186,24 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 .top .icon{width:44px;height:44px;min-width:44px;padding:0;display:grid;place-items:center;line-height:0}.top .icon svg{width:22px;height:22px;display:block;margin:0}
 .ov{position:fixed;inset:0;background:var(--ov);display:grid;place-items:center;padding:16px;z-index:10}
 .ov[hidden]{display:none}
+.dlg.wide{width:min(760px,100%)}
+.deck .dtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.deck .dtop h2{margin:0;font-size:18px;color:var(--mut)}
+.dnum{font-weight:800;color:var(--mut);font-size:14px;background:var(--panel2);padding:4px 12px;border-radius:999px}
+.slide{min-height:min(420px,58vh);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 4px;animation:slideIn .35s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide .dic{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:44px;background:linear-gradient(160deg,var(--sel),var(--panel2));box-shadow:0 6px 0 -2px var(--shadow);margin-bottom:12px}
+.slide h3{font:400 clamp(30px,5vw,44px)/1.1 'Lilita One',Lalezar,sans-serif;margin:0 0 14px;color:var(--ink)}
+.slide ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:560px}
+.slide li{font-size:clamp(16px,2.4vw,19px);font-weight:700;line-height:1.5;color:var(--ink)}
+.slide li::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-inline-end:10px;vertical-align:middle}
+.dv{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.dv.syms .dsym{width:76px;height:76px;padding:8px;border-radius:20px;background:var(--card)}.dv.syms svg{width:100%;height:100%}
+.dv.tiers div{display:grid;justify-items:center;gap:2px;padding:12px 16px;border-radius:16px;background:var(--panel2);min-width:110px}.dv.tiers b{font-size:22px}.dv.tiers small{color:var(--mut);font-weight:700}.dv.tiers span{font-weight:800}.dv.tiers em{font-style:normal;font-size:12px}
+.dv.flow{align-items:center}.dv.flow span{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:var(--panel2);font-weight:800}.dv.flow i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:14px}.dv.flow b{color:var(--mut)}
+.dv.hints .hint{font-size:16px;padding:6px 14px}
+.dv.dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));width:100%}.dv.dcards div{display:grid;justify-items:center;gap:4px;padding:14px;border-radius:18px;color:#fff;background:linear-gradient(160deg,#a855f7,#6d28d9)}.dv.dcards .k-shield{background:linear-gradient(160deg,#3b6ff6,#1e3a8a)}.dv.dcards .k-swap{background:linear-gradient(160deg,#f7931e,#c2410c)}.dv.dcards span{font-size:30px}.dv.dcards small{font-size:13px;font-weight:700;line-height:1.35}
+.dnav{display:flex;align-items:center;gap:12px;margin-top:6px}.dnav .ghost{min-width:56px;min-height:52px;font-size:22px}.dnav .big{flex:1 1 auto;width:auto}
+.dots{display:flex;justify-content:center;gap:7px;margin:4px 0 14px}.dots button{width:10px;height:10px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--line)}.dots button[aria-current=true]{background:var(--blue);width:26px;border-radius:6px}
 .dlg{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,28px);width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 16px 0 -6px var(--shadow)}
 .dlg .btns{margin-top:18px}
 .danger{color:var(--xink);border-color:var(--bad)}
@@ -445,7 +463,7 @@ en:{
   typeName:'Type a name first.',nameTaken:'Someone already has that name. Pick another.',
   connBig:'Starting the game connection…',connBigFail:'Could not reach the connection service. Check the internet connection.',retry:'Try again',
   connPhone:'Connecting to the big screen…',lost:'Connection lost. Reconnecting…',notFound:"Can't find this game. Check the code, and make sure the big screen is open. Trying again…",
-  howTo:'How to play',gotIt:'Got it',leaveQ:'Leave the game?',leaveP:'You will be out of this round, and your symbol will be shown to everyone.',
+  howTo:'How to play',letsPlay:'Let\'s play!',gotIt:'Got it',leaveQ:'Leave the game?',leaveP:'You will be out of this round, and your symbol will be shown to everyone.',
   leavePLobby:'You will be taken off the player list. You can join again while the host is still waiting.',stay:'Stay',leave:'Leave',home:'Seedny home'
 },
 ar:{
@@ -515,7 +533,7 @@ ar:{
   typeName:'اكتب اسمك أول.',nameTaken:'فيه أحد أخذ هذا الاسم. اختر غيره.',
   connBig:'جاري تشغيل اتصال اللعبة…',connBigFail:'ما قدرنا نوصل لخدمة الاتصال. تأكد من الإنترنت.',retry:'جرب مرة ثانية',
   connPhone:'جاري الاتصال بالشاشة الكبيرة…',lost:'انقطع الاتصال. نحاول نرجع…',notFound:'ما لقينا هذي اللعبة. تأكد من الكود وإن الشاشة الكبيرة مفتوحة. نحاول مرة ثانية…',
-  howTo:'طريقة اللعب',gotIt:'تمام',leaveQ:'تبي تطلع من اللعبة؟',leaveP:'بتطلع من هذي الجولة، ورمزك بينكشف للكل.',
+  howTo:'طريقة اللعب',letsPlay:'يلا نلعب!',gotIt:'تمام',leaveQ:'تبي تطلع من اللعبة؟',leaveP:'بتطلع من هذي الجولة، ورمزك بينكشف للكل.',
   leavePLobby:'بنشيلك من قائمة اللاعبين. تقدر ترجع تدخل إذا المضيف لسه ينتظر.',stay:'لا، باقي',leave:'اطلع',home:'صفحة صيدني'
 }};
 const t=(k,...a)=>{const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
@@ -1446,11 +1464,56 @@ app.addEventListener('keyup',e=>{if(e.target.closest?.('[data-hold]')&&(e.key===
 for(const ev of ['blur','pagehide'])addEventListener(ev,()=>{if(showSym)setPeek(false)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&showSym)setPeek(false)});
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');let lastFocus=null;
-function openModal(html){lastFocus=document.activeElement;mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
+function openModal(html){lastFocus=document.activeElement;mbody.classList.remove('wide');mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
 function closeModal(){modal.hidden=true;lastFocus?.focus?.()}
 modal.addEventListener('click',e=>{if(e.target===modal)return closeModal();const b=e.target.closest('[data-m]');if(!b)return;closeModal();if(b.dataset.m==='leave'){leaving=true;send({type:'leave'})}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
-document.getElementById('rulesBtn').addEventListener('click',()=>openModal(`<h2 id="mt">${t('howTo')}</h2>${rulesList()}<div class="btns"><button class="big" data-m="close">${t('gotIt')}</button></div>`));
+/* ---------- rules as a short slide deck ---------- */
+let deckI=0;
+const DECK={
+ en:[
+  {ic:'🎯',h:'The idea',p:['Everyone gets a secret symbol: a colour and a shape.','Work out the others\' symbols and knock them out.','The last player standing wins.'],v:'syms'},
+  {ic:'📱',h:'Join in',p:['Scan the QR code on the big screen.','Type your name and pick an animal. 2 to 12 players.','Hold "Your secret symbol" to peek. Let go and it hides.']},
+  {ic:'🧩',h:'Symbols and lives',p:['No two players ever share a symbol.','More players means more colours and shapes, and an extra life from 7 players.'],v:'tiers'},
+  {ic:'🔁',h:'Your turn',p:['Choose an opponent.','They agree, or discuss for up to one minute to throw you off. 30 seconds with no answer counts as agree.','Then guess their colour and shape.'],v:'flow'},
+  {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point.','Wrong: you lose a heart, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
+  {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them straight back.','When only two players are left, they guess each other turn by turn.']},
+  {ic:'🃏',h:'Secret cards',p:['Everyone gets one secret card to use once, at the start of a turn (30 seconds to decide).'],v:'cards'},
+  {ic:'⭐',h:'Points and ghosts',p:['Knock a player out: 1 point. Win: 3 points.','Knocked-out players become ghosts 👻 and vote once for the winner. Right vote: 1 point.','Points add up when you play again.']},
+  {ic:'🎨',h:'Extras for the host',p:['Pick a theme: sea, majlis, desert, Garangao, food or neighbourhood games.','Customize players, colours, shapes and lives.','Pause, restart or end a discussion from the big screen.']}],
+ ar:[
+  {ic:'🎯',h:'الفكرة',p:['كل لاعب عنده رمز سري: لون وشكل.','اكشف رموز الباقين وطلّعهم من اللعبة.','آخر واحد يبقى هو الفايز.'],v:'syms'},
+  {ic:'📱',h:'الدخول',p:['امسح كود QR اللي على الشاشة الكبيرة.','اكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.','اضغط مطوّل على «رمزك السري» عشان تشوفه، وشيل إصبعك يختفي.']},
+  {ic:'🧩',h:'الرموز والغلطات',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل ما زاد العدد زادت الألوان والأشكال، ومن 7 لاعبين تزيد غلطة.'],v:'tiers'},
+  {ic:'🔁',h:'دورك',p:['اختر خصم.','هو يوافق، أو يناقش دقيقة وحدة يحاول يشتتك. إذا ما رد خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله.'],v:'flow'},
+  {ic:'💡',h:'صح أو غلط',p:['صح: يطلع من اللعبة وتاخذ نقطة.','غلط: تخسر قلب، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
+  {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يرد عليه على طول.','إذا بقى لاعبين بس، يخمّنون على بعض دور بدور.']},
+  {ic:'🃏',h:'الكروت السرية',p:['كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية دوره (عنده 30 ثانية يقرر).'],v:'cards'},
+  {ic:'⭐',h:'النقاط والأشباح',p:['تطلّع لاعب: نقطة. تفوز: 3 نقاط.','اللي يطلعون يصيرون أشباح 👻 ويصوّتون مرة على الفايز. إذا صح تصويتهم: نقطة.','النقاط تتجمع إذا لعبتوا مرة ثانية.']},
+  {ic:'🎨',h:'إضافات للمضيف',p:['اختر ثيم: البحر، المجلس، البر، القرنقعوه، الأكل الشعبي أو ألعاب الفريج.','خصّص عدد اللاعبين والألوان والأشكال والغلطات.','وقّف النقاش أو أعده أو انهِه من الشاشة الكبيرة.']}]};
+function deckVis(v){
+  if(v==='syms')return `<div class="dv syms">${[['red','square'],['blue','circle'],['green','triangle']].map(([c,sh])=>`<span class="dsym">${sym(c,sh)}</span>`).join('')}</div>`;
+  if(v==='tiers'){const R=L()==='ar'?[['2–6','3 × 3','3'],['7–9','4 × 4','4'],['10–12','5 × 5','4']]:[['2–6','3 × 3','3'],['7–9','4 × 4','4'],['10–12','5 × 5','4']];
+    return `<div class="dv tiers">${R.map(r=>`<div><b dir="ltr">${r[0]}</b><small>${L()==='ar'?'لاعب':'players'}</small><span dir="ltr">${r[1]}</span><em>${'❤️'.repeat(+r[2])}</em></div>`).join('')}</div>`}
+  if(v==='flow'){const a=L()==='ar'?['اختر','يوافق / يناقش','خمّن']:['Choose','Agree / discuss','Guess'];return `<div class="dv flow">${a.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join(`<b aria-hidden="true">${L()==='ar'?'←':'→'}</b>`)}</div>`}
+  if(v==='hints')return `<div class="dv hints">${hintHTML({h:'c'})}${hintHTML({h:'s'})}${hintHTML({h:'n'})}</div>`;
+  if(v==='cards')return `<div class="dv dcards">${['shield','swap','peek'].map(k=>`<div class="k-${k}"><span>${CARDIC[k]}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>`).join('')}</div>`;
+  return '';
+}
+function deckHTML(){
+  const D=DECK[L()]||DECK.en,i=Math.max(0,Math.min(deckI,D.length-1)),sl=D[i],last=i===D.length-1;
+  return `<div class="deck" data-deck><div class="dtop"><h2 id="mt">${t('howTo')}</h2><span class="dnum" dir="ltr">${i+1} / ${D.length}</span></div>
+  <div class="slide" aria-live="polite"><div class="dic" aria-hidden="true">${sl.ic}</div><h3>${sl.h}</h3><ul>${sl.p.map(x=>`<li>${x}</li>`).join('')}</ul>${sl.v?deckVis(sl.v):''}</div>
+  <div class="dots">${D.map((_,k)=>`<button data-d="${k}" aria-label="${k+1}" aria-current="${k===i}"></button>`).join('')}</div>
+  <div class="dnav"><button class="ghost" data-d="prev" ${i?'':'disabled'} aria-label="${L()==='ar'?'السابق':'Previous'}">${L()==='ar'?'→':'←'}</button>
+  ${last?`<button class="big" data-m="close">${t('letsPlay')}</button>`:`<button class="big" data-d="next">${L()==='ar'?'التالي':'Next'}</button>`}</div></div>`;
+}
+function deckGo(n){deckI=n;mbody.innerHTML=deckHTML();mbody.querySelector('[data-d=next],[data-m=close]')?.focus()}
+document.getElementById('rulesBtn').addEventListener('click',()=>{deckI=0;openModal(deckHTML());mbody.classList.add('wide')});
+mbody.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,a=b.dataset.d;deckGo(a==='prev'?Math.max(0,deckI-1):a==='next'?Math.min(D.length-1,deckI+1):+a)});
+addEventListener('keydown',e=>{if(modal.hidden||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,fw=L()==='ar'?'ArrowLeft':'ArrowRight',bk=L()==='ar'?'ArrowRight':'ArrowLeft';if(e.key===fw&&deckI<D.length-1)deckGo(deckI+1);else if(e.key===bk&&deckI>0)deckGo(deckI-1)});
+{let sx=null;mbody.addEventListener('touchstart',e=>{sx=mbody.querySelector('[data-deck]')?e.touches[0].clientX:null},{passive:true});
+ mbody.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<50)return;const D=DECK[L()]||DECK.en,next=(dx<0)!==(L()==='ar');if(next&&deckI<D.length-1)deckGo(deckI+1);else if(!next&&deckI>0)deckGo(deckI-1)},{passive:true})}
 document.getElementById('leaveBtn').addEventListener('click',()=>openModal(`<h2 id="mt">${t('leaveQ')}</h2><p>${G&&G.phase!=='lobby'?t('leaveP'):t('leavePLobby')}</p><div class="btns"><button class="big" data-m="close">${t('stay')}</button><button class="ghost danger" data-m="leave">${t('leave')}</button></div>`));
 document.getElementById('fsBtn').addEventListener('click',toggleFs);
 let endArmT=0;
