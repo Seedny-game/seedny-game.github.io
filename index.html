@@ -78,6 +78,12 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .hold.down{transform:translateY(3px);filter:brightness(.92)}
 .hidden{background:var(--panel2);color:var(--mut);font:400 22px/1.2 'Lilita One',sans-serif;text-align:center;border:3px dashed var(--line);box-shadow:none}
 .qrwrap{display:grid;gap:14px;justify-items:center;text-align:center}
+.lside{display:grid;gap:22px;align-content:start}.lside>.card{margin:0}
+.qsm{gap:8px;padding:18px}.qsm h2{font-size:22px;margin:0}.qsm .qr{width:min(190px,56vw);padding:10px;border-radius:16px}.qsm .codebig{font-size:30px;letter-spacing:3px}.qsm .url{font-size:12px;margin:0}
+.setc .dealrow{display:grid;grid-template-columns:1fr;gap:10px}.setc .dealrow .cusbtn{width:100%;margin:0}
+.plcard .plist{margin-bottom:0}
+@media(min-width:900px){.stage.lobst{grid-template-columns:minmax(0,2.2fr) minmax(270px,1fr)}.plcard{min-height:100%}.lobst .plist{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}}
+@media(max-width:899px){.lobst{display:flex;flex-direction:column}.lobst .lside{display:contents}.lobst .qsm{order:-1}}
 .qr{background:#fff;border-radius:22px;padding:16px;width:min(320px,80vw);aspect-ratio:1;display:grid;place-items:center}
 .qr img,.qr canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
 .url{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
@@ -1581,9 +1587,9 @@ function hostView(){
   if(G.phase==='lobby'){
     const ps=players(),slots=Array.from({length:Math.min(maxPlayers(),Math.max(2,ps.length+1))},(_,i)=>ps[i]),tmL=TEAMS(),okN=tmL?ps.length===4:ps.length>=2,TP=tmL?tPairs():null;
     const prow=p=>`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`;
-    return `${nc}<div class="stage"><section class="card qrwrap"><h2>${t('scan')}</h2><div class="qr" id="qr" aria-label="${t('qrAria')}"></div><p class="codebig" dir="ltr"><span>${t('codeIs')}</span> ${esc(code)}</p><p class="url" dir="ltr">${esc(joinUrl())}</p></section>
-    <section class="card"><h2>${t('playersN',ps.length)}</h2>${tmL?`<p class="symset">${t('tSet')}</p>`:symsetHTML(ps.length)}${TP?`<div class="tcols lob">${TP.map((m,i)=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b></div><ul class="plist">${m.map(id=>prow(pOf(id))).join('')}</ul></div>`).join('')}</div><button class="ghost small tpairbtn" data-a="tpair">${t('tPairBtn')}</button>`:`<ul class="plist">${slots.map(p=>p?prow(p):`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>`}
-    <div class="dealrow"><button class="big" data-a="deal" ${okN?'':'disabled'}>${okN?t('deal'):tmL?t('need4'):t('need2')}</button><button class="ghost cusbtn gmbtn${tmL?' on':''}" data-a="gmode">${t('gmBtn')}: ${tmL?t('gmTeams'):t('gmClassic')}</button>${tmL?'':`<button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button>`}<button class="ghost cusbtn thbtn${TH()?' on':''}" data-a="theme">${t('themeBtn')}: ${esc(TH()?TH()[L()]:THEME_CLASSIC[L()])}</button></div></section></div>`;
+    return `${nc}<div class="stage lobst"><section class="card plcard"><h2>${t('playersN',ps.length)}</h2>${tmL?`<p class="symset">${t('tSet')}</p>`:symsetHTML(ps.length)}${TP?`<div class="tcols lob">${TP.map((m,i)=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b></div><ul class="plist">${m.map(id=>prow(pOf(id))).join('')}</ul></div>`).join('')}</div><button class="ghost small tpairbtn" data-a="tpair">${t('tPairBtn')}</button>`:`<ul class="plist">${slots.map(p=>p?prow(p):`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>`}</section>
+    <div class="lside"><section class="card qrwrap qsm"><h2>${t('scan')}</h2><div class="qr" id="qr" aria-label="${t('qrAria')}"></div><p class="codebig" dir="ltr"><span>${t('codeIs')}</span> ${esc(code)}</p><p class="url" dir="ltr">${esc(joinUrl())}</p></section>
+    <section class="card setc"><div class="dealrow"><button class="big" data-a="deal" ${okN?'':'disabled'}>${okN?t('deal'):tmL?t('need4'):t('need2')}</button><button class="ghost cusbtn gmbtn${tmL?' on':''}" data-a="gmode">${t('gmBtn')}: ${tmL?t('gmTeams'):t('gmClassic')}</button>${tmL?'':`<button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button>`}<button class="ghost cusbtn thbtn${TH()?' on':''}" data-a="theme">${t('themeBtn')}: ${esc(TH()?TH()[L()]:THEME_CLASSIC[L()])}</button></div></section></div></div>`;
   }
   if(TEAMS()&&G.teams)return tHostView(nc);
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
