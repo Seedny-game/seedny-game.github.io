@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seedny · صيدني</title>
-<meta name="description" content="Seedny (صيدني): a party guessing game for 2 to 6 players. Scan the QR code on the big screen and play from your phone.">
+<meta name="description" content="Seedny (صيدني): a party guessing game for 2 to 12 players. Scan the QR code on the big screen and play from your phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Lalezar&family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -51,6 +51,7 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .qr{background:#fff;border-radius:22px;padding:16px;width:min(320px,80vw);aspect-ratio:1;display:grid;place-items:center}
 .qr img,.qr canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
 .url{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.symset{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--mut);font-weight:700;margin:-4px 0 12px}.setrow{display:inline-flex;gap:4px}.setrow .mini{width:26px;height:26px}
 .plist{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
 .plist li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--panel2);border-radius:14px;padding:8px 8px 8px 16px;font-weight:800;font-size:18px;min-height:52px}
 .plist .you{color:var(--blue2)}
@@ -74,6 +75,8 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .pick button[aria-pressed=true]{border-color:var(--blue2);background:var(--sel)}
 .sw{width:22px;height:22px;border-radius:50%;display:inline-block}
 .pick svg{width:24px;height:24px}
+.pick svg,.pick .sw{flex:none}.pick button{padding-left:8px;padding-right:8px;white-space:nowrap}
+.table.many{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .preview{display:flex;gap:14px;align-items:center;margin:20px 0 14px;background:var(--deep);border-radius:16px;padding:12px 14px}
 .preview .mini{width:56px;height:56px;border-radius:12px;padding:4px}
 .table{display:grid;gap:8px}
@@ -212,9 +215,15 @@ const ADMIN_HASH='064613fd7da0a2c16c0972407f2049ca134a149df850edb83d982f5a9712c4
 const BROKERS=window.SEEDNY_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
 const TOP=()=>'seedny/v1/'+code+'/';
 const MQ={keepalive:20,reconnectPeriod:3000,connectTimeout:9000,clean:true,protocolVersion:4};
-const COLORS=[{id:'red',hex:'#ef4444'},{id:'blue',hex:'#3b6ff6'},{id:'green',hex:'#22b35e'}];
-const SHAPES=['square','circle','triangle'];
-const WHEEL=['#4f7dff','#7c4dff','#3553d6','#9a6bff','#5f8bff','#6436de'];
+const COLORS=[{id:'red',hex:'#ef4444'},{id:'blue',hex:'#3b6ff6'},{id:'green',hex:'#22b35e'},{id:'purple',hex:'#8b45e8'},{id:'pink',hex:'#f45bb5'},{id:'orange',hex:'#f7931e'}];
+const SHAPES=['square','circle','triangle','star','diamond','rectangle'];
+const MAXP=12;
+/* how many colours and shapes are in play depends on the number of players */
+const TIERS=[{max:2,n:3},{max:6,n:4},{max:9,n:5},{max:12,n:6}];
+const tierFor=k=>TIERS.find(x=>k<=x.max)||TIERS[TIERS.length-1];
+const gameN=()=>G?.nsym||3;
+const actC=()=>COLORS.slice(0,gameN()),actS=()=>SHAPES.slice(0,gameN());
+const WHEEL=['#4f7dff','#7c4dff','#3553d6','#9a6bff','#5f8bff','#6436de','#4a6cf0','#8a5cf6','#2f4fc9','#a77bff','#6a94ff','#5a34c8'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okC=c=>COLORS.some(x=>x.id===c),okS=s=>SHAPES.includes(s);
 const hexOf=id=>(COLORS.find(c=>c.id===id)||COLORS[0]).hex;
@@ -241,7 +250,7 @@ const L=()=>G?.lang==='ar'?'ar':G?.lang==='en'?'en':savedLang;
 const TX={
 en:{
   title:'Seedny',rulesBtn:'Rules',leaveBtn:'Leave game',menu:'Game menu',someone:'Someone',
-  colors:{red:'Red',blue:'Blue',green:'Green'},shapes:{square:'Square',circle:'Circle',triangle:'Triangle'},
+  colors:{red:'Red',blue:'Blue',green:'Green',purple:'Purple',pink:'Pink',orange:'Orange'},shapes:{square:'Square',circle:'Circle',triangle:'Triangle',star:'Star',diamond:'Diamond',rectangle:'Rectangle'},
   lab:(c,s)=>`${TX.en.colors[c]} ${s}`,
   strikesAria:n=>`${n} of 2 wrong guesses`,wheelAria:'Spinning wheel of player names',
   guessed:(g,t)=>`${g} guessed ${t}:`,
@@ -253,8 +262,9 @@ en:{
   logHead:'Guesses so far',logLine:(g,t,s,ok)=>`<b>${g}</b> guessed <b>${t}</b> is ${s}: <span class="${ok?'good':'bad'}">${ok?'correct':'wrong'}</span>`,
   tableNote:'Small symbols next to a name are guesses already proven wrong for that player.',
   lastOne:'The last one standing is',everyone:"Everyone's symbols",
-  rules:['Scan the QR code on the big screen and type your name. 2 to 6 players.',
-    'Your phone shows your secret symbol: red, blue or green, and a square, circle or triangle. No two players share one. Only you can see yours.',
+  rules:['Scan the QR code on the big screen, type your name and pick an animal. 2 to 12 players.',
+    'Your phone shows your secret symbol: a colour and a shape. No two players share one. Only you can see it: press and hold to peek.',
+    'The more players, the more symbols: 2 players use 3 colours × 3 shapes (red, blue, green; square, circle, triangle). 3 to 6 players add purple and the star (4 × 4). 7 to 9 add pink and the diamond (5 × 5). 10 to 12 add orange and the rectangle (6 × 6).',
     'The wheel on the big screen picks who guesses first.',
     'On your turn, pick an opponent on your phone and guess their colour and shape.',
     'Guess right and they are out. Guess wrong and you get a strike; two strikes and you are out.',
@@ -266,7 +276,7 @@ en:{
   endArm:'Tap again to close this game',end:'Close game and start over',playToo:'Play from this device too',otherLang:'العربية',otherLangAria:'Switch the game to Arabic',
   toLight:'Switch to light mode',fsOn:'Full screen',fsOff:'Exit full screen',sndOff:'Turn sound off',sndOn:'Turn sound on',thinks:(g,t)=>`${g} says ${t} is…`,tapClose:'Tap to close',toDark:'Switch to dark mode',
   scan:'Scan to join',codeIs:'Game code',qrAria:'QR code to join the game',qrAlt:'QR code linking to the join page',qrNone:'QR code unavailable: open the link below on your phone.',
-  playersN:n=>`Players ${n}/6`,remove:'Remove',removeAria:n=>`Remove ${n}`,waitSlot:'Waiting for a player…',deal:'Deal the symbols',need2:'Need at least 2 players',
+  playersN:n=>`Players ${n}/12`,symSet:n=>`Symbols for this many players: ${n} colours × ${n} shapes`,remove:'Remove',removeAria:n=>`Remove ${n}`,waitSlot:'Waiting for a player…',deal:'Deal the symbols',need2:'Need at least 2 players',
   whoFirst:'Who guesses first?',whoFirstP:'Everyone has their symbol. Spin the wheel!',spin:'Spin the wheel',
   nowGuessing:'Now guessing',pickOnPhone:n=>`${n}, pick an opponent and make your guess on your phone.`,
   again:'Play again, same players',newPlayers:'New game with new players',
@@ -274,8 +284,8 @@ en:{
   sent:'Guess sent',sentP:'Look at the big screen for the result.',yourTurn:'Your turn!',step1:'1. Pick an opponent',notLbl:'Not:',step2:'2. Guess their colour',step3:'3. Guess their shape',
   previewIs:t=>`<b>${t}</b> is `,previewPickOpp:'Pick an opponent, ',previewPickSym:'pick a colour and a shape',makeGuess:'Make the guess',
   noGame:'No game open yet',noGameP:'Waiting for the host to open a game on the big screen.',
-  inAs:"You're in as",waitDeal:n=>`Waiting for the host to deal the symbols. ${n}/6 players so far.`,
-  changeName:'Change my name or animal',pickAvLbl:'Choose your animal',pickAv:'Choose an animal first.',avTaken:'Someone already took that animal. Pick another.',yourName:'Your name',updateName:'Save',full:'This game is full',fullP:'6 players have already joined.',
+  inAs:"You're in as",waitDeal:n=>`Waiting for the host to deal the symbols. ${n}/12 players so far.`,
+  changeName:'Change my name or animal',pickAvLbl:'Choose your animal',pickAv:'Choose an animal first.',avTaken:'Someone already took that animal. Pick another.',yourName:'Your name',updateName:'Save',full:'This game is full',fullP:'12 players have already joined.',
   removed:'You were removed',removedP:'The host removed you from this game.',joinGame:'Join the game',namePh:'Pick any name',join:'Join',
   running:'A game is already running',runningP:'You can join the next one when the host opens it.',
   lookBig:'Look at the big screen',lookBigP:'The wheel decides who guesses first.',
@@ -291,8 +301,8 @@ en:{
 },
 ar:{
   title:'صيدني',rulesBtn:'القواعد',leaveBtn:'اطلع من اللعبة',menu:'قائمة اللعبة',someone:'لاعب',
-  colors:{red:'أحمر',blue:'أزرق',green:'أخضر'},shapes:{square:'مربع',circle:'دائرة',triangle:'مثلث'},
-  lab:(c,s)=>`${TX.ar.shapes[s]} ${s==='circle'?{red:'حمراء',blue:'زرقاء',green:'خضراء'}[c]:TX.ar.colors[c]}`,
+  colors:{red:'أحمر',blue:'أزرق',green:'أخضر',purple:'بنفسجي',pink:'وردي',orange:'برتقالي'},shapes:{square:'مربع',circle:'دائرة',triangle:'مثلث',star:'نجمة',diamond:'دايموند',rectangle:'مستطيل'},
+  lab:(c,s)=>`${TX.ar.shapes[s]} ${s==='circle'||s==='star'?{red:'حمراء',blue:'زرقاء',green:'خضراء',purple:'بنفسجية',pink:'وردية',orange:'برتقالية'}[c]:TX.ar.colors[c]}`,
   strikesAria:n=>`${n} من 2 تخمينات غلط`,wheelAria:'عجلة فيها أسماء اللاعبين',
   guessed:(g,t)=>`${g} خمّن رمز ${t}:`,
   correct:'صح!',correctLine:(t,s)=>`رمز ${t} كان ${s}، وطلع من اللعبة.`,
@@ -303,8 +313,9 @@ ar:{
   logHead:'التخمينات',logLine:(g,t,s,ok)=>`<b>${g}</b> خمّن إن رمز <b>${t}</b> ${s}: <span class="${ok?'good':'bad'}">${ok?'صح':'غلط'}</span>`,
   tableNote:'الرموز الصغيرة جنب الاسم هي تخمينات طلعت غلط لهذا اللاعب.',
   lastOne:'آخر واحد باقي في اللعبة',everyone:'رموز الكل',
-  rules:['امسح كود QR اللي على الشاشة الكبيرة واكتب اسمك. من 2 إلى 6 لاعبين.',
-    'جوالك يعرض رمزك السري: أحمر أو أزرق أو أخضر، ومربع أو دائرة أو مثلث. ما فيه لاعبين لهم نفس الرمز، ومحد يشوف رمزك غيرك.',
+  rules:['امسح كود QR اللي على الشاشة الكبيرة، واكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.',
+    'جوالك يعرض رمزك السري: لون وشكل. ما فيه لاعبين لهم نفس الرمز، ومحد يشوف رمزك غيرك: اضغط مطوّلاً عشان تشوفه.',
+    'كل ما زاد عدد اللاعبين زادت الرموز: لاعبين اثنين يلعبون بـ 3 ألوان × 3 أشكال (أحمر وأزرق وأخضر؛ مربع ودائرة ومثلث). من 3 إلى 6 ينضاف البنفسجي والنجمة (4 × 4). من 7 إلى 9 ينضاف الوردي والدايموند (5 × 5). من 10 إلى 12 ينضاف البرتقالي والمستطيل (6 × 6).',
     'العجلة على الشاشة الكبيرة تختار مين يخمّن أول.',
     'في دورك، اختر خصم من جوالك وخمّن لونه وشكله.',
     'إذا خمّنت صح، الخصم يطلع من اللعبة. وإذا خمّنت غلط تنحسب عليك غلطة، وإذا غلطت مرتين تطلع أنت.',
@@ -316,7 +327,7 @@ ar:{
   endArm:'اضغط مرة ثانية عشان تسكّر اللعبة',end:'سكّر اللعبة وابدأ من جديد',playToo:'العب من هذا الجهاز بعد',otherLang:'English',otherLangAria:'حوّل اللعبة للإنجليزي',
   toLight:'حوّل للوضع الفاتح',fsOn:'ملء الشاشة',fsOff:'الخروج من ملء الشاشة',sndOff:'اطفي الصوت',sndOn:'شغّل الصوت',thinks:(g,t)=>`${g} يقول إن رمز ${t}…`,tapClose:'اضغط للإغلاق',toDark:'حوّل للوضع الداكن',
   scan:'امسح الكود وادخل',codeIs:'كود اللعبة',qrAria:'كود QR للدخول للعبة',qrAlt:'كود QR يفتح صفحة الدخول',qrNone:'كود QR مو متوفر: افتح الرابط اللي تحت من جوالك.',
-  playersN:n=>`اللاعبين ${n}/6`,remove:'شيله',removeAria:n=>`شيل ${n}`,waitSlot:'بانتظار لاعب…',deal:'وزّع الرموز',need2:'لازم لاعبين اثنين على الأقل',
+  playersN:n=>`اللاعبين ${n}/12`,symSet:n=>`الرموز لهذا العدد: ${n} ألوان × ${n} أشكال`,remove:'شيله',removeAria:n=>`شيل ${n}`,waitSlot:'بانتظار لاعب…',deal:'وزّع الرموز',need2:'لازم لاعبين اثنين على الأقل',
   whoFirst:'مين يخمّن أول؟',whoFirstP:'كل واحد عنده رمزه. دوّر العجلة!',spin:'دوّر العجلة',
   nowGuessing:'الدور على',pickOnPhone:n=>`${n}، اختر خصم وخمّن من جوالك.`,
   again:'العب مرة ثانية بنفس اللاعبين',newPlayers:'لعبة جديدة بلاعبين جدد',
@@ -324,8 +335,8 @@ ar:{
   sent:'وصل تخمينك',sentP:'شوف النتيجة على الشاشة الكبيرة.',yourTurn:'دورك!',step1:'1. اختر خصم',notLbl:'مو:',step2:'2. خمّن لونه',step3:'3. خمّن شكله',
   previewIs:t=>`رمز <b>${t}</b> `,previewPickOpp:'اختر خصم، ',previewPickSym:'واختر لون وشكل',makeGuess:'خمّن',
   noGame:'ما فيه لعبة مفتوحة',noGameP:'بانتظار المضيف يفتح لعبة على الشاشة الكبيرة.',
-  inAs:'دخلت باسم',waitDeal:n=>`بانتظار المضيف يوزّع الرموز. دخل ${n}/6 لاعبين لين الحين.`,
-  changeName:'غيّر اسمي أو حيواني',pickAvLbl:'اختر حيوانك',pickAv:'اختر حيوان أول.',avTaken:'فيه أحد أخذ هذا الحيوان. اختر غيره.',yourName:'اسمك',updateName:'احفظ',full:'اللعبة مليانة',fullP:'دخل 6 لاعبين.',
+  inAs:'دخلت باسم',waitDeal:n=>`بانتظار المضيف يوزّع الرموز. دخل ${n}/12 لاعب لين الحين.`,
+  changeName:'غيّر اسمي أو حيواني',pickAvLbl:'اختر حيوانك',pickAv:'اختر حيوان أول.',avTaken:'فيه أحد أخذ هذا الحيوان. اختر غيره.',yourName:'اسمك',updateName:'احفظ',full:'اللعبة مليانة',fullP:'دخل 12 لاعب.',
   removed:'المضيف شالك',removedP:'المضيف شالك من هذي اللعبة.',joinGame:'ادخل اللعبة',namePh:'اختر أي اسم',join:'ادخل',
   running:'فيه لعبة شغالة الحين',runningP:'تقدر تدخل اللعبة الجاية لما يفتحها المضيف.',
   lookBig:'شوف الشاشة الكبيرة',lookBigP:'العجلة تحدد مين يخمّن أول.',
@@ -345,7 +356,11 @@ const whyText=p=>{const f=TX[L()].why[p.why];return f?f(p.by||''):''};
 const rulesList=()=>`<ol>${t('rules').map(r=>`<li>${r}</li>`).join('')}</ol>`;
 function setLang(l){savedLang=l;store.set('seedny-lang',l)}
 
-const shapeEl=sh=>sh==='square'?'<rect x="17" y="17" width="66" height="66" rx="8"/>':sh==='circle'?'<circle cx="50" cy="50" r="35"/>':'<polygon points="50,15 87,81 13,81" stroke-linejoin="round"/>';
+const SHAPE_EL={square:'<rect x="17" y="17" width="66" height="66" rx="8"/>',circle:'<circle cx="50" cy="50" r="35"/>',triangle:'<polygon points="50,15 87,81 13,81" stroke-linejoin="round"/>',
+  star:'<polygon points="50,11 61,37 89,38 67,56 75,84 50,68 25,84 33,56 11,38 39,37" stroke-linejoin="round"/>',
+  diamond:'<polygon points="50,10 85,50 50,90 15,50" stroke-linejoin="round"/>',
+  rectangle:'<rect x="8" y="29" width="84" height="42" rx="7"/>'};
+const shapeEl=sh=>SHAPE_EL[sh]||SHAPE_EL.square;
 const sym=(c,sh)=>`<svg viewBox="0 0 100 100" role="img" aria-label="${lab(c,sh)}"><g fill="${hexOf(c)}" stroke="rgba(0,0,0,.2)" stroke-width="4">${shapeEl(sh)}</g></svg>`;
 
 /* ---------- cute animal avatars (drawn in SVG) ---------- */
@@ -469,7 +484,7 @@ function hostMsg(id,d){
       else if(players().some(p=>p.pid!==id&&p.name.toLowerCase()===name.toLowerCase()))hostErr(id,'nameTaken');
       else if(players().some(p=>p.pid!==id&&p.av===av))hostErr(id,'avTaken');
       else if(me){me.name=name;me.av=av}
-      else if(players().length>=6)hostErr(id,'full');
+      else if(players().length>=MAXP)hostErr(id,'full');
       else{G.players.push({pid:id,name,av,strikes:0,out:false,why:'',by:'',rev:null});sfx('join')}
     }
     push();return;
@@ -483,7 +498,7 @@ function hostGuess(id,m){
   if(G.phase!=='play'||!SEC||G.pending)return;
   const g=G.players[G.cur];if(!g||g.pid!==id||m.seq!==G.turn)return;
   const ti=G.players.findIndex(p=>p.pid===m.t);
-  if(ti<0||ti===G.cur||G.players[ti].out||!okC(m.c)||!okS(m.s))return;
+  if(ti<0||ti===G.cur||G.players[ti].out||!actC().some(x=>x.id===m.c)||!actS().includes(m.s))return;
   G.rid=(G.rid||0)+1;G.pending={g:g.pid,t:G.players[ti].pid,c:m.c,s:m.s,id:G.rid};
   push();setTimeout(resolvePending,SUSPENSE);
 }
@@ -513,7 +528,8 @@ function hostLeave(id){
 }
 function deal(){
   const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null}));
-  const combos=shuffle(COLORS.flatMap(c=>SHAPES.map(s=>({c:c.id,s}))));
+  const nsym=tierFor(G.players.length).n;G.nsym=nsym;
+  const combos=shuffle(COLORS.slice(0,nsym).flatMap(c=>SHAPES.slice(0,nsym).map(s=>({c:c.id,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   Object.assign(G,{deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
   push();playIntro();
@@ -608,9 +624,11 @@ async function sendNow(m){
 /* ================= VIEWS ================= */
 function wheelSVG(){
   const n=players().length,a=360/n,r=100,pt=d=>[r*Math.sin(d*Math.PI/180),-r*Math.cos(d*Math.PI/180)].map(v=>v.toFixed(2)).join(',');
-  const segs=players().map((p,i)=>{const m=(i+.5)*a,nm=p.name.length>10?p.name.slice(0,9)+'…':p.name;
-    return `<path d="M0,0 L${pt(i*a)} A${r},${r} 0 0 1 ${pt((i+1)*a)} Z" fill="${WHEEL[i%6]}" stroke="#1b0e48" stroke-width="2"/>
-    <text transform="rotate(${m}) translate(0,-62)" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Nunito,Cairo,sans-serif" font-weight="800" font-size="${n>4?13:16}">${esc(nm)}</text>`}).join('');
+  const radial=n>6,lim=radial?9:10;
+  const segs=players().map((p,i)=>{const m=(i+.5)*a,nm=p.name.length>lim?p.name.slice(0,lim-1)+'…':p.name;
+    const fill=n%2&&i===n-1?'#c084fc':WHEEL[i%WHEEL.length];
+    return `<path d="M0,0 L${pt(i*a)} A${r},${r} 0 0 1 ${pt((i+1)*a)} Z" fill="${fill}" stroke="#1b0e48" stroke-width="2"/>
+    <text transform="rotate(${m}) translate(0,${radial?-63:-62})${radial?' rotate(-90)':''}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Nunito,Cairo,sans-serif" font-weight="800" font-size="${radial?(n>9?10:11):n>4?13:16}">${esc(nm)}</text>`}).join('');
   return `<svg class="wheel" viewBox="-116 -122 232 238" role="img" aria-label="${t('wheelAria')}">
   <circle r="110" fill="#0f0730"/><circle r="106" fill="#8aa8ff"/>
   <g id="rot" style="transform:rotate(${G.rot||0}deg)">${segs}</g>
@@ -626,7 +644,7 @@ function lastHTML(){
   return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span><div><span>${t('guessed',gn,tn)}</span>${line}</div></div>`;
 }
 function tableHTML(){
-  return `<section class="card"><h2>${t('table')}</h2><div class="table">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
+  return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
     <span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span></span>`
       :`<span class="nots">${notsFor(p.pid).map(l=>`<span class="mini" title="${t('not',lab(l.c,l.s))}">${sym(l.c,l.s)}</span>`).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}</span>`}</div>`).join('')}</div>
@@ -660,9 +678,9 @@ function hostView(){
   const nc=netCard();
   const endBtn=`<div class="foot"><button class="ghost small" data-a="end">${endArm?t('endArm'):t('end')}</button><a class="ghost small btnlink" href="${esc(joinUrl())}" target="_blank" rel="noopener">${t('playToo')}</a></div>`;
   if(G.phase==='lobby'){
-    const ps=players(),slots=Array.from({length:6},(_,i)=>ps[i]);
+    const ps=players(),slots=Array.from({length:Math.min(MAXP,Math.max(2,ps.length+1))},(_,i)=>ps[i]);
     return `${nc}<div class="stage"><section class="card qrwrap"><h2>${t('scan')}</h2><div class="qr" id="qr" aria-label="${t('qrAria')}"></div><p class="codebig" dir="ltr"><span>${t('codeIs')}</span> ${esc(code)}</p><p class="url" dir="ltr">${esc(joinUrl())}</p></section>
-    <section class="card"><h2>${t('playersN',ps.length)}</h2><ul class="plist">${slots.map(p=>p?`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`:`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>
+    <section class="card"><h2>${t('playersN',ps.length)}</h2><p class="symset">${t('symSet',tierFor(Math.max(2,ps.length)).n)} <span class="setrow">${COLORS.slice(0,tierFor(Math.max(2,ps.length)).n).map((c,i)=>`<span class="mini">${sym(c.id,SHAPES[i])}</span>`).join('')}</span></p><ul class="plist">${slots.map(p=>p?`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`:`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>
     <button class="big" data-a="deal" ${ps.length>=2?'':'disabled'}>${ps.length>=2?t('deal'):t('need2')}</button></section></div>${endBtn}`;
   }
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>${endBtn}`;
@@ -684,9 +702,9 @@ function guessUI(){
   <p class="step">${t('step1')}</p>
   <div class="opps">${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}"><span class="nm">${nmRow(p)}</span>${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(l=>`<span class="mini">${sym(l.c,l.s)}</span>`).join('')}</span>`:''}</button>`}).join('')}</div>
   <p class="step">${t('step2')}</p>
-  <div class="pick">${COLORS.map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${c.hex}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
+  <div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${c.hex}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
   <p class="step">${t('step3')}</p>
-  <div class="pick">${SHAPES.map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${pick.s===s}">${icon(s)}${t('shapes')[s]}</button>`).join('')}</div>
+  <div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${pick.s===s}">${icon(s)}${t('shapes')[s]}</button>`).join('')}</div>
   <div class="preview">${pick.c&&pick.s?`<span class="mini">${sym(pick.c,pick.s)}</span>`:''}<span>${tp?t('previewIs',esc(tp.name)):t('previewPickOpp')}${pick.c&&pick.s?`<b>${lab(pick.c,pick.s)}</b>`:t('previewPickSym')}</span></div>
   <button class="big" data-a="guess" ${ready?'':'disabled'}>${t('makeGuess')}</button></section>`;
 }
@@ -697,7 +715,7 @@ function phoneView(){
   if(G.phase==='lobby'){
     if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>
       <details><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`;
-    if(players().length>=6)return `${nc}<section class="card hand"><h2>${t('full')}</h2><p>${t('fullP')}</p></section>`;
+    if(players().length>=MAXP)return `${nc}<section class="card hand"><h2>${t('full')}</h2><p>${t('fullP')}</p></section>`;
     return `${nc}<section class="card"><h2>${t('joinGame')}</h2><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
       ${avPicker()}<button class="big" style="margin-top:16px">${t('join')}</button></form></section>`;
   }
@@ -772,12 +790,12 @@ function playIntro(){
   const W=innerWidth,H=innerHeight,cell=Math.min(W,H)*.22,rnd=a=>(Math.random()*2-1)*a;
   let h='<div class="igrid">';
   for(let i=0;i<9;i++){
-    const sh=SHAPES[i%3],ang=Math.random()*Math.PI*2,far=Math.max(W,H)*.9,gx=((i%3)-1)*cell,gy=(Math.floor(i/3)-1)*cell;
+    const sh=SHAPES[[0,1,2,3,4,5,3,1,2][i]],ang=Math.random()*Math.PI*2,far=Math.max(W,H)*.9,gx=((i%3)-1)*cell,gy=(Math.floor(i/3)-1)*cell;
     h+=`<div class="ip" style="--s:${cell*.78}px;--d:${(i*.07).toFixed(2)}s;--x0:${Math.cos(ang)*far}px;--y0:${Math.sin(ang)*far}px;--r0:${rnd(540)}deg;--gx:${gx}px;--gy:${gy}px;--ex:${i===4?0:Math.cos(Math.atan2(gy,gx))*Math.min(W*.42,cell*3.1)}px;--ey:${i===4?-H*.38:Math.sin(Math.atan2(gy,gx))*Math.min(H*.4,cell*1.9)}px;--x1:${gx*4+rnd(W*.3)}px;--y1:${gy*4+rnd(H*.3)}px;--r1:${rnd(360)}deg"><svg viewBox="0 0 100 100"><g fill="${IPAL[i]}" stroke="#fff" stroke-width="5">${shapeEl(sh)}</g></svg></div>`;
   }
   h+='</div>';
   for(let i=0;i<3;i++)h+=`<div class="ring" style="--d:${i*.12}s"></div>`;
-  for(let i=0;i<16;i++){const sh=SHAPES[i%3],s=18+Math.random()*30,ang=Math.random()*Math.PI*2,r=Math.max(W,H)*.6;
+  for(let i=0;i<16;i++){const sh=SHAPES[i%6],s=18+Math.random()*30,ang=Math.random()*Math.PI*2,r=Math.max(W,H)*.6;
     h+=`<div class="ip" style="--s:${s}px;--d:${(1.2+Math.random()*1.4).toFixed(2)}s;--x0:${rnd(W*.6)}px;--y0:${-H*.7}px;--r0:${rnd(360)}deg;--gx:${Math.cos(ang)*r*.55}px;--gy:${Math.sin(ang)*r*.45}px;--ex:${Math.cos(ang)*r*.75}px;--ey:${Math.sin(ang)*r*.6}px;--x1:${Math.cos(ang)*r*1.4}px;--y1:${Math.sin(ang)*r*1.4}px;--r1:${rnd(720)}deg;opacity:.8"><svg viewBox="0 0 100 100"><g fill="${IPAL[i%9]}">${shapeEl(sh)}</g></svg></div>`}
   h+=`<div class="ititle" lang="${L()}" dir="${L()==='ar'?'rtl':'ltr'}"><b>${t('title')}</b><span>${t('introSub')}</span></div>`;
   introEl.innerHTML=h;introEl.hidden=false;
