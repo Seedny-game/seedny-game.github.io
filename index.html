@@ -204,34 +204,38 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){.outro,.outro *,.podium *{animation:none!important}}
 /* ---------- game start intro ---------- */
 .intro{position:fixed;inset:0;z-index:40;overflow:hidden;display:grid;place-items:center;cursor:pointer;
-  background:radial-gradient(circle at 50% 45%,#5b3df5 0%,#2a1690 45%,#12093d 100%);animation:inBg 5.6s ease both}
+  background:radial-gradient(circle at 50% 45%,#5b3df5 0%,#2a1690 45%,#12093d 100%);animation:inBg 9s ease both}
 .intro .ip{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);
-  animation:ipFly 5.6s cubic-bezier(.2,.8,.2,1) var(--d) both;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+  animation:ipFly 9s cubic-bezier(.2,.8,.2,1) var(--d) both;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
 .intro .ip svg{width:100%;height:100%;display:block}
 .intro[hidden]{display:none}
 @keyframes ipFly{
   0%{transform:translate(var(--x0),var(--y0)) rotate(var(--r0)) scale(.3);opacity:0}
-  8%{opacity:1}
-  34%{transform:translate(var(--gx),var(--gy)) rotate(0) scale(1)}
-  40%{transform:translate(var(--gx),var(--gy)) rotate(0) scale(1.18)}
-  48%{transform:translate(var(--ex),var(--ey)) rotate(0) scale(.62)}
-  61%{transform:translate(var(--ex),var(--ey)) rotate(-12deg) scale(.7)}
-  74%{transform:translate(var(--ex),var(--ey)) rotate(10deg) scale(.66)}
-  90%{transform:translate(var(--x1),var(--y1)) rotate(var(--r1)) scale(1.4);opacity:1}
+  5%{opacity:1}
+  21%{transform:translate(var(--gx),var(--gy)) rotate(0) scale(1)}
+  26%{transform:translate(var(--gx),var(--gy)) rotate(0) scale(1.18)}
+  31%{transform:translate(var(--ex),var(--ey)) rotate(0) scale(.62)}
+  40%{transform:translate(var(--ex),var(--ey)) rotate(-12deg) scale(.7)}
+  49%{transform:translate(var(--ex),var(--ey)) rotate(10deg) scale(.64)}
+  58%{transform:translate(var(--ex),var(--ey)) rotate(-10deg) scale(.72)}
+  67%{transform:translate(var(--ex),var(--ey)) rotate(8deg) scale(.64)}
+  76%{transform:translate(var(--ex),var(--ey)) rotate(-6deg) scale(.72)}
+  84%{transform:translate(var(--ex),var(--ey)) rotate(0) scale(.66)}
+  93%{transform:translate(var(--x1),var(--y1)) rotate(var(--r1)) scale(1.4);opacity:1}
   100%{transform:translate(var(--x1),var(--y1)) rotate(var(--r1)) scale(1.4);opacity:0}}
-.intro .igrid{animation:ipSpin 5.6s ease-in-out both;position:absolute;inset:0}
-@keyframes ipSpin{0%,42%{transform:rotate(0)}60%{transform:rotate(-8deg)}74%{transform:rotate(4deg)}82%,100%{transform:rotate(0)}}
-.intro .ititle{position:relative;z-index:2;text-align:center;color:#fff;pointer-events:none;animation:itDrop 5.6s cubic-bezier(.3,1.6,.5,1) both}
+.intro .igrid{animation:ipSpin 9s ease-in-out both;position:absolute;inset:0}
+@keyframes ipSpin{0%,24%{transform:rotate(0)}36%{transform:rotate(-8deg)}46%{transform:rotate(4deg)}56%{transform:rotate(-6deg)}66%{transform:rotate(5deg)}76%{transform:rotate(-3deg)}86%,100%{transform:rotate(0)}}
+.intro .ititle{position:relative;z-index:2;text-align:center;color:#fff;pointer-events:none;animation:itDrop 9s cubic-bezier(.3,1.6,.5,1) both}
 .intro .ititle b{display:block;font:400 clamp(64px,16vw,200px)/1 'Lilita One',Lalezar,sans-serif;letter-spacing:.02em;
   color:#fff;animation:itShine 1.2s steps(1) infinite;text-shadow:0 6px 0 #ff5fa2,0 12px 0 #4f7dff,0 22px 34px rgba(0,0,0,.5)}
-.intro .ititle span{display:block;margin-top:10px;font:800 clamp(20px,4.4vw,44px)/1.2 Nunito,Cairo,sans-serif;text-shadow:0 3px 12px rgba(0,0,0,.5);animation:itSub 5.6s ease both}
+.intro .ititle span{display:block;margin-top:10px;font:800 clamp(20px,4.4vw,44px)/1.2 Nunito,Cairo,sans-serif;text-shadow:0 3px 12px rgba(0,0,0,.5);animation:itSub 9s ease both}
 .intro .ititle:lang(ar) b{font-family:Lalezar,'Lilita One',sans-serif}
-@keyframes itDrop{0%,40%{transform:translateY(-70vh) scale(.6);opacity:0}52%{transform:translateY(0) scale(1.08);opacity:1}58%{transform:scale(1)}86%{transform:scale(1);opacity:1}100%{transform:scale(1.6);opacity:0}}
-@keyframes itSub{0%,54%{opacity:0;transform:translateY(16px)}62%,86%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes itDrop{0%,24%{transform:translateY(-70vh) scale(.6);opacity:0}33%{transform:translateY(0) scale(1.08);opacity:1}37%{transform:scale(1)}60%{transform:scale(1.05)}70%,90%{transform:scale(1);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes itSub{0%,35%{opacity:0;transform:translateY(16px)}42%,90%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes itShine{0%{text-shadow:0 6px 0 #ff5fa2,0 12px 0 #4f7dff,0 22px 34px rgba(0,0,0,.5)}33%{text-shadow:0 6px 0 #ffc53d,0 12px 0 #2ecc71,0 22px 34px rgba(0,0,0,.5)}66%{text-shadow:0 6px 0 #a06bff,0 12px 0 #ff4b4b,0 22px 34px rgba(0,0,0,.5)}}
-@keyframes inBg{0%{opacity:0}5%{opacity:1}88%{opacity:1}100%{opacity:0}}
-.intro .ring{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:6px solid #fff;opacity:0;animation:ring 5.6s ease-out var(--d) both}
-@keyframes ring{0%,40%{opacity:0;transform:scale(1)}42%{opacity:.9}62%{opacity:0;transform:scale(60)}100%{opacity:0}}
+@keyframes inBg{0%{opacity:0}3%{opacity:1}93%{opacity:1}100%{opacity:0}}
+.intro .ring{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:6px solid #fff;opacity:0;animation:ring 9s ease-out var(--d) both}
+@keyframes ring{0%,25%{opacity:0;transform:scale(1)}27%{opacity:.9}40%{opacity:0;transform:scale(60)}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.intro,.intro *{animation-duration:.01ms!important;animation-delay:0s!important}.intro .ip{display:none}.intro .ititle{opacity:1}}
 
 .av{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);flex:none;overflow:hidden}.av svg{width:100%;height:100%;display:block}
@@ -988,13 +992,15 @@ function sfx(k,o){
     else if(k==='intro'){
       // upbeat 128 bpm jingle: kick + hats, rising arpeggio, a whoosh and chord as the title drops, then a sparkly finish
       const B=60/128,kick=t0=>tone(150,t0,.22,'sine',.5,45),hat=t0=>noise(t0,.05,.09,7000);
-      for(let i=0;i<10;i++){kick(n+i*B);hat(n+i*B+B/2)}
-      [523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>tone(f,n+i*B/2,.2,'square',.07));
-      noise(n+3*B,1.2*B,.18,900);tone(200,n+3*B,1.4*B,'sawtooth',.05,900);
-      const d=n+4.4*B;[523,659,784,1047].forEach(f=>{tone(f,d,1.4,'triangle',.13);tone(f/2,d,1.4,'sine',.1)});noise(d,.4,.25,2500);
-      [[784,0],[880,.5],[784,1],[659,1.5],[698,2],[784,2.5],[1047,3]].forEach(([f,b])=>tone(f,d+B*1.5+b*B,.3,'triangle',.14));
-      const e=d+B*6;[523,659,784,1047,1319].forEach(f=>tone(f,e,1.3,'triangle',.11));tone(130,e,1.2,'sine',.3);
-      for(let i=0;i<14;i++)tone(1600+Math.random()*2200,e+.1+i*.06,.15,'sine',.05);
+      for(let i=0;i<17;i++){kick(n+i*B);hat(n+i*B+B/2)}
+      [523,659,784,1047,784,1047,1319,1568,1319,1568,1760,2093].forEach((f,i)=>tone(f,n+i*B/2,.2,'square',.06));
+      noise(n+4.4*B,1.4*B,.18,900);tone(200,n+4.4*B,1.6*B,'sawtooth',.05,900);
+      const d=n+5.9*B;[523,659,784,1047].forEach(f=>{tone(f,d,1.4,'triangle',.13);tone(f/2,d,1.4,'sine',.1)});noise(d,.4,.25,2500);
+      const mel=[[784,0],[880,.5],[784,1],[659,1.5],[698,2],[784,2.5],[1047,3],[1175,4],[1047,4.5],[880,5],[784,5.5],[880,6],[988,6.5],[1047,7]];
+      mel.forEach(([f,b])=>tone(f,d+B*1.5+b*B,.3,'triangle',.14));
+      [[262,1.5],[349,3.5],[392,5.5],[262,7.5]].forEach(([f,b])=>{tone(f,d+b*B,B*1.8,'sine',.12);tone(f*2,d+b*B,B*1.6,'triangle',.05)});
+      const e=d+B*10;noise(e-.05,.5,.22,2500);[523,659,784,1047,1319].forEach(f=>tone(f,e,1.6,'triangle',.11));tone(130,e,1.5,'sine',.3);
+      for(let i=0;i<18;i++)tone(1600+Math.random()*2200,e+.1+i*.06,.15,'sine',.05);
     }
     else if(k==='fanfare'){
       // big victory sound timed to the podium: drum roll, a timpani hit per step, then a full brass fanfare
@@ -1068,7 +1074,7 @@ function playIntro(){
   introEl.innerHTML=h;introEl.hidden=false;
   introEl.style.animation='none';void introEl.offsetWidth;introEl.style.animation='';
   sfx('intro');
-  introT=setTimeout(hideIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?2200:5600);
+  introT=setTimeout(hideIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?2200:9000);
 }
 function hideIntro(){clearTimeout(introT);introEl.hidden=true;introEl.innerHTML=''}
 introEl.addEventListener('click',hideIntro);
