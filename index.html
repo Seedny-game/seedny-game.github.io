@@ -64,8 +64,9 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .opp[aria-pressed=true]{border-color:var(--blue2);background:var(--sel)}
 .opp .nm{font-size:18px;overflow-wrap:anywhere}
 .strikes{display:flex;gap:5px;align-items:center;font-size:13px;color:var(--mut);font-weight:700}
-.strikes span{width:13px;height:13px;border-radius:50%;border:2px solid var(--vio)}
-.strikes span.on{background:var(--bad);border-color:var(--bad)}
+.strikes{gap:3px}.strikes svg{width:15px;height:15px;display:block}
+.strikes .full path{fill:#ff3b5c;stroke:#e0234a}
+.strikes .lost path{fill:none;stroke:var(--mut);opacity:.55}
 .nots{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;color:var(--mut);font-weight:700}
 .mini{width:26px;height:26px;background:var(--card);border-radius:7px;padding:2px;display:inline-block;vertical-align:middle;flex:none}
 .mini svg{display:block;width:100%;height:100%}
@@ -426,7 +427,9 @@ const meIdx=()=>players().findIndex(p=>p.pid===pid);
 const alive=()=>players().filter(p=>!p.out);
 const nameOf=id=>players().find(p=>p.pid===id)?.name||t('someone');
 const nextAlive=from=>{const n=players().length;for(let k=1;k<=n;k++){const j=(from+k)%n;if(!players()[j].out)return j}return from};
-const strikes=p=>`<span class="strikes" aria-label="${t('strikesAria',p.strikes,maxL())}">${Array.from({length:maxL()},(_,k)=>`<span class="${p.strikes>k?'on':''}"></span>`).join('')}</span>`;
+const HEART='<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" stroke-width="2" stroke-linejoin="round"/>';
+// one heart per allowed wrong guess: red while still available, an empty outline once used
+const strikes=p=>`<span class="strikes" aria-label="${t('strikesAria',p.strikes,maxL())}">${Array.from({length:maxL()},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<maxL()-p.strikes?'full':'lost'}">${HEART}</svg>`).join('')}</span>`;
 const notsFor=id=>(G?.log||[]).filter(l=>l.t===id&&!l.ok);
 const joinUrl=()=>{const i=clis.findIndex(c=>c.connected);return location.origin+location.pathname+'?g='+code+(i>0?'&b='+i:'')};
 const online=id=>role!=='host'||Date.now()-(seen[id]||0)<30000;
