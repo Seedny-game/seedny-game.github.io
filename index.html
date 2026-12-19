@@ -855,13 +855,35 @@ function sfx(k,o){
       for(let i=0;i<14;i++)tone(1600+Math.random()*2200,e+.1+i*.06,.15,'sine',.05);
     }
     else if(k==='fanfare'){
-      // drum roll while the podium rises, then a brass-like fanfare as the winner appears
-      for(let x=0;x<2.8;x+=.05)noise(n+x,.06,.03+.22*(x/2.8)**1.4,1100+Math.random()*400);
-      [[.7,392],[1.5,523]].forEach(([d,f])=>{tone(f,n+d,.35,'sawtooth',.08);tone(f/2,n+d,.35,'sine',.18)});
-      const w=n+2.9;tone(80,w,.5,'sine',.5,40);noise(w,.5,.3,2500);
-      [[0,523,.18],[.18,523,.12],[.3,523,.12],[.42,659,.3],[.75,784,.22],[.97,659,.14],[1.12,784,1.3]].forEach(([d,f,l])=>{tone(f,w+d,l,'sawtooth',.09);tone(f*2,w+d,l,'triangle',.05)});
-      [523,659,784,1047].forEach(f=>tone(f,w+1.12,1.4,'triangle',.1));tone(131,w+1.12,1.4,'sine',.3);
-      for(let i=0;i<16;i++)tone(1500+Math.random()*2400,w+1.2+i*.07,.15,'sine',.05);
+      // big victory sound timed to the podium: drum roll, a timpani hit per step, then a full brass fanfare
+      // with a cymbal crash, cheering crowd and sparkles when the winner appears (through a compressor so it can be loud)
+      const bus=a.createGain();bus.gain.value=1;const comp=a.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=6;comp.ratio.value=20;comp.attack.value=.002;comp.release.value=.25;const out=a.createGain();out.gain.value=1.55;bus.connect(comp).connect(out).connect(a.destination);
+      const nb=a.createBuffer(1,a.sampleRate*3,a.sampleRate),ch=nb.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+      const nz=(t0,d,g,type,fq,q=1,att=.005)=>{const src=a.createBufferSource();src.buffer=nb;const f=a.createBiquadFilter();f.type=type;f.frequency.value=fq;f.Q.value=q;const v=a.createGain();
+        v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+att);v.gain.exponentialRampToValueAtTime(.0001,t0+d);src.connect(f).connect(v).connect(bus);src.start(t0);src.stop(t0+d+.05)};
+      const osc=(type,f,t0,d,g,f2,att=.02)=>{const o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
+        v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+att);v.gain.setValueAtTime(g,t0+Math.max(att,d*.6));v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(bus);o.start(t0);o.stop(t0+d+.05)};
+      const brass=(f,t0,d,g=.11)=>{const lp=a.createBiquadFilter();lp.type='lowpass';lp.Q.value=2;lp.frequency.setValueAtTime(500,t0);lp.frequency.exponentialRampToValueAtTime(3200,t0+.08);lp.frequency.exponentialRampToValueAtTime(1600,t0+d);
+        const v=a.createGain();v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.04);v.gain.setValueAtTime(g*.85,t0+d*.7);v.gain.exponentialRampToValueAtTime(.0001,t0+d+.08);lp.connect(v).connect(bus);
+        for(const det of [-9,0,8]){const o=a.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=det;o.connect(lp);o.start(t0);o.stop(t0+d+.1)}};
+      const timp=(t0,f=70,g=.9)=>{osc('sine',f*2,t0,.7,g,f,.005);nz(t0,.25,.35,'lowpass',400)};
+      const crash=(t0,g=.5)=>{nz(t0,2.6,g,'highpass',5000,.7,.003);nz(t0,1.2,g*.6,'bandpass',8000,.8,.003)};
+      // drum roll that builds while the blocks rise
+      for(let x=0;x<2.85;x+=.045)nz(n+x,.06,.04+.3*(x/2.85)**1.6,'bandpass',900+Math.random()*500,1.2);
+      // a hit and a brass note for 3rd, 2nd, then the winner
+      timp(n+.7,62,.7);brass(392,n+.75,.45,.09);brass(196,n+.75,.45,.08);
+      timp(n+1.5,70,.8);brass(523,n+1.55,.45,.1);brass(262,n+1.55,.45,.09);
+      const w=n+2.9;
+      timp(w,55,1.1);crash(w,.55);osc('sine',90,w,.6,.9,38,.005);
+      // fanfare: ta-ta-ta TAAA, ta-TAAA, then the big chord
+      [[0,523,.16],[.17,523,.16],[.34,523,.16],[.51,659,.5],[1.05,587,.18],[1.24,659,.22],[1.48,784,1.8]].forEach(([d,f,l])=>{brass(f,w+d,l,.13);brass(f/2,w+d,l,.08)});
+      [262,330,392,523,659].forEach(f=>brass(f,w+1.48,1.8,.07));osc('sine',65,w+1.48,1.9,.55);
+      timp(w+.51,62,.8);timp(w+1.48,52,1.1);crash(w+1.48,.6);
+      // cheering crowd: a swell of voices plus lots of clapping
+      nz(w+.1,3.2,.18,'bandpass',1100,.6,.6);nz(w+.2,3,.12,'bandpass',2300,.8,.5);
+      for(let i=0;i<120;i++){const tt=w+.15+Math.random()*3.2;nz(tt,.05,.12+Math.random()*.18,'bandpass',1400+Math.random()*1800,1.5,.002)}
+      // sparkles
+      for(let i=0;i<24;i++)osc('sine',1800+Math.random()*2600,w+1.5+i*.06,.18,.06,0,.005);
     }
     else if(k==='buzz'){tone(170,n,.3,'sawtooth',.2,130);tone(170,n+.36,.55,'sawtooth',.2,95);tone(85,n,.9,'square',.08)}
     else if(k==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,n+i*.1,.22,'square',.1));[523,659,784,1047].forEach(f=>tone(f,n+.45,1,'triangle',.11));for(let i=0;i<12;i++)tone(1400+Math.random()*1800,n+.5+i*.07,.14,'sine',.05);noise(n+.4,1,.1,5000)}
