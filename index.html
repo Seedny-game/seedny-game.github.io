@@ -16,8 +16,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-
 #deco{position:fixed;inset:0;z-index:-1;pointer-events:none}
 #deco svg{width:100%;height:100%}
 .sh>*{opacity:var(--sho)}
-#deco.themed .sh{display:none}#thdeco .ic{opacity:var(--sho)}#thscene{position:absolute;inset:0;width:100%;height:100%}#thscene .sc{opacity:.9}
-:root[data-mode=light] #deco .dk,:root:not([data-mode=light]) #deco .lt{display:none}.pk{fill:#ff5fa2}.rd{fill:#ff4b4b}.gr{fill:#2ecc71}.bl{fill:#4f7dff}.pu{fill:#a06bff}.yl{fill:#ffc53d}
+:is(#deco,.brkbg).themed .sh{display:none}#thdeco .ic{opacity:var(--sho)}#thscene{position:absolute;inset:0;width:100%;height:100%}#thscene .sc{opacity:.9}
+:root[data-mode=light] :is(#deco,.brkbg) .dk,:root:not([data-mode=light]) :is(#deco,.brkbg) .lt{display:none}.pk{fill:#ff5fa2}.rd{fill:#ff4b4b}.gr{fill:#2ecc71}.bl{fill:#4f7dff}.pu{fill:#a06bff}.yl{fill:#ffc53d}
 :root{--sho:.5}:root[data-mode=light]{--sho:.42}
 header{text-align:center;padding:24px 16px 4px}
 h1{font:400 clamp(38px,6vw,56px)/1.05 'Lilita One',Nunito,sans-serif;margin:0;letter-spacing:.5px}
@@ -51,8 +51,8 @@ html.fit,html.fit body{overflow:hidden;height:100%}html.fitz,html.fitz body{over
 html.fit main{padding-bottom:12px}html.fit main .card:last-child,html.fit .pgc>.card:last-child,html.fit .stage>.card{margin-bottom:0}
 html.fit .logd .log{max-height:132px;overflow:auto}
 :root:not([data-skin]) :is(.card,.dlg){background-image:linear-gradient(90deg,#ef4444 0 16.67%,#3b6ff6 0 33.33%,#22b35e 0 50%,#8b45e8 0 66.67%,#f45bb5 0 83.33%,#f5c400 0);background-size:100% 7px;background-repeat:no-repeat;background-position:top}
-#deco .clp .dt{fill:#7c6cf0;opacity:.2}:root:not([data-mode=light]) #deco .clp .dt{fill:#fff;opacity:.07}#deco.themed .clp{display:none}
-#deco .clp .ol{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;opacity:.32}
+:is(#deco,.brkbg) .clp .dt{fill:#7c6cf0;opacity:.2}:root:not([data-mode=light]) :is(#deco,.brkbg) .clp .dt{fill:#fff;opacity:.07}:is(#deco,.brkbg).themed .clp{display:none}
+:is(#deco,.brkbg) .clp .ol{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;opacity:.32}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);box-shadow:0 16px 0 -6px var(--shadow);margin-bottom:22px}
 p{margin:0 0 10px}
 .stage{display:grid;gap:22px;align-items:start}
@@ -1072,8 +1072,8 @@ main:has(.hrails){max-width:1560px}
 .brk>button.big{color:#1e2a78!important;background:#fff!important}
 .brk .brkrules{margin-top:6px;width:auto;min-width:200px;padding:10px 28px;border-radius:999px;background:rgba(255,255,255,.14)!important;color:#fff!important;border:2px solid rgba(255,255,255,.55)!important;font-weight:800;font-size:clamp(16px,2vw,20px);box-shadow:none}
 .brk .brkrules:hover{background:rgba(255,255,255,.24)!important}
-.brk{isolation:isolate}.brkbg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3}.brkbg>svg{width:100%;height:100%}
-.brkbg .sh,.brkbg .clp{display:none}.brkbg .ic{opacity:var(--sho)}.brkbg #thscene,.brkbg svg>svg{position:absolute;inset:0;width:100%;height:100%}
+.brk{isolation:isolate}.brkbg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2}.brkbg:not(.themed){opacity:.35}.brkbg rect[width="1000"]{display:none}.brkbg>svg{width:100%;height:100%}
+.brkbg .ic{opacity:var(--sho)}.brkbg #thscene,.brkbg svg>svg{position:absolute;inset:0;width:100%;height:100%}
 :root[data-mode=light] .brkbg .dk,:root:not([data-mode=light]) .brkbg .lt{display:none}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
@@ -2296,7 +2296,7 @@ function brkSync(){
 setInterval(()=>{const b=G?.brk;if(!b||!b.end)return;const ms=brkLeft();
   document.querySelectorAll('[data-btime]').forEach(e=>{const v=mmss(ms);if(e.textContent!==v)e.textContent=v;e.classList.toggle('done',!ms)});
   if(!ms){document.querySelectorAll('[data-bsub]').forEach(e=>e.textContent=t('brkDone'));if(role==='host'&&brkRang!==b.id){brkRang=b.id;sfx('bell');brkEnd()}}},250);
-function brkBg(){const d=document.getElementById('deco');if(!G?.theme||!d.classList.contains('themed'))return '';return `<div class="brkbg" aria-hidden="true">${d.innerHTML.replace(/ id="[^"]*"/g,'')}</div>`}
+function brkBg(){const d=document.getElementById('deco'),th=d.classList.contains('themed');return `<div class="brkbg${th?' themed':''}" aria-hidden="true">${d.innerHTML.replace(/ id="[^"]*"/g,'')}</div>`}
 function brkRulesBtn(){return `<button type="button" class="brkrules" data-brk="rules">📖 ${t('rulesBtn')}</button>`}
 document.getElementById('brk').addEventListener('click',e=>{if(e.target.closest('[data-brk=end]')&&role==='host')brkEnd()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-brk=rules]'))openRules()});
