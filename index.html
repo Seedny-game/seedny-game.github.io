@@ -1664,11 +1664,15 @@ function hostGuess(id,m){
   push();setTimeout(resolvePending,SUSPENSE);
 }
 /* ---------- lucky box: after every knockout, each player picks a box on their phone; one hides +1 point ---------- */
-const BOX_MS=window.SEEDNY_BOX_MS||20000,BOX_WAIT=window.SEEDNY_BOX_WAIT||10000,BOX_SHOW=5600;let boxT=0;
+const BOX_GAP=window.SEEDNY_BOX_GAP??6000,BOX_MS=window.SEEDNY_BOX_MS||20000,BOX_WAIT=window.SEEDNY_BOX_WAIT||10000,BOX_SHOW=5600;let boxT=0;
 function boxBegin(next){
   if(G.noBox)return boxNext(next);
   const who=G.players.filter(p=>p.why!=='left').map(p=>p.pid);if(who.length<2)return boxNext(next);
-  G.bid=(G.bid||0)+1;G.box={id:G.bid,stage:'wait',waitEnd:Date.now()+BOX_WAIT,n:who.length,who,picks:{},next};HID.boxWin=rndI(who.length);
+  G.bid=(G.bid||0)+1;G.box={id:G.bid,stage:'gap',n:who.length,who,picks:{},next};HID.boxWin=rndI(who.length);
+  // let the knockout animation finish and leave a short pause before the countdown screen
+  clearTimeout(boxT);boxT=setTimeout(()=>{const B=G?.box;if(!B||B.stage!=='gap')return;B.stage='wait';B.waitEnd=Date.now()+BOX_WAIT;push();boxWaitArm()},BOX_GAP);
+}
+function boxWaitArm(){
   clearTimeout(boxT);boxT=setTimeout(()=>{const B=G?.box;if(!B||B.stage!=='wait')return;B.stage='pick';B.end=Date.now()+BOX_MS;B.total=BOX_MS;push();boxT=setTimeout(boxLock,BOX_MS)},BOX_WAIT);
 }
 function hostBox(id,d){
@@ -2993,6 +2997,11 @@ function sfx(k,o){
       const e=d+B*10;noise(e-.05,.5,.22,2500);[523,659,784,1047,1319].forEach(f=>tone(f,e,1.6,'triangle',.11));tone(130,e,1.5,'sine',.3);
       for(let i=0;i<18;i++)tone(1600+Math.random()*2200,e+.1+i*.06,.15,'sine',.05);
     }
+    else if(k==='boxwin'){
+      // gentle music-box reveal: soft rising arpeggio, a warm chord and a few sparkles
+      [523.25,659.25,783.99,1046.5].forEach((f,i)=>{tone(f,n+i*.11,.5,'sine',.09);tone(f*2,n+i*.11,.25,'sine',.02)});
+      [523.25,659.25,783.99].forEach(f=>tone(f,n+.5,1.3,'triangle',.05));
+      [1568,2093,1760,2349].forEach((f,i)=>tone(f,n+.62+i*.09,.18,'sine',.03))}
     else if(k==='fanfare'){
       // big victory sound timed to the podium: drum roll, a timpani hit per step, then a full brass fanfare
       // with a cymbal crash, cheering crowd and sparkles when the winner appears (through a compressor so it can be loud)
@@ -3173,7 +3182,7 @@ function boxScatter(){const B=G?.box,f=boxEl.querySelector('.bxgrid');if(!B||!f)
     b.style.left=(x+PD)+'px';b.style.top=(y+PD/2)+'px';b.style.width=sz+'px';b.style.rotate=((rnd()-.5)*16).toFixed(1)+'deg'})}
 addEventListener('resize',()=>{if(boxEl.classList.contains('bxsc'))boxScatter()});
 function boxSync(){
-  const B=G?.box,show=!!B&&G.phase==='play';
+  const B=G?.box,show=!!B&&B.stage!=='gap'&&G.phase==='play';
   if(!show){if(!boxEl.hidden&&!boxEl.classList.contains('bxout')){boxEl.classList.add('bxout');clearTimeout(boxHideT);boxHideT=setTimeout(()=>{boxEl.hidden=true;boxEl.classList.remove('bxout');boxEl.innerHTML='';boxEl.dataset.id=''},650)}return}
   clearTimeout(boxHideT);boxEl.classList.remove('bxout');
   const k=G.theme||'',ty=BOXTY[k]||'gift',P=THBG[k]?.pal||['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f7931e'];
@@ -3205,7 +3214,7 @@ function boxSync(){
   boxEl.classList.toggle('canpick',canPick);
   const msg=boxEl.querySelector('.bxmsg');let m='';
   if(B.stage==='show'){m=B.wp?`<span class="bxwav">${avTag(pOf(B.wp))}</span>`+(B.wp===pid&&role==='phone'?t('boxYouWin'):t('boxWin',esc(nameOf(B.wp)))):t('boxNone');
-    if(boxSeenShow!==B.id){boxSeenShow=B.id;sfx(B.wp?'fanfare':'card');if(B.wp&&(role==='host'||B.wp===pid)&&!reduceMotion()){confetti();setTimeout(confetti,900)}}}
+    if(boxSeenShow!==B.id){boxSeenShow=B.id;sfx(B.wp?'boxwin':'card');if(B.wp&&(role==='host'||B.wp===pid)&&!reduceMotion()){confetti();setTimeout(confetti,900)}}}
   else if(B.stage==='lock')m=`🔒 ${t('boxLock')}<b class="bxln"></b>`;
   else if(role==='phone'){m=!B.who.includes(pid)?t('boxNoP'):mine!=null?t('boxMine',mine+1):t('boxPick')}
   else m=t('boxCount',Object.keys(B.picks).length,B.who.length);
