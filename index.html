@@ -989,11 +989,12 @@ main:has(.hrails){max-width:1560px}
 @media (max-width:480px){.hslot{min-width:52px;padding:3px 5px 4px}.hsv{max-width:96px}}
 .hx::after{box-shadow:0 0 0 1px #fff}
 /* hint boxes (base) */
+.hxi{display:inline-flex;align-items:center;gap:3px;padding:1px 5px 1px 3px;border-radius:8px;background:rgba(225,29,72,.07)}.hxi s{font-size:12px;font-weight:800;color:#be123c;text-decoration:none;white-space:nowrap}:root:not([data-mode=light]) .hxi s{color:#fda4af}.hxi .hx{width:14px;height:14px}
 .hslots{display:inline-flex;gap:6px;align-items:stretch}
 .hslot{display:grid;align-content:center;justify-items:center;gap:3px;min-width:54px;padding:4px 6px 5px;border-radius:11px;background:var(--panel);border:1.5px dashed var(--line);color:var(--ink)}
 .hslot small{font-size:10.5px;font-weight:800;color:var(--mut);line-height:1}
 .hslot.ok{border:2px solid #22a35a;background:#e8f8ee}:root:not([data-mode=light]) .hslot.ok{background:rgba(34,163,90,.18)}
-.hsv{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-items:center;min-height:22px;max-width:150px}.hsv b{font-size:13px;font-weight:900}.hsv em{font-style:normal;font-weight:900;font-size:16px;color:var(--mut)}
+.hsv{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-items:center;min-height:22px;max-width:170px}.hsv b{font-size:13px;font-weight:900}.hsv em{font-style:normal;font-weight:900;font-size:16px;color:var(--mut)}
 .hsc{display:block;width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}
 .hss{display:block;width:22px;height:22px;color:var(--ink);flex:none}.hss svg{width:100%;height:100%;display:block}
 .hx{position:relative;width:16px;height:16px;opacity:.6}.hx::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;height:2.5px;margin-top:-1px;border-radius:2px;background:#e11d48;transform:rotate(-40deg)}
@@ -1633,8 +1634,8 @@ function hintKnow(id){const C=new Set(G?.colors||[]),S=new Set(G?.shapes||[]);le
   if(!ks){const left=[...S].filter(s=>!xs.has(s));if(left.length===1)ks=left[0]}
   return {kc,ks,xc:[...xc].filter(c=>C.has(c)),xs:[...xs].filter(s=>S.has(s))}}
 const hintSlots=id=>{const k=hintKnow(id);
-  const cBox=k.kc?`<span class="hsv"><i class="hsc" style="background:${hexOf(k.kc)}"></i><b>${esc(cNm(k.kc))}</b></span>`:k.xc.length?`<span class="hsv">${k.xc.map(c=>`<i class="hsc hx" style="background:${hexOf(c)}" title="${t('hsNot',esc(cNm(c)))}"></i>`).join('')}</span>`:`<span class="hsv"><em>؟</em></span>`;
-  const sBox=k.ks?`<span class="hsv"><i class="hss">${icon(k.ks)}</i><b>${esc(shName(k.ks))}</b></span>`:k.xs.length?`<span class="hsv">${k.xs.map(s=>`<i class="hss hx" title="${t('hsNot',esc(shName(s)))}">${icon(s)}</i>`).join('')}</span>`:`<span class="hsv"><em>؟</em></span>`;
+  const cBox=k.kc?`<span class="hsv"><i class="hsc" style="background:${hexOf(k.kc)}"></i><b>${esc(cNm(k.kc))}</b></span>`:k.xc.length?`<span class="hsv">${k.xc.map(c=>`<span class="hxi" title="${t('hsNot',esc(cNm(c)))}"><i class="hsc hx" style="background:${hexOf(c)}"></i><s>${esc(cNm(c))}</s></span>`).join('')}</span>`:`<span class="hsv"><em>؟</em></span>`;
+  const sBox=k.ks?`<span class="hsv"><i class="hss">${icon(k.ks)}</i><b>${esc(shName(k.ks))}</b></span>`:k.xs.length?`<span class="hsv">${k.xs.map(s=>`<span class="hxi" title="${t('hsNot',esc(shName(s)))}"><i class="hss hx">${icon(s)}</i><s>${esc(shName(s))}</s></span>`).join('')}</span>`:`<span class="hsv"><em>؟</em></span>`;
   return `<span class="hslots"><span class="hslot${k.kc?' ok':''}"><small>${t('hsCol')}</small>${cBox}</span><span class="hslot${k.ks?' ok':''}"><small>${t('hsShp')}</small>${sBox}</span></span>`};
 /* secret card popup on the phone: what you used and what you found out, or who used a card on you */
 function cardPopHTML(){const P=cardPop;if(!P||!G||G.phase!=='play')return '';
@@ -3677,7 +3678,7 @@ function boxScatter(){const B=G?.box,f=boxEl.querySelector('.bxgrid');if(!B||!f)
     b.style.left=(x+PD)+'px';b.style.top=(y+PD/2)+'px';b.style.width=sz+'px';b.style.rotate=((rnd()-.5)*16).toFixed(1)+'deg'})}
 addEventListener('resize',()=>{if(boxEl.classList.contains('bxsc'))boxScatter()});
 function boxSync(){
-  const B=G?.box,show=!!B&&B.stage!=='gap'&&(role==='host'||B.stage!=='wait')&&G.phase==='play';
+  const B=G?.box,show=!!B&&B.stage!=='gap'&&G.phase==='play';
   if(!show){if(!boxEl.hidden&&!boxEl.classList.contains('bxout')){boxEl.classList.add('bxout');clearTimeout(boxHideT);boxHideT=setTimeout(()=>{boxEl.hidden=true;boxEl.classList.remove('bxout');boxEl.innerHTML='';boxEl.dataset.id=''},650)}return}
   clearTimeout(boxHideT);boxEl.classList.remove('bxout');
   const k=G.theme||'',ty=BOXTY[k]||'gift',P=THBG[k]?.pal||['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f5c400'];
@@ -3687,7 +3688,7 @@ function boxSync(){
     const LK=boxLook(k);
     boxEl.style.background=LK.bg;boxEl.style.color=LK.ink;boxEl.classList.toggle('bxlt',LK.lightBg);boxEl.classList.remove('bxlock','canpick');
     boxEl.innerHTML=LK.html+`<div class="bxwrap bxwait"><div class="bxwic">${boxSVG(ty,P[0])}</div><h2 class="bxh">🎁 ${t('boxT')}</h2><p class="bxsub">${t('boxSoon')}</p><div class="bxbig"><b></b></div></div>`;
-    boxEl.hidden=false;sfx('bell');boxTick();return;
+    boxEl.hidden=false;sfx('bell');if(role==='phone')chosenBell();boxTick();return;
   }
   if(B.stage==='wait'){boxTick();return}
   if(boxEl.dataset.id!==bkey){
