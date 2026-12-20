@@ -483,6 +483,9 @@ body[data-role=host] nav.top{display:grid;grid-template-columns:minmax(max-conte
 .rdtag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--mut);white-space:nowrap;margin-inline-start:4px}.rdtag.on{background:#16a34a;color:#fff}
 .lrbtn{margin:10px 0 4px;background:#16a34a!important;color:#fff!important;box-shadow:0 5px 0 #0d6b31!important}.lrbtn.on{background:var(--panel2)!important;color:#16a34a!important;box-shadow:inset 0 0 0 2px #16a34a!important}
 .forceb{background:#f59e0b!important;box-shadow:0 5px 0 #a8650a!important;color:#fff!important}
+.miri{width:1.25em;height:1.25em;vertical-align:-.25em;display:inline-block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}.cic .miri,.dcards .miri{width:1.1em;height:1.1em}
+@media (max-width:600px){.dlg .dv.dcards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}.dlg .dv.dcards div{grid-template-columns:auto 1fr;grid-template-rows:auto auto;justify-items:start;text-align:start;column-gap:6px;row-gap:1px;padding:6px 8px!important;align-items:center}.dlg .dv.dcards div span{grid-row:1/3;font-size:22px!important}.dlg .dv.dcards div small{font-size:10px!important;line-height:1.25}
+.cusw .cdpick button{min-height:32px!important;padding:3px 4px!important;font-size:11.5px!important;white-space:nowrap;overflow:hidden}.cusw .cdpick button i{margin-inline-end:2px}.cusw .cdpick{margin-top:4px!important}.cusw .cusg{row-gap:1px!important}}
 .reptypes{flex-wrap:wrap;margin:10px 0}
 .replbl{display:block;margin-top:8px}#repTxt{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}#repTxt:focus{outline:3px solid var(--blue);outline-offset:1px}#repTxt::placeholder{color:var(--mut);opacity:.8}
 .shopcats{display:grid;gap:10px;margin:12px 0}
@@ -1443,7 +1446,7 @@ function turnStart(n=0,nc=false){
   if(c&&!c.used&&!nc){G.cardP={pid:p.pid,end:Date.now()+CARD_MS,total:CARD_MS};cardArm()}
 }
 function cardArm(){clearTimeout(cardT);const c=G?.cardP;if(!c)return;cardT=setTimeout(()=>{if(G?.cardP){G.cardP=null;push()}},Math.max(0,c.end-Date.now()))}
-const CARD_KINDS=['scout','spy','again','shield','mirror','life','swap','liar','redirect'],CARD_T=['scout','spy','swap','redirect'];
+const CARD_KINDS=['scout','peek','spy','again','shield','mirror','life','swap','liar','redirect'],CARD_T=['scout','peek','spy','swap','redirect'];
 const armOf=id=>{HID.arm=HID.arm||{};return HID.arm[id]=HID.arm[id]||{}};
 function symChanged(id){for(const c of Object.values(HID.cards||{}))if(c.pk?.t===id)c.pk=null;const p=pOf(id);if(p)p.lie=null}
 if(window.SEEDNY_DEBUG)window.__dbg=()=>({G,SEC,HID});
@@ -1453,7 +1456,8 @@ function hostCard(id,d){
   if(d.skip||!c||c.used||!p){G.cardP=null;clearTimeout(cardT);push();return}
   let t=null,x=null,nk=c.k;const A=armOf(id);
   if(CARD_T.includes(c.k)){const tp=pOf(d.t);if(!tp||tp.out||tp.pid===id||protOf(tp))return;if(c.k==='redirect'&&!targetsFor(tp.pid).length)return;t=tp.pid}
-  if(c.k==='scout')c.pk={t,c:SEC[t].c,s:SEC[t].s};
+  if(c.k==='scout')c.pk={t,s:SEC[t].s};
+  else if(c.k==='peek')c.pk={t,c:SEC[t].c};
   else if(c.k==='spy'){const tc=HID.cards?.[t];c.sp={t,k:tc?.k||null,u:tc?.used?1:0}}
   else if(c.k==='again'){A.again=G.turn;nk='secret'}
   else if(c.k==='shield'){A.sh=1;nk='secret'}
@@ -1826,14 +1830,14 @@ function lastHTML(){
 function lastBox(){const L=G?.last;if(!L)return '';return `<div class="lastbox ${L.ok?'ok':'no'}"><div class="lbh">${t('lastG')}</div>${lastHTML()}</div>`}
 const scoreTag=p=>G.phase==='over'&&G.score&&Object.keys(G.score).length?`<span class="tag star">⭐ ${G.score[p.pid]||0}</span>`:'';
 const peekTag=p=>{let o='';if(p.lie&&!p.out)o+=`<span class="tag lie">🎭 ${esc(lieTxt(p.lie))}؟</span>`;if(role!=='phone'||!myCard)return o;const k=myCard.pk;
-  if(k?.t===p.pid&&okC(k.c))o+=`<span class="tag peek" title="${t('peekTitle')}">🔦 ${k.s&&okS(k.s)?`<span class="mini">${sym(k.c,k.s)}</span>${lab(k.c,k.s)}`:`<span class="sw" style="background:${hexOf(k.c)}"></span>${cNm(k.c)}`}</span>`;
-  const sp=myCard.sp;if(sp?.t===p.pid)o+=`<span class="tag peek">👂 ${sp.k?`${CARDIC[sp.k]||''} ${t('card_'+sp.k)}${sp.u?' · '+t('cardUsed'):''}`:t('spyNone')}</span>`;return o};
+  if(k?.t===p.pid){if(k.s&&okS(k.s))o+=`<span class="tag peek" title="${t('peekTitle')}">🔦 ${icon(k.s)} ${esc(shName(k.s))}</span>`;else if(k.c&&okC(k.c))o+=`<span class="tag peek" title="${t('peekTitle')}">🎨 <span class="sw" style="background:${hexOf(k.c)}"></span>${esc(cNm(k.c))}</span>`}
+  const sp=myCard.sp;if(sp?.t===p.pid)o+=`<span class="tag peek">👁️ ${sp.k?`${CARDIC[sp.k]||''} ${t('card_'+sp.k)}${sp.u?' · '+t('cardUsed'):''}`:t('spyNone')}</span>`;return o};
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
     <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''))}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
       :`<span class="nots">${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
-    ${G.log?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('logHead')} (${G.log.length})</summary><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),glab(l),l.ok||l.sv)}${l.sv?' 🛡️':l.ok?'':' '+hintHTML(l)}${l.mir?' 🪞':''}${l.ag?' 🎯':''}</li>`).join('')}</ul></details>`:''}
+    ${G.log?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('logHead')} (${G.log.length})</summary><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),glab(l),l.ok||l.sv)}${l.sv?' 🛡️':l.ok?'':' '+hintHTML(l)}${l.mir?' '+MIRI:''}${l.ag?' 🎯':''}</li>`).join('')}</ul></details>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
 /* final ranking: the last one standing first, then whoever was knocked out latest */
@@ -1964,8 +1968,14 @@ function cardCdHTML(big){const ms=cardLeft(),C=276.5;
 setInterval(()=>{const c=G?.cardP;if(!c)return;const ms=cardLeft(),sec=Math.ceil(ms/1000),C=276.5;
   document.querySelectorAll('[data-ccd]').forEach(e=>{if(e.textContent!==String(sec))e.textContent=sec});
   document.querySelectorAll('[data-cring]').forEach(e=>e.style.strokeDashoffset=(C*(1-ms/(c.total||1))).toFixed(1))},200);
-const CARDIC={scout:'🔦',spy:'👂',again:'🎯',shield:'🛡️',mirror:'🪞',life:'❤️',swap:'🔄',liar:'🎭',redirect:'⏭️',peek:'👁️',double:'✌️',secret:'🤫'};
-const CARDCAT={scout:'r',spy:'r',again:'r',shield:'d',mirror:'d',life:'d',swap:'x',liar:'x',redirect:'x'};
+const MIRI='<svg class="miri" viewBox="6 0 52 64" aria-hidden="true"><rect x="27" y="44" width="10" height="19" rx="5" fill="#7a4a1d"/><rect x="24" y="42" width="16" height="6" rx="3" fill="#b8862f"/><ellipse cx="32" cy="23" rx="23" ry="22" fill="#d4a63a" stroke="#7a5a14" stroke-width="2"/><ellipse cx="32" cy="23" rx="17.5" ry="16.5" fill="#9ad8ff"/><ellipse cx="32" cy="23" rx="17.5" ry="16.5" fill="url(#mirg)"/><defs><linearGradient id="mirg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f7ff"/><stop offset="1" stop-color="#4fa8e0"/></linearGradient></defs><path d="M21 27 L33 11 M25 33 L41 13" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".95"/></svg>';
+const CARDIC={scout:'🔦',spy:'👁️',again:'🎯',shield:'🛡️',mirror:MIRI,life:'❤️',swap:'🔄',liar:'🎭',redirect:'⏭️',peek:'🎨',double:'✌️',secret:'🤫'};
+Object.assign(TX.en,{card_peek:'The Glance',cardP_peek:"See one opponent's colour (not the shape) — only on your phone.",use_peek:n=>`🎨 See ${n}'s colour`,pickT_peek:'Pick an opponent:',note_peek:(p,tn)=>`${p} took a glance at ${tn}'s colour!`,cardWhen_peek:'you want to know an opponent\'s colour to narrow your guess.',
+ cardP_scout:"See one opponent's shape (not the colour) — only on your phone.",use_scout:n=>`🔦 See ${n}'s shape`,note_scout:(p,tn)=>`${p} shone the Torch on ${tn}'s shape!`,cardWhen_scout:'you want to know an opponent\'s shape to narrow your guess.',
+ use_spy:n=>`👁️ Spy on ${n}`,use_mirror:`${MIRI} Set the mirror`,mirLine:gn=>`${MIRI} Mirror! ${gn} takes two strikes.`,});Object.assign(TX.ar,{card_peek:'النظرة',cardP_peek:'تعرف لون رمز خصمك (بدون الشكل)، والنتيجة على جوالك بس.',use_peek:n=>`🎨 شوف لون ${n}`,pickT_peek:'اختار خصم:',note_peek:(p,tn)=>`${p} لقط نظرة على لون ${tn}!`,cardWhen_peek:'تبي تعرف لون خصم عشان تضيّق تخمينك.',
+ cardP_scout:'تعرف شكل رمز خصمك (بدون اللون)، والنتيجة على جوالك بس.',use_scout:n=>`🔦 اكشف شكل ${n}`,note_scout:(p,tn)=>`${p} سلّط الكشّاف على شكل ${tn}!`,cardWhen_scout:'تبي تعرف شكل خصم عشان تضيّق تخمينك.',
+ use_spy:n=>`👁️ تجسس على ${n}`,use_mirror:`${MIRI} حط المراية`,mirLine:gn=>`${MIRI} مراية! انحسبت على ${gn} غلطتين.`,});
+const CARDCAT={scout:'r',peek:'r',spy:'r',again:'r',shield:'d',mirror:'d',life:'d',swap:'x',liar:'x',redirect:'x'};
 const cNm=c=>TH()?.c?.[c]?.[L()]||t('colors')[c]||'';const lieTxt=x=>x?.c?cNm(x.c):x?.s?shName(x.s):'';
 function noteHTML(){
   const n=G?.note;if(!n||n.at!==G.turn)return '';
