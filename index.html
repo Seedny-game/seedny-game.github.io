@@ -1067,6 +1067,7 @@ main:has(.hrails){max-width:1560px}
 .whfs .tugc{display:flex;flex-direction:column;align-items:center;gap:8px}.whfs .wheelwrap{width:min(88vw,58dvh,640px);margin:6px auto}
 .whfs .tugc h2{font-size:clamp(22px,3.4vw,40px)}.whfs #spinBtn{width:auto;min-width:min(80vw,360px);padding-inline:40px;font-size:clamp(20px,2.4vw,28px)}
 .tugfs.hfs .tugc{max-width:1200px}.tugfs.hfs .tugc h2{font-size:clamp(24px,3.4vw,42px)}.tugfs.hfs{touch-action:auto}
+.tggo{width:auto;min-width:min(80vw,320px);padding-inline:40px;margin:10px auto 0;font-size:clamp(20px,2.4vw,28px)}.tgwait{opacity:.75;font-weight:700;margin:6px 0}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1572,6 +1573,7 @@ Object.assign(TX.ar,{cpUsed:k=>`استخدمت «${k}»`,cpScout:n=>`شكل رم
 Object.assign(TX.en,{logNone:'No guesses yet.',logAll:'All guesses, newest first'});Object.assign(TX.ar,{logNone:'ما في تخمينات للحين.',logAll:'كل التخمينات، الأحدث فوق'});
 Object.assign(TX.en,{gpVote:'Vote now for who you think will win. If you\'re right, you get 1 point!'});Object.assign(TX.ar,{gpVote:'صوّت الحين للي تتوقع بيفوز. إذا طلع صح تاخذ نقطة!'});
 Object.assign(TX.en,{spinWait:'The host is about to spin the wheel…',spinGo:'Spinning…',tugOT:n=>`It's a tie! First to ${n} taps wins!`});Object.assign(TX.ar,{spinWait:'المضيف بيدوّر العجلة الحين…',spinGo:'العجلة تدور…',tugOT:n=>`تعادل! أول واحد يوصل ${n} ضغطة يفوز!`});
+Object.assign(TX.en,{tugGoBtn:'Start ▶',tugWaitHost:'Waiting for the host to start…'});Object.assign(TX.ar,{tugGoBtn:'ابدأ ▶',tugWaitHost:'استنوا المضيف يبدأ…'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -2086,7 +2088,7 @@ function spinFS(host){const S=G.spin,tm=TEAMS()&&G.teams;
 /* ================= TUG OF WAR: who starts =================
    live players split into two sides; phones mash a button; the side with the higher taps-per-player pulls the knot over.
    the winning side splits again until it is 1 v 1; that winner starts. In teams mode it is one round, team vs team. */
-const TUG_SPLIT=window.SEEDNY_TUG_SPLIT||3500,TUG_PULL=window.SEEDNY_TUG_PULL||15000,TUG_WIN=window.SEEDNY_TUG_WIN||3200,TUG_K=7,TUG_OT=window.SEEDNY_TUG_OT||250;
+const TUG_SPLIT=window.SEEDNY_TUG_SPLIT||3500,TUG_PULL=window.SEEDNY_TUG_PULL||15000,TUG_WIN=window.SEEDNY_TUG_WIN||3200,TUG_K=7,TUG_DONE=window.SEEDNY_TUG_DONE||4500,TUG_OT=window.SEEDNY_TUG_OT||250;
 let tugT=0,tugIv=0,tugTaps={};
 function tugAlive(id){const p=pOf(id);return !!p&&!p.out&&!p.left&&players().some(x=>x.pid===id)}
 function tugSplit(pool){const s=shuffle(pool.slice()),h=Math.ceil(s.length/2);return [s.slice(0,h),s.slice(h)]}
@@ -2097,10 +2099,9 @@ function tugStart(){
 function tugArm(){
   clearTimeout(tugT);clearInterval(tugIv);const T=G?.tug;if(!T)return;
   if(T.st==='pull'||T.st==='count'){T.st='split';T.pos=0;push()}
-  if(T.st==='split')tugT=setTimeout(tugCount,TUG_SPLIT);
-  else if(T.st==='win')tugT=setTimeout(tugNext,TUG_WIN);
-  else if(T.st==='done')tugT=setTimeout(tugFinish,2600)}
-function tugCount(){const T=G?.tug;if(!T)return;T.st='count';T.n=3;sfx('tick');push();
+  if(T.st==='win')tugT=setTimeout(tugNext,TUG_WIN);
+  else if(T.st==='done')tugT=setTimeout(tugFinish,TUG_DONE)}
+function tugCount(){const T=G?.tug;if(!T||T.st!=='split')return;T.st='count';T.n=5;sfx('tick');push();
   const step=()=>{if(!G?.tug)return;if(G.tug.n>1){G.tug.n--;sfx('tick');push();tugT=setTimeout(step,1000)}else tugPull()};tugT=setTimeout(step,1000)}
 function tugPull(){const T=G?.tug;if(!T)return;tugTaps={};T.st='pull';T.pos=0;T.end=Date.now()+TUG_PULL;sfx('bell');push();
   clearInterval(tugIv);tugIv=setInterval(tugTick,250)}
@@ -2117,9 +2118,9 @@ function tugTick(){
   else if(Date.now()>=T.end){if(a===b){T.ot=Math.max(TUG_OT,Math.ceil(a)+30);T.end=Date.now()+60000;sfx('drum');push();return}tugWin(b>a?'R':'L');return}
   push()}
 function tugWin(side){clearInterval(tugIv);const T=G.tug;T.win=side;T.pos=side==='R'?100:-100;
-  const w=T[side];const last=T.tm||w.length===1;T.st=last?'done':'win';sfx(last?'fanfare':'boxwin');push();tugT=setTimeout(last?tugFinish:tugNext,last?2600:TUG_WIN)}
-function tugNext(){const T=G?.tug;if(!T)return;const pool=T[T.win].filter(tugAlive);if(pool.length<2){T.st='done';T.L=pool;T.R=[];T.win='L';push();tugT=setTimeout(tugFinish,2600);return}
-  const [L,R]=tugSplit(pool);Object.assign(T,{L,R,round:T.round+1,st:'split',pos:0,win:null});sfx('drum');push();tugT=setTimeout(tugCount,TUG_SPLIT)}
+  const w=T[side];const last=T.tm||w.length===1;T.st=last?'done':'win';sfx(last?'fanfare':'boxwin');push();tugT=setTimeout(last?tugFinish:tugNext,last?TUG_DONE:TUG_WIN)}
+function tugNext(){const T=G?.tug;if(!T)return;const pool=T[T.win].filter(tugAlive);if(pool.length<2){T.st='done';T.L=pool;T.R=[];T.win='L';push();tugT=setTimeout(tugFinish,TUG_DONE);return}
+  const [L,R]=tugSplit(pool);Object.assign(T,{L,R,round:T.round+1,st:'split',pos:0,win:null});sfx('drum');push()}
 function tugFinish(){clearTimeout(tugT);clearInterval(tugIv);const T=G?.tug;if(!T||G.phase!=='wheel')return;
   if(T.tm){const ti=T.win==='R'?1:0;G.tug=null;Object.assign(G,{phase:'play',first:ti});tTurn(ti);push();return}
   const w=T[T.win||'L'].find(tugAlive)||players().find(p=>!p.out)?.pid;const i=G.players.findIndex(p=>p.pid===w);
@@ -2135,7 +2136,7 @@ function tugArena(big){
     <div class="tsd R">${T.R.map(av).join('')}</div></div>`}
 function tugTitle(){const T=G.tug,fin=!T.tm&&T.L.length===1&&T.R.length===1;return T.tm?t('tugTeams'):fin?t('tugFinal'):t('tugRound',T.round)}
 function tugStatus(){const T=G.tug;
-  if(T.st==='split')return `<p class="tgs">${t('tugSplitP')}</p>`;
+  if(T.st==='split')return `<p class="tgs">${t('tugSplitP')}</p>${role==='host'?`<button class="big tggo" data-a="tugGo">${t('tugGoBtn')}</button>`:`<p class="tgwait">${t('tugWaitHost')}</p>`}`;
   if(T.st==='count')return `<div class="tgcount">${T.n}</div>`;
   if(T.st==='pull'&&T.ot)return `<p class="tgs go">${t('tugOT',T.ot)}</p>`;
   if(T.st==='pull'){const left=Math.max(0,T.end-Date.now());return `<p class="tgs go">${t('tugGo')}</p><div class="tgbar"><i style="animation-duration:${left}ms"></i></div>`}
@@ -3885,6 +3886,7 @@ app.addEventListener('click',e=>{
   else if(a==='pmenu'){pmOpen=pmOpen===b.dataset.u?null:b.dataset.u;render()}
   else if(a==='nudge'){const p=pOf(b.dataset.u);pmOpen=null;if(!canNudge(p)){render();return}G.nudge={pid:p.pid,id:(G.nudge?.id||0)+1};push();sfx('ping');hostToast(t('nudgeSent',esc(p.name)))}
   else if(a==='fmWheel'){if(role==='host'&&G?.phase==='wheel'&&!G.fm){G.fm='wheel';push()}}
+  else if(a==='tugGo'){if(role==='host'&&G?.tug?.st==='split')tugCount()}
   else if(a==='fmTug'){if(role==='host'&&G?.phase==='wheel'&&!G.fm)tugStart()}
   else if(a==='gmode')openModal(gmodeHTML());
   else if(a==='trand'){if(role==='host'&&G?.phase==='lobby'){const ids=shuffle(players().map(p=>p.pid));if(ids.length===4){G.tord=ids;tSel=null;push()}}}
@@ -3961,7 +3963,7 @@ const DECK={
   {ic:'🎯',h:'The idea',p:['Everyone gets a secret symbol: a colour and a shape.','Work out the others\' symbols and knock them out.','The last player standing wins.'],v:'syms'},
   {ic:'📱',h:'Join in',p:['Scan the QR code on the big screen.','Type your name and pick an animal. 2 to 12 players.','Hold "Your secret symbol" to peek. Let go and it hides.']},
   {ic:'🧩',h:'Symbols and lives',p:['No two players ever share a symbol.','All 6 colours and all 6 shapes are always in play, whatever the number of players. From 7 players you get an extra life. The host can change this in Customize.'],v:'tiers'},
-  {ic:'🎡',h:'Who goes first?',p:['After the symbols are dealt, the host picks how to decide who starts.','Spin the wheel: luck picks the first player.','Tug of war: players split into left and right. Tap the big button on your phone as fast as you can; the faster side pulls the rope and wins.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.'],v:'first'},
+  {ic:'🎡',h:'Who goes first?',p:['After the symbols are dealt, the host picks how to decide who starts.','Spin the wheel: luck picks the first player.','Tug of war: players split into left and right. The host presses Start, then a 5-second countdown. Tap the big button with one finger as fast as you can; the faster side pulls the rope and wins. On a tie, the first to 250 taps wins.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.'],v:'first'},
   {ic:'🔁',h:'Your turn',p:['Choose an opponent.','They agree, or distract you: they tell you a symbol, the truth or a bluff. 30 seconds with no answer counts as agree.','Then guess their colour and shape.'],v:'flow'},
   {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point.','Wrong: you lose a heart, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
   {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them straight back.','When only two players are left, they guess each other turn by turn.']},
@@ -3977,7 +3979,7 @@ const DECK={
   {ic:'🎯',h:'الفكرة',p:['كل لاعب عنده رمز سري: لون وشكل.','اكشف رموز الباقين وطلّعهم من اللعبة.','آخر واحد يبقى هو الفايز.'],v:'syms'},
   {ic:'📱',h:'الدخول',p:['امسح كود QR اللي على الشاشة الكبيرة.','اكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.','اضغط مطوّل على «رمزك السري» عشان تشوفه، وشيل إصبعك يختفي.']},
   {ic:'🧩',h:'الرموز والغلطات',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل الألوان الـ6 وكل الأشكال الـ6 موجودة دايماً، مهما كان عدد اللاعبين. ومن 7 لاعبين تزيد غلطة. والمضيف يقدر يغيّرها من التخصيص.'],v:'tiers'},
-  {ic:'🎡',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار طريقة تحدد مين يبدأ.','عجلة الحظ: العجلة تختار أول لاعب.','شد الحبل: اللعيبة يتوزعون يسار ويمين. اضغطوا الزر الكبير في جوالاتكم بأسرع ما تقدرون، والجهة الأسرع تسحب الحبل وتفوز.','الفايزين يتوزعون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق تكون جولة وحدة، فريق ضد فريق.'],v:'first'},
+  {ic:'🎡',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار طريقة تحدد مين يبدأ.','عجلة الحظ: العجلة تختار أول لاعب.','شد الحبل: اللعيبة يتوزعون يسار ويمين. المضيف يضغط ابدأ وبعدها عد تنازلي ٥ ثواني. اضغطوا الزر الكبير بإصبع واحد بأسرع ما تقدرون، والجهة الأسرع تسحب الحبل وتفوز. وإذا تعادلوا، أول واحد يوصل ٢٥٠ ضغطة يفوز.','الفايزين يتوزعون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق تكون جولة وحدة، فريق ضد فريق.'],v:'first'},
   {ic:'🔁',h:'دورك',p:['اختر خصم.','هو يوافق، أو يشتّتك: يقول لك رمز، صج ولا كذب. إذا ما رد خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله.'],v:'flow'},
   {ic:'💡',h:'صح أو غلط',p:['صح: يطلع من اللعبة وتاخذ نقطة.','غلط: تخسر قلب، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
   {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يرد عليه على طول.','إذا بقى لاعبين بس، يخمّنون على بعض دور بدور.']},
