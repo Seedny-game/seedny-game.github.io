@@ -423,6 +423,9 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 .xbtn:hover{background:var(--sel)}
 .xbar+h2,.xbar+.deck .dtop{padding-left:44px}
 #xtraB{display:contents}
+.top #brkBtn{background:#2563eb;color:#fff;border-color:#1d4ed8;min-height:52px;padding:10px 34px;font-size:18px;font-weight:900;border-radius:16px;box-shadow:0 4px 0 #1e3a8a}.top #brkBtn:hover{background:#1d4ed8}.top #brkBtn.on{background:#f59e0b;border-color:#d97706;box-shadow:0 4px 0 #92400e;color:#1a1000}
+.top #endBtn:not(.armed){background:#7c3aed;color:#fff;border-color:#6d28d9}.top #endBtn:not(.armed):hover{background:#6d28d9}
+.top #langBtn{min-width:0;padding:6px 10px;font-size:13px;letter-spacing:.5px}
 #shopBtn{background:#16a34a;color:#fff;border-color:#128a3e}#shopBtn:hover{background:#15803d}#repBtn{background:#dc2626;color:#fff;border-color:#b91c1c}#repBtn:hover{background:#b91c1c}
 body[data-role=host] nav.top{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;max-width:1500px;column-gap:10px}@media (max-width:1099px){body[data-role=host] nav.top{display:flex;flex-wrap:wrap;justify-content:space-between;row-gap:8px}body[data-role=host] nav.top>.tmid{order:3;flex-basis:100%}}body[data-role=host] nav.top>#tlA{justify-self:start}body[data-role=host] nav.top>#hostTools{justify-self:end}.tmid{display:flex;justify-content:center}.tmid[hidden]{display:none}
 .thgh{grid-column:1/-1;margin:10px 2px 0;font-size:14px;font-weight:900;color:var(--mut);text-align:start;display:flex;align-items:center;gap:8px}.thgh:first-child{margin-top:0}.thgh::after{content:'';flex:1;height:2px;background:var(--line);border-radius:2px}
@@ -805,7 +808,7 @@ en:{
     'The last player standing wins.'],
   ready:'Ready to host?',readyP:"Put this screen where everyone can see it, then choose the game's language.",
   homeJoin:'Join a game',homeJoinP:'Scan the QR code on the big screen, or type the game code shown under it.',codeLbl:'Game code',go:'Join',badCode:'Type the 6-letter code from the big screen.',
-  endArm:'Tap again to close this game',end:'Close game and start over',playToo:'Play from this device too',otherLang:'العربية',otherLangAria:'Switch the game to Arabic',
+  endArm:'Tap again to close this game',end:'Close game and start over',playToo:'Play from this device too',otherLang:'عربي',otherLangAria:'Switch the game to Arabic',
   toLight:'Switch to light mode',fsOn:'Full screen',fsOff:'Exit full screen',sndOff:'Turn sound off',sndOn:'Turn sound on',thinks:(g,t)=>`${g} says ${t} is…`,tapClose:'Tap to close',toDark:'Switch to dark mode',
   scan:'Scan to join',codeIs:'Game code',qrAria:'QR code to join the game',qrAlt:'QR code linking to the join page',qrNone:'QR code unavailable: open the link below on your phone.',
   playersN:n=>`Players ${n}/${maxPlayers()}`,symSet:n=>`Symbols for this many players: ${n} colours × ${n} shapes`,symSetC:(c,s)=>`Custom game: ${c} colours × ${s} shapes`,livesN:n=>`· ${n} wrong ${n===1?'guess':'guesses'} allowed`,remove:'Remove',removeAria:n=>`Remove ${n}`,waitSlot:'Waiting for a player…',deal:'Start the game',need2:'Need at least 2 players',
@@ -875,7 +878,7 @@ ar:{
     'آخر لاعب يبقى في اللعبة هو الفايز.'],
   ready:'جاهز تستضيف؟',readyP:'حط هذي الشاشة في مكان يشوفه الكل، وبعدين اختر لغة اللعبة.',
   homeJoin:'ادخل لعبة',homeJoinP:'امسح كود QR اللي على الشاشة الكبيرة، أو اكتب كود اللعبة اللي تحته.',codeLbl:'كود اللعبة',go:'ادخل',badCode:'اكتب الكود اللي على الشاشة الكبيرة (6 حروف).',
-  endArm:'اضغط مرة ثانية عشان تسكّر اللعبة',end:'سكّر اللعبة وابدأ من جديد',playToo:'العب من هذا الجهاز بعد',otherLang:'English',otherLangAria:'حوّل اللعبة للإنجليزي',
+  endArm:'اضغط مرة ثانية عشان تسكّر اللعبة',end:'سكّر اللعبة وابدأ من جديد',playToo:'العب من هذا الجهاز بعد',otherLang:'ENG',otherLangAria:'حوّل اللعبة للإنجليزي',
   toLight:'حوّل للوضع الفاتح',fsOn:'ملء الشاشة',fsOff:'الخروج من ملء الشاشة',sndOff:'اطفي الصوت',sndOn:'شغّل الصوت',thinks:(g,t)=>`${g} يقول إن رمز ${t}…`,tapClose:'اضغط للإغلاق',toDark:'حوّل للوضع الداكن',
   scan:'امسح الكود وادخل',codeIs:'كود اللعبة',qrAria:'كود QR للدخول للعبة',qrAlt:'كود QR يفتح صفحة الدخول',qrNone:'كود QR مو متوفر: افتح الرابط اللي تحت من جوالك.',
   playersN:n=>`اللاعبين ${n}/${maxPlayers()}`,symSetC:(c,s)=>`لعبة مخصصة: ${c===2?'لونين':c+' ألوان'} × ${s===2?'شكلين':s+' أشكال'}`,livesN:n=>`· المسموح ${n===1?'غلطة وحدة':n===2?'غلطتين':n<11?n+' غلطات':n+' غلطة'}`,symSet:n=>`الرموز لهذا العدد: ${n===2?'لونين × شكلين':`${n} ألوان × ${n} أشكال`}`,remove:'شيله',removeAria:n=>`شيل ${n}`,waitSlot:'بانتظار لاعب…',deal:'ابدأ اللعبة',need2:'لازم لاعبين اثنين على الأقل',
