@@ -874,6 +874,7 @@ Object.assign(TX.ar,{discuss:'شتّت',youChosenP:'توافق ولا تشتّت
   claimPick:'اختر لون وشكل',claimSend:s=>`قول: ${s}`,claimSays:(n,s)=>`${n} يقول: «رمزي ${s}»`,
   claimTrue:(n,s)=>`${n} قال ${s}، وطلع صادق`,claimLie:(n,s)=>`${n} قال ${s}، وطلع يكذب`,claimSaid:(n,s)=>`${n} قال إن رمزه ${s}`});
 Object.assign(TX.en,{railS:'Shapes',railC:'Colours'});Object.assign(TX.ar,{railS:'الأشكال',railC:'الألوان'});
+Object.assign(TX.en,{toLobby:'Same players, change settings'});Object.assign(TX.ar,{toLobby:'نفس اللاعبين، غيّر الإعدادات'});
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{if(k==='colors'&&TH()?.c){const C=TH().c,o={};for(const id in C)o[id]=C[id][L()];return o}const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
@@ -1179,6 +1180,12 @@ function hostLeave(id){
   p.out=true;p.why='left';p.rev=SEC?.[id]||null;p.outAt=G.outN=(G.outN||0)+1;
   if(alive().length===1){finish();G.last=null}
   else if(G.phase==='play'&&G.cur===i){G.cur=nextAlive(i);G.turn++;turnStart()}
+  push();
+}
+function toLobby(){
+  stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
+  G.players=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0}));
+  Object.assign(G,{phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
   push();
 }
 function deal(){
@@ -1652,7 +1659,7 @@ function tHostView(nc){
   if(G.phase==='plan')return `${nc}<div class="stage"><section class="card hand">${tPlanHTML(false)}<button class="ghost" data-a="planGo">${t('tPlanGo')}</button></section>${tTableHTML()}</div>`;
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('tWhoFirst')}</h2><p>${t('tWhoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tTableHTML()}</div>`;
   if(G.phase==='play')return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${tTurnHTML()}${lastHTML()}</section>${tTableHTML()}</div>`;
-  if(G.phase==='over')return `${nc}${tOverHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tRevealHTML()}${tTableHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>`;
+  if(G.phase==='over')return `${nc}${tOverHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tRevealHTML()}${tTableHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>`;
   return '';
 }
 function probeUI(){
@@ -1729,7 +1736,7 @@ function hostView(){
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
   if(G.phase==='play'){const c=players()[G.cur];
     return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<p>${t('nowGuessing')}</p>${avTag(c,'lg')}<div class="who">${esc(c?.name)}</div><p>${t('pickOnPhone',esc(c?.name))}</p>${lastHTML()}`}</section>${tableHTML()}</div>`}
-  if(G.phase==='over')return `${nc}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${revealHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>`;
+  if(G.phase==='over')return `${nc}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${revealHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>`;
   return '';
 }
 function symCard(){
@@ -2229,6 +2236,7 @@ app.addEventListener('click',e=>{
   else if(a==='tguess'){if(!G?.tt||!pick.t||!pick.c||!pick.s)return;send({type:'tguess',seq:G.tt.id,t:pick.t,c:pick.c,s:pick.s});sentTurn=G.turn;render()}
   else if(a==='tpass'){if(!G?.tt)return;send({type:'pass',seq:G.tt.id});sentTurn=G.turn;render()}
   else if(a==='again')deal();
+  else if(a==='tolobby'){if(role==='host'&&G?.phase==='over')toLobby()}
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
   else if(a==='t'){pick.t=b.dataset.u;render()}
   else if(a==='c'){pick.c=b.dataset.v;render()}
