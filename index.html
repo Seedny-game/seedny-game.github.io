@@ -2468,7 +2468,7 @@ app.addEventListener('submit',e=>{
   {const all=[...players(),...(G?.wait||[])];
   if(all.some(p=>p.pid!==pid&&p.name.toLowerCase()===name.toLowerCase())){err=t('nameTaken');render();return}
   if(all.some(p=>p.pid!==pid&&p.av===draftAv)){err=t('avTaken');render();return}}
-  err='';send({type:'hello',join:true,name,av:draftAv});render();
+  err='';send({type:'hello',join:true,name,av:draftAv});if(editOpen){editOpen=false;scrollTo(0,0)}render();
 });
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
