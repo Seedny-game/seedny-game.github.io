@@ -1003,6 +1003,11 @@ main:has(.hrails){max-width:1560px}
 .edbox{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--panel);color:var(--ink);border-radius:22px;padding:22px 18px 18px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);text-align:start}
 .edbox .xbtn{top:-12px;left:-6px}.edbox h2{margin:0 0 12px;padding-left:44px}
 @keyframes edIn{from{opacity:0}}
+/* secret card popup */
+.cpbox{text-align:center;padding-top:26px}.cpbox h2{padding:0 30px;margin:6px 0 8px}.cpbox p{margin:6px 0;font-weight:700}.cpbox .big{margin-top:14px;width:100%}
+.cpic{font-size:46px;line-height:1}.cpic svg{width:52px;height:52px}
+.cpbox.them{border:3px solid #f59e0b}.cpbox.them .cpic{animation:ndShake .5s .2s 2}
+.cpres{display:inline-flex;align-items:center;gap:10px;margin:8px auto 2px;padding:10px 18px;border-radius:16px;background:var(--panel2);border:2px solid var(--line);font-size:20px}.cpres .hsc{width:30px;height:30px}.cpres .hss{width:34px;height:34px}.cpres small{font-size:12px;color:var(--mut)}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1501,6 +1506,10 @@ Object.assign(TX.ar,{cardP_swap:'تبدّل رمزك برمز جديد من ال
  cardP_again:'إذا خمّنت غلط هالدور، ما تخسر قلب وتخمّن مرة ثانية على طول. طلقتين على نفس الحياة.',agLine:gn=>`🎯 الطلقة الثانية: ${gn} ما خسر قلب، ويخمّن مرة ثانية الحين.`,agWrong:(tn,s,gn)=>`رمز ${tn} مو ${s}.`,cardWhen_again:'مو متأكد من تخمينك: لو غلطت ما تخسر قلب وتاخذ محاولة ثانية.'});
 Object.assign(TX.en,{hsCol:'Colour',hsShp:'Shape',hsNot:x=>`Not ${x}`});Object.assign(TX.ar,{hsCol:'اللون',hsShp:'الشكل',hsNot:x=>`مو ${x}`});
 Object.assign(TX.en,{edSave:'Save'});Object.assign(TX.ar,{edSave:'احفظ'});
+Object.assign(TX.en,{cpUsed:k=>`You used ${k}`,cpScout:n=>`${n}'s shape is:`,cpPeek:n=>`${n}'s colour is:`,cpSpy:n=>`${n}'s secret card:`,cpLiar:x=>`You told everyone: “My symbol is ${x}”`,cpRedirect:n=>`${n} has to guess now instead of you.`,
+ cpOnYou:(n,k)=>`${n} used ${k} on you!`,cpOnYou_scout:'They now know your shape.',cpOnYou_peek:'They now know your colour.',cpOnYou_spy:'They now know your secret card.',cpOnYou_redirect:'They passed their turn to you: you have to guess now!'});
+Object.assign(TX.ar,{cpUsed:k=>`استخدمت «${k}»`,cpScout:n=>`شكل رمز ${n}:`,cpPeek:n=>`لون رمز ${n}:`,cpSpy:n=>`كرت ${n} السري:`,cpLiar:x=>`أعلنت للكل: «رمزي ${x}»`,cpRedirect:n=>`${n} لازم يخمّن الحين بدالك.`,
+ cpOnYou:(n,k)=>`${n} استخدم «${k}» عليك!`,cpOnYou_scout:'صار يعرف شكل رمزك.',cpOnYou_peek:'صار يعرف لون رمزك.',cpOnYou_spy:'صار يعرف كرتك السري.',cpOnYou_redirect:'حوّل دوره عليك: لازم تخمّن الحين!'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1627,6 +1636,18 @@ const hintSlots=id=>{const k=hintKnow(id);
   const cBox=k.kc?`<span class="hsv"><i class="hsc" style="background:${hexOf(k.kc)}"></i><b>${esc(cNm(k.kc))}</b></span>`:k.xc.length?`<span class="hsv">${k.xc.map(c=>`<i class="hsc hx" style="background:${hexOf(c)}" title="${t('hsNot',esc(cNm(c)))}"></i>`).join('')}</span>`:`<span class="hsv"><em>؟</em></span>`;
   const sBox=k.ks?`<span class="hsv"><i class="hss">${icon(k.ks)}</i><b>${esc(shName(k.ks))}</b></span>`:k.xs.length?`<span class="hsv">${k.xs.map(s=>`<i class="hss hx" title="${t('hsNot',esc(shName(s)))}">${icon(s)}</i>`).join('')}</span>`:`<span class="hsv"><em>؟</em></span>`;
   return `<span class="hslots"><span class="hslot${k.kc?' ok':''}"><small>${t('hsCol')}</small>${cBox}</span><span class="hslot${k.ks?' ok':''}"><small>${t('hsShp')}</small>${sBox}</span></span>`};
+/* secret card popup on the phone: what you used and what you found out, or who used a card on you */
+function cardPopHTML(){const P=cardPop;if(!P||!G||G.phase!=='play')return '';
+  let ic,h,body='';
+  if(P.me){const k=myCard?.k;if(!k)return '';ic=cIc(k);h=t('cpUsed',t('card_'+k));const tn=P.t?esc(nameOf(P.t)):'';
+    if(k==='scout'||k==='peek'){const r=myCard.pk;body=r&&r.t===P.t?(r.s&&okS(r.s)?`<p>${t('cpScout',tn)}</p><div class="cpres"><i class="hss">${icon(r.s)}</i><b>${esc(shName(r.s))}</b></div>`:r.c&&okC(r.c)?`<p>${t('cpPeek',tn)}</p><div class="cpres"><i class="hsc" style="background:${hexOf(r.c)}"></i><b>${esc(cNm(r.c))}</b></div>`:''):`<p class="small-note">…</p>`}
+    else if(k==='spy'){const s=myCard.sp;body=s&&s.t===P.t?`<p>${t('cpSpy',tn)}</p><div class="cpres">${s.k?`<span>${cIc(s.k)||''}</span><b>${t('card_'+s.k)}</b>${s.u?`<small>${t('cardUsed')}</small>`:''}`:`<b>${t('spyNone')}</b>`}</div>`:`<p class="small-note">…</p>`}
+    else if(k==='liar'&&P.x)body=`<p>${t('cpLiar',esc(lieTxt(P.x)))}</p>`;
+    else if(k==='redirect')body=`<p>${t('cpRedirect',tn)}</p>`;
+    else if(k==='swap')body=`<p>${t('swappedP')}</p>`;
+    else body=`<p>${t('cardP_'+k)}</p>`}
+  else{ic=cIc(P.k);h=t('cpOnYou',esc(nameOf(P.p)),t('card_'+P.k));body=`<p>${t('cpOnYou_'+P.k)||''}</p>`}
+  return `<div class="edov cpov" data-a="cpBg"><div class="edbox cpbox${P.me?'':' them'}" role="alertdialog" aria-modal="true" aria-labelledby="cph"><div class="xbar"><button type="button" class="xbtn" data-a="cpClose" aria-label="${t('xClose')}">✕</button></div><div class="cpic" aria-hidden="true">${ic||'🃏'}</div><h2 id="cph">${h}</h2>${body}<button type="button" class="big" data-a="cpClose">${t('gotIt')}</button></div></div>`}
 const joinUrl=()=>{const i=clis.findIndex(c=>c.connected);return location.origin+location.pathname+'?g='+code+(i>0?'&b='+i:'')};
 const online=id=>role!=='host'||Date.now()-(seen[id]||0)<30000;
 const te=new TextEncoder(),td=new TextDecoder();
@@ -2199,7 +2220,7 @@ const canKick=p=>role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.ou
 const kickBtn=p=>{const k=canKick(p),nd=canNudge(p);if(!k&&!nd)return '';const id=esc(p.pid);
   return `<span class="pmw"><button type="button" class="pmb" data-a="pmenu" data-u="${id}" aria-haspopup="true" aria-expanded="${pmOpen===p.pid}" aria-label="${t('pmAria',esc(p.name))}"><i></i><i></i><i></i></button>${pmOpen===p.pid?`<span class="pmm" role="menu">${nd?`<button type="button" role="menuitem" data-a="nudge" data-u="${id}">🔔 ${t('nudgeBtn')}</button>`:''}${k?`<button type="button" role="menuitem" class="pmk" data-a="gkick" data-u="${id}">${t('kickBtn')}</button>`:''}</span>`:''}</span>`};
 const canNudge=p=>role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.out&&!p.left;
-let pmOpen=null,nudgeSeen=0,nudgeT=0,htT=0;
+let pmOpen=null,nudgeSeen=0,nudgeT=0,htT=0,cpSeen=-1,cardPop=null;
 function hostToast(s){clearTimeout(htT);let el=document.getElementById('htoast');if(!el){el=document.createElement('div');el.id='htoast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=s;el.className='htoast on';htT=setTimeout(()=>{el.className='htoast'},2200)}
 document.addEventListener('click',e=>{if(pmOpen&&!e.target.closest?.('.pmw')){pmOpen=null;render()}});
 function nudgeShow(){clearTimeout(nudgeT);let el=document.getElementById('nudge');if(!el){el=document.createElement('div');el.id='nudge';el.setAttribute('role','alert');document.body.appendChild(el)}
@@ -2270,6 +2291,7 @@ async function phoneMsg(k,raw){
       if(G.step&&G.step.t===pid&&G.step.stage==='ask'&&G.step.id!==rungId){rungId=G.step.id;chosenBell()}
       if(prev&&G.phase==='play'&&!(TEAMS()&&G.teams)&&players()[G.cur]?.pid===pid&&!players()[G.cur].out){const tk=G.deal+':'+G.turn;if(tk!==rungTurn){rungTurn=tk;chosenBell()}}
       if(prev&&G.deal!==prev.deal&&['wheel','plan'].includes(G.phase))playIntro(true);
+      {const N=G.note;if(N&&N.id!==cpSeen){const fresh=!!prev&&prev.note?.id!==N.id&&cpSeen!==-1;cpSeen=N.id;const ck=['scout','peek','spy','life','swap','liar','redirect','secret'];if(fresh&&role==='phone'&&ck.includes(N.k)){if(N.p===pid)cardPop={me:1,t:N.t,x:N.x,id:N.id};else if(N.t===pid&&N.k!=='secret')cardPop={me:0,k:N.k,p:N.p,id:N.id};if(cardPop?.id===N.id&&!cardPop.me)chosenBell()}}else if(!N&&cpSeen===-1)cpSeen=0}
       if(G.nudge&&G.nudge.pid===pid&&G.nudge.id!==nudgeSeen){const fresh=!!prev&&prev.nudge?.id!==G.nudge.id;nudgeSeen=G.nudge.id;if(fresh&&role==='phone'){chosenBell();nudgeShow()}}
       if(G.lang&&G.lang!==savedLang)setLang(G.lang);
       if(G.turn>sentTurn)sentTurn=-1;
@@ -3728,7 +3750,7 @@ function render(){
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
   const oldBrk=app.querySelector('.brkin');
-  app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView():homeView());
+  app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView()+cardPopHTML():homeView());
   {const nb=app.querySelector('.brkin');if(nb&&!oldBrk)nb.classList.add('bfin');if(oldBrk&&!nb&&!document.getElementById('brk').classList.contains('on')){const c=oldBrk.cloneNode(true);c.classList.remove('bfin');c.classList.add('bfout');c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>c.remove(),1150)}}
   {const av=document.querySelector('.avs');if(av&&avsc)av.scrollTop=avsc}
   if(f==='name'||f==='code'){const n=document.getElementById(f);if(n){n.value=f==='name'?draftName:homeCode;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
@@ -3792,6 +3814,7 @@ app.addEventListener('click',e=>{
   else if(a==='again')deal();
   else if(a==='unwait'){send({type:'leave'});return}
   else if(a==='tolobby'){if(role==='host'&&G?.phase==='over')toLobby()}
+  else if(a==='cpClose'||(a==='cpBg'&&e.target===b)){cardPop=null;render()}
   else if(a==='edOpen'){const me=players().find(p=>p.pid===pid)||G?.wait?.find(w=>w.pid===pid);if(me){draftName=me.name;draftAv=me.av}err='';editOpen=true;render();setTimeout(()=>document.getElementById('name')?.focus(),50)}
   else if(a==='edClose'||(a==='edBg'&&e.target===b)){editOpen=false;err='';render()}
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
