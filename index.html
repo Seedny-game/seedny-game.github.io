@@ -66,6 +66,13 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .err{color:var(--bad);font-weight:700}
 .center{text-align:center}
 body.splash header{display:none}body.splash #app{min-height:calc(100vh - 90px);display:grid;place-items:center}
+body.splash{background:radial-gradient(circle at 50% 45%,#5b3df5 0%,#2a1690 45%,#12093d 100%) fixed;color:#fff}
+body.splash #deco{display:none}
+body.splash .spt{color:#fff;animation:spIn .7s cubic-bezier(.2,1.5,.4,1) both,itShine 1.2s steps(1) infinite;text-shadow:0 6px 0 #ff5fa2,0 12px 0 #4f7dff,0 22px 34px rgba(0,0,0,.5)}
+body.splash .spsub,body.splash .sptag{color:rgba(255,255,255,.85)}
+body.splash .spsy{filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+body.splash .spgo{background:#fff!important;color:#2a1690!important;box-shadow:0 6px 0 #ff5fa2,0 14px 30px rgba(0,0,0,.4)!important}
+body.splash .top button:not(.spgo){background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
 .splash{display:grid;justify-items:center;text-align:center;gap:6px;padding:4vh 16px}
 .sprow{display:flex;gap:clamp(8px,1.6vw,18px);margin-bottom:1vh}
 .spsy{width:clamp(38px,5.4vw,70px);height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18));animation:spB 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.18s)}
