@@ -960,6 +960,8 @@ main:has(.hrails){max-width:1560px}
 .tugbtn.sL{background:radial-gradient(circle at 35% 30%,#ff8a8a,#ef4444 60%,#b91c1c)}.tugbtn.sR{background:radial-gradient(circle at 35% 30%,#8fb0ff,#3b6ff6 60%,#1e40af)}
 .tugbtn b{font-size:22px;opacity:.85}.tugbtn.hit{animation:tgHit .12s ease-out}
 @keyframes tgHit{50%{transform:scale(.92);box-shadow:0 4px 0 rgba(0,0,0,.25)}}
+/* rules: who goes first */
+.dfirst{display:flex;align-items:center;justify-content:center;gap:14px}.dfirst span{display:grid;justify-items:center;gap:4px;padding:12px 18px;border-radius:16px;background:var(--panel2);border:2px solid var(--line)}.dfirst i{font-style:normal;font-size:40px;line-height:1}.dfirst em{font-style:normal;font-weight:900;color:var(--mut)}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -3760,6 +3762,7 @@ const DECK={
   {ic:'🎯',h:'The idea',p:['Everyone gets a secret symbol: a colour and a shape.','Work out the others\' symbols and knock them out.','The last player standing wins.'],v:'syms'},
   {ic:'📱',h:'Join in',p:['Scan the QR code on the big screen.','Type your name and pick an animal. 2 to 12 players.','Hold "Your secret symbol" to peek. Let go and it hides.']},
   {ic:'🧩',h:'Symbols and lives',p:['No two players ever share a symbol.','More players means more colours and shapes, and an extra life from 7 players.'],v:'tiers'},
+  {ic:'🪢',h:'Who goes first?',p:['After the symbols are dealt, the host picks how to decide who starts.','Spin the wheel: luck picks the first player.','Tug of war: players split into left and right. Tap the big button on your phone as fast as you can; the faster side pulls the rope and wins.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.'],v:'first'},
   {ic:'🔁',h:'Your turn',p:['Choose an opponent.','They agree, or distract you: they tell you a symbol, the truth or a bluff. 30 seconds with no answer counts as agree.','Then guess their colour and shape.'],v:'flow'},
   {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point.','Wrong: you lose a heart, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
   {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them straight back.','When only two players are left, they guess each other turn by turn.']},
@@ -3774,6 +3777,7 @@ const DECK={
   {ic:'🎯',h:'الفكرة',p:['كل لاعب عنده رمز سري: لون وشكل.','اكشف رموز الباقين وطلّعهم من اللعبة.','آخر واحد يبقى هو الفايز.'],v:'syms'},
   {ic:'📱',h:'الدخول',p:['امسح كود QR اللي على الشاشة الكبيرة.','اكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.','اضغط مطوّل على «رمزك السري» عشان تشوفه، وشيل إصبعك يختفي.']},
   {ic:'🧩',h:'الرموز والغلطات',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل ما زاد العدد زادت الألوان والأشكال، ومن 7 لاعبين تزيد غلطة.'],v:'tiers'},
+  {ic:'🪢',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار طريقة تحدد مين يبدأ.','عجلة الحظ: العجلة تختار أول لاعب.','شد الحبل: اللعيبة يتوزعون يسار ويمين. اضغطوا الزر الكبير في جوالاتكم بأسرع ما تقدرون، والجهة الأسرع تسحب الحبل وتفوز.','الفايزين يتوزعون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق تكون جولة وحدة، فريق ضد فريق.'],v:'first'},
   {ic:'🔁',h:'دورك',p:['اختر خصم.','هو يوافق، أو يشتّتك: يقول لك رمز، صج ولا كذب. إذا ما رد خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله.'],v:'flow'},
   {ic:'💡',h:'صح أو غلط',p:['صح: يطلع من اللعبة وتاخذ نقطة.','غلط: تخسر قلب، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
   {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يرد عليه على طول.','إذا بقى لاعبين بس، يخمّنون على بعض دور بدور.']},
@@ -3790,6 +3794,7 @@ function deckVis(v){
     return `<div class="dv tiers">${R.map(r=>`<div><b dir="ltr">${r[0]}</b><small>${L()==='ar'?'لاعب':'players'}</small><span dir="ltr">${r[1]}</span><em>${'❤️'.repeat(+r[2])}</em></div>`).join('')}</div>`}
   if(v==='flow'){const a=L()==='ar'?['اختر','يوافق / يشتّت','خمّن']:['Choose','Agree / distract','Guess'];return `<div class="dv flow">${a.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join(`<b aria-hidden="true">${L()==='ar'?'←':'→'}</b>`)}</div>`}
   if(v==='hints')return `<div class="dv hints">${hintHTML({h:'c'})}${hintHTML({h:'s'})}${hintHTML({h:'n'})}</div>`;
+  if(v==='first')return `<div class="dv dfirst"><span><i>🎡</i><b>${t('fmWheel')}</b></span><em>${L()==='ar'?'أو':'or'}</em><span><i>🪢</i><b>${t('fmTug')}</b></span></div>`;
   if(v==='boxes'){const P=['#ef4444','#3b6ff6','#22b35e','#8b45e8'];return `<div class="dv dboxes">${P.map((c,i)=>`<span class="${i===2?'win':''}">${boxSVG('gift',c)}${i===2?'<b>+1</b>':''}</span>`).join('')}</div>`}
   if(v==='cards')return `<div class="dv dcards">${CARD_KINDS.map(k=>`<div class="k-${k}"><span>${cIc(k)}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>`).join('')}</div>`;
   return '';
