@@ -408,6 +408,20 @@ body[data-role=host] nav.top>#tlA,body[data-role=host] nav.top>.tmid{align-self:
   animation:ipFly 9s cubic-bezier(.2,.8,.2,1) var(--d) both;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
 .intro .ip svg{width:100%;height:100%;display:block}
 .intro[hidden]{display:none}
+.intro.solid{animation:inBgS 9s ease both}@keyframes inBgS{0%,86%{opacity:1}100%{opacity:0}}
+.intro.ihome{animation:inHome 3s ease both}@keyframes inHome{0%,85%{opacity:1}100%{opacity:0}}
+.ihome .hring{position:absolute;left:50%;top:50%;width:0;height:0;animation:hRing 3s cubic-bezier(.5,0,.5,1) both}
+@keyframes hRing{from{transform:rotate(0)}to{transform:rotate(540deg)}}
+.ihome .hp{position:absolute;width:clamp(56px,9vmin,110px);height:clamp(56px,9vmin,110px);margin:calc(clamp(56px,9vmin,110px)/-2);animation:hPop 3s cubic-bezier(.4,0,.3,1) var(--d) both;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.ihome .hp svg{width:100%;height:100%;display:block}
+@keyframes hPop{0%{transform:rotate(var(--a)) translateY(0) scale(0)}22%{transform:rotate(var(--a)) translateY(-32vmin) scale(1.1)}70%{transform:rotate(var(--a)) translateY(-28vmin) scale(1)}92%{transform:rotate(var(--a)) translateY(0) scale(.2)}100%{transform:rotate(var(--a)) translateY(0) scale(0)}}
+.ihome .htitle{position:relative;z-index:2;display:grid;justify-items:center;color:#fff;text-align:center;animation:hTitle 3s ease both}
+.ihome .htitle i{font-style:normal;font-size:clamp(40px,8vmin,80px);line-height:1}
+.ihome .htitle b{font:400 clamp(54px,11vmin,130px)/1.05 'Lilita One',Lalezar,sans-serif;text-shadow:0 6px 0 #ff5fa2,0 12px 0 #4f7dff,0 20px 30px rgba(0,0,0,.45)}
+.ihome .htitle:lang(ar) b{font-family:Lalezar,'Lilita One',sans-serif}
+.ihome .htitle span{font:800 clamp(18px,3vmin,30px)/1.3 Nunito,Cairo,sans-serif;margin-top:8px;opacity:.9}
+@keyframes hTitle{0%,12%{opacity:0;transform:scale(.5)}28%{opacity:1;transform:scale(1.08)}36%,78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.ihome .hring,.ihome .hp{animation-duration:.01s}}
 @keyframes ipFly{
   0%{transform:translate(var(--x0),var(--y0)) rotate(var(--r0)) scale(.3);opacity:0}
   5%{opacity:1}
@@ -1332,6 +1346,7 @@ Object.assign(TX.en,{homeBtn:'🏠 Home',homeArm:'Tap again: end game & go home'
 Object.assign(TX.en,{musH:'Music',musUp:'Upbeat',musCalm:'Calm',musOff:'No music'});Object.assign(TX.ar,{musH:'الموسيقى',musUp:'حماسي',musCalm:'هادي',musOff:'بدون موسيقى'});
 Object.assign(TX.en,{kickBtn:'Kick',kickAria:n=>`Kick ${n} out of the game`,kickQ:n=>`Kick ${n} out?`,kickP:'Their symbol is revealed to everyone and the game carries on without them. If only one player is left, that player wins.',kickPT:'In teams mode, kicking a player ends the game: the other team wins.',kickedTag:'kicked out by the host'});
 Object.assign(TX.ar,{kickBtn:'طرد',kickAria:n=>`اطرد ${n} من اللعبة`,kickQ:n=>`تبي تطرد ${n}؟`,kickP:'رمزه بينكشف للكل واللعبة تكمل بدونه. وإذا بقى لاعب واحد بس، هو الفايز.',kickPT:'في وضع الفرق، طرد لاعب ينهي اللعبة ويفوز الفريق الثاني.',kickedTag:'طرده المضيف'});
+Object.assign(TX.en,{homeFx:'Back to the start'});Object.assign(TX.ar,{homeFx:'رجعنا للبداية'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1528,7 +1543,7 @@ function freshGame(lang){
       for(const id of new Set(ids))c.publish(T+'p/'+id,'',{retain:true,qos:1})}catch(e){}
     setTimeout(()=>{try{c.end(false)}catch(e){}},1500)}
   clis=[];code=newCode();KEYS={};LASTN={};ENC={};seen={};G=null;SEC=null;
-  hideOutro();fxHide();hideIntro();
+  hideOutro();fxHide();if(lang!=='home')hideIntro();
   if(lang==='home'){HID={cards:{},votes:{}};hostSave();render();hostStart();return}
   newGame(lang);hostStart();
 }
@@ -3086,6 +3101,7 @@ function sfx(k,o){
       const e=d+B*10;noise(e-.05,.5,.22,2500);[523,659,784,1047,1319].forEach(f=>tone(f,e,1.6,'triangle',.11));tone(130,e,1.5,'sine',.3);
       for(let i=0;i<18;i++)tone(1600+Math.random()*2200,e+.1+i*.06,.15,'sine',.05);
     }
+    else if(k==='homefx'){[1046.5,783.99,659.25,523.25].forEach((f,i)=>tone(f,n+.15+i*.13,.45,'sine',.09));tone(220,n,.9,'sine',.06,880);[523.25,659.25,783.99].forEach(f=>tone(f,n+.75,1.4,'triangle',.05))}
     else if(k==='boxwin'){
       // gentle music-box reveal: soft rising arpeggio, a warm chord and a few sparkles
       [523.25,659.25,783.99,1046.5].forEach((f,i)=>{tone(f,n+i*.11,.5,'sine',.09);tone(f*2,n+i*.11,.25,'sine',.02)});
@@ -3148,8 +3164,8 @@ const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- game start intro: shapes fly in, gather, title drops, then burst out (about 5.6 s) ---------- */
 const introEl=document.getElementById('intro');let introT=0,introDeal=null;
 const IPAL=['#ff5fa2','#ff4b4b','#2ecc71','#4f7dff','#a06bff','#ffc53d','#ff8a3d','#22c3e6','#ff5fa2'];
-function playIntro(){
-  clearTimeout(introT);
+function playIntro(solid){
+  clearTimeout(introT);introEl.classList.remove('ihome');introEl.classList.toggle('solid',!!solid);
   const W=innerWidth,H=innerHeight,cell=Math.min(W,H)*.22,rnd=a=>(Math.random()*2-1)*a;
   let h='<div class="igrid">';
   for(let i=0;i<9;i++){
@@ -3166,7 +3182,15 @@ function playIntro(){
   sfx('intro');
   introT=setTimeout(hideIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?2200:9000);
 }
-function hideIntro(){clearTimeout(introT);introEl.classList.remove('iout');introEl.hidden=true;introEl.innerHTML=''}
+function playHome(){
+  clearTimeout(introT);const SC=['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f5c400'];
+  let h='<div class="hring">'+SHAPES.map((s,i)=>`<div class="hp" style="--a:${i*60}deg;--d:${(i*.05).toFixed(2)}s"><svg viewBox="0 0 100 100"><g fill="${SC[i]}" stroke="#fff" stroke-width="5">${SHAPE_EL[s]}</g></svg></div>`).join('')+'</div>';
+  h+=`<div class="htitle" lang="${L()}"><i>🏠</i><b>${t('title')}</b><span>${t('homeFx')}</span></div>`;
+  introEl.classList.remove('iout','solid');introEl.classList.add('ihome');introEl.innerHTML=h;introEl.hidden=false;
+  introEl.style.animation='none';void introEl.offsetWidth;introEl.style.animation='';sfx('homefx');
+  introT=setTimeout(hideIntro,3000);
+}
+function hideIntro(){clearTimeout(introT);introEl.classList.remove('iout','solid','ihome');introEl.hidden=true;introEl.innerHTML=''}
 function fadeIntro(){if(introEl.hidden||introEl.classList.contains('iout'))return;clearTimeout(introT);introEl.classList.add('iout');introT=setTimeout(hideIntro,1120)}
 
 function fxHide(){clearTimeout(fxT);fxEl.hidden=true;fxEl.innerHTML='';document.querySelectorAll('.conf').forEach(c=>c.remove())}
@@ -3381,7 +3405,7 @@ app.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a!=='end')endArm=false;
   err='';
-  if(a==='new'){if(G)freshGame(b.dataset.l);else{newGame(b.dataset.l);if(b.classList.contains('spgo'))playIntro()}}
+  if(a==='new'){if(G)freshGame(b.dataset.l);else if(b.classList.contains('spgo')){setLang(b.dataset.l);playIntro(true);newGame(b.dataset.l)}else newGame(b.dataset.l)}
   else if(a==='retry')hostStart();
   else if(a==='gkick'){const p=pOf(b.dataset.u);if(!canKick(p))return;openModal(`${xBtn()}<h2 id="mt">${t('kickQ',esc(p.name))}</h2><p>${TEAMS()&&G.teams?t('kickPT'):t('kickP')}</p><div class="btns"><button class="big kickgo" data-gk="${esc(p.pid)}">🚫 ${t('kickBtn')}</button><button class="ghost" data-m="close">${t('cancel')}</button></div>`)}
   else if(a==='kick'){const id=b.dataset.u;G.players=G.players.filter(p=>p.pid!==id);push()}
@@ -3542,7 +3566,7 @@ addEventListener('keydown',e=>{if(modal.hidden||!mbody.querySelector('[data-deck
 document.getElementById('leaveBtn').addEventListener('click',()=>openModal(`<h2 id="mt">${t('leaveQ')}</h2><p>${G&&G.phase!=='lobby'?t('leaveP'):t('leavePLobby')}</p><div class="btns"><button class="big" data-m="close">${t('stay')}</button><button class="ghost danger" data-m="leave">${t('leave')}</button></div>`));
 document.getElementById('fsBtn').addEventListener('click',toggleFs);
 let endArmT=0;
-document.getElementById('homeBtn').addEventListener('click',()=>{clearTimeout(homeArmT);if(role!=='host'||!G)return;if(homeArm){homeArm=false;freshGame('home')}else{homeArm=true;render();homeArmT=setTimeout(()=>{homeArm=false;render()},5000)}});
+document.getElementById('homeBtn').addEventListener('click',()=>{clearTimeout(homeArmT);if(role!=='host'||!G)return;if(homeArm){homeArm=false;playHome();setTimeout(()=>freshGame('home'),250)}else{homeArm=true;render();homeArmT=setTimeout(()=>{homeArm=false;render()},5000)}});
 document.getElementById('endBtn').addEventListener('click',()=>{clearTimeout(endArmT);if(endArm){endArm=false;freshGame()}else{endArm=true;render();endArmT=setTimeout(()=>{endArm=false;render()},5000)}});
 for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,applyFs);
 const MUS_IC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>';
