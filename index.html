@@ -3018,7 +3018,7 @@ const EP_STEP=60/118/4,EP_ROOT=[146.83,116.54,130.81,110],EP_CH=[[293.66,349.23,
 const EP_OST=[0,0,7,0,0,7,0,7,0,0,7,0,12,7,0,7];
 const EP_MEL=[[587.33,0,0,440,587.33,659.25,698.46,0],[698.46,0,659.25,587.33,0,0,698.46,783.99],[880,0,783.99,698.46,659.25,0,523.25,0],[659.25,0,0,0,554.37,0,659.25,0],
   [880,0,0,698.46,880,987.77,1046.5,0],[932.33,0,880,783.99,698.46,0,783.99,880],[1046.5,0,987.77,880,783.99,0,698.46,659.25],[880,0,0,0,0,0,0,0]];
-let bgmStyle=store.get('seedny-bgm')||'up';
+let bgmStyle=store.get('seedny-bgm')||'epic';
 function bgmWant(){return role==='host'&&soundOn&&bgmStyle!=='off'&&introEl.hidden&&(!G||G.phase==='lobby')&&!document.getElementById('thfx')&&!G?.brk}
 function bgmNote(f,t,d,v,type='sine',f2){const a=ac,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
 function bgmPad(f,t,d,v){const a=ac,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(d>1.5?.7:.015));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
