@@ -980,6 +980,8 @@ main:has(.hrails){max-width:1560px}
 /* host ⋮ menu: always pinned to the top-left corner of the player box */
 .trow,.trow2{position:relative}.trow:has(.pmw),.trow2:has(.pmw){padding-left:36px}
 .pmw{position:absolute!important;top:5px;left:5px;margin:0!important;z-index:20}.pmw:has(.pmm){z-index:45}.pmw .pmm{left:0;right:auto;inset-inline-start:auto}
+/* hearts sit under the player's name, the middle is left for hints */
+.nmc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}.nmc .strikes{margin:0;justify-content:flex-start}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1562,7 +1564,7 @@ const AVS=[
 ];
 const avSvg=id=>{const a=AVS.find(x=>x.id===id);return a?`<svg viewBox="0 0 100 100" role="img" aria-label="${a[L()]}">${a.svg()}</svg>`:''};
 const avTag=(p,cls='')=>p?.av?`<span class="av ${cls}">${avSvg(p.av)}</span>`:'';
-const nmRow=(p,extra='')=>`<span class="nmrow">${avTag(p)}<span>${esc(p.name)}${extra}</span></span>`;
+const nmRow=(p,extra='',below='')=>`<span class="nmrow">${avTag(p)}${below?`<span class="nmc"><span>${esc(p.name)}${extra}</span>${below}</span>`:`<span>${esc(p.name)}${extra}</span>`}</span>`;
 const AVG=[['wild',['lion','tiger','cheetah','wolf','fox','bear']],['sea',['fish','octopus','whale','shark','turtle']],['birds',['falcon','owl','parrot','flamingo','penguin','duck','goose']],['farm',['cat','rabbit','horse','camel']],['forest',['elephant','giraffe','panda','monkey','squirrel']],['bugs',['croc','frog','scorpion','bee','butterfly']],['magic',['unicorn','dino']]];
 function avPicker(){
   const taken=[...players(),...(G?.wait||[])].filter(p=>p.pid!==pid).map(p=>p.av),seen=new Set(AVG.flatMap(g=>g[1])),rest=AVS.filter(a=>!seen.has(a.id)).map(a=>a.id);
@@ -2295,9 +2297,9 @@ const peekTag=p=>{let o='';if(p.lie&&!p.out)o+=`<span class="tag lie">🎭 ${esc
   const sp=myCard.sp;if(sp?.t===p.pid)o+=`<span class="tag peek">👁️ ${sp.k?`${cIc(sp.k)||''} ${t('card_'+sp.k)}${sp.u?' · '+t('cardUsed'):''}`:t('spyNone')}</span>`;return o};
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
-    <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''))}</span>
+    <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''),p.out?'':strikes(p))}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
-      :`<span class="nots">${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${kickBtn(p)}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
+      :`<span class="nots">${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${kickBtn(p)}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
     ${G.log?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('logHead')} (${G.log.length})</summary><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),glab(l),l.ok||l.sv)}${l.sv?' 🛡️':l.ok?'':' '+hintHTML(l)}${l.mir?' '+MIRI:''}${l.ag?' 🎯':''}</li>`).join('')}</ul></details>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
