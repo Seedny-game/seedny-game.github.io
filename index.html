@@ -688,6 +688,10 @@ main:has(.hrails){max-width:1560px}
 .hackscr .hkbar{display:block;height:6px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,#22c55e var(--p,30%),#0a2a16 0)}
 @media (prefers-reduced-motion:reduce){.ko *{animation-duration:.01s!important;animation-delay:0s!important}}
 .boxov{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:14px;overflow:auto;animation:bfIn .6s ease both}
+.boxov{isolation:isolate}.boxov.bxlt .bx{background:rgba(255,255,255,.8);border-color:rgba(0,0,0,.12);box-shadow:0 8px 22px rgba(0,0,0,.12)}.boxov.bxlt .bxcd{background:rgba(0,0,0,.12)}.bxscene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.bxscene [class]{transform-box:fill-box;transform-origin:center}.bxscene [class][style*="transform-origin:"]{transform-box:view-box}
+.bxveil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.18),rgba(0,0,0,.5))}.bxveil.lt{background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.55),rgba(255,255,255,.15))}
+.bxfl{animation:bxFl 5s ease-in-out var(--d) infinite alternate}@keyframes bxFl{from{transform:translateY(-10px) rotate(-6deg)}to{transform:translateY(12px) rotate(6deg)}}
 .boxov.bxout{animation:bfOut .6s ease both}
 .boxov[hidden]{display:none}
 .boxov.bxlock .bx{animation:bxShake .35s ease-in-out infinite;animation-duration:calc(.5s - var(--d)*0)}
@@ -2772,7 +2776,7 @@ function thfxScene0(k){
       +`<circle cx="450" cy="430" r="26" fill="#ef4444"/><circle class="fxans" cx="550" cy="430" r="26" fill="#22c55e"/><path d="M538 432 q12 -16 24 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M438 432 q12 -16 24 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`;
   return '';
 }
-function thfxBack(k){
+function thfxBack(k,noStage){
   const T=THEMES[k],S=id=>T?T.s[id].svg:'',sil=(id,x,y,sc,c,o)=>`<g transform="translate(${x} ${y}) scale(${sc})" fill="${c}" color="${c}" opacity="${o}">${S(id)}</g>`;
   let s=`<defs><filter id="fxblur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter><radialGradient id="fxsun"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#ffd166" stop-opacity=".85"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient><radialGradient id="fxpg"><stop offset="0" stop-color="#8b8bff" stop-opacity=".55"/><stop offset="1" stop-color="#8b8bff" stop-opacity="0"/></radialGradient><linearGradient id="fxbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c2" stop-opacity=".75"/><stop offset="1" stop-color="#fff7c2" stop-opacity="0"/></linearGradient></defs>`;
   if(!k){const PC=['#ef4444','#f7931e','#facc15','#22b35e','#3b6ff6','#8b45e8'];
@@ -2781,9 +2785,9 @@ function thfxBack(k){
      +`<g class="fxspinS" style="--s:-32s"><rect x="800" y="-60" width="240" height="240" rx="30" fill="none" stroke="#ef4444" stroke-width="18" opacity=".15"/></g>`
      +`<g class="fxspinS" style="--s:30s"><path d="M880 420 L1010 640 L750 640Z" fill="none" stroke="#22b35e" stroke-width="18" stroke-linejoin="round" opacity=".16"/></g>`
      +`<g class="fxspinS" style="--s:-24s"><path d="M70 430 L92 486 L152 488 L105 524 L122 582 L70 548 L18 582 L35 524 L-12 488 L48 486Z" fill="none" stroke="#facc15" stroke-width="14" stroke-linejoin="round" opacity=".24"/></g>`
-     +`<ellipse cx="500" cy="420" rx="470" ry="26" fill="#1c1433" opacity=".12"/>`
+     +(noStage?'':`<ellipse cx="500" cy="420" rx="470" ry="26" fill="#1c1433" opacity=".12"/>`
      +['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#facc15'].map((c,i)=>`<g class="fxpop" style="--d:${(.05+i*.12).toFixed(2)}s"><rect x="${57+i*150}" y="372" width="136" height="34" rx="17" fill="${c}"/><rect x="${65+i*150}" y="376" width="120" height="9" rx="4.5" fill="#fff" opacity=".35"/><rect x="${57+i*150}" y="398" width="136" height="8" rx="4" fill="#000" opacity=".15"/></g>`).join('')
-     +[0,1,2,3,4,5].map(i=>`<ellipse class="fxshad" style="--d:${(.25+i*.35+.6).toFixed(2)}s" cx="${125+i*150}" cy="374" rx="52" ry="8" fill="#1c1433" opacity=".16"/>`).join('');}
+     +[0,1,2,3,4,5].map(i=>`<ellipse class="fxshad" style="--d:${(.25+i*.35+.6).toFixed(2)}s" cx="${125+i*150}" cy="374" rx="52" ry="8" fill="#1c1433" opacity=".16"/>`).join(''));}
   if(k==='sea')s+=`<circle cx="820" cy="120" r="170" fill="url(#fxsun)"/>`;
   if(k==='majlis')s+=`<rect y="545" width="1000" height="55" fill="#7a1426"/><path d="M0 560 ${[...Array(25)].map((_,i)=>`L${i*40+20} 548 L${i*40+40} 560`).join(' ')}" fill="none" stroke="#f6e7c8" stroke-width="4"/><path d="M0 585 ${[...Array(25)].map((_,i)=>`L${i*40+20} 597 L${i*40+40} 585`).join(' ')}" fill="none" stroke="#d9a441" stroke-width="4"/><ellipse cx="515" cy="512" rx="190" ry="34" fill="#b8892a"/><ellipse cx="515" cy="506" rx="176" ry="27" fill="#d9a441"/><ellipse cx="515" cy="503" rx="150" ry="19" fill="#e6bd5e"/>`;
   if(k==='desert')s+=`<circle cx="170" cy="110" r="46" fill="#fff3c4" opacity=".95"/><circle cx="192" cy="96" r="42" fill="#0b1230"/>`+sil('circle',20,300,2.4,'#120c24',.9)+sil('rectangle',780,170,3.2,'#120c24',.9);
@@ -2817,12 +2821,16 @@ function thfxFront(k){
   if(k==='garangao')return [[400,120],[610,150],[360,250],[640,260],[500,40]].map(([x,y],i)=>`<path class="fxlitS" style="--d:${(3+i*.12).toFixed(2)}s" d="M${x} ${y-12} L${x+3} ${y-3} L${x+12} ${y} L${x+3} ${y+3} L${x} ${y+12} L${x-3} ${y+3} L${x-12} ${y} L${x-3} ${y-3}Z" fill="#ffe08a"/>`).join('');
   return '';
 }
-function themeFX(k){
-  if(role!=='host')return;thfxStop();
+function thfxBgOf(k){
   const B=THBG[k],dark=mode!=='light',bg=B?(dark?B.d:B.l):(dark?['#1c1245','#100827']:['#ffffff','#f1edff']);
   const night=k==='desert'||k==='space'||k==='qatar'||k==='islamic'||!!THX[k]?.night;
+  return [THX[k]?THX[k].bg:k==='islamic'?'linear-gradient(#03130c,#0b3322 60%,#1d5a3c)':k==='qatar'?'linear-gradient(#4d0a1f,#8a1538 55%,#d9785a)':k==='space'?'linear-gradient(#03040f,#120c3a 75%,#2a1a5e)':night?'linear-gradient(#0b1230,#2a1b3d 70%,#4a2c1a)':`linear-gradient(${bg[0]},${bg[1]})`,night,dark];
+}
+function themeFX(k){
+  if(role!=='host')return;thfxStop();
+  const [bgc,night]=thfxBgOf(k);
   const el=document.createElement('div');el.id='thfx';el.className='thfx';el.dataset.k=k||'classic';
-  el.style.background=THX[k]?THX[k].bg:k==='islamic'?'linear-gradient(#03130c,#0b3322 60%,#1d5a3c)':k==='qatar'?'linear-gradient(#4d0a1f,#8a1538 55%,#d9785a)':k==='space'?'linear-gradient(#03040f,#120c3a 75%,#2a1a5e)':night?'linear-gradient(#0b1230,#2a1b3d 70%,#4a2c1a)':`linear-gradient(${bg[0]},${bg[1]})`;
+  el.style.background=bgc;
   const name=k?THEMES[k][L()]:THEME_CLASSIC[L()];
   el.innerHTML=`<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="fxclip"><rect width="1000" height="600" rx="26"/></clipPath></defs><g clip-path="url(#fxclip)">${thfxScene(k)}</g><rect width="1000" height="600" rx="26" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"/></svg><div class="thfxt" style="${night?'color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.45)':THX[k]?.ink?'color:'+THX[k].ink:''}">${esc(name)}</div>`;
   el.addEventListener('click',thfxStop);document.body.appendChild(el);
@@ -3204,6 +3212,13 @@ function boxSVG(ty,c){
 }
 function boxName(){const ty=BOXTY[G?.theme]||'gift';return t('boxN')[ty]}
 let boxLastSec=-1;
+function boxLook(k){
+  const [bg,night,dark]=thfxBgOf(k),T=THEMES[k],S=id=>T?T.s[id].svg:SHAPE_EL[id],pal=THBG[k]?.pal||['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#facc15'];
+  const lightBg=!night&&!(dark&&!THX[k]),ink=lightBg?(THX[k]?.ink||'#1b1b2f'):'#fff';
+  const icons=THPOS.map(([x,y,sz,r],i)=>`<g class="bxfl" style="--d:${(i*.45).toFixed(2)}s"><g transform="translate(${x} ${(y*.6).toFixed(0)}) rotate(${r}) translate(${-sz/2} ${-sz/2}) scale(${(sz/100*.8).toFixed(2)})" fill="${pal[i%pal.length]}" color="${pal[i%pal.length]}" opacity="${lightBg?.28:.22}">${S(SHAPES[i%6])}</g></g>`).join('');
+  const html=`<svg class="bxscene" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${thfxBack(k,1)}${thfxFront(k)}${icons}</svg><div class="bxveil${lightBg?' lt':''}"></div>`;
+  return {bg,ink,html,lightBg};
+}
 function boxScatter(){const B=G?.box,f=boxEl.querySelector('.bxgrid');if(!B||!f)return;
   let sd=(B.id*2654435761+B.n*97)>>>0;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
   const r=f.getBoundingClientRect(),PD=18,W=r.width-PD*2,H=Math.max(200,r.height-PD),n=B.n,bs=[...f.children];
@@ -3222,18 +3237,18 @@ function boxSync(){
   const bkey=B.id+(B.stage==='wait'?'w':'');
   if(boxEl.dataset.id!==bkey&&B.stage==='wait'){
     fxHide();boxEl.dataset.id=bkey;boxSeenShow=0;boxLastSec=-1;
-    const night=!THX[k]||THX[k].night,bg=THX[k]?.bg||(THBG[k]?`linear-gradient(${THBG[k].d[0]},${THBG[k].d[1]})`:'radial-gradient(circle at 50% 30%,#4b2bb8,#1a0f4a)');
-    boxEl.style.background=bg;boxEl.style.color=night?'#fff':(THX[k]?.ink||'#1b1b2f');boxEl.classList.remove('bxlock','canpick');
-    boxEl.innerHTML=`<div class="bxwrap bxwait"><div class="bxwic">${boxSVG(ty,P[0])}</div><h2 class="bxh">🎁 ${t('boxT')}</h2><p class="bxsub">${t('boxSoon')}</p><div class="bxbig"><b></b></div></div>`;
+    const LK=boxLook(k);
+    boxEl.style.background=LK.bg;boxEl.style.color=LK.ink;boxEl.classList.toggle('bxlt',LK.lightBg);boxEl.classList.remove('bxlock','canpick');
+    boxEl.innerHTML=LK.html+`<div class="bxwrap bxwait"><div class="bxwic">${boxSVG(ty,P[0])}</div><h2 class="bxh">🎁 ${t('boxT')}</h2><p class="bxsub">${t('boxSoon')}</p><div class="bxbig"><b></b></div></div>`;
     boxEl.hidden=false;sfx('bell');boxTick();return;
   }
   if(B.stage==='wait'){boxTick();return}
   if(boxEl.dataset.id!==bkey){
     fxHide();boxEl.dataset.id=bkey;boxSeenShow=0;
-    const night=!THX[k]||THX[k].night,bg=THX[k]?.bg||(THBG[k]?`linear-gradient(${THBG[k].d[0]},${THBG[k].d[1]})`:'radial-gradient(circle at 50% 30%,#4b2bb8,#1a0f4a)');
+    const LK=boxLook(k);
     const ph=role==='phone'&&!matchMedia('(min-width:760px)').matches,n=B.n,cols=ph?(n<=3?n:n<=6?3:4):(n<=6?n:Math.ceil(n/2));boxEl.classList.toggle('bxsc',!ph);
-    boxEl.style.background=bg;boxEl.style.color=night?'#fff':(THX[k]?.ink||'#1b1b2f');
-    boxEl.innerHTML=`<div class="bxwrap"><h2 class="bxh">🎁 ${t('boxT')}</h2><p class="bxsub">${esc(t('boxP',boxName()))}</p><div class="bxcd"><i></i><b></b></div>
+    boxEl.style.background=LK.bg;boxEl.style.color=LK.ink;boxEl.classList.toggle('bxlt',LK.lightBg);
+    boxEl.innerHTML=LK.html+`<div class="bxwrap"><h2 class="bxh">🎁 ${t('boxT')}</h2><p class="bxsub">${esc(t('boxP',boxName()))}</p><div class="bxcd"><i></i><b></b></div>
       <div class="bxgrid" style="--c:${cols}">${[...Array(n)].map((_,i)=>`<button class="bx" data-i="${i}" style="--d:${(i*.07).toFixed(2)}s"><span class="bxno">${i+1}</span>${boxSVG(ty,P[i%P.length])}<span class="bxwho"></span></button>`).join('')}</div>
       <div class="bxmsg"></div></div>`;
     boxEl.hidden=false;if(!ph)boxScatter();
