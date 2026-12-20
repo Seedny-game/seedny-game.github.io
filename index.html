@@ -3149,7 +3149,7 @@ function deckHTML(){
 function deckFit(){const s=mbody.querySelector('[data-deck] .slide');if(!s||modal.hidden)return;s.style.zoom='';let z=1;for(let i=0;i<20&&mbody.scrollHeight>mbody.clientHeight+2&&z>.45;i++){z-=.035;s.style.zoom=z.toFixed(3)}}
 function deckGo(n){deckI=n;mbody.innerHTML=deckHTML();deckFit();mbody.querySelector('[data-d=next],[data-m=close]')?.focus()}
 addEventListener('resize',()=>requestAnimationFrame(deckFit));document.fonts?.ready.then(()=>deckFit());
-const TH_GROUPS=[['gulf',['qatar','saudi','kuwait','bahrain','uae','oman']],['heritage',['islamic','majlis','desert','garangao','food','games']],['world',['sea','farm','fruits','space','continents']],['sport',['heroes','gym']],['life',['people','menwear','girls','body','phones','cars']],['near',['souq','port','wedding']],['mystery',['detective','hackers','pirates','cyber']],['fun',['office']]];
+const TH_GROUPS=[['gulf',['qatar','saudi','kuwait','bahrain','uae','oman']],['heritage',['islamic','majlis','desert','garangao','food','games','souq','wedding']],['world',['sea','farm','fruits','space','continents']],['sport',['heroes','gym']],['life',['people','menwear','girls','body','phones','cars']],['near',['port']],['mystery',['detective','hackers','pirates','cyber']],['fun',['office']]];
 function thGroups(){const seen=new Set(),out=[];for(const [g,ks] of TH_GROUPS){const f=ks.filter(k=>THEMES[k]);f.forEach(k=>seen.add(k));if(f.length)out.push([g,f])}const rest=Object.keys(THEMES).filter(k=>!seen.has(k));if(rest.length)out.push(['more',rest]);return out}
 const xBtn=()=>`<div class="xbar"><button type="button" class="xbtn" data-m="close" aria-label="${t('xClose')}">✕</button></div>`;
 let repT='bug';
