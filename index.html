@@ -698,6 +698,15 @@ main:has(.hrails){max-width:1560px}
 .bxcd i{position:absolute;inset:0 auto 0 0;background:#ffd60a;border-radius:99px;transition:width .25s linear}
 .bxcd.low i{background:#ff5252}
 .bxcd b{position:absolute;inset:-1px 0 0;font-size:11px;line-height:14px;color:#111}
+.boxov.bxsc{place-items:stretch}
+.boxov.bxsc .bxmsg{min-height:clamp(130px,19vh,180px);display:grid;align-content:center}.boxov.bxsc .bxwav .av{width:clamp(60px,9vh,96px);height:clamp(60px,9vh,96px)}
+.boxov.bxsc .bxwrap{width:100%;height:100%;grid-template-rows:auto auto auto 1fr auto;max-width:none}
+.boxov.bxsc .bxgrid{display:block;position:relative;width:100%;max-width:none;height:100%;min-height:240px}
+.boxov.bxsc .bx{position:absolute;padding:4px 2px 6px}
+.boxov.bxsc .bx svg{width:100%}
+.bxwait{align-content:center;min-height:80vh}.bxwic{width:clamp(90px,12vw,150px);animation:bxWob 1.4s ease-in-out infinite}.bxwic svg{width:100%;aspect-ratio:1;overflow:visible}
+.bxbig b{display:block;font:400 clamp(140px,30vh,300px)/1 'Lilita One',Nunito,sans-serif;color:#ffd60a;text-shadow:0 10px 0 rgba(0,0,0,.25),0 0 60px rgba(255,214,10,.55);animation:bxNum 1s ease-out both}
+@keyframes bxNum{0%{transform:scale(1.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.92);opacity:.85}}
 .bxgrid{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(8px,1.6vw,20px);width:100%;max-width:calc(var(--c)*250px)}
 .bx{position:relative;display:grid;justify-items:center;padding:6px 4px 8px;border-radius:18px;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.28);color:inherit;cursor:default;animation:bxIn .55s cubic-bezier(.3,1.6,.5,1) var(--d) both;transition:transform .2s,border-color .2s,background .2s}
 .bx svg{width:min(210px,100%);aspect-ratio:1;overflow:visible}
@@ -1279,6 +1288,7 @@ Object.assign(TX.en,{lrOn:'✅ Ready',lrOff:'⏳ Not ready',lrAllGo:'✅ Everyon
 Object.assign(TX.en,{lrTeamOk:'✅ Team ready',lrTeam:n=>`⏳ ${n}/2 ready`});Object.assign(TX.ar,{lrTeamOk:'✅ الفريق جاهز',lrTeam:n=>`⏳ ${n}/2 جاهزين`});
 Object.assign(TX.en,{koMe:"That's you!"});Object.assign(TX.ar,{koMe:'هذا أنت!'});
 Object.assign(TX.en,{boxLock:'Locked in! Opening the boxes…',boxOn:'On',boxOff:'Off',boxOnP:'After every knockout, everyone picks a box on their phone. One hides +1 point.',boxOffP:'No lucky box rounds.'});Object.assign(TX.ar,{boxLock:'تم القفل! نفتح الصناديق…',boxOn:'تشغيل',boxOff:'إيقاف',boxOnP:'بعد كل إقصاء، الكل يختار صندوق من جواله، وواحد منها فيه نقطة إضافية.',boxOffP:'بدون جولة صناديق.'});
+Object.assign(TX.en,{boxSoon:'The lucky box round starts in…'});Object.assign(TX.ar,{boxSoon:'جولة الصناديق تبدأ بعد…'});
 Object.assign(TX.en,{boxT:'Lucky box!',boxP:w=>`Pick a ${w} — one of them hides a bonus point`,boxN:{gift:'box',chest:'treasure chest',oyster:'oyster',file:'encrypted file',env:'envelope',bag:'bag'},boxPick:'Tap one — first come, first served!',boxMine:n=>`You picked #${n} 🤞 waiting for the others…`,boxNoP:'You are not in this round',boxCount:(a,b)=>`${a}/${b} picked`,boxWin:n=>`🎉 ${n} got +1 bonus point!`,boxYouWin:'🎉 You got +1 bonus point!',boxNone:'Nobody picked the lucky one!'});
 Object.assign(TX.ar,{boxT:'الصندوق المحظوظ!',boxP:w=>`اختار ${w}، واحد منها فيه نقطة إضافية`,boxN:{gift:'صندوق',chest:'صندوق كنز',oyster:'محارة',file:'ملف مشفّر',env:'ظرف',bag:'كيس'},boxPick:'اضغط على واحد، اللي يسبق يلحق!',boxMine:n=>`اخترت رقم ${n} 🤞 ننطر الباقين…`,boxNoP:'إنت مو مشارك في هالجولة',boxCount:(a,b)=>`اختاروا ${a} من ${b}`,boxWin:n=>`🎉 ${n} حصل نقطة إضافية!`,boxYouWin:'🎉 حصلت نقطة إضافية!',boxNone:'محد اختار الصندوق المحظوظ!'});
 Object.assign(TX.en,{startGame:'Start game',spTag:'Guess the secret symbols. Last one standing wins!'});Object.assign(TX.ar,{startGame:'ابدأ لعبة',spTag:'خمّن رموز الكل… وآخر واحد يصمد هو الفايز!'});
@@ -1654,11 +1664,11 @@ function hostGuess(id,m){
   push();setTimeout(resolvePending,SUSPENSE);
 }
 /* ---------- lucky box: after every knockout, each player picks a box on their phone; one hides +1 point ---------- */
-const BOX_MS=window.SEEDNY_BOX_MS||20000,BOX_WAIT=window.SEEDNY_BOX_WAIT||3900,BOX_SHOW=5600;let boxT=0;
+const BOX_MS=window.SEEDNY_BOX_MS||20000,BOX_WAIT=window.SEEDNY_BOX_WAIT||10000,BOX_SHOW=5600;let boxT=0;
 function boxBegin(next){
   if(G.noBox)return boxNext(next);
   const who=G.players.filter(p=>p.why!=='left').map(p=>p.pid);if(who.length<2)return boxNext(next);
-  G.bid=(G.bid||0)+1;G.box={id:G.bid,stage:'wait',n:who.length,who,picks:{},next};HID.boxWin=rndI(who.length);
+  G.bid=(G.bid||0)+1;G.box={id:G.bid,stage:'wait',waitEnd:Date.now()+BOX_WAIT,n:who.length,who,picks:{},next};HID.boxWin=rndI(who.length);
   clearTimeout(boxT);boxT=setTimeout(()=>{const B=G?.box;if(!B||B.stage!=='wait')return;B.stage='pick';B.end=Date.now()+BOX_MS;B.total=BOX_MS;push();boxT=setTimeout(boxLock,BOX_MS)},BOX_WAIT);
 }
 function hostBox(id,d){
@@ -2961,7 +2971,7 @@ function sfx(k,o){
   try{
     if(k==='join'){tone(660,n,.14,'triangle',.28);tone(990,n+.11,.28,'triangle',.28)}
     else if(k==='emo'){tone(520,n,.09,'sine',.22,880);tone(1040,n+.08,.14,'sine',.16)}
-    else if(k==='roll'){const D=BOX_LOCK/1000-.2;for(let x=0;x<D;x+=.05)noise(n+x,.06,.03+.34*(x/D)**1.6,1000+Math.random()*600);tone(80,n,D,'sine',.08,150);[1,2,3,4].forEach(i=>tone(70,n+i,.25,'sine',.35,45))}
+    else if(k==='roll'){const D=BOX_LOCK/1000-.2;for(let x=0;x<D;x+=.05)noise(n+x,.06,.015+.15*(x/D)**1.6,1000+Math.random()*600);tone(80,n,D,'sine',.04,150);[1,2,3,4].forEach(i=>tone(70,n+i,.25,'sine',.16,45))}
     else if(k==='drum'){const D=SUSPENSE/1000-.15;for(let x=0;x<D;x+=.055)noise(n+x,.07,.04+.3*(x/D)**1.5,1200+Math.random()*500);tone(110,n,D,'sine',.05,180)}
     else if(k==='spin'&&o){
       // a click each time a slice passes the pointer, following the wheel's own ease-out curve, then a ding
@@ -3151,20 +3161,40 @@ function boxSVG(ty,c){
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="bxprize">${prize}</g>${body}<g class="bxlid">${lid}</g></svg>`;
 }
 function boxName(){const ty=BOXTY[G?.theme]||'gift';return t('boxN')[ty]}
+let boxLastSec=-1;
+function boxScatter(){const B=G?.box,f=boxEl.querySelector('.bxgrid');if(!B||!f)return;
+  let sd=(B.id*2654435761+B.n*97)>>>0;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
+  const r=f.getBoundingClientRect(),PD=18,W=r.width-PD*2,H=Math.max(200,r.height-PD),n=B.n,bs=[...f.children];
+  let cols=1,rows=1;const need=Math.ceil(n*1.7);
+  for(let c=1;c<=12;c++){const rr=Math.ceil(need/c);const cs=Math.min(W/c,H/rr);if(c===1||cs>Math.min(W/cols,H/rows)){cols=c;rows=rr}}
+  const cw=W/cols,ch=H/rows,sz=Math.min(cw,ch*.82)*.84,bh=sz/.82;
+  const cells=[...Array(cols*rows).keys()];for(let i=cells.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]]}
+  bs.forEach((b,i)=>{const c=cells[i],cx=c%cols,cy=Math.floor(c/cols);const x=cx*cw+rnd()*Math.max(0,cw-sz),y=cy*ch+rnd()*Math.max(0,ch-bh);
+    b.style.left=(x+PD)+'px';b.style.top=(y+PD/2)+'px';b.style.width=sz+'px';b.style.rotate=((rnd()-.5)*16).toFixed(1)+'deg'})}
+addEventListener('resize',()=>{if(boxEl.classList.contains('bxsc'))boxScatter()});
 function boxSync(){
-  const B=G?.box,show=!!B&&B.stage!=='wait'&&G.phase==='play';
+  const B=G?.box,show=!!B&&G.phase==='play';
   if(!show){if(!boxEl.hidden&&!boxEl.classList.contains('bxout')){boxEl.classList.add('bxout');clearTimeout(boxHideT);boxHideT=setTimeout(()=>{boxEl.hidden=true;boxEl.classList.remove('bxout');boxEl.innerHTML='';boxEl.dataset.id=''},650)}return}
   clearTimeout(boxHideT);boxEl.classList.remove('bxout');
   const k=G.theme||'',ty=BOXTY[k]||'gift',P=THBG[k]?.pal||['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f7931e'];
-  if(boxEl.dataset.id!==String(B.id)){
-    fxHide();boxEl.dataset.id=B.id;boxSeenShow=0;
+  const bkey=B.id+(B.stage==='wait'?'w':'');
+  if(boxEl.dataset.id!==bkey&&B.stage==='wait'){
+    fxHide();boxEl.dataset.id=bkey;boxSeenShow=0;boxLastSec=-1;
     const night=!THX[k]||THX[k].night,bg=THX[k]?.bg||(THBG[k]?`linear-gradient(${THBG[k].d[0]},${THBG[k].d[1]})`:'radial-gradient(circle at 50% 30%,#4b2bb8,#1a0f4a)');
-    const ph=role==='phone'&&!matchMedia('(min-width:760px)').matches,n=B.n,cols=ph?(n<=3?n:n<=6?3:4):(n<=6?n:Math.ceil(n/2));
+    boxEl.style.background=bg;boxEl.style.color=night?'#fff':(THX[k]?.ink||'#1b1b2f');boxEl.classList.remove('bxlock','canpick');
+    boxEl.innerHTML=`<div class="bxwrap bxwait"><div class="bxwic">${boxSVG(ty,P[0])}</div><h2 class="bxh">🎁 ${t('boxT')}</h2><p class="bxsub">${t('boxSoon')}</p><div class="bxbig"><b></b></div></div>`;
+    boxEl.hidden=false;sfx('bell');boxTick();return;
+  }
+  if(B.stage==='wait'){boxTick();return}
+  if(boxEl.dataset.id!==bkey){
+    fxHide();boxEl.dataset.id=bkey;boxSeenShow=0;
+    const night=!THX[k]||THX[k].night,bg=THX[k]?.bg||(THBG[k]?`linear-gradient(${THBG[k].d[0]},${THBG[k].d[1]})`:'radial-gradient(circle at 50% 30%,#4b2bb8,#1a0f4a)');
+    const ph=role==='phone'&&!matchMedia('(min-width:760px)').matches,n=B.n,cols=ph?(n<=3?n:n<=6?3:4):(n<=6?n:Math.ceil(n/2));boxEl.classList.toggle('bxsc',!ph);
     boxEl.style.background=bg;boxEl.style.color=night?'#fff':(THX[k]?.ink||'#1b1b2f');
     boxEl.innerHTML=`<div class="bxwrap"><h2 class="bxh">🎁 ${t('boxT')}</h2><p class="bxsub">${esc(t('boxP',boxName()))}</p><div class="bxcd"><i></i><b></b></div>
       <div class="bxgrid" style="--c:${cols}">${[...Array(n)].map((_,i)=>`<button class="bx" data-i="${i}" style="--d:${(i*.07).toFixed(2)}s"><span class="bxno">${i+1}</span>${boxSVG(ty,P[i%P.length])}<span class="bxwho"></span></button>`).join('')}</div>
       <div class="bxmsg"></div></div>`;
-    boxEl.hidden=false;sfx('bell');
+    boxEl.hidden=false;if(!ph)boxScatter();
   }
   const owner={};for(const [id,i] of Object.entries(B.picks))owner[i]=id;
   const me=role==='phone'&&B.who.includes(pid),mine=me?B.picks[pid]:null,canPick=me&&mine==null&&B.stage==='pick';boxEl.classList.toggle('bxlock',B.stage==='lock');
@@ -3182,7 +3212,8 @@ function boxSync(){
   if(msg.innerHTML!==m)msg.innerHTML=m;msg.classList.toggle('bxbig',B.stage==='show');
   boxTick();
 }
-function boxTick(){const B=G?.box;if(!B||boxEl.hidden)return;const cd=boxEl.querySelector('.bxcd');if(!cd)return;
+function boxTick(){const B=G?.box;if(!B||boxEl.hidden)return;
+  if(B.stage==='wait'){const bb=boxEl.querySelector('.bxbig b');if(!bb)return;const s=Math.max(0,Math.ceil(((B.waitEnd||0)-Date.now())/1000));if(s!==boxLastSec){boxLastSec=s;bb.textContent=s||'🎁';bb.style.animation='none';void bb.offsetWidth;bb.style.animation='';if(s&&s<=10)sfx('tick')}return}const cd=boxEl.querySelector('.bxcd');if(!cd)return;
   if(B.stage==='lock'){const ln=boxEl.querySelector('.bxln');if(ln)ln.textContent=Math.max(1,Math.ceil(((B.lockEnd||0)-Date.now())/1000))}
   if(B.stage!=='pick'){cd.style.visibility='hidden';return}cd.style.visibility='';const ms=Math.max(0,(B.end||0)-Date.now());
   cd.querySelector('b').textContent=Math.ceil(ms/1000);cd.querySelector('i').style.width=(100*ms/(B.total||BOX_MS)).toFixed(1)+'%';cd.classList.toggle('low',ms<6000)}
