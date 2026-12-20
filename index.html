@@ -439,6 +439,7 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{fo
 .xbar+h2,.xbar+.deck .dtop{padding-left:44px}
 #xtraB{display:contents}
 .top #brkBtn{background:#2563eb;color:#fff;border-color:#1d4ed8;min-height:52px;padding:10px 34px;font-size:18px;font-weight:900;border-radius:16px;box-shadow:0 4px 0 #1e3a8a}.top #brkBtn:hover{background:#1d4ed8}.top #brkBtn.on{background:#f59e0b;border-color:#d97706;box-shadow:0 4px 0 #92400e;color:#1a1000}
+.top #homeBtn:not(.armed){background:var(--blue);color:#fff;border-color:var(--blue2)}
 .top #endBtn:not(.armed){background:#7c3aed;color:#fff;border-color:#6d28d9}.top #endBtn:not(.armed):hover{background:#6d28d9}
 .top #langBtn{min-width:0;padding:6px 10px;font-size:13px;letter-spacing:.5px}
 #shopBtn{background:#16a34a;color:#fff;border-color:#128a3e}#shopBtn:hover{background:#15803d}#repBtn{background:#a51b1b;color:#fff;border-color:#7f1414}#repBtn:hover{background:#8c1616}
@@ -866,7 +867,7 @@ main:has(.hrails){max-width:1560px}
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
 </g><g id="thdeco"></g></svg><svg id="thscene" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div>
-<nav class="top" aria-label="Game menu"><div class="tl" id="tlA"><button class="ghost icon" id="fsBtn" hidden></button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><span class="tl" id="xtraB"><button class="ghost tbi" id="shopBtn" aria-haspopup="dialog"><i aria-hidden="true">🛒</i><span></span></button><button class="ghost tbi" id="repBtn" aria-haspopup="dialog"><i aria-hidden="true">🚩</i><span></span></button></span></div><div class="tmid" id="tmid" hidden><button class="ghost" id="brkBtn"></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
+<nav class="top" aria-label="Game menu"><div class="tl" id="tlA"><button class="ghost icon" id="fsBtn" hidden></button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><span class="tl" id="xtraB"><button class="ghost tbi" id="shopBtn" aria-haspopup="dialog"><i aria-hidden="true">🛒</i><span></span></button><button class="ghost tbi" id="repBtn" aria-haspopup="dialog"><i aria-hidden="true">🚩</i><span></span></button></span></div><div class="tmid" id="tmid" hidden><button class="ghost" id="brkBtn"></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button><button class="leave" id="homeBtn"></button></div></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="intro" id="intro" hidden aria-hidden="true"></div>
@@ -950,7 +951,7 @@ let draftAv=store.get('seedny-av')||'',draftName=store.get('seedny-name')||'',sa
 
 /* ---------- shared state ---------- */
 let HID={cards:{},votes:{}},G=null,SEC=null,clis=[],cli=null,seen={},KEYS={},LASTN={},ENC={},net='idle',err='',spinning=false,showSym=false,symTimer=0,
-    mySym=null,pick={t:null,c:null,s:null},sentTurn=-1,endArm=false,qrData='',qrFor='',retryT=0,homeCode='';
+    mySym=null,pick={t:null,c:null,s:null},sentTurn=-1,endArm=false,homeArm=false,homeArmT=0,qrData='',qrFor='',retryT=0,homeCode='';
 
 /* ---------- language ---------- */
 const L=()=>G?.lang==='ar'?'ar':G?.lang==='en'?'en':savedLang;
@@ -1281,6 +1282,7 @@ Object.assign(TX.en,{boxLock:'Locked in! Opening the boxes…',boxOn:'On',boxOff
 Object.assign(TX.en,{boxT:'Lucky box!',boxP:w=>`Pick a ${w} — one of them hides a bonus point`,boxN:{gift:'box',chest:'treasure chest',oyster:'oyster',file:'encrypted file',env:'envelope',bag:'bag'},boxPick:'Tap one — first come, first served!',boxMine:n=>`You picked #${n} 🤞 waiting for the others…`,boxNoP:'You are not in this round',boxCount:(a,b)=>`${a}/${b} picked`,boxWin:n=>`🎉 ${n} got +1 bonus point!`,boxYouWin:'🎉 You got +1 bonus point!',boxNone:'Nobody picked the lucky one!'});
 Object.assign(TX.ar,{boxT:'الصندوق المحظوظ!',boxP:w=>`اختار ${w}، واحد منها فيه نقطة إضافية`,boxN:{gift:'صندوق',chest:'صندوق كنز',oyster:'محارة',file:'ملف مشفّر',env:'ظرف',bag:'كيس'},boxPick:'اضغط على واحد، اللي يسبق يلحق!',boxMine:n=>`اخترت رقم ${n} 🤞 ننطر الباقين…`,boxNoP:'إنت مو مشارك في هالجولة',boxCount:(a,b)=>`اختاروا ${a} من ${b}`,boxWin:n=>`🎉 ${n} حصل نقطة إضافية!`,boxYouWin:'🎉 حصلت نقطة إضافية!',boxNone:'محد اختار الصندوق المحظوظ!'});
 Object.assign(TX.en,{startGame:'Start game',spTag:'Guess the secret symbols. Last one standing wins!'});Object.assign(TX.ar,{startGame:'ابدأ لعبة',spTag:'خمّن رموز الكل… وآخر واحد يصمد هو الفايز!'});
+Object.assign(TX.en,{homeBtn:'🏠 Home',homeArm:'Tap again: end game & go home'});Object.assign(TX.ar,{homeBtn:'🏠 الرئيسية',homeArm:'اضغط مرة ثانية: تسكّر اللعبة وترجع'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1478,6 +1480,7 @@ function freshGame(lang){
     setTimeout(()=>{try{c.end(false)}catch(e){}},1500)}
   clis=[];code=newCode();KEYS={};LASTN={};ENC={};seen={};G=null;SEC=null;
   hideOutro();fxHide();hideIntro();
+  if(lang==='home'){HID={cards:{},votes:{}};hostSave();render();hostStart();return}
   newGame(lang);hostStart();
 }
 function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null,keepK=G?G.cardSet??null:store.get('seedny-cards')??null,keepP=G?G.plMax??null:store.get('seedny-plmax')??null,keepT=G?G.theme||null:store.get('seedny-theme')||null,keepM=G?G.mode||null:store.get('seedny-gmode')||null,keepB=G?!!G.noBox:!!store.get('seedny-nobox');clearTimeout(planT);G={custom:keepC,cardSet:keepK,plMax:keepP,theme:keepT,mode:keepM,noBox:keepB,tpair:G?.tpair||0,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
@@ -3208,7 +3211,7 @@ function render(){
    const qb=document.getElementById('qrBtn');qb.hidden=!G||G.phase==='lobby';qb.innerHTML=`${t('qrBtn')}${G?.wait?.length?` <b class="qcnt">${G.wait.length}</b>`:''}`;
    {const wl=document.getElementById('waitL');if(wl&&!modal.hidden)wl.innerHTML=waitList()}
    const bb=document.getElementById('brkBtn');bb.textContent=G?.brk?t('brkEnd'):t('brkBtn');bb.classList.toggle('on',!!G?.brk);
-   const eb=document.getElementById('endBtn');eb.textContent=endArm?t('endArm'):t('end');eb.classList.toggle('armed',endArm)}
+   const eb=document.getElementById('endBtn');eb.textContent=endArm?t('endArm'):t('end');eb.classList.toggle('armed',endArm);const hb=document.getElementById('homeBtn');hb.textContent=homeArm?t('homeArm'):t('homeBtn');hb.classList.toggle('armed',homeArm)}
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
   const oldBrk=app.querySelector('.brkin');
@@ -3398,6 +3401,7 @@ addEventListener('keydown',e=>{if(modal.hidden||!mbody.querySelector('[data-deck
 document.getElementById('leaveBtn').addEventListener('click',()=>openModal(`<h2 id="mt">${t('leaveQ')}</h2><p>${G&&G.phase!=='lobby'?t('leaveP'):t('leavePLobby')}</p><div class="btns"><button class="big" data-m="close">${t('stay')}</button><button class="ghost danger" data-m="leave">${t('leave')}</button></div>`));
 document.getElementById('fsBtn').addEventListener('click',toggleFs);
 let endArmT=0;
+document.getElementById('homeBtn').addEventListener('click',()=>{clearTimeout(homeArmT);if(role!=='host'||!G)return;if(homeArm){homeArm=false;freshGame('home')}else{homeArm=true;render();homeArmT=setTimeout(()=>{homeArm=false;render()},5000)}});
 document.getElementById('endBtn').addEventListener('click',()=>{clearTimeout(endArmT);if(endArm){endArm=false;freshGame()}else{endArm=true;render();endArmT=setTimeout(()=>{endArm=false;render()},5000)}});
 for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,applyFs);
 document.getElementById('sndBtn').addEventListener('click',()=>{soundOn=!soundOn;store.set('seedny-sound',soundOn);applySnd();if(soundOn)sfx('join')});
