@@ -1908,7 +1908,7 @@ function deal(){
   stepClear();clearTimeout(cardT);G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;
   {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:Array.isArray(G.cardSet)?G.cardSet.filter(k=>CARD_KINDS.includes(k)):CARD_KINDS;HID={cards:{},votes:{},arm:{}};const KK=window.SEEDNY_CARD_KIND;if(kinds.length)ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:kinds[crypto.getRandomValues(new Uint32Array(1))[0]%kinds.length],used:false})}
   Object.assign(G,{dbl:null,step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0,fm:null,tug:null});
-  push();playIntro();
+  push();playIntro(true);
 }
 function spin(){
   if(spinning||!G)return;spinning=true;
@@ -2012,7 +2012,7 @@ function teamsDeal(){
   G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;G.pending=null;
   Object.assign(G,{fm:null,tug:null,teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,final:null,win:null,winWhy:'',leftBy:null,first:0,
     step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'plan',cur:0,ready:{},plan:{end:Date.now()+INTRO_MS+PLAN_MS,total:PLAN_MS}});
-  push();playIntro();planArm();
+  push();playIntro(true);planArm();
 }
 const CODEV=/^(c:[a-z]+|y|n|g|p)$/;
 function tPlanMsg(id,d){
@@ -2199,7 +2199,7 @@ async function phoneMsg(k,raw){
       if(G.tt){const tt=G.tt,rk=tt.id+':'+tt.stage;if(rk!==rungKey&&((tt.sc===pid&&tt.stage==='probe')||(tt.hu===pid&&tt.stage==='hunt'))){rungKey=rk;chosenBell()}}
       if(G.step&&G.step.t===pid&&G.step.stage==='ask'&&G.step.id!==rungId){rungId=G.step.id;chosenBell()}
       if(prev&&G.phase==='play'&&!(TEAMS()&&G.teams)&&players()[G.cur]?.pid===pid&&!players()[G.cur].out){const tk=G.deal+':'+G.turn;if(tk!==rungTurn){rungTurn=tk;chosenBell()}}
-      if(prev&&G.deal!==prev.deal&&['wheel','plan'].includes(G.phase))playIntro();
+      if(prev&&G.deal!==prev.deal&&['wheel','plan'].includes(G.phase))playIntro(true);
       if(G.lang&&G.lang!==savedLang)setLang(G.lang);
       if(G.turn>sentTurn)sentTurn=-1;
       if(prev&&prev.phase==='lobby'&&prev.players?.some(p=>p.pid===pid)&&G.phase==='lobby'&&!players().some(p=>p.pid===pid)&&!leaving)err=t('removedP');
