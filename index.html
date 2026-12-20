@@ -1147,12 +1147,12 @@ Object.assign(TX.en,{lrOn:'✅ Ready',lrOff:'⏳ Not ready',lrAllGo:'✅ Everyon
 Object.assign(TX.en,{lrTeamOk:'✅ Team ready',lrTeam:n=>`⏳ ${n}/2 ready`});Object.assign(TX.ar,{lrTeamOk:'✅ الفريق جاهز',lrTeam:n=>`⏳ ${n}/2 جاهزين`});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',more:'More'},
- repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',player:'Annoying player',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
+ repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',ui:'Screen looks broken',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
  shopH:'Shop',shopP:'What would you like to get?',shopTry:'Trial version: no real payment yet.',shopCat:{themes:['🎨','Buy themes','New theme packs for your gatherings'],emo:['😂','More reactions','Send more reactions each game'],avs:['🦁','Unlock all animals','Every avatar, including exclusive ones']},
  shopBack:'Back',shopBuy:'Buy',shopOkH:'Purchase (trial) ✓',shopOkP:x=>`You picked: ${x}. This is a trial — real purchases are coming soon, and nothing was charged.`,cur:'QAR',
 });Object.assign(TX.ar,{xClose:'سكّر',emoLock:'🔒 الإيحاءات تنفتح لمّا يبدا القيم.',shopBtn:'شراء',repBtn:'بلّغ',
  thG:{base:'الأساسي',gulf:'الخليج',heritage:'تراثنا',world:'الطبيعة والعالم',sport:'رياضة وأبطال',life:'ناس ويوميات',more:'منوعات'},
- repH:'بلّغ عن مشكلة',repP:'اختار نوع البلاغ واكتب لنا شنو صار.',repTypes:{bug:'مشكلة تقنية',player:'لاعب مزعج',idea:'اقتراح',other:'شي ثاني'},repPh:'اشرح مشكلتك هنا',repNeed:'اكتب المشكلة أول عشان تقدر ترسل البلاغ.',repSend:'بلّغ',repOkH:'تم إرسال البلاغ ✓',repOkP:'مشكور! وصلنا بلاغك وبنشوفه.',repDone:'تم',
+ repH:'بلّغ عن مشكلة',repP:'اختار نوع البلاغ واكتب لنا شنو صار.',repTypes:{bug:'مشكلة تقنية',ui:'الشاشة شكلها خربان',idea:'اقتراح',other:'شي ثاني'},repPh:'اشرح مشكلتك هنا',repNeed:'اكتب المشكلة أول عشان تقدر ترسل البلاغ.',repSend:'بلّغ',repOkH:'تم إرسال البلاغ ✓',repOkP:'مشكور! وصلنا بلاغك وبنشوفه.',repDone:'تم',
  shopH:'المتجر',shopP:'شنو تبي تشتري؟',shopTry:'نسخة تجريبية: ما في دفع حقيقي للحين.',shopCat:{themes:['🎨','شراء ثيمات','باقات ثيمات جديدة للمّتكم'],emo:['😂','زيد عدد الإيحاءات','أرسل إيحاءات أكثر في كل قيم'],avs:['🦁','فتح جميع الحيوانات','كل الحيوانات، وفيها حيوانات حصرية']},
  shopBack:'رجوع',shopBuy:'اشتري',shopOkH:'تم الشراء (تجربة) ✓',shopOkP:x=>`اخترت: ${x}. هذي تجربة — الشراء الحقيقي قريب، وما انخصم منك شي.`,cur:'ر.ق',
 });
@@ -1389,7 +1389,7 @@ function hostMsg(id,d){
     push();return;
   }
   if(!G)return;
-  if(d.type==='report'){if(typeof d.txt!=='string'||!d.txt.trim())return;repN[id]=(repN[id]||0)+1;if(repN[id]>5)return;const p=players().find(x=>x.pid===id);repSave({k:['bug','player','idea','other'].includes(d.k)?d.k:'other',txt:d.txt.slice(0,800),at:Date.now(),name:p?.name||'',ph:G?.phase||''});return}
+  if(d.type==='report'){if(typeof d.txt!=='string'||!d.txt.trim())return;repN[id]=(repN[id]||0)+1;if(repN[id]>5)return;const p=players().find(x=>x.pid===id);repSave({k:['bug','ui','idea','other'].includes(d.k)?d.k:'other',txt:d.txt.slice(0,800),at:Date.now(),name:p?.name||'',ph:G?.phase||''});return}
   if(d.type==='code'||d.type==='ready'){tPlanMsg(id,d);return}
   if(d.type==='lrdy'){if(G.phase!=='lobby'||!players().some(p=>p.pid===id))return;G.lrdy=G.lrdy||{};G.lrdy[id]=d.on?1:0;if(d.on&&players().every(p=>G.lrdy[p.pid]))sfx('bell');push();return}
   if(d.type==='emo'){hostEmo(id,d);return}
