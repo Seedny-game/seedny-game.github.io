@@ -418,6 +418,23 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 .btnlink{display:inline-flex;align-items:center;text-decoration:none;border-radius:14px;font-weight:800}
 a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}.langs .big{font-size:20px}
 @media(prefers-reduced-motion:reduce){#rot{transition:none}}
+.xbar{position:sticky;top:0;height:0;z-index:6}
+.xbtn{position:absolute;top:-10px;left:-8px;width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;line-height:1;background:var(--panel2);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 10px -2px rgba(0,0,0,.35)}
+.xbtn:hover{background:var(--sel)}
+.xbar+h2{padding-left:44px}
+.thgh{grid-column:1/-1;margin:10px 2px 0;font-size:14px;font-weight:900;color:var(--mut);text-align:start;display:flex;align-items:center;gap:8px}.thgh:first-child{margin-top:0}.thgh::after{content:'';flex:1;height:2px;background:var(--line);border-radius:2px}
+.tbi{display:inline-flex;align-items:center;gap:6px}.tbi i{font-style:normal}
+@media (max-width:620px){.tbi span{display:none}.tbi{padding-inline:10px}}
+.reptypes{flex-wrap:wrap;margin:10px 0}
+.replbl{display:block;margin-top:8px}#repTxt{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}#repTxt:focus{outline:3px solid var(--blue);outline-offset:1px}#repTxt::placeholder{color:var(--mut);opacity:.8}
+.shopcats{display:grid;gap:10px;margin:12px 0}
+.shopcat{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:start;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
+.shopcat i{grid-row:1/3;font-style:normal;font-size:34px}.shopcat b{font-size:18px}.shopcat small{color:var(--mut);font-weight:600}
+.shopcat:hover{border-color:var(--blue)}
+.shopitems{display:grid;gap:10px;margin:10px 0}
+.shopit{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:'i n b' 'i p b';column-gap:12px;align-items:center;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--panel2)}
+.shopit i{grid-area:i;font-style:normal;font-size:30px}.shopit b{grid-area:n}.shopit .price{grid-area:p;color:var(--blue2);font-weight:900}.shopit .big{grid-area:b;margin:0;padding:10px 18px;width:auto}
+
 .hrails{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:20px;align-items:start;direction:ltr}
 :root[dir=rtl] .hrails>*{direction:rtl}
 main:has(.hrails){max-width:1560px}
@@ -652,7 +669,7 @@ main:has(.hrails){max-width:1560px}
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
 </g><g id="thdeco"></g></svg><svg id="thscene" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div>
-<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><button class="ghost" id="brkBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
+<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost tbi" id="shopBtn" aria-haspopup="dialog"><i aria-hidden="true">🛒</i><span></span></button><button class="ghost tbi" id="repBtn" aria-haspopup="dialog"><i aria-hidden="true">🚩</i><span></span></button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><button class="ghost" id="brkBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="intro" id="intro" hidden aria-hidden="true"></div>
@@ -1014,6 +1031,17 @@ Object.assign(TX.en,{emoH:'Reactions',emoLeft:n=>`${n} left`,avG:{wild:'Predator
 Object.assign(TX.ar,{emoH:'إيحاءات',emoLeft:n=>`باقي ${n}`,avG:{wild:'المفترسات',sea:'البحر',birds:'الطيور',farm:'الأليفة والمزرعة',forest:'البرية',bugs:'الزواحف والحشرات',magic:'خيالية'},brkEdit:'غيّر اسمك أو حيوانك'});
 Object.assign(TX.en,{rstBtn:'🔁 Restart game',rstH:'Restart the game?',rstP:'This game ends now and everyone goes back to the lobby with the same players. You can change the settings, then start again.',rstYes:'Yes, restart',rstNo:'No, keep playing'});
 Object.assign(TX.ar,{rstBtn:'🔁 عيد اللعبة',rstH:'متأكد تبي تعيد اللعبة؟',rstP:'اللعبة الحالية بتنتهي، والكل يرجع لصفحة الانتظار بنفس اللاعبين. تقدر تغيّر الإعدادات وبعدين تبدأ من جديد.',rstYes:'إيه، عيدها',rstNo:'لا، كمّل اللعب'});
+Object.assign(TX.en,{xClose:'Close',shopBtn:'Shop',repBtn:'Report',
+ thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',more:'More'},
+ repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',player:'Annoying player',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
+ shopH:'Shop',shopP:'What would you like to get?',shopTry:'Trial version: no real payment yet.',shopCat:{themes:['🎨','Buy themes','New theme packs for your gatherings'],emo:['😂','More reactions','Send more reactions each game'],avs:['🦁','Unlock all animals','Every avatar, including exclusive ones']},
+ shopBack:'Back',shopBuy:'Buy',shopOkH:'Purchase (trial) ✓',shopOkP:x=>`You picked: ${x}. This is a trial — real purchases are coming soon, and nothing was charged.`,cur:'QAR',
+});Object.assign(TX.ar,{xClose:'سكّر',shopBtn:'شراء',repBtn:'بلّغ',
+ thG:{base:'الأساسي',gulf:'الخليج',heritage:'تراثنا',world:'الطبيعة والعالم',sport:'رياضة وأبطال',life:'ناس ويوميات',more:'منوعات'},
+ repH:'بلّغ عن مشكلة',repP:'اختار نوع البلاغ واكتب لنا شنو صار.',repTypes:{bug:'مشكلة تقنية',player:'لاعب مزعج',idea:'اقتراح',other:'شي ثاني'},repPh:'اشرح مشكلتك هنا',repNeed:'اكتب المشكلة أول عشان تقدر ترسل البلاغ.',repSend:'بلّغ',repOkH:'تم إرسال البلاغ ✓',repOkP:'مشكور! وصلنا بلاغك وبنشوفه.',repDone:'تم',
+ shopH:'المتجر',shopP:'شنو تبي تشتري؟',shopTry:'نسخة تجريبية: ما في دفع حقيقي للحين.',shopCat:{themes:['🎨','شراء ثيمات','باقات ثيمات جديدة للمّتكم'],emo:['😂','زيد عدد الإيحاءات','أرسل إيحاءات أكثر في كل قيم'],avs:['🦁','فتح جميع الحيوانات','كل الحيوانات، وفيها حيوانات حصرية']},
+ shopBack:'رجوع',shopBuy:'اشتري',shopOkH:'تم الشراء (تجربة) ✓',shopOkP:x=>`اخترت: ${x}. هذي تجربة — الشراء الحقيقي قريب، وما انخصم منك شي.`,cur:'ر.ق',
+});
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{if(k==='colors'&&TH()?.c){const C=TH().c,o={};for(const id in C)o[id]=C[id][L()];return o}const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
@@ -1247,6 +1275,7 @@ function hostMsg(id,d){
     push();return;
   }
   if(!G)return;
+  if(d.type==='report'){if(typeof d.txt!=='string'||!d.txt.trim())return;repN[id]=(repN[id]||0)+1;if(repN[id]>5)return;const p=players().find(x=>x.pid===id);repSave({k:['bug','player','idea','other'].includes(d.k)?d.k:'other',txt:d.txt.slice(0,800),at:Date.now(),name:p?.name||'',ph:G?.phase||''});return}
   if(d.type==='emo'){hostEmo(id,d);return}
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='target')hostTarget(id,d);
@@ -1751,7 +1780,7 @@ function themeHTML(){thFonts();
   const cols=['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f7931e'],ids=SHAPES;
   const prev=k=>ids.map((id,i)=>k?`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" color="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="3">${THEMES[k].s[id].svg}</g></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="4">${SHAPE_EL[id]}</g></svg>`).join('');
   const row=(k,name,names)=>`<button class="throw${k&&THBG[k]?' thb':''}" data-th="${k||''}" ${thVars(k)} aria-pressed="${(G.theme||'')===(k||'')}">${k&&THBG[k]?thTileBg(k):''}<b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(name)}</b><span class="thprev">${prev(k)}</span><small>${esc(names)}</small></button>`;
-  return `<h2 id="mt">${t('themeH')}</h2><p class="step">${t('themeP')}</p><div class="thlist">${row(null,THEME_CLASSIC[L()],ids.map(x=>t('shapes')[x]).join(' · '))}${Object.entries(THEMES).map(([k,v])=>row(k,v[L()],ids.map(x=>v.s[x][L()]).join(' · '))).join('')}</div><div class="btns"><button class="ghost" data-m="close">${t('close')}</button></div>`;
+  return `${xBtn()}<h2 id="mt">${t('themeH')}</h2><p class="step">${t('themeP')}</p><div class="thlist"><h3 class="thgh">${t('thG').base}</h3>${row(null,THEME_CLASSIC[L()],ids.map(x=>t('shapes')[x]).join(' · '))}${thGroups().map(([g,ks])=>`<h3 class="thgh">${t('thG')[g]}</h3>`+ks.map(k=>row(k,THEMES[k][L()],ids.map(x=>THEMES[k].s[x][L()]).join(' · '))).join('')).join('')}</div>`;
 }
 document.getElementById('mbody').addEventListener('click',e=>{
   const b=e.target.closest('[data-th]');if(!b||role!=='host'||!G||G.phase!=='lobby')return;
@@ -2601,6 +2630,7 @@ function render(){
   document.querySelector('header h1').textContent=t('title');
   document.querySelector('nav.top').setAttribute('aria-label',t('menu'));
   document.getElementById('rulesBtn').textContent=t('rulesBtn');
+  for(const [id,kk] of [['shopBtn','shopBtn'],['repBtn','repBtn']]){const b=document.getElementById(id);b.querySelector('span').textContent=t(kk);b.setAttribute('aria-label',t(kk))}
   document.getElementById('sndBtn').hidden=role!=='host';
   {const lg=document.getElementById('langBtn');lg.hidden=role==='phone';lg.textContent=t('otherLang');lg.lang=L()==='ar'?'en':'ar';lg.setAttribute('aria-label',t('otherLangAria'))}
   applyMode();applySnd();applyFs();applyThemeBg();brkSync();
@@ -2700,7 +2730,7 @@ for(const ev of ['blur','pagehide'])addEventListener(ev,()=>{if(showSym)setPeek(
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&showSym)setPeek(false)});
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');let lastFocus=null;
 function openModal(html){lastFocus=document.activeElement;mbody.classList.remove('wide','thw');mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
-function closeModal(){modal.hidden=true;lastFocus?.focus?.()}
+function closeModal(){modal.hidden=true;mbody.classList.remove('shopw','repw');lastFocus?.focus?.()}
 modal.addEventListener('click',e=>{if(e.target===modal)return closeModal();const b=e.target.closest('[data-m]');if(!b)return;closeModal();if(b.dataset.m==='leave'){leaving=true;send({type:'leave'})}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
 /* ---------- rules as a short slide deck ---------- */
@@ -2750,6 +2780,36 @@ function deckHTML(){
   ${last?`<button class="big" data-m="close">${t('letsPlay')}</button>`:`<button class="big" data-d="next">${L()==='ar'?'التالي':'Next'}</button>`}</div></div>`;
 }
 function deckGo(n){deckI=n;mbody.innerHTML=deckHTML();mbody.querySelector('[data-d=next],[data-m=close]')?.focus()}
+const TH_GROUPS=[['gulf',['qatar','saudi','kuwait','bahrain','uae','oman']],['heritage',['islamic','majlis','desert','garangao','food','games']],['world',['sea','farm','fruits','space','continents']],['sport',['heroes','gym','cars']],['life',['people','girls','body','phones']]];
+function thGroups(){const seen=new Set(),out=[];for(const [g,ks] of TH_GROUPS){const f=ks.filter(k=>THEMES[k]);f.forEach(k=>seen.add(k));if(f.length)out.push([g,f])}const rest=Object.keys(THEMES).filter(k=>!seen.has(k));if(rest.length)out.push(['more',rest]);return out}
+const xBtn=()=>`<div class="xbar"><button type="button" class="xbtn" data-m="close" aria-label="${t('xClose')}">✕</button></div>`;
+let repT='bug';
+function repHTML(){return `${xBtn()}<h2 id="mt">${t('repH')}</h2><p>${t('repP')}</p><div class="seg reptypes" role="group">${Object.entries(t('repTypes')).map(([k,v])=>`<button type="button" data-rt="${k}" aria-pressed="${repT===k}">${v}</button>`).join('')}</div>
+<label class="replbl"><textarea id="repTxt" maxlength="800" rows="5" placeholder="${t('repPh')}"></textarea></label><p class="small-note" id="repNeed">${t('repNeed')}</p>
+<div class="btns"><button class="big" data-rep="send" disabled>${t('repSend')}</button><button class="ghost" data-m="close">${t('cancel')}</button></div>`}
+function repSave(r){const a=store.get('seedny-reports')||[];a.push(r);store.set('seedny-reports',a.slice(-100))}
+const repN={};
+function openShop(view){openModal(shopHTML(view));mbody.classList.add('shopw')}
+const SHOP={themes:[['🕌','pkRam',5],['⚽','pkSport',5],['🏫','pkSchool',5],['🎁','pkAllT',12]],emo:[['➕','em10',3],['🔥','em25',6],['♾️','emInf',10]],avs:[['🐾','avAll',8],['✨','avEx',5],['👑','avBoth',11]]};
+const SHOPN={en:{pkRam:'Ramadan pack',pkSport:'Sports pack',pkSchool:'School pack',pkAllT:'All theme packs',em10:'+10 reactions per game',em25:'+25 reactions per game',emInf:'Unlimited reactions',avAll:'Unlock all animals',avEx:'Exclusive animals pack',avBoth:'All animals + exclusive'},
+ ar:{pkRam:'باقة رمضان',pkSport:'باقة الرياضة',pkSchool:'باقة المدرسة',pkAllT:'كل باقات الثيمات',em10:'+١٠ إيحاءات كل قيم',em25:'+٢٥ إيحاء كل قيم',emInf:'إيحاءات بلا حدود',avAll:'فتح جميع الحيوانات',avEx:'باقة حيوانات حصرية',avBoth:'كل الحيوانات + الحصرية'}};
+function shopHTML(view){
+  if(!view)return `${xBtn()}<h2 id="mt">${t('shopH')}</h2><p>${t('shopP')}</p><div class="shopcats">${Object.entries(t('shopCat')).map(([k,[ic,nm,ds]])=>`<button type="button" class="shopcat" data-shop="${k}"><i aria-hidden="true">${ic}</i><b>${nm}</b><small>${ds}</small></button>`).join('')}</div><p class="small-note">${t('shopTry')}</p>`;
+  const [ic,nm]=t('shopCat')[view];
+  return `${xBtn()}<h2 id="mt">${ic} ${nm}</h2><p class="small-note">${t('shopTry')}</p><div class="shopitems">${SHOP[view].map(([e,k,p])=>`<div class="shopit"><i aria-hidden="true">${e}</i><b>${SHOPN[L()][k]}</b><span class="price">${p} ${t('cur')}</span><button type="button" class="big" data-buy="${k}">${t('shopBuy')}</button></div>`).join('')}</div><div class="btns"><button type="button" class="ghost" data-shop="">${t('shopBack')}</button></div>`;
+}
+document.getElementById('shopBtn').addEventListener('click',()=>openShop(''));
+document.getElementById('repBtn').addEventListener('click',()=>{repT='bug';openModal(repHTML());mbody.classList.add('repw');document.getElementById('repTxt')?.focus()});
+mbody.addEventListener('input',e=>{if(e.target.id!=='repTxt')return;const ok=e.target.value.trim().length>0;mbody.querySelector('[data-rep=send]').disabled=!ok;const n=document.getElementById('repNeed');if(n)n.hidden=ok});
+mbody.addEventListener('click',e=>{
+  const rt=e.target.closest('[data-rt]');if(rt){repT=rt.dataset.rt;mbody.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',b===rt));return}
+  const rs=e.target.closest('[data-rep=send]');if(rs){const txt=(document.getElementById('repTxt')?.value||'').trim().slice(0,800);if(!txt)return;
+    const r={k:repT,txt,at:Date.now(),name:(role==='phone'?draftName:'host')||'',ph:G?.phase||''};
+    if(role==='phone')send({type:'report',k:r.k,txt:r.txt});else repSave(r);
+    mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('repOkH')}</h2><p>${t('repOkP')}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button></div>`;mbody.querySelector('.big')?.focus();return}
+  const sc=e.target.closest('[data-shop]');if(sc){mbody.innerHTML=shopHTML(sc.dataset.shop);mbody.scrollTop=0;mbody.querySelector('button:not(.xbtn)')?.focus();return}
+  const by=e.target.closest('[data-buy]');if(by){mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('shopOkH')}</h2><p>${t('shopOkP',SHOPN[L()][by.dataset.buy])}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button><button class="ghost" data-shop="">${t('shopBack')}</button></div>`;return}
+});
 document.getElementById('rulesBtn').addEventListener('click',()=>{deckI=0;openModal(deckHTML());mbody.classList.add('wide')});
 mbody.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,a=b.dataset.d;deckGo(a==='prev'?Math.max(0,deckI-1):a==='next'?Math.min(D.length-1,deckI+1):+a)});
 addEventListener('keydown',e=>{if(modal.hidden||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,fw=L()==='ar'?'ArrowLeft':'ArrowRight',bk=L()==='ar'?'ArrowRight':'ArrowLeft';if(e.key===fw&&deckI<D.length-1)deckGo(deckI+1);else if(e.key===bk&&deckI>0)deckGo(deckI-1)});
