@@ -666,6 +666,42 @@ main:has(.hrails){max-width:1560px}
 .hackscr .hkc{animation:kBlink 1s steps(1) infinite}
 .hackscr .hkbar{display:block;height:6px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,#22c55e var(--p,30%),#0a2a16 0)}
 @media (prefers-reduced-motion:reduce){.ko *{animation-duration:.01s!important;animation-delay:0s!important}}
+.boxov{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:14px;overflow:auto;animation:bfIn .6s ease both}
+.boxov.bxout{animation:bfOut .6s ease both}
+.boxov[hidden]{display:none}
+.bxwrap{width:min(1100px,100%);display:grid;gap:10px;justify-items:center;text-align:center}
+.bxh{margin:0;font:var(--hw,900) clamp(30px,5vw,64px)/1.1 var(--hf,'Lilita One'),Lalezar,Cairo,sans-serif;color:inherit;text-shadow:0 3px 14px rgba(0,0,0,.35);animation:fxTitle .6s cubic-bezier(.3,1.6,.5,1) both}
+.bxsub{margin:0;font-size:clamp(15px,2.2vw,24px);font-weight:800;opacity:.92}
+.bxcd{position:relative;width:min(420px,80%);height:14px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.bxcd i{position:absolute;inset:0 auto 0 0;background:#ffd60a;border-radius:99px;transition:width .25s linear}
+.bxcd.low i{background:#ff5252}
+.bxcd b{position:absolute;inset:-1px 0 0;font-size:11px;line-height:14px;color:#111}
+.bxgrid{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(8px,1.6vw,20px);width:100%;max-width:calc(var(--c)*250px)}
+.bx{position:relative;display:grid;justify-items:center;padding:6px 4px 8px;border-radius:18px;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.28);color:inherit;cursor:default;animation:bxIn .55s cubic-bezier(.3,1.6,.5,1) var(--d) both;transition:transform .2s,border-color .2s,background .2s}
+.bx svg{width:min(210px,100%);aspect-ratio:1;overflow:visible}
+.bx svg *{transform-box:fill-box;transform-origin:center}
+.bxno{position:absolute;top:6px;inset-inline-start:8px;min-width:26px;height:26px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;font-weight:900;font-size:15px;line-height:26px;z-index:2}
+.bxwho{display:flex;align-items:center;gap:6px;min-height:34px;font-size:14px;font-weight:800}
+.bxwho .av{width:30px;height:30px}
+.bxwho em{font-style:normal;max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.boxov.canpick .bx:not(:disabled){cursor:pointer;animation:bxIn .55s cubic-bezier(.3,1.6,.5,1) var(--d) both,bxWob 1.4s ease-in-out calc(var(--d) + .6s) infinite}
+.boxov.canpick .bx:not(:disabled):active{transform:scale(.94)}
+.bx.taken{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.5)}
+.bx.taken svg{filter:saturate(.6) brightness(.85)}.bx.win svg{filter:none!important}
+.bx.mine{border-color:#ffd60a;box-shadow:0 0 0 3px #ffd60a66,0 0 24px #ffd60a55}
+.bx.pend{border-color:#ffd60a}
+.bxprize{opacity:0}
+.bx.open .bxlid{transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .7s;transform:translate(14px,-34px) rotate(24deg);opacity:.0}
+.bx.open.win .bxprize{opacity:1;animation:bxPrize .8s cubic-bezier(.3,1.7,.5,1) .35s both}
+.bx.open.emp{opacity:.55}
+.bx.open.emp svg{filter:grayscale(.7)}
+.bx.win{border-color:#ffd60a;background:rgba(255,214,10,.22);box-shadow:0 0 0 4px #ffd60a88,0 0 40px #ffd60aaa;transform:scale(1.08);z-index:2}
+.bxmsg{min-height:30px;font-size:clamp(16px,2.4vw,26px);font-weight:900}
+.bxmsg.bxbig{font-size:clamp(22px,3.6vw,44px);animation:fxTitle .6s cubic-bezier(.3,1.6,.5,1) .3s both;text-shadow:0 3px 12px rgba(0,0,0,.35)}
+@keyframes bxIn{from{opacity:0;transform:translateY(40px) scale(.6)}}
+@keyframes bxWob{0%,100%{transform:rotate(0)}10%{transform:rotate(-4deg)}20%{transform:rotate(4deg)}30%{transform:rotate(0)}}
+@keyframes bxPrize{0%{transform:translateY(20px) scale(.2)}100%{transform:translateY(-22px) scale(1.15)}}
+@media (max-width:600px){.bx svg{width:min(96px,100%)}.bxwho{min-height:26px;font-size:12px}.bxwho .av{width:22px;height:22px}.bxh{font-size:32px}}
 .thfx svg{width:min(94vw,134vh);height:auto;max-height:82vh;overflow:hidden;margin-top:3vh;border-radius:2.6%/4.3%;box-shadow:0 18px 60px rgba(0,0,0,.35);background:rgba(255,255,255,.07)}
 .thfx svg [class]{transform-box:fill-box;transform-origin:center}
 .thfx svg [class][style*="transform-origin:"]{transform-box:view-box}
@@ -1220,6 +1256,8 @@ Object.assign(TX.en,{brkWaitEdit:'You are not in this round, so you can still ch
 Object.assign(TX.en,{lrOn:'✅ Ready',lrOff:'⏳ Not ready',lrAllGo:'✅ Everyone is ready: start!',lrForce:(n,m)=>`⏩ Start anyway (${n}/${m} ready)`,lrMe:'✋ I\'m ready',lrMeOn:'✅ Ready! (tap to undo)',lrCount:(n,m)=>`${n} of ${m} players ready`,});Object.assign(TX.ar,{lrOn:'✅ جاهز',lrOff:'⏳ مو جاهز',lrAllGo:'✅ الكل جاهز: ابدأ!',lrForce:(n,m)=>`⏩ ابدأ إجباري (${n}/${m} جاهزين)`,lrMe:'✋ أنا جاهز',lrMeOn:'✅ جاهز! (اضغط للتراجع)',lrCount:(n,m)=>`${n} من ${m} لاعبين جاهزين`,});
 Object.assign(TX.en,{lrTeamOk:'✅ Team ready',lrTeam:n=>`⏳ ${n}/2 ready`});Object.assign(TX.ar,{lrTeamOk:'✅ الفريق جاهز',lrTeam:n=>`⏳ ${n}/2 جاهزين`});
 Object.assign(TX.en,{koMe:"That's you!"});Object.assign(TX.ar,{koMe:'هذا أنت!'});
+Object.assign(TX.en,{boxT:'Lucky box!',boxP:w=>`Pick a ${w} — one of them hides a bonus point`,boxN:{gift:'box',chest:'treasure chest',oyster:'oyster',file:'encrypted file',env:'envelope',bag:'bag'},boxPick:'Tap one — first come, first served!',boxMine:n=>`You picked #${n} 🤞 waiting for the others…`,boxNoP:'You are not in this round',boxCount:(a,b)=>`${a}/${b} picked`,boxWin:n=>`🎉 ${n} got +1 bonus point!`,boxYouWin:'🎉 You got +1 bonus point!',boxNone:'Nobody picked the lucky one!'});
+Object.assign(TX.ar,{boxT:'الصندوق المحظوظ!',boxP:w=>`اختار ${w}، واحد منها فيه نقطة إضافية`,boxN:{gift:'صندوق',chest:'صندوق كنز',oyster:'محارة',file:'ملف مشفّر',env:'ظرف',bag:'كيس'},boxPick:'اضغط على واحد، اللي يسبق يلحق!',boxMine:n=>`اخترت رقم ${n} 🤞 ننطر الباقين…`,boxNoP:'إنت مو مشارك في هالجولة',boxCount:(a,b)=>`اختاروا ${a} من ${b}`,boxWin:n=>`🎉 ${n} حصل نقطة إضافية!`,boxYouWin:'🎉 حصلت نقطة إضافية!',boxNone:'محد اختار الصندوق المحظوظ!'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1478,6 +1516,8 @@ function hostMsg(id,d){
   if(d.type==='code'||d.type==='ready'){tPlanMsg(id,d);return}
   if(d.type==='lrdy'){if(G.phase!=='lobby'||!players().some(p=>p.pid===id))return;G.lrdy=G.lrdy||{};G.lrdy[id]=d.on?1:0;if(d.on&&players().every(p=>G.lrdy[p.pid]))sfx('bell');push();return}
   if(d.type==='emo'){hostEmo(id,d);return}
+  if(d.type==='box'){hostBox(id,d);return}
+  if(G?.box&&['guess','target','agree','discuss','endtalk','claim','card','probe','sig','jam','pass','tguess'].includes(d.type))return;
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='target')hostTarget(id,d);
   else if(['agree','discuss','endtalk','claim'].includes(d.type))hostStepMsg(id,d);
@@ -1497,7 +1537,7 @@ function stepTo(stage,how){
 }
 function stepClear(){clearTimeout(stepT);if(G)G.step=null}
 function hostTarget(id,m){
-  if(G.phase!=='play'||!SEC||G.pending||G.step||G.cardP)return;
+  if(G.phase!=='play'||!SEC||G.pending||G.step||G.cardP||G.box)return;
   const g=G.players[G.cur];if(!g||g.pid!==id||m.seq!==G.turn)return;
   const tp=G.players.find(p=>p.pid===m.t);if(!tp||tp.pid===id||tp.out||protOf(tp))return;
   G.sid=(G.sid||0)+1;G.step={id:G.sid,g:id,t:tp.pid,stage:'ask',end:Date.now()+ASK_MS,total:ASK_MS,paused:false};
@@ -1587,6 +1627,26 @@ function hostGuess(id,m){
   const cl=G.step?.claim||null;stepClear();G.rid=(G.rid||0)+1;G.pending={g:g.pid,t:G.players[ti].pid,c:m.c,s:m.s,id:G.rid,cl};if(c2)G.pending.c2=c2;if(s2)G.pending.s2=s2;
   push();setTimeout(resolvePending,SUSPENSE);
 }
+/* ---------- lucky box: after every knockout, each player picks a box on their phone; one hides +1 point ---------- */
+const BOX_MS=window.SEEDNY_BOX_MS||20000,BOX_WAIT=window.SEEDNY_BOX_WAIT||3900,BOX_SHOW=5600;let boxT=0;
+function boxBegin(next){
+  const who=G.players.filter(p=>p.why!=='left').map(p=>p.pid);if(who.length<2)return boxNext(next);
+  G.bid=(G.bid||0)+1;G.box={id:G.bid,stage:'wait',n:who.length,who,picks:{},next};HID.boxWin=rndI(who.length);
+  clearTimeout(boxT);boxT=setTimeout(()=>{const B=G?.box;if(!B||B.stage!=='wait')return;B.stage='pick';B.end=Date.now()+BOX_MS;B.total=BOX_MS;push();boxT=setTimeout(boxReveal,BOX_MS)},BOX_WAIT);
+}
+function hostBox(id,d){
+  const B=G?.box;if(!B||B.stage!=='pick'||d.b!==B.id||!B.who.includes(id)||B.picks[id]!=null)return;
+  const i=Number(d.i);if(!Number.isInteger(i)||i<0||i>=B.n||Object.values(B.picks).includes(i))return;
+  B.picks[id]=i;sfx('ping');
+  if(B.who.filter(x=>pOf(x)&&pOf(x).why!=='left').every(x=>B.picks[x]!=null))boxReveal();else push();
+}
+function boxReveal(){
+  clearTimeout(boxT);const B=G?.box;if(!B||B.stage!=='pick')return;
+  B.stage='show';B.win=HID.boxWin;const w=Object.keys(B.picks).find(x=>B.picks[x]===B.win)||null;B.wp=w;if(w)award(w,1);
+  push();boxT=setTimeout(boxEnd,BOX_SHOW);
+}
+function boxEnd(){clearTimeout(boxT);const B=G?.box;if(!B)return;G.box=null;boxNext(B.next);push()}
+function boxNext(n){if(G.phase!=='play')return;if(n==='team')tAfter();else turnStart()}
 function resolvePending(){
   if(!G?.pending)return;
   if(G.pending.tm)return tResolve();
@@ -1607,7 +1667,7 @@ function resolvePending(){
   G.log.push(entry);G.last=entry;G.turn++;
   if(alive().length===1)finish();
   else if(ag){G.sid=(G.sid||0)+1;G.step={id:G.sid,g:g.pid,t:tp.pid,stage:'guess',end:0,left:0,total:0,paused:false,how:'again'};G.nid=(G.nid||0)+1;G.note={k:'again',p:g.pid,t:tp.pid,id:G.nid,at:G.turn}}
-  else{G.cur=ok2?nextAlive(ti):ti;turnStart()}
+  else{G.cur=ok2?nextAlive(ti):ti;if(ok2||gOut)boxBegin('turn');else turnStart()}
   push();
 }
 function hostLeave(id){
@@ -1731,7 +1791,7 @@ function tResolve(){
   const entry={g:P.g,t:P.t,c:P.c,s:P.s,ok,h,id:P.id,tm:1,team:a,k:G.T[a].h,m:T_HEARTS};
   G.log.push(entry);G.last=entry;
   G.tlog.push({team:a,sc:tt.sc,hu:tt.hu,pr:tt.probe,e:tt.jam?-1:tt.sig,res:ok?'ok':'no',t:P.t,c:P.c,s:P.s,h});
-  tAfter();push();
+  if(ok)boxBegin('team');else tAfter();push();
 }
 // after a team's turn: hearts gone, opponents all uncovered (with a last turn for the team that started second), or next team
 function tAfter(){
@@ -3037,8 +3097,66 @@ function confetti(){
     document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}
 }
 
+
+/* ---------- lucky box overlay (host big screen + phones) ---------- */
+const boxEl=document.createElement('div');boxEl.id='boxov';boxEl.className='boxov';boxEl.hidden=true;document.body.appendChild(boxEl);let boxHideT=0,boxSeenShow=0;
+const BOXTY={pirates:'chest',souq:'chest',desert:'chest',majlis:'chest',menwear:'chest',wedding:'gift',garangao:'gift',pearling:'oyster',sea:'oyster',hackers:'file',cyber:'file',phones:'file',office:'env',detective:'env',grocery:'bag',food:'bag',fruits:'bag',farm:'bag'};
+function boxSVG(ty,c){
+  const G2='#f2c14e',GD='#b8860b';let body='',lid='';
+  if(ty==='chest'){body=`<rect x="10" y="46" width="80" height="44" rx="4" fill="#7a4a24"/><rect x="10" y="46" width="80" height="44" rx="4" fill="${c}" opacity=".35"/><path d="M24 46 V90 M76 46 V90" stroke="${G2}" stroke-width="6"/><rect x="10" y="46" width="80" height="6" fill="${GD}"/>`;
+    lid=`<path d="M10 48 L10 36 Q50 12 90 36 L90 48Z" fill="#8b5a2b"/><path d="M10 48 L10 36 Q50 12 90 36 L90 48Z" fill="${c}" opacity=".45"/><path d="M24 23 V48 M76 23 V48" stroke="${G2}" stroke-width="6"/><rect x="42" y="40" width="16" height="18" rx="3" fill="${G2}" stroke="${GD}" stroke-width="2"/><circle cx="50" cy="48" r="3" fill="#3a2410"/>`}
+  else if(ty==='oyster'){body=`<path d="M8 58 Q50 100 92 58 Q50 70 8 58Z" fill="#cbbfa8" stroke="#8a7a60" stroke-width="2"/>`;
+    lid=`<path d="M8 60 Q50 18 92 60 Q50 50 8 60Z" fill="#b5a487" stroke="#8a7a60" stroke-width="2"/>${[20,35,50,65,80].map(x=>`<path d="M50 56 L${x} ${x===50?26:34}" stroke="#8a7a60" stroke-width="1.6" opacity=".7"/>`).join('')}<circle cx="50" cy="56" r="6" fill="${c}" opacity=".85"/>`}
+  else if(ty==='file'){body=`<path d="M8 32 H40 L46 40 H92 V90 H8Z" fill="${c}"/><path d="M8 46 H92 V90 H8Z" fill="#000" opacity=".18"/><path d="M14 80 H86" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`;
+    lid=`<path d="M38 56 V46 Q38 32 50 32 Q62 32 62 46 V56" stroke="#cbd5e1" stroke-width="6" fill="none"/><rect x="32" y="54" width="36" height="28" rx="5" fill="#0f172a" stroke="#22c55e" stroke-width="2"/><circle cx="50" cy="66" r="4" fill="#22c55e"/><path d="M50 68 V75" stroke="#22c55e" stroke-width="3"/>`}
+  else if(ty==='env'){body=`<rect x="6" y="28" width="88" height="60" rx="5" fill="${c}"/><path d="M6 86 L40 56 M94 86 L60 56" stroke="#000" stroke-opacity=".2" stroke-width="2"/>`;
+    lid=`<path d="M6 30 L50 64 L94 30Z" fill="${c}"/><path d="M6 30 L50 64 L94 30Z" fill="#000" opacity=".15"/><circle cx="50" cy="60" r="8" fill="#b91c1c"/>`}
+  else if(ty==='bag'){body=`<path d="M16 40 L84 40 L90 92 L10 92Z" fill="${c}"/><path d="M50 40 L84 40 L90 92 L50 92Z" fill="#000" opacity=".15"/><path d="M34 52 Q34 40 34 40 M66 52 Q66 40 66 40" stroke="#000" stroke-opacity=".25" stroke-width="3"/>`;
+    lid=`<rect x="14" y="28" width="72" height="14" rx="3" fill="${c}"/><rect x="14" y="28" width="72" height="14" rx="3" fill="#fff" opacity=".25"/><path d="M34 30 Q34 12 50 12 Q66 12 66 30" stroke="#7a5a3a" stroke-width="4" fill="none"/>`}
+  else{body=`<rect x="14" y="46" width="72" height="46" rx="4" fill="${c}"/><rect x="50" y="46" width="36" height="46" fill="#000" opacity=".15"/><rect x="45" y="46" width="10" height="46" fill="${G2}"/>`;
+    lid=`<rect x="8" y="32" width="84" height="16" rx="4" fill="${c}"/><rect x="8" y="32" width="84" height="16" rx="4" fill="#fff" opacity=".2"/><rect x="45" y="32" width="10" height="16" fill="${G2}"/><path d="M50 32 Q36 10 30 20 Q28 30 50 32 Q72 30 70 20 Q64 10 50 32Z" fill="${G2}" stroke="${GD}" stroke-width="2"/>`}
+  const prize=ty==='oyster'?`<circle cx="50" cy="56" r="13" fill="#fffdf6" stroke="#e5dcc8" stroke-width="2"/><circle cx="45" cy="51" r="4" fill="#fff"/>`:`<path d="M50 14 L58 34 L80 35 L63 49 L69 71 L50 58 L31 71 L37 49 L20 35 L42 34Z" fill="#ffd60a" stroke="#c99a06" stroke-width="2.5"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="bxprize">${prize}</g>${body}<g class="bxlid">${lid}</g></svg>`;
+}
+function boxName(){const ty=BOXTY[G?.theme]||'gift';return t('boxN')[ty]}
+function boxSync(){
+  const B=G?.box,show=!!B&&B.stage!=='wait'&&G.phase==='play';
+  if(!show){if(!boxEl.hidden&&!boxEl.classList.contains('bxout')){boxEl.classList.add('bxout');clearTimeout(boxHideT);boxHideT=setTimeout(()=>{boxEl.hidden=true;boxEl.classList.remove('bxout');boxEl.innerHTML='';boxEl.dataset.id=''},650)}return}
+  clearTimeout(boxHideT);boxEl.classList.remove('bxout');
+  const k=G.theme||'',ty=BOXTY[k]||'gift',P=THBG[k]?.pal||['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f7931e'];
+  if(boxEl.dataset.id!==String(B.id)){
+    fxHide();boxEl.dataset.id=B.id;boxSeenShow=0;
+    const night=!THX[k]||THX[k].night,bg=THX[k]?.bg||(THBG[k]?`linear-gradient(${THBG[k].d[0]},${THBG[k].d[1]})`:'radial-gradient(circle at 50% 30%,#4b2bb8,#1a0f4a)');
+    const ph=role==='phone'&&!matchMedia('(min-width:760px)').matches,n=B.n,cols=ph?(n<=3?n:n<=6?3:4):(n<=6?n:Math.ceil(n/2));
+    boxEl.style.background=bg;boxEl.style.color=night?'#fff':(THX[k]?.ink||'#1b1b2f');
+    boxEl.innerHTML=`<div class="bxwrap"><h2 class="bxh">🎁 ${t('boxT')}</h2><p class="bxsub">${esc(t('boxP',boxName()))}</p><div class="bxcd"><i></i><b></b></div>
+      <div class="bxgrid" style="--c:${cols}">${[...Array(n)].map((_,i)=>`<button class="bx" data-i="${i}" style="--d:${(i*.07).toFixed(2)}s"><span class="bxno">${i+1}</span>${boxSVG(ty,P[i%P.length])}<span class="bxwho"></span></button>`).join('')}</div>
+      <div class="bxmsg"></div></div>`;
+    boxEl.hidden=false;sfx('bell');
+  }
+  const owner={};for(const [id,i] of Object.entries(B.picks))owner[i]=id;
+  const me=role==='phone'&&B.who.includes(pid),mine=me?B.picks[pid]:null,canPick=me&&mine==null&&B.stage==='pick';
+  boxEl.querySelectorAll('.bx').forEach(b=>{const i=+b.dataset.i,o=owner[i];
+    b.classList.toggle('taken',o!=null);b.classList.toggle('mine',o!=null&&o===pid);b.disabled=!canPick||o!=null;if(canPick&&o==null)b.classList.remove('pend');
+    const w=b.querySelector('.bxwho'),tag=o!=null?avTag(pOf(o))+`<em>${esc(nameOf(o))}</em>`:'';if(w.dataset.o!==(o||'')){w.dataset.o=o||'';w.innerHTML=tag}
+    if(B.stage==='show'){b.classList.add('open');b.classList.toggle('win',i===B.win);b.classList.toggle('emp',i!==B.win)}});
+  boxEl.classList.toggle('canpick',canPick);
+  const msg=boxEl.querySelector('.bxmsg');let m='';
+  if(B.stage==='show'){m=B.wp?(B.wp===pid&&role==='phone'?t('boxYouWin'):t('boxWin',esc(nameOf(B.wp)))):t('boxNone');
+    if(boxSeenShow!==B.id){boxSeenShow=B.id;const iw=role==='host'||B.wp===pid;sfx(B.wp&&iw?'win':'card');if(B.wp&&iw&&!reduceMotion())confetti()}}
+  else if(role==='phone'){m=!B.who.includes(pid)?t('boxNoP'):mine!=null?t('boxMine',mine+1):t('boxPick')}
+  else m=t('boxCount',Object.keys(B.picks).length,B.who.length);
+  if(msg.innerHTML!==m)msg.innerHTML=m;msg.classList.toggle('bxbig',B.stage==='show');
+  boxTick();
+}
+function boxTick(){const B=G?.box;if(!B||boxEl.hidden)return;const cd=boxEl.querySelector('.bxcd');if(!cd)return;
+  if(B.stage!=='pick'){cd.style.visibility='hidden';return}cd.style.visibility='';const ms=Math.max(0,(B.end||0)-Date.now());
+  cd.querySelector('b').textContent=Math.ceil(ms/1000);cd.querySelector('i').style.width=(100*ms/(B.total||BOX_MS)).toFixed(1)+'%';cd.classList.toggle('low',ms<6000)}
+setInterval(boxTick,250);
+boxEl.addEventListener('click',e=>{const b=e.target.closest('.bx');const B=G?.box;if(!b||b.disabled||role!=='phone'||!B||B.stage!=='pick')return;
+  boxEl.querySelectorAll('.bx').forEach(x=>x.disabled=true);b.classList.add('pend');send({type:'box',b:B.id,i:+b.dataset.i});sfx('card')});
 function render(){
-  fxCheck();endCheck();emoCheck();
+  fxCheck();endCheck();emoCheck();boxSync();
   if(spinning)return;
   const lang=L(),root=document.documentElement;
   root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
