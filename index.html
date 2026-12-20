@@ -253,6 +253,7 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 .top a.btnlink{background:var(--panel);min-height:44px;padding:8px 18px;font-size:15px;justify-content:center}
 #hostTools{justify-content:flex-end;align-items:flex-start}
 body[data-role=host] nav.top>#tlA,body[data-role=host] nav.top>.tmid{align-self:start}
+#hcol #playToo{background:#8b8f98;color:#fff;border-color:#767a84}#hcol #playToo:hover{background:#767a84}
 #hcol{display:flex;flex-direction:column;align-items:stretch;gap:5px}
 .top #hcol #endBtn,.top #hcol #playToo{min-height:32px;padding:4px 12px;font-size:13px;border-radius:10px;text-align:center}
 .top .leave.armed{background:var(--bad);color:#fff}
@@ -3185,7 +3186,7 @@ function boxScatter(){const B=G?.box,f=boxEl.querySelector('.bxgrid');if(!B||!f)
     b.style.left=(x+PD)+'px';b.style.top=(y+PD/2)+'px';b.style.width=sz+'px';b.style.rotate=((rnd()-.5)*16).toFixed(1)+'deg'})}
 addEventListener('resize',()=>{if(boxEl.classList.contains('bxsc'))boxScatter()});
 function boxSync(){
-  const B=G?.box,show=!!B&&B.stage!=='gap'&&G.phase==='play';
+  const B=G?.box,show=!!B&&B.stage!=='gap'&&(role==='host'||B.stage!=='wait')&&G.phase==='play';
   if(!show){if(!boxEl.hidden&&!boxEl.classList.contains('bxout')){boxEl.classList.add('bxout');clearTimeout(boxHideT);boxHideT=setTimeout(()=>{boxEl.hidden=true;boxEl.classList.remove('bxout');boxEl.innerHTML='';boxEl.dataset.id=''},650)}return}
   clearTimeout(boxHideT);boxEl.classList.remove('bxout');
   const k=G.theme||'',ty=BOXTY[k]||'gift',P=THBG[k]?.pal||['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f7931e'];
