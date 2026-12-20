@@ -251,7 +251,10 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 .top .leave{background:var(--xbg);color:var(--xink)}
 .tl{display:flex;gap:8px;flex-wrap:wrap}
 .top a.btnlink{background:var(--panel);min-height:44px;padding:8px 18px;font-size:15px;justify-content:center}
-#hostTools{justify-content:flex-end}
+#hostTools{justify-content:flex-end;align-items:flex-start}
+body[data-role=host] nav.top>#tlA,body[data-role=host] nav.top>.tmid{align-self:start}
+#hcol{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.top #hcol #endBtn,.top #hcol #playToo{min-height:32px;padding:4px 12px;font-size:13px;border-radius:10px;text-align:center}
 .top .leave.armed{background:var(--bad);color:#fff}
 .top [hidden]{display:none!important}
 .top .icon{width:44px;height:44px;min-width:44px;padding:0;display:grid;place-items:center;line-height:0}.top .icon svg{width:22px;height:22px;display:block;margin:0}
@@ -876,7 +879,7 @@ main:has(.hrails){max-width:1560px}
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
 </g><g id="thdeco"></g></svg><svg id="thscene" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div>
-<nav class="top" aria-label="Game menu"><div class="tl" id="tlA"><button class="ghost icon" id="fsBtn" hidden></button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><span class="tl" id="xtraB"><button class="ghost tbi" id="shopBtn" aria-haspopup="dialog"><i aria-hidden="true">🛒</i><span></span></button><button class="ghost tbi" id="repBtn" aria-haspopup="dialog"><i aria-hidden="true">🚩</i><span></span></button></span></div><div class="tmid" id="tmid" hidden><button class="ghost" id="brkBtn"></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button><button class="leave" id="homeBtn"></button></div></nav>
+<nav class="top" aria-label="Game menu"><div class="tl" id="tlA"><button class="ghost icon" id="fsBtn" hidden></button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><span class="tl" id="xtraB"><button class="ghost tbi" id="shopBtn" aria-haspopup="dialog"><i aria-hidden="true">🛒</i><span></span></button><button class="ghost tbi" id="repBtn" aria-haspopup="dialog"><i aria-hidden="true">🚩</i><span></span></button></span></div><div class="tmid" id="tmid" hidden><button class="ghost" id="brkBtn"></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><div id="hcol"><button class="leave" id="homeBtn"></button><button class="leave" id="endBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a></div></div></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="intro" id="intro" hidden aria-hidden="true"></div>
@@ -3245,7 +3248,7 @@ function render(){
   const f=document.activeElement?.id,pos=document.activeElement?.selectionStart,avsc=document.querySelector('.avs')?.scrollTop||0;
   app.className=role==='host'?'':'phone';document.body.classList.toggle('splash',role==='host'&&!G);
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);document.getElementById('tmid').hidden=ht.hidden;
-   {const xb=document.getElementById('xtraB'),eb0=document.getElementById('endBtn');xb.hidden=!G;if(!ht.hidden){if(xb.nextElementSibling!==eb0)ht.insertBefore(xb,eb0)}else if(xb.parentElement!==document.getElementById('tlA'))document.getElementById('tlA').appendChild(xb)}
+   {const xb=document.getElementById('xtraB'),eb0=document.getElementById('hcol');xb.hidden=!G;if(!ht.hidden){if(xb.nextElementSibling!==eb0)ht.insertBefore(xb,eb0)}else if(xb.parentElement!==document.getElementById('tlA'))document.getElementById('tlA').appendChild(xb)}
    const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;fitSoon();
    {const rb=document.getElementById('rstBtn');rb.hidden=!G||G.phase==='lobby';rb.textContent=t('rstBtn')}
    const qb=document.getElementById('qrBtn');qb.hidden=!G||G.phase==='lobby';qb.innerHTML=`${t('qrBtn')}${G?.wait?.length?` <b class="qcnt">${G.wait.length}</b>`:''}`;
