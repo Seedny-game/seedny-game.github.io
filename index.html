@@ -1739,7 +1739,7 @@ function cardArm(){clearTimeout(cardT);const c=G?.cardP;if(!c)return;cardT=setTi
 const CARD_KINDS=['scout','peek','spy','again','shield','mirror','life','swap','liar','redirect'],CARD_T=['scout','peek','spy','swap','redirect'];
 const armOf=id=>{HID.arm=HID.arm||{};return HID.arm[id]=HID.arm[id]||{}};
 function symChanged(id){for(const c of Object.values(HID.cards||{}))if(c.pk?.t===id)c.pk=null;const p=pOf(id);if(p)p.lie=null}
-if(window.SEEDNY_DEBUG)window.__dbg=()=>({G,SEC,HID,bgm:!!bgm});
+if(window.SEEDNY_DEBUG)window.__dbg=()=>({G,SEC,HID,bgm:!!bgm,bgmSt:bgm?.st});
 function hostCard(id,d){
   const cp=G.cardP;if(G.phase!=='play'||!cp||cp.pid!==id||d.seq!==G.turn)return;
   const c=HID.cards?.[id],p=pOf(id);
@@ -3161,7 +3161,8 @@ const EP_MEL=[[587.33,0,0,440,587.33,659.25,698.46,0],[698.46,0,659.25,587.33,0,
 const UIC={home:'<svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5v10h12v-10"/><path d="M10 19.5v-5h4v5"/></svg>',rst:'<svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4v4.5H9"/></svg>',qr:'<svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><path d="M14 14h2.5v2.5M20 14v.01M17.5 20H20v-3M14 20v.01"/></svg>'};
 const HR_STEP=.5,HR_MEL={0:880,2:1046.5,4:987.77,6:830.61,10:880,12:659.25,16:880,18:1046.5,20:1174.66,22:1244.51,24:1174.66,26:1046.5,28:987.77,30:830.61};
 let bgmStyle=store.get('seedny-bgm')||'up';
-function bgmWant(){return role==='host'&&soundOn&&bgmStyle!=='off'&&introEl.hidden&&(!G||G.phase==='lobby')&&!document.getElementById('thfx')&&!G?.brk}
+function bgmCur(){return G?.brk?'calm':G?.theme==='horror'?'horror':bgmStyle}
+function bgmWant(){return role==='host'&&soundOn&&bgmStyle!=='off'&&introEl.hidden&&(!G||G.phase==='lobby'||!!G.brk)&&!document.getElementById('thfx')}
 function bgmNote(f,t,d,v,type='sine',f2){const a=ac,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
 function bgmPad(f,t,d,v){const a=ac,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(d>1.5?.7:.015));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
 function bgmV(f,t,d,v,type,cut,at=.006){const a=ac,o=a.createOscillator(),fl=a.createBiquadFilter(),g=a.createGain();o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl).connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
@@ -3197,10 +3198,10 @@ function bgmTick(){if(!bgm||!ac)return;const now=ac.currentTime;
     bgmNote(BGM_BASS[bar]*(i%2?2:1),t,.22,.05,'triangle');
     if(!intro){const m=BGM_MEL[bar+loop*4][i];if(m){bgmNote(m,t,.38,.032,'triangle');bgmNote(m*2,t,.18,.006)}}
     bgm.s++;bgm.t+=BGM_STEP}}
-function bgmSync(){const want=bgmWant();if(bgm&&want&&bgm.st!==bgmStyle){bgmStop()}
-  if(want&&!bgm){const a=actx();if(!a)return;const out=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=bgmStyle==='calm'?2600:bgmStyle==='epic'?7000:bgmStyle==='horror'?3200:9000;out.gain.setValueAtTime(0,a.currentTime);out.gain.linearRampToValueAtTime(.8,a.currentTime+1.5);out.connect(lp).connect(a.destination);
+function bgmSync(){const want=bgmWant();if(bgm&&want&&bgm.st!==bgmCur()){bgmStop()}
+  if(want&&!bgm){const a=actx();if(!a)return;const out=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=bgmCur()==='calm'?2600:bgmCur()==='epic'?7000:bgmCur()==='horror'?3200:9000;out.gain.setValueAtTime(0,a.currentTime);out.gain.linearRampToValueAtTime(.8,a.currentTime+1.5);out.connect(lp).connect(a.destination);
     const nb=a.createBuffer(1,a.sampleRate,a.sampleRate),ch=nb.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
-    bgm={out,nb,st:bgmStyle,s:0,t:a.currentTime+.1,iv:setInterval(bgmTick,120)};bgmTick()}
+    bgm={out,nb,st:bgmCur(),s:0,t:a.currentTime+.1,iv:setInterval(bgmTick,120)};bgmTick()}
   else if(!want&&bgm)bgmStop()}
 function bgmStop(){if(!bgm)return;{const b=bgm;bgm=null;clearInterval(b.iv);try{b.out.gain.cancelScheduledValues(ac.currentTime);b.out.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>{try{b.out.disconnect()}catch(e){}},1500)}catch(e){}}}
 setInterval(bgmSync,400);
