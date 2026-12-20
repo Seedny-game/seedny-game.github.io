@@ -457,6 +457,13 @@ body[data-role=host] nav.top{display:grid;grid-template-columns:minmax(max-conte
 .cusw .small-note,.cusw .err,.cusw .cussum{margin:6px 0 0;font-size:13px}
 .cusw .btns{margin-top:12px}.cusw .btns .big,.cusw .btns .ghost{min-height:46px}
 @media (max-width:720px){.cusg{grid-template-columns:1fr;gap:4px}.csteps{grid-template-columns:1fr 1fr}.dlg.cusw{padding:14px 14px 16px}.cusw .cpick button{min-height:32px;padding:3px 4px;font-size:12.5px}.cusw .seg button{min-height:32px;font-size:13.5px}.cusw .step{margin:6px 0 4px;font-size:13px}.cusw .cdsec .small-note{display:none}.cusw .btns{margin-top:8px}.cusw .btns .big,.cusw .btns .ghost{min-height:40px}.cusw h2{font-size:20px}}
+:root[data-skin=heroes] .tag{background:#3d4770;color:#fff}:root[data-mode=light][data-skin=heroes] .tag{background:#ffe066;color:#111;box-shadow:inset 0 0 0 2px #111}
+.tpairrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}.tpairrow .tpairbtn{margin:0}.tpairrow .small-note{margin:0;font-size:13px}
+.tli{display:flex;align-items:center;gap:6px;padding:6px 8px!important;min-width:0;font-size:16px!important}.tli>:not(button){flex:1;min-width:0}.tcols.lob .tcol{min-width:0}.tli .tag{white-space:nowrap}.tcols.lob .tcol .plist{margin:0!important;padding:0!important;display:grid!important;grid-template-columns:1fr!important;gap:8px}.tli>.tsw{flex:none;width:34px;height:34px;min-height:0;padding:0;border-radius:10px;font-size:17px;font-weight:900}
+.tli.tsel{outline:3px solid var(--blue);outline-offset:2px;border-radius:12px}.tli .tsw[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.slide:has(.dcards) .dic{display:none}.slide:has(.dcards) h3{margin:0 0 4px}.slide:has(.dcards) ul{margin:0 0 6px}@media (min-width:900px){.dlg .dv.dcards{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media (max-width:600px){.dv.dcards{gap:5px!important}.dv.dcards div{padding:6px 4px 7px!important}.dv.dcards b{font-size:12.5px!important}.dv.dcards small{font-size:10.5px!important}.dv.dcards span{font-size:18px!important}}
+.dv.dcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dv.dcards div{padding:8px 8px 10px;gap:2px;border-radius:14px}.dv.dcards span{font-size:22px!important}.dv.dcards b{font-size:14px}.dv.dcards small{font-size:11.5px!important;line-height:1.25!important}
 .reptypes{flex-wrap:wrap;margin:10px 0}
 .replbl{display:block;margin-top:8px}#repTxt{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}#repTxt:focus{outline:3px solid var(--blue);outline-offset:1px}#repTxt::placeholder{color:var(--mut);opacity:.8}
 .shopcats{display:grid;gap:10px;margin:12px 0}
@@ -1084,7 +1091,7 @@ Object.assign(TX.en,{cardCat:{r:'Reveal card',d:'Defence card',x:'Chaos card'},
  note_swap:(p,tn)=>`${p} بدّل رمزه مع ${tn}! شيكوا رموزكم الجديدة.`,note_liar:(p,tn,x)=>`${p} يقول: «رمزي ${x}» — صدق ولا كذب؟`,note_redirect:(p,tn)=>`${p} حوّل الدور على ${tn} — ${tn} لازم يخمّن الحين!`,
  svH:'🛡️ الدرع!',svLine:(tn,s,gn)=>`${gn} كان صح إن رمز ${tn} ${s}، بس ${tn} عنده درع: يبقى في اللعبة وياخذ رمز جديد.`,mirLine:gn=>`🪞 مراية! انحسبت على ${gn} غلطتين.`,agLine:gn=>`🎯 الطلقة الثانية: ${gn} بيخمّن مرة ثانية الحين.`,
 });
-Object.assign(TX.en,{cusPlayersN:'Number of players'});Object.assign(TX.ar,{cusPlayersN:'عدد اللاعبين'});
+Object.assign(TX.en,{cusPlayersN:'Number of players',tRand:'🎲 Random teams',tSwapHint:'Want to choose? Tap ⇄ on one player from each team to swap them.',tSwapPick:n=>`Now tap ⇄ on a player from the other team to swap with ${n}.`,tSwapAria:n=>`Swap ${n}`});Object.assign(TX.ar,{cusPlayersN:'عدد اللاعبين',tRand:'🎲 فرق عشوائية',tSwapHint:'تبي تختار بنفسك؟ اضغط ⇄ على لاعب من كل فريق وبيتبادلون.',tSwapPick:n=>`الحين اضغط ⇄ على لاعب من الفريق الثاني عشان يتبادل مع ${n}.`,tSwapAria:n=>`بدّل ${n}`});
 Object.assign(TX.en,{cdH:'Secret weapons',cdAll:'All of them',cdNone:'No secret weapons',cdP:'Each player gets one random card from the ones you picked.',cdOff:'This game will be played without secret weapons.'});Object.assign(TX.ar,{cdH:'الأسلحة السرية',cdAll:'كلها',cdNone:'بدون أسلحة سرية',cdP:'كل لاعب ياخذ كرت عشوائي من اللي اخترتهم.',cdOff:'القيم بيكون بدون أسلحة سرية.'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',more:'More'},
@@ -1515,7 +1522,7 @@ const TEAMC=[{hex:'#f7931e',en:'Orange team',ar:'الفريق البرتقالي
 const SIGS=['🌊','🔥','🌙','⭐','🌴','🐪','⚡','❄️','🍀','🎯','💎','🍉'];
 const tName=i=>TEAMC[i]?.[L()]||'';
 // with 4 players there are only 3 ways to pair them up; the host flips through them
-const tPairs=()=>{const ps=players();if(ps.length!==4)return null;const k=1+((G.tpair||0)%3),a=[ps[0].pid,ps[k].pid];return [a,ps.filter(p=>!a.includes(p.pid)).map(p=>p.pid)]};
+const tPairs=()=>{const ps=players();if(ps.length!==4)return null;const o=G.tord;if(Array.isArray(o)&&o.length===4&&new Set(o).size===4&&o.every(id=>ps.some(p=>p.pid===id)))return [[o[0],o[1]],[o[2],o[3]]];const k=1+((G.tpair||0)%3),a=[ps[0].pid,ps[k].pid];return [a,ps.filter(p=>!a.includes(p.pid)).map(p=>p.pid)]};
 const teamsOf=()=>G?.teams||tPairs();
 const teamOf=id=>{const T=teamsOf();return T?T.findIndex(m=>m.includes(id)):-1};
 const mateOf=id=>{const T=teamsOf(),i=teamOf(id);return i<0?null:T[i].find(x=>x!==id)};
@@ -1863,6 +1870,7 @@ document.getElementById('mbody').addEventListener('click',e=>{
   const b=e.target.closest('[data-gm]');if(!b||role!=='host'||!G||G.phase!=='lobby')return;
   G.mode=b.dataset.gm==='teams'?'teams':null;store.set('seedny-gmode',G.mode);closeModal();push();
 });
+let tSel=null;
 function openCustom(){const c=CUS(),mp=c?.maxP||G.plMax||MAXP;cdraft={on:!!c,lives:c?.lives||livesFor(Math.min(mp,Math.max(6,players().length))),maxP:Math.max(mp,players().length,2),colors:(c?.colors||COLORS.slice(0,3).map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice(0,3)).slice(),cards:Array.isArray(G.cardSet)?G.cardSet.slice():CARD_KINDS.slice()};openModal(customHTML());mbody.classList.add('cusw')}
 function customHTML(){
   const d=cdraft,k=d.colors.length*d.shapes.length,joined=players().length,minP=Math.max(2,joined),ok=d.maxP>=minP&&(!d.on||(k>=d.maxP&&d.colors.length>=2&&d.shapes.length>=2));
@@ -2083,8 +2091,9 @@ function hostView(){
   const nc=netCard();
   if(G.phase==='lobby'){
     const ps=players(),slots=Array.from({length:Math.min(maxPlayers(),Math.max(2,ps.length+1))},(_,i)=>ps[i]),tmL=TEAMS(),okN=tmL?ps.length===4:ps.length>=2,TP=tmL?tPairs():null;
+    const tprow=p=>`<li class="tli${tSel===p.pid?' tsel':''}"><button type="button" class="ghost small tsw" data-a="tsw" data-u="${esc(p.pid)}" aria-pressed="${tSel===p.pid}" aria-label="${t('tSwapAria',esc(p.name))}">⇄</button>${prow(p).slice(4)}`;
     const prow=p=>`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`;
-    return `${nc}<div class="stage lobst"><section class="card plcard"><h2>${t('playersN',ps.length)}</h2>${themeBanner()}${tmL?`<p class="symset">${t('tSet')}</p>`:symsetHTML(ps.length)}${TP?`<div class="tcols lob">${TP.map((m,i)=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b></div><ul class="plist">${m.map(id=>prow(pOf(id))).join('')}</ul></div>`).join('')}</div><button class="ghost small tpairbtn" data-a="tpair">${t('tPairBtn')}</button>`:`<ul class="plist">${slots.map(p=>p?prow(p):`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>`}</section>
+    return `${nc}<div class="stage lobst"><section class="card plcard"><h2>${t('playersN',ps.length)}</h2>${themeBanner()}${tmL?`<p class="symset">${t('tSet')}</p>`:symsetHTML(ps.length)}${TP?`<div class="tcols lob">${TP.map((m,i)=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b></div><ul class="plist">${m.map(id=>tprow(pOf(id))).join('')}</ul></div>`).join('')}</div><div class="tpairrow"><button class="ghost small tpairbtn" data-a="trand">${t('tRand')}</button><span class="small-note">${tSel?t('tSwapPick',esc(nameOf(tSel))):t('tSwapHint')}</span></div>`:`<ul class="plist">${slots.map(p=>p?prow(p):`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>`}</section>
     <div class="lside"><section class="card qrwrap qsm"><h2>${t('scan')}</h2><div class="qr" id="qr" aria-label="${t('qrAria')}"></div><p class="codebig" dir="ltr"><span>${t('codeIs')}</span> ${esc(code)}</p><p class="url" dir="ltr">${esc(joinUrl())}</p></section>
     <section class="card setc"><div class="dealrow"><button class="big" data-a="deal" ${okN?'':'disabled'}>${okN?t('deal'):tmL?t('need4'):t('need2')}</button><button class="ghost cusbtn gmbtn${tmL?' on':''}" data-a="gmode">${t('gmBtn')}: ${tmL?t('gmTeams'):t('gmClassic')}</button>${tmL?'':`<button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button>`}<button class="ghost cusbtn thbtn${TH()?' on':''}" data-a="theme">${t('themeBtn')}: ${esc(TH()?TH()[L()]:THEME_CLASSIC[L()])}</button></div></section></div></div>`;
   }
@@ -2765,6 +2774,10 @@ app.addEventListener('click',e=>{
   else if(a==='theme'){openModal(themeHTML());document.getElementById('mbody').classList.add('wide','thw')}
   else if(a==='spin')spin();
   else if(a==='gmode')openModal(gmodeHTML());
+  else if(a==='trand'){if(role==='host'&&G?.phase==='lobby'){const ids=shuffle(players().map(p=>p.pid));if(ids.length===4){G.tord=ids;tSel=null;push()}}}
+  else if(a==='tsw'){if(role==='host'&&G?.phase==='lobby'){const u=b.dataset.u,T=tPairs();if(!T)return;if(!tSel||tSel===u){tSel=tSel===u?null:u;render();return}
+    const ta=T[0].includes(tSel)?0:1,tb=T[0].includes(u)?0:1;if(ta===tb){tSel=u;render();return}
+    const o=[...T[0],...T[1]],i=o.indexOf(tSel),j=o.indexOf(u);[o[i],o[j]]=[o[j],o[i]];G.tord=o;tSel=null;push()}}
   else if(a==='tpair'){if(role==='host'&&G?.phase==='lobby'){G.tpair=((G.tpair||0)+1)%3;push()}}
   else if(a==='planGo'){if(role==='host')planDone()}
   else if(a==='pt'){pick.pt=b.dataset.u;render()}
