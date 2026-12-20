@@ -480,6 +480,9 @@ body[data-role=host] nav.top{display:grid;grid-template-columns:minmax(max-conte
 .usebtn .stn{background:#fff;color:var(--blue)}
 .cbtns{display:grid;gap:8px;margin-top:10px}.cbtns .skipbtn{min-height:48px;font-weight:800}
 .cfoot{font-size:12.5px;color:var(--mut);text-align:center;margin:8px 0 0}
+.rdtag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--mut);white-space:nowrap;margin-inline-start:4px}.rdtag.on{background:#16a34a;color:#fff}
+.lrbtn{margin:10px 0 4px;background:#16a34a!important;color:#fff!important;box-shadow:0 5px 0 #0d6b31!important}.lrbtn.on{background:var(--panel2)!important;color:#16a34a!important;box-shadow:inset 0 0 0 2px #16a34a!important}
+.forceb{background:#f59e0b!important;box-shadow:0 5px 0 #a8650a!important;color:#fff!important}
 .reptypes{flex-wrap:wrap;margin:10px 0}
 .replbl{display:block;margin-top:8px}#repTxt{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}#repTxt:focus{outline:3px solid var(--blue);outline-offset:1px}#repTxt::placeholder{color:var(--mut);opacity:.8}
 .shopcats{display:grid;gap:10px;margin:12px 0}
@@ -1134,6 +1137,7 @@ Object.assign(TX.en,{cardAsk:'Use it now?',cardWhenH:'Good when:',cardKeep:'💾
  cardWhen_redirect:'ما تدري على منو تخمّن: ارمي الدور على غيرك.',});
 Object.assign(TX.en,{brkLobbyEdit:'The game hasn\'t started yet, so you can still change your name and animal.'});Object.assign(TX.ar,{brkLobbyEdit:'اللعبة للحين ما بدت، تقدر تغيّر اسمك وحيوانك.'});
 Object.assign(TX.en,{brkWaitEdit:'You are not in this round, so you can still change your name and animal.'});Object.assign(TX.ar,{brkWaitEdit:'أنت مو داخل هالجولة، تقدر تغيّر اسمك وحيوانك.'});
+Object.assign(TX.en,{lrOn:'✅ Ready',lrOff:'⏳ Not ready',lrAllGo:'✅ Everyone is ready: start!',lrForce:(n,m)=>`⏩ Start anyway (${n}/${m} ready)`,lrMe:'✋ I\'m ready',lrMeOn:'✅ Ready! (tap to undo)',lrCount:(n,m)=>`${n} of ${m} players ready`,});Object.assign(TX.ar,{lrOn:'✅ جاهز',lrOff:'⏳ مو جاهز',lrAllGo:'✅ الكل جاهز: ابدأ!',lrForce:(n,m)=>`⏩ ابدأ إجباري (${n}/${m} جاهزين)`,lrMe:'✋ أنا جاهز',lrMeOn:'✅ جاهز! (اضغط للتراجع)',lrCount:(n,m)=>`${n} من ${m} لاعبين جاهزين`,});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',player:'Annoying player',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1380,6 +1384,7 @@ function hostMsg(id,d){
   if(!G)return;
   if(d.type==='report'){if(typeof d.txt!=='string'||!d.txt.trim())return;repN[id]=(repN[id]||0)+1;if(repN[id]>5)return;const p=players().find(x=>x.pid===id);repSave({k:['bug','player','idea','other'].includes(d.k)?d.k:'other',txt:d.txt.slice(0,800),at:Date.now(),name:p?.name||'',ph:G?.phase||''});return}
   if(d.type==='code'||d.type==='ready'){tPlanMsg(id,d);return}
+  if(d.type==='lrdy'){if(G.phase!=='lobby'||!players().some(p=>p.pid===id))return;G.lrdy=G.lrdy||{};G.lrdy[id]=d.on?1:0;if(d.on&&players().every(p=>G.lrdy[p.pid]))sfx('bell');push();return}
   if(d.type==='emo'){hostEmo(id,d);return}
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='target')hostTarget(id,d);
@@ -1531,7 +1536,7 @@ function mergeWait(){
 function toLobby(){
   mergeWait();stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
   G.players=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0,lie:null}));
-  Object.assign(G,{dbl:null,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
+  Object.assign(G,{lrdy:{},dbl:null,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
   push();
 }
 function deal(){
@@ -2157,10 +2162,11 @@ function hostView(){
   if(G.phase==='lobby'){
     const ps=players(),slots=Array.from({length:Math.min(maxPlayers(),Math.max(2,ps.length+1))},(_,i)=>ps[i]),tmL=TEAMS(),okN=tmL?ps.length===4:ps.length>=2,TP=tmL?tPairs():null;
     const tprow=p=>`<li class="tli${tSel===p.pid?' tsel':''}"><button type="button" class="ghost small tsw" data-a="tsw" data-u="${esc(p.pid)}" aria-pressed="${tSel===p.pid}" aria-label="${t('tSwapAria',esc(p.name))}">⇄</button>${prow(p).slice(4)}`;
-    const prow=p=>`<li>${nmRow(p,online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`;
+    const rd=G.lrdy||{},nR=ps.filter(p=>rd[p.pid]).length,allR=ps.length>0&&nR===ps.length;
+    const prow=p=>`<li>${nmRow(p,(online(p.pid)?'':` <span class="tag">${t('offline')}</span>`)+` <span class="rdtag${rd[p.pid]?' on':''}">${rd[p.pid]?t('lrOn'):t('lrOff')}</span>`)}<button class="ghost small" data-a="kick" data-u="${esc(p.pid)}" aria-label="${t('removeAria',esc(p.name))}">${t('remove')}</button></li>`;
     return `${nc}<div class="stage lobst"><section class="card plcard"><h2>${t('playersN',ps.length)}</h2>${themeBanner()}${tmL?`<p class="symset">${t('tSet')}</p>`:symsetHTML(ps.length)}${TP?`<div class="tcols lob">${TP.map((m,i)=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b></div><ul class="plist">${m.map(id=>tprow(pOf(id))).join('')}</ul></div>`).join('')}</div><div class="tpairrow"><button class="ghost small tpairbtn" data-a="trand">${t('tRand')}</button><span class="small-note">${tSel?t('tSwapPick',esc(nameOf(tSel))):t('tSwapHint')}</span></div>`:`<ul class="plist">${slots.map(p=>p?prow(p):`<li class="empty">${t('waitSlot')}</li>`).join('')}</ul>`}</section>
     <div class="lside"><section class="card qrwrap qsm"><h2>${t('scan')}</h2><div class="qr" id="qr" aria-label="${t('qrAria')}"></div><p class="codebig" dir="ltr"><span>${t('codeIs')}</span> ${esc(code)}</p><p class="url" dir="ltr">${esc(joinUrl())}</p></section>
-    <section class="card setc"><div class="dealrow"><button class="big" data-a="deal" ${okN?'':'disabled'}>${okN?t('deal'):tmL?t('need4'):t('need2')}</button><button class="ghost cusbtn gmbtn${tmL?' on':''}" data-a="gmode">${t('gmBtn')}: ${tmL?t('gmTeams'):t('gmClassic')}</button>${tmL?'':`<button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button>`}<button class="ghost cusbtn thbtn${TH()?' on':''}" data-a="theme">${t('themeBtn')}: ${esc(TH()?TH()[L()]:THEME_CLASSIC[L()])}</button></div></section></div></div>`;
+    <section class="card setc"><div class="dealrow"><button class="big${okN&&!allR?' forceb':''}" data-a="deal" ${okN?'':'disabled'}>${okN?(allR?t('lrAllGo'):t('lrForce',nR,ps.length)):tmL?t('need4'):t('need2')}</button><button class="ghost cusbtn gmbtn${tmL?' on':''}" data-a="gmode">${t('gmBtn')}: ${tmL?t('gmTeams'):t('gmClassic')}</button>${tmL?'':`<button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button>`}<button class="ghost cusbtn thbtn${TH()?' on':''}" data-a="theme">${t('themeBtn')}: ${esc(TH()?TH()[L()]:THEME_CLASSIC[L()])}</button></div></section></div></div>`;
   }
   if(TEAMS()&&G.teams)return tHostView(nc);
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
@@ -2233,7 +2239,7 @@ function phoneView(){
     <div class="card brkcard">${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p class="small-note">${t('brkLobbyEdit')}</p><details class="editme"${editOpen?' open':''}><summary>✏️ ${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></div>
     <p class="brkwait">${t('brkWaitHost')}</p></section>`;
   if(G.phase==='lobby'){
-    if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>${themeBanner()}${TEAMS()?`<p><span class="tag">${t('tModeLobby')}</span>${mateOf(pid)?` <span class="tag">${t('tMateLobby',esc(nameOf(mateOf(pid))))}</span>`:''}</p>`:''}
+    if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>${(()=>{const rd=G.lrdy||{},me=!!rd[pid],n=players().filter(p=>rd[p.pid]).length;return `<button class="big lrbtn${me?' on':''}" data-a="lrdy">${me?t('lrMeOn'):t('lrMe')}</button><p class="small-note">${t('lrCount',n,players().length)}</p>`})()}${themeBanner()}${TEAMS()?`<p><span class="tag">${t('tModeLobby')}</span>${mateOf(pid)?` <span class="tag">${t('tMateLobby',esc(nameOf(mateOf(pid))))}</span>`:''}</p>`:''}
       <details class="editme"${editOpen?' open':''}><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`+emoBar();
     if(players().length>=maxPlayers())return `${nc}<section class="card hand"><h2>${t('full')}</h2><p>${t('fullP')}</p></section>`;
     return `${nc}<section class="card"><h2>${t('joinGame')}</h2><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
@@ -2865,6 +2871,7 @@ app.addEventListener('click',e=>{
     const o=[...T[0],...T[1]],i=o.indexOf(tSel),j=o.indexOf(u);[o[i],o[j]]=[o[j],o[i]];G.tord=o;tSel=null;push()}}
   else if(a==='tpair'){if(role==='host'&&G?.phase==='lobby'){G.tpair=((G.tpair||0)+1)%3;push()}}
   else if(a==='planGo'){if(role==='host')planDone()}
+  else if(a==='lrdy'){send({type:'lrdy',on:!(G.lrdy||{})[pid]})}
   else if(a==='cs'){const v=+b.dataset.v;pick.cs=pick.cs===v?null:v;render()}
   else if(a==='cv'){if(pick.cs!=null){send({type:'code',i:pick.cs,v:b.dataset.v});pick.cs=null;render()}}
   else if(a==='rdy'){send({type:'ready',on:!(G.ready||{})[pid]})}
