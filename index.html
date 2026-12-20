@@ -1131,6 +1131,7 @@ Object.assign(TX.en,{cardAsk:'Use it now?',cardWhenH:'Good when:',cardKeep:'💾
  cardWhen_swap:'الكل قرّب يعرف رمزك: بدّله مع غيرك.',cardWhen_liar:'تبي تلخبطهم بمعلومة غلط عنك.',
  cardWhen_redirect:'ما تدري على منو تخمّن: ارمي الدور على غيرك.',});
 Object.assign(TX.en,{brkLobbyEdit:'The game hasn\'t started yet, so you can still change your name and animal.'});Object.assign(TX.ar,{brkLobbyEdit:'اللعبة للحين ما بدت، تقدر تغيّر اسمك وحيوانك.'});
+Object.assign(TX.en,{brkWaitEdit:'You are not in this round, so you can still change your name and animal.'});Object.assign(TX.ar,{brkWaitEdit:'أنت مو داخل هالجولة، تقدر تغيّر اسمك وحيوانك.'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',player:'Annoying player',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1680,7 +1681,7 @@ const brkLeft=()=>{const b=G?.brk;if(!b||!b.end)return 0;return Math.max(0,(role
 const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function brkTimeHTML(){const b=G.brk;if(!b.end)return '';const ms=brkLeft();return `<div class="btime${ms?'':' done'}" data-btime dir="ltr">${mmss(ms)}</div>`}
 function brkSync(){
-  const el=document.getElementById('brk'),on=!!G?.brk&&(role==='host'||G.phase!=='lobby');if(on&&role!=='host'){closeModal();document.activeElement?.blur?.()}
+  const el=document.getElementById('brk'),on=!!G?.brk&&(role==='host'||(G.phase!=='lobby'&&players().some(p=>p.pid===pid)));if(on&&role!=='host'){closeModal();document.activeElement?.blur?.()}
   if(!on){if(!el.hidden){el.hidden=true;el.innerHTML=''}return}
   const k=G.brk.id+':'+L()+':'+role;if(el.dataset.k!==k||el.hidden){el.dataset.k=k;const host=role==='host';
     el.innerHTML=`<h2>${host?'':'☕ '}${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${host?`<button class="big" data-brk="end">${t('brkEnd')}</button>`:`<p class="brkwait">${t('brkWaitHost')}</p>`}`;el.hidden=false}
@@ -2216,6 +2217,15 @@ function phoneView(){
   const nc=netCard()+bellBar();
   if(!G)return nc||`<section class="card hand"><h2>${t('noGame')}</h2><p>${t('noGameP')}</p></section>`;
   const mi=meIdx(),mine=players()[mi];
+  const brkWrap=inner=>`<section class="brk brkin" role="status"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}<div class="card brkcard">${inner}</div><p class="brkwait">${t('brkWaitHost')}</p></section>`;
+  const nmForm=(btn,ph)=>`<form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"${ph?` placeholder="${t('namePh')}"`:''}></label>${avPicker()}<button class="big" style="margin-top:14px">${btn}</button></form>`;
+  if(G.brk&&!mine){
+    if(G.phase==='lobby')return brkWrap(players().length>=maxPlayers()?`<h2>${t('full')}</h2><p>${t('fullP')}</p>`:`<h2>${t('joinGame')}</h2><p class="small-note">${t('brkLobbyEdit')}</p>${nmForm(t('join'),1)}`);
+    const w=G.wait?.find(x=>x.pid===pid);
+    if(w)return brkWrap(`<h3>${t('wrH')}</h3>${avTag(w,'lg')}<div class="who">${esc(w.name)}</div><p class="small-note">${t('brkWaitEdit')}</p><details class="editme"${editOpen?' open':''}><summary>✏️ ${t('changeName')}</summary>${nmForm(t('updateName'))}</details>`);
+    if(players().length+(G.wait?.length||0)>=maxPlayers())return brkWrap(`<h2>${t('running')}</h2><p>${t('runningP')}</p>`);
+    return brkWrap(`<h2>${t('running')}</h2><p class="small-note">${t('lateP')}</p>${nmForm(t('wrJoin'),1)}`);
+  }
   if(G.brk&&G.phase!=='lobby')return `${nc}<section class="card hand brkph"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${mine?`${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div>`:''}</section>`;
   if(G.brk&&G.phase==='lobby'&&mine)return `<section class="brk brkin" role="status"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}
     <div class="card brkcard">${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p class="small-note">${t('brkLobbyEdit')}</p><details class="editme"${editOpen?' open':''}><summary>✏️ ${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></div>
