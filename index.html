@@ -84,6 +84,9 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .plcard .plist{margin-bottom:0}
 @media(min-width:900px){.stage.lobst{grid-template-columns:minmax(0,2.2fr) minmax(270px,1fr)}.plcard{min-height:100%}.lobst .plist{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}}
 @media(max-width:899px){.lobst{display:flex;flex-direction:column}.lobst .lside{display:contents}.lobst .qsm{order:-1}}
+.qrm{margin:10px auto;width:min(300px,60vh)}.qrcode{text-align:center;margin:4px 0 10px}
+.wavs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 12px}.wav{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}
+.qcnt{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;border-radius:999px;background:#e23b5a;color:#fff;font-size:.8em;margin-inline-start:4px}
 .qr{background:#fff;border-radius:22px;padding:16px;width:min(320px,80vw);aspect-ratio:1;display:grid;place-items:center}
 .qr img,.qr canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
 .url{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
@@ -541,7 +544,7 @@ main:has(.hrails){max-width:1560px}
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
 </g><g id="thdeco"></g></svg><svg id="thscene" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div>
-<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="brkBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
+<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="brkBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="intro" id="intro" hidden aria-hidden="true"></div>
@@ -890,6 +893,8 @@ Object.assign(TX.ar,{discuss:'شتّت',youChosenP:'توافق ولا تشتّت
 Object.assign(TX.en,{railS:'Shapes',railC:'Colours'});Object.assign(TX.ar,{railS:'الأشكال',railC:'الألوان'});
 Object.assign(TX.en,{toLobby:'Same players, change settings'});Object.assign(TX.ar,{toLobby:'نفس اللاعبين، غيّر الإعدادات'});
 Object.assign(TX.en,{lastG:'Last guess'});Object.assign(TX.ar,{lastG:'آخر تخمين'});
+Object.assign(TX.en,{qrBtn:'QR · Join',qrH:'Join the next round',qrP:'Scan to join. New players wait in the waiting room and come in when this game ends.',waitingN:n=>`Waiting room (${n})`,waitNone:'Nobody waiting yet.',wrH:"You're in the waiting room",wrP:"A game is on now. You'll join as soon as it ends.",wrLeave:'Leave the waiting room',wrJoin:'Join the waiting room',lateP:'Sign up now and wait — you join as soon as this game ends.'});
+Object.assign(TX.ar,{qrBtn:'QR · دخول',qrH:'ادخل الجولة الجاية',qrP:'امسح الكود وادخل. اللي يدخل الحين ينتظر بغرفة الانتظار ويدخل أول ما تخلص اللعبة.',waitingN:n=>`غرفة الانتظار (${n})`,waitNone:'ما فيه أحد ينتظر للحين.',wrH:'أنت بغرفة الانتظار',wrP:'فيه لعبة شغالة الحين. بتدخل أول ما تخلص.',wrLeave:'اطلع من الانتظار',wrJoin:'ادخل غرفة الانتظار',lateP:'سجّل الحين وانتظر، بتدخل أول ما تخلص هاللعبة.'});
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{if(k==='colors'&&TH()?.c){const C=TH().c,o={};for(const id in C)o[id]=C[id][L()];return o}const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
@@ -953,7 +958,7 @@ const avSvg=id=>{const a=AVS.find(x=>x.id===id);return a?`<svg viewBox="0 0 100 
 const avTag=(p,cls='')=>p?.av?`<span class="av ${cls}">${avSvg(p.av)}</span>`:'';
 const nmRow=(p,extra='')=>`<span class="nmrow">${avTag(p)}<span>${esc(p.name)}${extra}</span></span>`;
 function avPicker(){
-  const taken=players().filter(p=>p.pid!==pid).map(p=>p.av);
+  const taken=[...players(),...(G?.wait||[])].filter(p=>p.pid!==pid).map(p=>p.av);
   return `<p class="step">${t('pickAvLbl')}</p><div class="avs" role="group" aria-label="${t('pickAvLbl')}">${AVS.map(a=>`<button type="button" data-a="av" data-v="${a.id}" aria-pressed="${draftAv===a.id}" ${taken.includes(a.id)?'disabled':''}>${avSvg(a.id)}<span>${a[L()]}</span></button>`).join('')}</div>`;
 }
 const icon=sh=>TH()?`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" stroke="none">${shapeEl(sh)}</g></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10">${shapeEl(sh)}</g></svg>`;
@@ -1066,6 +1071,17 @@ function hostMsg(id,d){
   if(d.type==='ping')return;
   if(d.type==='hello'){
     if(!G)return;
+    if(d.join&&G.phase!=='lobby'){
+      const name=String(d.name||'').trim().slice(0,14),av=AVS.some(a=>a.id===d.av)?d.av:'',W=G.wait||(G.wait=[]),me=W.find(w=>w.pid===id),all=[...players(),...W];
+      if(players().some(p=>p.pid===id)){}
+      else if(!name)hostErr(id,'typeName');
+      else if(!av)hostErr(id,'pickAv');
+      else if(all.some(p=>p.pid!==id&&p.name.toLowerCase()===name.toLowerCase()))hostErr(id,'nameTaken');
+      else if(all.some(p=>p.pid!==id&&p.av===av))hostErr(id,'avTaken');
+      else if(me){me.name=name;me.av=av}
+      else if(all.length>=maxPlayers())hostErr(id,'full');
+      else{W.push({pid:id,name,av});sfx('join')}
+    }
     if(d.join&&G.phase==='lobby'){
       const name=String(d.name||'').trim().slice(0,14),me=players().find(p=>p.pid===id),av=AVS.some(a=>a.id===d.av)?d.av:'';
       if(!name)hostErr(id,'typeName');
@@ -1189,6 +1205,7 @@ function resolvePending(){
   push();
 }
 function hostLeave(id){
+  if(G.wait?.some(w=>w.pid===id)){G.wait=G.wait.filter(w=>w.pid!==id);push();return}
   const i=players().findIndex(p=>p.pid===id);if(i<0)return;
   if(G.phase==='lobby'){G.players.splice(i,1);push();return}
   if(TEAMS()&&G.teams)return tLeave(id);
@@ -1199,13 +1216,18 @@ function hostLeave(id){
   else if(G.phase==='play'&&G.cur===i){G.cur=nextAlive(i);G.turn++;turnStart()}
   push();
 }
+function mergeWait(){
+  const W=G.wait||[];G.wait=[];
+  for(const w of W){if(players().length>=maxPlayers())break;if(players().some(p=>p.pid===w.pid||p.av===w.av||p.name.toLowerCase()===w.name.toLowerCase()))continue;G.players.push({pid:w.pid,name:w.name,av:w.av,strikes:0,out:false,why:'',by:'',rev:null})}
+}
 function toLobby(){
-  stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
+  mergeWait();stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
   G.players=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0}));
   Object.assign(G,{phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
   push();
 }
 function deal(){
+  if(G.wait?.length&&G.phase!=='lobby'){if(TEAMS())return toLobby();mergeWait()}
   if(TEAMS())return teamsDeal();
   const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0}));G.outN=0;
   const set=setFor(G.players.length);G.colors=set.colors;G.shapes=set.shapes;G.nsym=null;G.lives=CUS()?.lives||livesFor(G.players.length);
@@ -1360,6 +1382,9 @@ function brkHTML(){
   return `<h2 id="mt">${t('brkH')}</h2><div class="brkopts">${o.map(([m,l])=>`<button class="ghost" data-bm="${m}">${l}</button>`).join('')}<button class="ghost wide" data-bm="0">${t('brkNoTimer')}</button></div><div class="btns"><button class="ghost" data-m="close">${t('cancel')}</button></div>`;
 }
 document.getElementById('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b||role!=='host')return;brkStart((+b.dataset.bm)*(window.SEEDNY_MIN_MS||60000))});
+function waitList(){const W=G?.wait||[];return W.length?`<p class="step">${t('waitingN',W.length)}</p><div class="wavs">${W.map(w=>`<span class="wav">${avTag(w)}<b>${esc(w.name)}</b></span>`).join('')}</div>`:`<p class="small-note">${t('waitNone')}</p>`}
+function qrModal(){const q=qrSrc();return `<h2>${t('qrH')}</h2><p>${t('qrP')}</p><div class="qr qrm">${q?`<img src="${q}" alt="${t('qrAlt')}">`:`<p style="color:#1b0e48">${t('qrNone')}</p>`}</div><div class="codebig qrcode" dir="ltr">${esc(code)}</div><div id="waitL">${waitList()}</div><button class="ghost" data-m="close">${t('close')}</button>`}
+document.getElementById('qrBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;openModal(qrModal())});
 document.getElementById('brkBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;if(G.brk)brkEnd();else openModal(brkHTML())});
 
 /* ================= PHONE ================= */
@@ -1811,7 +1836,11 @@ function phoneView(){
     return `${nc}<section class="card"><h2>${t('joinGame')}</h2><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
       ${avPicker()}<button class="big" style="margin-top:16px">${t('join')}</button></form></section>`;
   }
-  if(!mine)return `${nc}<section class="card hand"><h2>${t('running')}</h2><p>${t('runningP')}</p></section>${TEAMS()&&G.teams?tTableHTML():tableHTML()}`;
+  if(!mine){const tb=TEAMS()&&G.teams?tTableHTML():tableHTML(),w=G.wait?.find(x=>x.pid===pid);
+    if(w)return `${nc}<section class="card hand waitroom"><h2>${t('wrH')}</h2>${avTag(w,'lg')}<div class="who">${esc(w.name)}</div><p>${t('wrP')}</p><button class="ghost" data-a="unwait">${t('wrLeave')}</button></section>${tb}`;
+    if(players().length+(G.wait?.length||0)>=maxPlayers())return `${nc}<section class="card hand"><h2>${t('running')}</h2><p>${t('runningP')}</p></section>${tb}`;
+    return `${nc}<section class="card"><h2>${t('running')}</h2><p>${t('lateP')}</p><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
+      ${avPicker()}<button class="big" style="margin-top:16px">${t('wrJoin')}</button></form></section>${tb}`}
   if(TEAMS()&&G.teams)return tPhoneView(nc,mine);
   let main='';
   if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('lookBigP')}</p></section>`;
@@ -2206,6 +2235,8 @@ function render(){
   app.className=role==='host'?'':'phone';
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);
    const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;fitSoon();
+   const qb=document.getElementById('qrBtn');qb.hidden=!G||G.phase==='lobby';qb.innerHTML=`${t('qrBtn')}${G?.wait?.length?` <b class="qcnt">${G.wait.length}</b>`:''}`;
+   {const wl=document.getElementById('waitL');if(wl&&!modal.hidden)wl.innerHTML=waitList()}
    const bb=document.getElementById('brkBtn');bb.textContent=G?.brk?t('brkEnd'):t('brkBtn');bb.classList.toggle('on',!!G?.brk);
    const eb=document.getElementById('endBtn');eb.textContent=endArm?t('endArm'):t('end');eb.classList.toggle('armed',endArm)}
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
@@ -2213,10 +2244,11 @@ function render(){
   app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView():homeView());
   if(f==='name'||f==='code'){const n=document.getElementById(f);if(n){n.value=f==='name'?draftName:homeCode;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
   const q=document.getElementById('qr');
-  if(q){const u=joinUrl();if(qrFor!==u&&window.QRCode){const tmp=document.createElement('div');new QRCode(tmp,{text:u,width:512,height:512,colorDark:'#1b0e48',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});qrData=tmp.querySelector('canvas')?.toDataURL()||'';qrFor=u}
+  if(q){qrSrc();
     q.innerHTML=qrData?`<img src="${qrData}" alt="${t('qrAlt')}">`:`<p style="color:#1b0e48">${t('qrNone')}</p>`}
 }
 
+function qrSrc(){const u=joinUrl();if(qrFor!==u&&window.QRCode){const tmp=document.createElement('div');new QRCode(tmp,{text:u,width:512,height:512,colorDark:'#1b0e48',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});qrData=tmp.querySelector('canvas')?.toDataURL()||'';qrFor=u}return qrData}
 /* ---------- events ---------- */
 app.addEventListener('input',e=>{if(e.target.id==='name'){draftName=e.target.value;store.set('seedny-name',draftName)}if(e.target.id==='code')homeCode=e.target.value});
 app.addEventListener('submit',e=>{
@@ -2226,8 +2258,9 @@ app.addEventListener('submit',e=>{
   const name=draftName.trim().slice(0,14);
   if(!name){err=t('typeName');render();return}
   if(!draftAv){err=t('pickAv');render();return}
-  if(players().some(p=>p.pid!==pid&&p.name.toLowerCase()===name.toLowerCase())){err=t('nameTaken');render();return}
-  if(players().some(p=>p.pid!==pid&&p.av===draftAv)){err=t('avTaken');render();return}
+  {const all=[...players(),...(G?.wait||[])];
+  if(all.some(p=>p.pid!==pid&&p.name.toLowerCase()===name.toLowerCase())){err=t('nameTaken');render();return}
+  if(all.some(p=>p.pid!==pid&&p.av===draftAv)){err=t('avTaken');render();return}}
   err='';send({type:'hello',join:true,name,av:draftAv});render();
 });
 app.addEventListener('click',e=>{
@@ -2254,6 +2287,7 @@ app.addEventListener('click',e=>{
   else if(a==='tguess'){if(!G?.tt||!pick.t||!pick.c||!pick.s)return;send({type:'tguess',seq:G.tt.id,t:pick.t,c:pick.c,s:pick.s});sentTurn=G.turn;render()}
   else if(a==='tpass'){if(!G?.tt)return;send({type:'pass',seq:G.tt.id});sentTurn=G.turn;render()}
   else if(a==='again')deal();
+  else if(a==='unwait'){send({type:'leave'});return}
   else if(a==='tolobby'){if(role==='host'&&G?.phase==='over')toLobby()}
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
   else if(a==='t'){pick.t=b.dataset.u;render()}
