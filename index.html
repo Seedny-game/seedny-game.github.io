@@ -2735,8 +2735,9 @@ function guessUI(){
   <div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${dbl&&pick.dm==='s'?ss.includes(s):pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
   <button class="big gbtn" data-a="guess" ${ready?'':'disabled'}>${ready?`<span class="mini">${sym(gl.c,gl.s)}</span>${sym2(gl)?`<span class="mini">${sym2(gl)}</span>`:''}${t('makeGuess')}: ${glab(gl)}`:t('makeGuess')}</button></section>`;
 }
+/* no 'turn on the bell' button: any tap on the phone (joining included) unlocks the sound, so a nudge or a turn always rings */
 function bellBar(){
-  if(role!=='phone'||bellOk||!G||G.phase==='over'||meIdx()<0)return '';
+  return '';
   return `<button type="button" class="bellbar" data-a="bellon"><span><b>${t('bellOn')}</b><small>${t('bellOnP')}</small></span></button>`;
 }
 function phoneView(){
