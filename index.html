@@ -297,10 +297,10 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 .claim .mini{width:38px;height:38px;flex:none;background:#fff;border-radius:10px;padding:3px}.claim.cbig{font-size:clamp(20px,2.6vw,30px)}.claim.cbig .mini{width:64px;height:64px}
 /* ---------- break screen ---------- */
 .brk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 40%,#3b6ff6 0%,#1e2a78 55%,#0d1240 100%)}
-.brk[hidden]{display:none}.brk h2{font-size:clamp(48px,10vw,120px);margin:0}.brk p{font-size:clamp(18px,3vw,30px);font-weight:700;margin:0;opacity:.9}
+.brk[hidden]{display:none}.brk>h2{font-size:clamp(48px,10vw,120px);margin:0}.brk>p{font-size:clamp(18px,3vw,30px);font-weight:700;margin:0;opacity:.9}
 .brk .btime{font:400 clamp(64px,16vw,200px)/1 'Lilita One',Nunito,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:2px}
-.brk .btime.done{color:#ffc53d}.brk button{margin-top:10px;background:#fff;color:#1e2a78;width:auto;min-width:240px;padding:12px 40px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
-.brk .brkwait{font-size:clamp(15px,2.4vw,22px);opacity:.75;margin-top:8px}.brkph{text-align:center}.brkph .btime{font:400 64px/1 'Lilita One',Nunito,sans-serif;color:var(--blue2);margin:10px 0}
+.brk .btime.done{color:#ffc53d}.brk>button{margin-top:10px;background:#fff;color:#1e2a78;width:auto;min-width:240px;padding:12px 40px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.brk>.brkwait{font-size:clamp(15px,2.4vw,22px);opacity:.75;margin-top:8px}.brk.brkin{overflow:auto;align-content:start;padding-top:max(24px,6vh)}.brk.brkin h2{font-size:clamp(40px,12vw,90px)}.brk.brkin .btime{font-size:clamp(56px,18vw,120px)}.brkcard{color:var(--ink);width:min(440px,100%);margin:0 auto;text-align:center;justify-self:center}.brkcard .editme{margin-top:10px;text-align:start}.brkph{text-align:center}.brkph .btime{font:400 64px/1 'Lilita One',Nunito,sans-serif;color:var(--blue2);margin:10px 0}
 .brkopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.brkopts button{min-height:60px;font-size:18px}.brkopts .wide{grid-column:1/-1}
 .brkopts .brkc{background:var(--c);color:#fff;border:2px solid color-mix(in srgb,var(--c) 80%,#000);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000);font-weight:900;border-radius:16px}.brkopts .brkc:hover{filter:brightness(1.08)}.brkopts .brkc:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000)}
 .btns .brkx{background:#dc2626;color:#fff;border:2px solid #b91c1c;box-shadow:0 4px 0 #7f1d1d;font-weight:900;border-radius:14px}.btns .brkx:hover{background:#b91c1c}
@@ -1130,6 +1130,7 @@ Object.assign(TX.en,{cardAsk:'Use it now?',cardWhenH:'Good when:',cardKeep:'💾
  cardWhen_mirror:'تتوقع أحد بيخمّن عليك ويغلط: تنحسب عليه غلطتين.',cardWhen_life:'قلوبك قليلة.',
  cardWhen_swap:'الكل قرّب يعرف رمزك: بدّله مع غيرك.',cardWhen_liar:'تبي تلخبطهم بمعلومة غلط عنك.',
  cardWhen_redirect:'ما تدري على منو تخمّن: ارمي الدور على غيرك.',});
+Object.assign(TX.en,{brkLobbyEdit:'The game hasn\'t started yet, so you can still change your name and animal.'});Object.assign(TX.ar,{brkLobbyEdit:'اللعبة للحين ما بدت، تقدر تغيّر اسمك وحيوانك.'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',player:'Annoying player',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -2216,6 +2217,9 @@ function phoneView(){
   if(!G)return nc||`<section class="card hand"><h2>${t('noGame')}</h2><p>${t('noGameP')}</p></section>`;
   const mi=meIdx(),mine=players()[mi];
   if(G.brk&&G.phase!=='lobby')return `${nc}<section class="card hand brkph"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${mine?`${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div>`:''}</section>`;
+  if(G.brk&&G.phase==='lobby'&&mine)return `<section class="brk brkin" role="status"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}
+    <div class="card brkcard">${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p class="small-note">${t('brkLobbyEdit')}</p><details class="editme"${editOpen?' open':''}><summary>✏️ ${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></div>
+    <p class="brkwait">${t('brkWaitHost')}</p></section>`;
   if(G.phase==='lobby'){
     if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>${themeBanner()}${TEAMS()?`<p><span class="tag">${t('tModeLobby')}</span>${mateOf(pid)?` <span class="tag">${t('tMateLobby',esc(nameOf(mateOf(pid))))}</span>`:''}</p>`:''}
       <details class="editme"${editOpen?' open':''}><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`+emoBar();
