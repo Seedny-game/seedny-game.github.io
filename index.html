@@ -683,6 +683,7 @@ main:has(.hrails){max-width:1560px}
 .fxufo{animation:fxUfo 4.2s ease-in-out .3s both}@keyframes fxUfo{0%{transform:translate(-700px,40px)}50%{transform:translate(0,-10px)}100%{transform:translate(700px,30px)}}
 .fxbub{animation:fxBub 1.1s ease-out var(--d) infinite both}
 @keyframes fxBub{0%{transform:scale(.2);opacity:0}30%{opacity:.9}80%{transform:scale(1) translateY(-40px);opacity:.9}100%{transform:scale(1.4) translateY(-50px);opacity:0}}
+.fxmove{animation:fxMove var(--t) linear var(--d) both}@keyframes fxMove{from{transform:translate(var(--x0),var(--y0))}to{transform:translate(var(--x1),var(--y1))}}
 .fxtop{animation:fxTop 3.1s cubic-bezier(.3,.6,.6,1) both}
 @keyframes fxTop{0%{transform:translateX(-520px)}60%{transform:translateX(60px)}80%{transform:translateX(-30px)}100%{transform:translateX(0);opacity:1}}
 .fxwob{animation:fxWob .09s linear infinite alternate,fxFade .5s ease 3s forwards}
@@ -2428,9 +2429,15 @@ function thfxScene0(k){
   if(k==='people')return ic('triangle',320,90,3.6,C('blue'))+`<g class="fxlift"><rect x="290" y="177" width="420" height="14" rx="7" fill="#4b5563"/>${[300,330,640,670].map(x=>`<rect x="${x}" y="139" width="30" height="90" rx="6" fill="#1f2937"/>`).join('')}</g>`
       +[['square',40,330,1.9,C('red')],['star',190,350,1.7,C('purple')],['diamond',680,380,1.3,C('pink')],['circle',820,330,1.9,C('green')]].map(([id,x,y,s,c],i)=>`<g class="fxbobp" style="--d:${i*.25}s">${ic(id,x,y,s,c)}</g>`).join('')
       +[[120,300,.4],[260,320,1.3],[760,330,.9],[900,300,2]].map(([x,y,d])=>`<g class="fxtalk" style="--d:${d}s"><rect x="${x-34}" y="${y-30}" width="68" height="34" rx="14" fill="#fff" stroke="#c8b6a6" stroke-width="3"/><circle cx="${x-14}" cy="${y-13}" r="4" fill="#9c4626"/><circle cx="${x}" cy="${y-13}" r="4" fill="#9c4626"/><circle cx="${x+14}" cy="${y-13}" r="4" fill="#9c4626"/></g>`).join('');
-  if(k==='cars')return `<rect y="250" width="1000" height="350" fill="#4b5563"/><path d="M0 250 L1000 250" stroke="#9ca3af" stroke-width="4"/><path d="M500 250 L60 600 M500 250 L940 600" stroke="#fff" stroke-width="6" opacity=".8"/>`
-      +`<path class="fxlane" d="M500 250 L500 600" stroke="#facc15" stroke-width="12" stroke-dasharray="30 34"/>`
-      +`<g class="fxcar" style="transform-origin:500px 330px"><path d="M432 322 L360 420 L480 420 Z" fill="url(#fxbeam)"/><path d="M568 322 L520 420 L640 420 Z" fill="url(#fxbeam)"/><ellipse cx="500" cy="376" rx="92" ry="9" fill="#000" opacity=".35"/><path d="M440 345 L560 345 L560 375 L440 375Z" fill="#111"/><path d="M420 320 Q420 300 440 296 L452 268 Q456 260 466 260 L534 260 Q544 260 548 268 L560 296 Q580 300 580 320 L580 350 L420 350Z" fill="${C('green')}"/><path d="M462 270 L538 270 L550 296 L450 296Z" fill="#a9d2f0"/><rect x="472" y="318" width="56" height="16" rx="4" fill="#1f2937"/><circle class="fxhl" cx="440" cy="322" r="10" fill="#fff7c2"/><circle class="fxhl" cx="560" cy="322" r="10" fill="#fff7c2"/><rect x="422" y="350" width="24" height="18" rx="5" fill="#111"/><rect x="554" y="350" width="24" height="18" rx="5" fill="#111"/></g>`;
+  if(k==='cars'){const mv=(inner,x0,x1,t,d,y0=0,y1=0)=>`<g class="fxmove" style="--x0:${x0}px;--x1:${x1}px;--y0:${y0}px;--y1:${y1}px;--t:${t}s;--d:${d}s">${inner}</g>`;
+    const fl=(id,x,y,sc,fill)=>`<g transform="translate(${x+100*sc} ${y}) scale(${-sc} ${sc})" filter="url(#sdF)" fill="${fill}" color="${fill}" stroke="rgba(0,0,0,.18)" stroke-width="2">${S(id)}</g>`;
+    const rail=`<rect y="372" width="1000" height="10" fill="#6b7280"/><rect y="382" width="1000" height="6" fill="#9ca3af"/>${[60,260,460,660,860].map(x=>`<rect x="${x}" y="388" width="22" height="32" fill="#9ca3af"/>`).join('')}`;
+    const road=`<rect y="420" width="1000" height="130" fill="#4b5563"/><rect y="416" width="1000" height="6" fill="#d1d5db"/><path d="M0 486 H1000" stroke="#facc15" stroke-width="6" stroke-dasharray="40 30"/><rect y="550" width="1000" height="50" fill="#cbd5e1"/><path d="M0 552 H1000" stroke="#94a3b8" stroke-width="4"/>${[...Array(12)].map((_,i)=>`<path d="M${i*90} 552 L${i*90} 600" stroke="#94a3b8" stroke-width="2"/>`).join('')}`;
+    return mv(`<rect x="-230" y="112" width="240" height="7" rx="3.5" fill="#fff" opacity=".75"/>`+ic('triangle',0,40,1.5,C('red')),-260,1100,4.6,.1,40,-30)
+      +rail+mv(ic('circle',0,232,1.7,C('pink')),-320,1120,3.6,.5)
+      +road+mv(ic('diamond',0,372,1.22,C('orange')),1080,-260,4.4,.2)
+      +mv(fl('square',0,426,1.25,C('green')),-240,1080,3.2,.9)+mv(ic('star',0,438,1.1,C('blue')),-240,1080,2.9,1.6)
+      +mv(ic('rectangle',0,500,.95,C('purple')),-160,1080,5,.4);}
   if(THX[k])return thxScene(k,ic,C);
   if(k==='islamic')return ic('square',420,215,1.6,C('blue'),'fxpop','--d:.5s')
       +ic('triangle',150,250,1.4,C('red'),'fxpop','--d:1.1s')+ic('diamond',710,255,1.35,C('purple'),'fxpop','--d:1.6s')
@@ -2471,7 +2478,7 @@ function thfxBack(k){
   if(k==='desert')s+=`<circle cx="170" cy="110" r="46" fill="#fff3c4" opacity=".95"/><circle cx="192" cy="96" r="42" fill="#0b1230"/>`+sil('circle',20,300,2.4,'#120c24',.9)+sil('rectangle',780,170,3.2,'#120c24',.9);
   if(k==='people')s+=`<rect y="470" width="1000" height="130" fill="#000" opacity=".05"/><ellipse cx="500" cy="432" rx="140" ry="16" fill="#3a2418" opacity=".18"/>`;
   if(k==='games')s+=`<ellipse cx="500" cy="470" rx="90" ry="12" fill="#14532d" opacity=".18"/>`;
-  if(k==='cars')s+=[[0,90],[70,140],[150,70],[230,120],[300,160],[390,95],[470,130],[560,75],[640,150],[720,100],[800,135],[880,80],[940,120]].map(([x,hh])=>`<rect x="${x}" y="${250-hh}" width="${66}" height="${hh}" fill="#64748b" opacity=".28"/>`).join('');
+  if(k==='cars')s+=`<circle cx="860" cy="90" r="46" fill="#ffd166" opacity=".9"/>`+[[120,70],[420,40],[700,120]].map(([x,y],i)=>`<g class="fxdrift" style="--d:${i*.2}s" opacity=".85"><ellipse cx="${x}" cy="${y}" rx="60" ry="20" fill="#fff"/><ellipse cx="${x+30}" cy="${y-12}" rx="36" ry="18" fill="#fff"/></g>`).join('')+[[0,90],[70,140],[150,70],[230,120],[300,160],[390,95],[470,130],[560,75],[640,150],[720,100],[800,135],[880,80],[940,120]].map(([x,hh])=>`<rect x="${x}" y="${372-hh}" width="${66}" height="${hh}" fill="#64748b" opacity=".28"/>`).join('');
   if(k==='phones')s+=`<circle cx="500" cy="300" r="300" fill="url(#fxpg)"/>`;
   if(THX[k])s+=thxBack(k,sil);
   if(k==='islamic')s+=`<path d="M880 40 A70 70 0 1 0 940 150 A56 56 0 1 1 880 40Z" fill="#f2d27a"/>`
@@ -2545,7 +2552,9 @@ function thfxSound(k){
     curve(o.frequency,[[0,38],[1.2,70],[1.6,55],[2.8,120],[3.4,140],[3.9,70],[4.6,55]]);curve(fl.frequency,[[0,300],[1.2,900],[1.6,600],[3.4,2400],[4.6,500]]);
     curve(g.gain,[[0,0],[.4,.12],[2.8,.22],[3.4,.4],[4,.12],[4.6,0]]);o.start(n);o.stop(n+4.7);
     const w=N(2.9,1.4,.5,'bandpass',800,.8,.45);curve(w.fl.frequency,[[2.9,500],[3.4,2500],[4.3,500]]);
-    [[1.5,.3],[1.85,.45]].forEach(([t,d])=>{T(440,t,d,'square',.05);T(554,t,d,'square',.04)})}
+    [[1.5,.3],[1.85,.45]].forEach(([t,d])=>{T(440,t,d,'square',.05);T(554,t,d,'square',.04)});
+    [.7,1.05].forEach(t=>{T(311,t,.32,'sawtooth',.045,0,.03);T(370,t,.32,'sawtooth',.04,0,.03)});const pw=N(.1,2.2,.1,'bandpass',900,.8,.8);curve(pw.fl.frequency,[[.1,300],[1.2,1500],[2.3,500]]);
+    [3.3,3.55].forEach(t=>{T(2350,t,.5,'sine',.1,0,.002);T(3290,t,.35,'sine',.05,0,.002)})}
   else if(k==='islamic'){[[196,0],[293.7,.05],[392,.1]].forEach(([f,t])=>{T(f,t,4.2,'sine',.07,0,1.2);T(f*1.003,t,4.2,'sine',.05,0,1.2)});
     [[784,.4],[659.3,.9],[587.3,1.4],[784,2],[880,2.5],[1046.5,3.1]].forEach(([f,t])=>{T(f,t,1.6,'sine',.13,0,.004);T(f*2.76,t,.6,'sine',.025,0,.004)})}
   else if(['saudi','kuwait','bahrain','uae','oman'].includes(k)){const pl=(f,t,v=.2)=>{T(f,t,.9,'triangle',v,f*.995,.004);T(f*2,t,.35,'sine',v*.25,0,.004);N(t,.03,v*.6,'bandpass',f*3,4,.002)};
