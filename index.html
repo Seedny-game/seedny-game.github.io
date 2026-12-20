@@ -1343,7 +1343,7 @@ Object.assign(TX.en,{boxT:'Lucky box!',boxP:w=>`Pick a ${w} — one of them hide
 Object.assign(TX.ar,{boxT:'الصندوق المحظوظ!',boxP:w=>`اختار ${w}، واحد منها فيه نقطة إضافية`,boxN:{gift:'صندوق',chest:'صندوق كنز',oyster:'محارة',file:'ملف مشفّر',env:'ظرف',bag:'كيس'},boxPick:'اضغط على واحد، اللي يسبق يلحق!',boxMine:n=>`اخترت رقم ${n} 🤞 ننطر الباقين…`,boxNoP:'إنت مو مشارك في هالجولة',boxCount:(a,b)=>`اختاروا ${a} من ${b}`,boxWin:n=>`🎉 ${n} حصل نقطة إضافية!`,boxYouWin:'🎉 حصلت نقطة إضافية!',boxNone:'محد اختار الصندوق المحظوظ!'});
 Object.assign(TX.en,{startGame:'Start game',spTag:'Guess the secret symbols. Last one standing wins!'});Object.assign(TX.ar,{startGame:'ابدأ لعبة',spTag:'خمّن رموز الكل… وآخر واحد يصمد هو الفايز!'});
 Object.assign(TX.en,{homeBtn:'🏠 Home',homeArm:'Tap again: end game & go home'});Object.assign(TX.ar,{homeBtn:'🏠 الرئيسية',homeArm:'اضغط مرة ثانية: تسكّر اللعبة وترجع'});
-Object.assign(TX.en,{musH:'Music',musUp:'Upbeat',musCalm:'Calm',musOff:'No music'});Object.assign(TX.ar,{musH:'الموسيقى',musUp:'حماسي',musCalm:'هادي',musOff:'بدون موسيقى'});
+Object.assign(TX.en,{musH:'Music',musEpic:'Epic adventure',musUp:'Upbeat',musCalm:'Calm',musOff:'No music'});Object.assign(TX.ar,{musH:'الموسيقى',musEpic:'ملحمي (مغامرة)',musUp:'حماسي',musCalm:'هادي',musOff:'بدون موسيقى'});
 Object.assign(TX.en,{kickBtn:'Kick',kickAria:n=>`Kick ${n} out of the game`,kickQ:n=>`Kick ${n} out?`,kickP:'Their symbol is revealed to everyone and the game carries on without them. If only one player is left, that player wins.',kickPT:'In teams mode, kicking a player ends the game: the other team wins.',kickedTag:'kicked out by the host'});
 Object.assign(TX.ar,{kickBtn:'طرد',kickAria:n=>`اطرد ${n} من اللعبة`,kickQ:n=>`تبي تطرد ${n}؟`,kickP:'رمزه بينكشف للكل واللعبة تكمل بدونه. وإذا بقى لاعب واحد بس، هو الفايز.',kickPT:'في وضع الفرق، طرد لاعب ينهي اللعبة ويفوز الفريق الثاني.',kickedTag:'طرده المضيف'});
 Object.assign(TX.en,{homeFx:'Back to the start'});Object.assign(TX.ar,{homeFx:'رجعنا للبداية'});
@@ -3013,12 +3013,29 @@ const BGM_MEL=[[783.99,0,783.99,880,783.99,0,659.25,0],[587.33,0,587.33,659.25,5
 const CALM_STEP=60/72/2,CALM_CH=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,329.63]],CALM_BASS=[130.81,110,87.31,98];
 const CALM_MEL=[[659.25,0,783.99,0,880,0,783.99,0],[659.25,0,0,523.25,587.33,0,659.25,0],[523.25,0,659.25,0,587.33,0,523.25,0],[587.33,0,493.88,0,587.33,0,0,0],
   [783.99,0,659.25,0,587.33,659.25,0,0],[523.25,0,0,0,659.25,0,587.33,0],[440,0,523.25,0,587.33,0,659.25,0],[587.33,0,0,0,493.88,0,0,0]];
+// epic: original cinematic adventure theme in D minor (Dm - Bb - C - A), 16th-note grid
+const EP_STEP=60/118/4,EP_ROOT=[146.83,116.54,130.81,110],EP_CH=[[293.66,349.23,440],[233.08,293.66,349.23],[261.63,329.63,392],[220,277.18,329.63]];
+const EP_OST=[0,0,7,0,0,7,0,7,0,0,7,0,12,7,0,7];
+const EP_MEL=[[587.33,0,0,440,587.33,659.25,698.46,0],[698.46,0,659.25,587.33,0,0,698.46,783.99],[880,0,783.99,698.46,659.25,0,523.25,0],[659.25,0,0,0,554.37,0,659.25,0],
+  [880,0,0,698.46,880,987.77,1046.5,0],[932.33,0,880,783.99,698.46,0,783.99,880],[1046.5,0,987.77,880,783.99,0,698.46,659.25],[880,0,0,0,0,0,0,0]];
 let bgmStyle=store.get('seedny-bgm')||'up';
 function bgmWant(){return role==='host'&&soundOn&&bgmStyle!=='off'&&introEl.hidden&&(!G||G.phase==='lobby')&&!document.getElementById('thfx')&&!G?.brk}
 function bgmNote(f,t,d,v,type='sine',f2){const a=ac,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
 function bgmPad(f,t,d,v){const a=ac,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(d>1.5?.7:.015));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
+function bgmV(f,t,d,v,type,cut,at=.006){const a=ac,o=a.createOscillator(),fl=a.createBiquadFilter(),g=a.createGain();o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl).connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
+function bgmNoise(t,d,v,fq,type='bandpass'){const a=ac,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=bgm.nb;f.type=type;f.frequency.value=fq;f.Q.value=.8;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(bgm.out);s.start(t,Math.random()*.5);s.stop(t+d+.05)}
 function bgmHat(t,v){const a=ac,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=bgm.nb;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(f).connect(g).connect(bgm.out);s.start(t,Math.random()*.5);s.stop(t+.07)}
 function bgmTick(){if(!bgm||!ac)return;const now=ac.currentTime;
+  if(bgm.st==='epic'){while(bgm.t<now+.5){const s=bgm.s,bar=Math.floor(s/16)%4,i=s%16,t=bgm.t,loop=Math.floor(s/64),intro=loop<1,mv=loop%2;
+    const r=EP_ROOT[bar];
+    bgmV(r*2*Math.pow(2,EP_OST[i]/12),t,.11,i%4===0?.03:.02,'sawtooth',1700);
+    if(i%2===0)bgmV(r/2,t,.2,.05,'sawtooth',420);
+    if(i===0||i===3||i===8||i===11){bgmV(110,t,.35,i===0?.11:.07,'sine',800);bgmNoise(t,.12,.03,180,'lowpass')}
+    if(i===4||i===12)bgmNoise(t,.16,intro?.015:.03,1600);
+    if(!intro&&(i===0||i===10))EP_CH[bar].forEach(f=>bgmV(f,t,i===0?.6:.32,.014,'sawtooth',1300,.02));
+    if(!intro&&i%2===0){const m=EP_MEL[bar+mv*4][i/2];if(m){bgmV(m,t,.42,.03,'square',2200,.015);bgmV(m/2,t,.42,.012,'triangle',3000,.015)}}
+    if(bar===3&&i>=12)bgmNoise(t,.09,.012+.006*(i-12),220,'lowpass');
+    bgm.s++;bgm.t+=EP_STEP}return}
   if(bgm.st==='calm'){while(bgm.t<now+.6){const s=bgm.s,bar=Math.floor(s/8)%4,i=s%8,t=bgm.t,loop=Math.floor(s/32)%2;
     if(i===0)CALM_CH[bar].forEach(f=>bgmPad(f,t,CALM_STEP*8+.9,.016));
     if(i===0||i===4)bgmPad(CALM_BASS[bar],t,CALM_STEP*3.5,.045);
@@ -3031,7 +3048,7 @@ function bgmTick(){if(!bgm||!ac)return;const now=ac.currentTime;
     if(!intro){const m=BGM_MEL[bar+loop*4][i];if(m){bgmNote(m,t,.38,.032,'triangle');bgmNote(m*2,t,.18,.006)}}
     bgm.s++;bgm.t+=BGM_STEP}}
 function bgmSync(){const want=bgmWant();if(bgm&&want&&bgm.st!==bgmStyle){bgmStop()}
-  if(want&&!bgm){const a=actx();if(!a)return;const out=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=bgmStyle==='calm'?2600:9000;out.gain.setValueAtTime(0,a.currentTime);out.gain.linearRampToValueAtTime(.8,a.currentTime+1.5);out.connect(lp).connect(a.destination);
+  if(want&&!bgm){const a=actx();if(!a)return;const out=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=bgmStyle==='calm'?2600:bgmStyle==='epic'?7000:9000;out.gain.setValueAtTime(0,a.currentTime);out.gain.linearRampToValueAtTime(.8,a.currentTime+1.5);out.connect(lp).connect(a.destination);
     const nb=a.createBuffer(1,a.sampleRate,a.sampleRate),ch=nb.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
     bgm={out,nb,st:bgmStyle,s:0,t:a.currentTime+.1,iv:setInterval(bgmTick,120)};bgmTick()}
   else if(!want&&bgm)bgmStop()}
@@ -3572,7 +3589,7 @@ for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventL
 const MUS_IC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>';
 function musMenu(open){document.getElementById('musMenu')?.remove();const b=document.getElementById('musBtn');b.setAttribute('aria-expanded',String(!!open));if(!open)return;
   const m=document.createElement('div');m.id='musMenu';m.className='musmenu';m.setAttribute('role','menu');
-  m.innerHTML=`<b>${t('musH')}</b>`+[['up','🎉',t('musUp')],['calm','🌙',t('musCalm')],['off','🔇',t('musOff')]].map(([k,ic,l])=>`<button type="button" role="menuitemradio" aria-checked="${bgmStyle===k}" data-mus="${k}"><i>${ic}</i>${l}</button>`).join('');
+  m.innerHTML=`<b>${t('musH')}</b>`+[['epic','⚔️',t('musEpic')],['up','🎉',t('musUp')],['calm','🌙',t('musCalm')],['off','🔇',t('musOff')]].map(([k,ic,l])=>`<button type="button" role="menuitemradio" aria-checked="${bgmStyle===k}" data-mus="${k}"><i>${ic}</i>${l}</button>`).join('');
   const r=b.getBoundingClientRect();m.style.top=(r.bottom+8)+'px';if(document.documentElement.dir==='rtl')m.style.right=(innerWidth-r.right)+'px';else m.style.left=r.left+'px';document.body.appendChild(m)}
 document.getElementById('musBtn').addEventListener('click',e=>{e.stopPropagation();musMenu(!document.getElementById('musMenu'))});
 addEventListener('click',e=>{const it=e.target.closest?.('[data-mus]');if(it){bgmStyle=it.dataset.mus;store.set('seedny-bgm',bgmStyle);actx();bgmSync();musMenu(true);return}if(!e.target.closest?.('#musMenu'))musMenu(false)});
