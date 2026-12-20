@@ -594,7 +594,7 @@ main:has(.hrails){max-width:1560px}
 /* ---------- theme intro scenes ---------- */
 .thfx{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:1fr auto;place-items:center;cursor:pointer;overflow:hidden;animation:fxIn .35s ease both}
 .thfx.out{animation:fxOut .38s ease forwards}
-.thfx svg{width:min(100vw,170vh);height:auto;max-height:82vh;overflow:visible}
+.thfx svg{width:min(94vw,134vh);height:auto;max-height:82vh;overflow:hidden;margin-top:3vh;border-radius:2.6%/4.3%;box-shadow:0 18px 60px rgba(0,0,0,.35);background:rgba(255,255,255,.07)}
 .thfx svg [class]{transform-box:fill-box;transform-origin:center}
 .thfx svg [class][style*="transform-origin:"]{transform-box:view-box}
 .thfxt{position:relative;z-index:1;font:var(--hw,400) clamp(34px,7vw,90px)/1.1 var(--hf,'Lilita One'),Lalezar,'Lilita One',sans-serif;color:var(--blue2);padding:0 20px 6vh;text-align:center;animation:fxTitle .6s cubic-bezier(.3,1.6,.5,1) .5s both}
@@ -2511,7 +2511,7 @@ function themeFX(k){
   const el=document.createElement('div');el.id='thfx';el.className='thfx';el.dataset.k=k||'classic';
   el.style.background=THX[k]?THX[k].bg:k==='islamic'?'linear-gradient(#03130c,#0b3322 60%,#1d5a3c)':k==='qatar'?'linear-gradient(#4d0a1f,#8a1538 55%,#d9785a)':k==='space'?'linear-gradient(#03040f,#120c3a 75%,#2a1a5e)':night?'linear-gradient(#0b1230,#2a1b3d 70%,#4a2c1a)':`linear-gradient(${bg[0]},${bg[1]})`;
   const name=k?THEMES[k][L()]:THEME_CLASSIC[L()];
-  el.innerHTML=`<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${thfxScene(k)}</svg><div class="thfxt" style="${night?'color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.45)':THX[k]?.ink?'color:'+THX[k].ink:''}">${esc(name)}</div>`;
+  el.innerHTML=`<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="fxclip"><rect width="1000" height="600" rx="26"/></clipPath></defs><g clip-path="url(#fxclip)">${thfxScene(k)}</g><rect width="1000" height="600" rx="26" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"/></svg><div class="thfxt" style="${night?'color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.45)':THX[k]?.ink?'color:'+THX[k].ink:''}">${esc(name)}</div>`;
   el.addEventListener('click',thfxStop);document.body.appendChild(el);
   thfxM=thfxSound(k);thfxT=setTimeout(thfxStop,4800);
 }
