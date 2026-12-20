@@ -982,6 +982,21 @@ main:has(.hrails){max-width:1560px}
 .pmw{position:absolute!important;top:5px;left:5px;margin:0!important;z-index:20}.pmw:has(.pmm){z-index:45}.pmw .pmm{left:0;right:auto;inset-inline-start:auto}
 /* hearts sit under the player's name, the middle is left for hints */
 .nmc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}.nmc .strikes{margin:0;justify-content:flex-start}
+/* hint boxes in each player row: colour + shape. Name+hearts on one side, boxes next, status tags stacked in their own column, so nothing moves */
+.trow:not(.out),.trow2{flex-wrap:nowrap}.trow:not(.out)>.nm,.trow2>.nm{flex:1 1 auto;min-width:auto}.nmc{min-width:auto!important}.nmsub{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}.nmsub:empty{display:none}.nmsub .tag{font-size:11px;padding:1px 7px;white-space:nowrap}.nmc>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.trow:not(.out)>.nots,.trow2>.nots{flex-wrap:nowrap;flex:0 0 auto;gap:6px}
+.ntags{display:flex;flex-direction:column;align-items:center;gap:3px}.ntags:empty{display:none}.ntags .tag{font-size:11px;padding:2px 7px;white-space:nowrap}
+@media (max-width:480px){.hslot{min-width:52px;padding:3px 5px 4px}.hsv{max-width:96px}}
+.hx::after{box-shadow:0 0 0 1px #fff}
+/* hint boxes (base) */
+.hslots{display:inline-flex;gap:6px;align-items:stretch}
+.hslot{display:grid;align-content:center;justify-items:center;gap:3px;min-width:54px;padding:4px 6px 5px;border-radius:11px;background:var(--panel);border:1.5px dashed var(--line);color:var(--ink)}
+.hslot small{font-size:10.5px;font-weight:800;color:var(--mut);line-height:1}
+.hslot.ok{border:2px solid #22a35a;background:#e8f8ee}:root:not([data-mode=light]) .hslot.ok{background:rgba(34,163,90,.18)}
+.hsv{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-items:center;min-height:22px;max-width:150px}.hsv b{font-size:13px;font-weight:900}.hsv em{font-style:normal;font-weight:900;font-size:16px;color:var(--mut)}
+.hsc{display:block;width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}
+.hss{display:block;width:22px;height:22px;color:var(--ink);flex:none}.hss svg{width:100%;height:100%;display:block}
+.hx{position:relative;width:16px;height:16px;opacity:.6}.hx::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;height:2.5px;margin-top:-1px;border-radius:2px;background:#e11d48;transform:rotate(-40deg)}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1478,6 +1493,7 @@ Object.assign(TX.en,{cardP_swap:'Swap your symbol for a new one from the draw pi
  cardP_again:'If you guess wrong this turn, you lose no heart and guess again straight away. Two shots, one life.',agLine:gn=>`🎯 Second Shot: no heart lost, ${gn} guesses again now.`,agWrong:(tn,s,gn)=>`${tn} is not ${s}.`,cardWhen_again:'you are not sure of your guess: if you miss, you lose no heart and get one more try.'});
 Object.assign(TX.ar,{cardP_swap:'تبدّل رمزك برمز جديد من السحبة، والتلميحات القديمة عليك تروح.',use_swap:'🔄 اسحب رمز جديد',note_swap:p=>`${p} بدّل رمزه من السحبة! التلميحات القديمة عليه ما عادت تنفع.`,cardWhen_swap:'الكل قرّب يعرف رمزك: اسحب رمز جديد.',
  cardP_again:'إذا خمّنت غلط هالدور، ما تخسر قلب وتخمّن مرة ثانية على طول. طلقتين على نفس الحياة.',agLine:gn=>`🎯 الطلقة الثانية: ${gn} ما خسر قلب، ويخمّن مرة ثانية الحين.`,agWrong:(tn,s,gn)=>`رمز ${tn} مو ${s}.`,cardWhen_again:'مو متأكد من تخمينك: لو غلطت ما تخسر قلب وتاخذ محاولة ثانية.'});
+Object.assign(TX.en,{hsCol:'Colour',hsShp:'Shape',hsNot:x=>`Not ${x}`});Object.assign(TX.ar,{hsCol:'اللون',hsShp:'الشكل',hsNot:x=>`مو ${x}`});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1591,6 +1607,19 @@ const hintTxt=l=>{const n=hintNm(l);return l.h==='c'?t('hintC')+(n?': '+n:''):l.
 const hintIc=l=>l.h==='c'&&l.c?`<span class="hsw" style="background:${hexOf(l.hc||l.c)}"></span>`:l.h==='s'&&l.s?`<span class="hic">${icon(l.hs||l.s)}</span>`:`<b class="hmk">${l.h==='n'?'✗':'✓'}</b>`;
 const hintHTML=(l,big)=>l.h?`<span class="hint h-${l.h}${big?' hbig':''}">${hintIc(l)}<span class="htx">${l.h==='n'?t('hintN'):`${l.h==='c'?t('hintC'):t('hintS')}${hintNm(l)?`: <b>${hintNm(l)}</b>`:''}`}</span>${l.h==='n'?'':'<b class="hok">✓</b>'}</span>`:'';
 const notChip=l=>`<span class="notc h-${l.h||'x'}" title="${t('not',glab(l))}${l.h?' · '+hintTxt(l):''}"><span class="mini">${sym(l.c,l.s)}</span>${sym2(l)?`<span class="mini">${sym2(l)}</span>`:''}${l.h?`<i>${l.h==='n'?'✗':'✓ '+hintNm(l)}</i>`:''}</span>`;
+/* what the table knows about a player's symbol, from every wrong guess on them: one box for the colour, one for the shape */
+function hintKnow(id){const C=new Set(G?.colors||[]),S=new Set(G?.shapes||[]);let kc=null,ks=null;const xc=new Set(),xs=new Set();
+  for(const l of notsFor(id)){const cs=[l.c,l.c2].filter(Boolean),ss=[l.s,l.s2].filter(Boolean);
+    if(l.h==='c'){kc=l.hc||l.c;ss.forEach(s=>xs.add(s))}
+    else if(l.h==='s'){ks=l.hs||l.s;cs.forEach(c=>xc.add(c))}
+    else if(l.h==='n'){cs.forEach(c=>xc.add(c));ss.forEach(s=>xs.add(s))}}
+  if(!kc){const left=[...C].filter(c=>!xc.has(c));if(left.length===1)kc=left[0]}
+  if(!ks){const left=[...S].filter(s=>!xs.has(s));if(left.length===1)ks=left[0]}
+  return {kc,ks,xc:[...xc].filter(c=>C.has(c)),xs:[...xs].filter(s=>S.has(s))}}
+const hintSlots=id=>{const k=hintKnow(id);
+  const cBox=k.kc?`<span class="hsv"><i class="hsc" style="background:${hexOf(k.kc)}"></i><b>${esc(cNm(k.kc))}</b></span>`:k.xc.length?`<span class="hsv">${k.xc.map(c=>`<i class="hsc hx" style="background:${hexOf(c)}" title="${t('hsNot',esc(cNm(c)))}"></i>`).join('')}</span>`:`<span class="hsv"><em>؟</em></span>`;
+  const sBox=k.ks?`<span class="hsv"><i class="hss">${icon(k.ks)}</i><b>${esc(shName(k.ks))}</b></span>`:k.xs.length?`<span class="hsv">${k.xs.map(s=>`<i class="hss hx" title="${t('hsNot',esc(shName(s)))}">${icon(s)}</i>`).join('')}</span>`:`<span class="hsv"><em>؟</em></span>`;
+  return `<span class="hslots"><span class="hslot${k.kc?' ok':''}"><small>${t('hsCol')}</small>${cBox}</span><span class="hslot${k.ks?' ok':''}"><small>${t('hsShp')}</small>${sBox}</span></span>`};
 const joinUrl=()=>{const i=clis.findIndex(c=>c.connected);return location.origin+location.pathname+'?g='+code+(i>0?'&b='+i:'')};
 const online=id=>role!=='host'||Date.now()-(seen[id]||0)<30000;
 const te=new TextEncoder(),td=new TextDecoder();
@@ -2297,9 +2326,9 @@ const peekTag=p=>{let o='';if(p.lie&&!p.out)o+=`<span class="tag lie">🎭 ${esc
   const sp=myCard.sp;if(sp?.t===p.pid)o+=`<span class="tag peek">👁️ ${sp.k?`${cIc(sp.k)||''} ${t('card_'+sp.k)}${sp.u?' · '+t('cardUsed'):''}`:t('spyNone')}</span>`;return o};
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
-    <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''),p.out?'':strikes(p))}</span>
+    <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''),p.out?'':`<span class="nmsub">${strikes(p)}${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`)}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
-      :`<span class="nots">${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${kickBtn(p)}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
+      :`<span class="nots">${G.phase==='play'?hintSlots(p.pid):''}${kickBtn(p)}</span>`}</div>`).join('')}</div>
     ${G.log?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('logHead')} (${G.log.length})</summary><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),glab(l),l.ok||l.sv)}${l.sv?' 🛡️':l.ok?'':' '+hintHTML(l)}${l.mir?' '+MIRI:''}${l.ag?' 🎯':''}</li>`).join('')}</ul></details>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
@@ -2532,7 +2561,7 @@ function tTableHTML(){
   const col=i=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b>${G.T?tHearts(i):''}</div>
    ${T[i].map(id=>{const p=pOf(id);if(!p)return '';
      const rl=tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?t('tScout'):t('tHunter')}</span>`:'';
-     return `<div class="trow2${p.found?' found':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}</span><span class="nots">${rl}${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:notsFor(id).map(notChip).join('')}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}${kickBtn(p)}</span></div>`}).join('')}
+     return `<div class="trow2${p.found?' found':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'',`<span class="nmsub">${rl}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span>`)}</span><span class="nots">${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:hintSlots(id)}${kickBtn(p)}</span></div>`}).join('')}
    ${G.T?`<span class="tag jamt${G.T[i].jam?'':' used'}">${G.T[i].jam?t('tJamOk'):t('tJamDone')}</span>`:''}</div>`;
   return `<section class="card"><h2>${t('tTeamsH')}</h2><div class="tcols">${col(0)}${col(1)}</div>
    ${G.tlog?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('tLogH')} (${G.tlog.length})</summary><ul class="log tlog">${G.tlog.slice().reverse().map(tlogLine).join('')}</ul></details>`:''}
