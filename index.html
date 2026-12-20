@@ -930,6 +930,36 @@ main:has(.hrails){max-width:1560px}
 :root[data-mode=light][data-skin=horror]{--bg:#f3f0f8;--panel:#fcfbfe;--panel2:#ece6f5;--line:#cfc3e3;--blue:#6d28d9;--blue2:#4c1d95;--vio:#ff7a1a;--ink:#1a1024;--mut:#5d5070;--sel:#e9e1f6;--shadow:#ddd5ea;--bigsh:#3b1677}
 :root[data-skin=horror] :is(.card,.dlg){border:2px solid var(--line);border-radius:14px;box-shadow:0 0 0 1px color-mix(in srgb,var(--vio) 22%,transparent),0 0 34px -10px var(--vio),0 10px 0 -4px var(--shadow);background-image:radial-gradient(circle at 100% 0,transparent 0 34px,color-mix(in srgb,var(--mut) 22%,transparent) 35px 36px,transparent 37px 52px,color-mix(in srgb,var(--mut) 16%,transparent) 53px 54px,transparent 55px);background-repeat:no-repeat}
 :root[data-skin=horror] button{border-radius:8px}
+/* who-goes-first choice + tug of war */
+.fmc{max-width:820px;margin-inline:auto;padding-block:clamp(26px,4vw,44px)}.fmc h2{font-size:clamp(30px,4vw,44px)}.fmc .fmopts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.fmo{display:grid;justify-items:center;gap:6px;padding:22px 14px;border-radius:20px;background:var(--panel2);border:2px solid var(--line);min-height:0}
+.fmo{padding:34px 16px!important}.fmo .fmi{font-size:84px;line-height:1}.fmo b{font-size:28px}.fmo small{color:var(--mut);font-weight:700}
+.fmo:hover{border-color:var(--blue)}.fmo.tg{background:color-mix(in srgb,#f59e0b 14%,var(--panel2))}
+.tugc{max-width:1100px;margin-inline:auto}
+.tug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);align-items:center;gap:10px;margin:18px 0 8px}
+.tsd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tsd.L{border-inline-start:6px solid #ef4444;padding:8px;border-radius:14px;background:rgba(239,68,68,.08)}.tsd.R{border-inline-end:6px solid #3b6ff6;padding:8px;border-radius:14px;background:rgba(59,111,246,.08)}
+.tgp{display:grid;justify-items:center;gap:2px;font-size:13px}.tgp b{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tfield{position:relative;height:90px}
+.trope{position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;border-radius:6px;background:repeating-linear-gradient(60deg,#b07a3a 0 9px,#d9a764 9px 18px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tzone{position:absolute;top:8px;bottom:8px;width:3px;border-radius:2px}.tzone.L{left:10%;background:#ef4444}.tzone.R{left:90%;background:#3b6ff6}
+.tmidl{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--mut);opacity:.5}
+.tknot{position:absolute;top:50%;width:0;transition:left .3s cubic-bezier(.3,.8,.3,1)}.tknot i{position:absolute;left:-11px;top:-34px;width:22px;height:40px;border-radius:4px 4px 11px 11px;background:#facc15;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.3)}
+.tug.tgbig .tfield{height:140px}.tug.tgbig .trope{height:16px;margin-top:-8px}.tug.tgbig .tsd{min-height:120px;align-content:center}
+.tug.wL .tsd.L,.tug.wR .tsd.R{animation:tgWin .6s ease-in-out infinite alternate}
+@keyframes tgWin{to{transform:scale(1.06)}}
+.tgs{font-size:22px;font-weight:900;margin:8px 0}.tgs.go{color:#16a34a;animation:tgPulse .5s ease-in-out infinite alternate}.tgs.win{color:var(--blue);font-size:28px}
+@keyframes tgPulse{to{transform:scale(1.08)}}
+.tgcount{font:400 120px/1 'Lilita One',Nunito,sans-serif;color:var(--blue);animation:tgCnt .9s ease-out both}
+@keyframes tgCnt{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}
+.tgbar{height:10px;border-radius:5px;background:var(--panel2);overflow:hidden;max-width:520px;margin:6px auto 0}.tgbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);transform-origin:left;animation:tgBar linear forwards}
+@keyframes tgBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.tgme{font-weight:900;font-size:18px;margin:4px 0 0}.tgme.sL{color:#ef4444}.tgme.sR{color:#3b6ff6}
+.tugc.ph .tug{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:6px}.tugc.ph .tgp b{display:none}.tugc.ph .tfield{height:70px}
+.tugbtn{display:grid;place-items:center;align-content:center;width:min(66vw,260px);height:min(66vw,260px);margin:14px auto 4px;border-radius:50%;color:#fff;font-size:34px;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.tugbtn.sL{background:radial-gradient(circle at 35% 30%,#ff8a8a,#ef4444 60%,#b91c1c)}.tugbtn.sR{background:radial-gradient(circle at 35% 30%,#8fb0ff,#3b6ff6 60%,#1e40af)}
+.tugbtn b{font-size:22px;opacity:.85}.tugbtn.hit{animation:tgHit .12s ease-out}
+@keyframes tgHit{50%{transform:scale(.92);box-shadow:0 4px 0 rgba(0,0,0,.25)}}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1418,6 +1448,8 @@ Object.assign(TX.en,{musH:'Music',musEpic:'Epic adventure',musHorror:'Horror',mu
 Object.assign(TX.en,{kickBtn:'Kick',kickAria:n=>`Kick ${n} out of the game`,kickQ:n=>`Kick ${n} out?`,kickP:'Their symbol is revealed to everyone and the game carries on without them. If only one player is left, that player wins.',kickPT:'In teams mode, kicking a player ends the game: the other team wins.',kickedTag:'kicked out by the host'});
 Object.assign(TX.ar,{kickBtn:'طرد',kickAria:n=>`اطرد ${n} من اللعبة`,kickQ:n=>`تبي تطرد ${n}؟`,kickP:'رمزه بينكشف للكل واللعبة تكمل بدونه. وإذا بقى لاعب واحد بس، هو الفايز.',kickPT:'في وضع الفرق، طرد لاعب ينهي اللعبة ويفوز الفريق الثاني.',kickedTag:'طرده المضيف'});
 Object.assign(TX.en,{homeFx:'Back to the start'});Object.assign(TX.ar,{homeFx:'رجعنا للبداية'});
+Object.assign(TX.en,{fmH:'Who goes first?',fmP:'Pick how to decide',fmWheel:'Spin the wheel',fmWheelP:'Luck decides',fmTug:'Tug of war',fmTugP:'Tap fast on your phone!',tugRound:n=>`Tug of war · round ${n}`,tugFinal:'Final · 1 v 1',tugTeams:'Tug of war · team v team',tugSplitP:'Get ready: left side vs right side!',tugGo:'PULL! Tap tap tap!',tugSideWin:n=>`${n} pulled it!`,tugStarts:n=>`${n} goes first!`,tugYouL:'You are on the LEFT side',tugYouR:'You are on the RIGHT side',tugWatch:'Watch the big screen',tugTap:'TAP!'});
+Object.assign(TX.ar,{fmH:'مين يبدأ أول؟',fmP:'اختار طريقة',fmWheel:'عجلة الحظ',fmWheelP:'الحظ يقرر',fmTug:'شد الحبل',fmTugP:'اضغطوا بسرعة في جوالاتكم!',tugRound:n=>`شد الحبل · الجولة ${n}`,tugFinal:'النهائي · واحد ضد واحد',tugTeams:'شد الحبل · فريق ضد فريق',tugSplitP:'استعدوا: اليسار ضد اليمين!',tugGo:'اسحبوا! اضغطوا بسرعة!',tugSideWin:n=>`${n} سحبوا الحبل!`,tugStarts:n=>`${n} يبدأ أول!`,tugYouL:'أنت في جهة اليسار',tugYouR:'أنت في جهة اليمين',tugWatch:'تابع الشاشة الكبيرة',tugTap:'اضغط!'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1679,6 +1711,7 @@ function hostMsg(id,d){
   if(d.type==='lrdy'){if(G.phase!=='lobby'||!players().some(p=>p.pid===id))return;G.lrdy=G.lrdy||{};G.lrdy[id]=d.on?1:0;if(d.on&&players().every(p=>G.lrdy[p.pid]))sfx('bell');push();return}
   if(d.type==='emo'){hostEmo(id,d);return}
   if(d.type==='box'){hostBox(id,d);return}
+  if(d.type==='tug'){tugTap(id,d);return}
   if(G?.box&&['guess','target','agree','discuss','endtalk','claim','card','probe','sig','jam','pass','tguess'].includes(d.type))return;
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='target')hostTarget(id,d);
@@ -1739,7 +1772,7 @@ function cardArm(){clearTimeout(cardT);const c=G?.cardP;if(!c)return;cardT=setTi
 const CARD_KINDS=['scout','peek','spy','again','shield','mirror','life','swap','liar','redirect'],CARD_T=['scout','peek','spy','swap','redirect'];
 const armOf=id=>{HID.arm=HID.arm||{};return HID.arm[id]=HID.arm[id]||{}};
 function symChanged(id){for(const c of Object.values(HID.cards||{}))if(c.pk?.t===id)c.pk=null;const p=pOf(id);if(p)p.lie=null}
-if(window.SEEDNY_DEBUG)window.__dbg=()=>({G,SEC,HID,bgm:!!bgm,bgmSt:bgm?.st});
+if(window.SEEDNY_DEBUG)window.__dbg=()=>({G,SEC,HID,bgm:!!bgm,bgmSt:bgm?.st,tugTaps});
 function hostCard(id,d){
   const cp=G.cardP;if(G.phase!=='play'||!cp||cp.pid!==id||d.seq!==G.turn)return;
   const c=HID.cards?.[id],p=pOf(id);
@@ -1870,7 +1903,7 @@ function deal(){
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   stepClear();clearTimeout(cardT);G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;
   {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:Array.isArray(G.cardSet)?G.cardSet.filter(k=>CARD_KINDS.includes(k)):CARD_KINDS;HID={cards:{},votes:{},arm:{}};const KK=window.SEEDNY_CARD_KIND;if(kinds.length)ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:kinds[crypto.getRandomValues(new Uint32Array(1))[0]%kinds.length],used:false})}
-  Object.assign(G,{dbl:null,step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
+  Object.assign(G,{dbl:null,step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0,fm:null,tug:null});
   push();playIntro();
 }
 function spin(){
@@ -1883,6 +1916,73 @@ function spin(){
   sfx('spin',{from:G.rot||0,to:rot,n,reduce});
   setTimeout(()=>{spinning=false;if(tm){Object.assign(G,{rot,phase:'play',first:i});tTurn(i);push();return}Object.assign(G,{rot,cur:i,phase:'play'});G.turn++;turnStart();push()},reduce?400:4500);
 }
+
+/* ================= TUG OF WAR: who starts =================
+   live players split into two sides; phones mash a button; the side with the higher taps-per-player pulls the knot over.
+   the winning side splits again until it is 1 v 1; that winner starts. In teams mode it is one round, team vs team. */
+const TUG_SPLIT=window.SEEDNY_TUG_SPLIT||3500,TUG_PULL=window.SEEDNY_TUG_PULL||15000,TUG_WIN=window.SEEDNY_TUG_WIN||3200,TUG_K=7;
+let tugT=0,tugIv=0,tugTaps={};
+function tugAlive(id){const p=pOf(id);return !!p&&!p.out&&!p.left&&players().some(x=>x.pid===id)}
+function tugSplit(pool){const s=shuffle(pool.slice()),h=Math.ceil(s.length/2);return [s.slice(0,h),s.slice(h)]}
+function tugStart(){
+  const tm=TEAMS()&&G.teams;let L,R;
+  if(tm){L=G.teams[0].slice();R=G.teams[1].slice()}else{const pool=players().filter(p=>!p.out).map(p=>p.pid);if(pool.length<2){G.fm='wheel';push();return}[L,R]=tugSplit(pool)}
+  G.fm='tug';G.tug={L,R,round:1,st:'split',pos:0,tm:tm?1:0,win:null,n:0};sfx('drum');push();tugArm()}
+function tugArm(){
+  clearTimeout(tugT);clearInterval(tugIv);const T=G?.tug;if(!T)return;
+  if(T.st==='pull'||T.st==='count'){T.st='split';T.pos=0;push()}
+  if(T.st==='split')tugT=setTimeout(tugCount,TUG_SPLIT);
+  else if(T.st==='win')tugT=setTimeout(tugNext,TUG_WIN);
+  else if(T.st==='done')tugT=setTimeout(tugFinish,2600)}
+function tugCount(){const T=G?.tug;if(!T)return;T.st='count';T.n=3;sfx('tick');push();
+  const step=()=>{if(!G?.tug)return;if(G.tug.n>1){G.tug.n--;sfx('tick');push();tugT=setTimeout(step,1000)}else tugPull()};tugT=setTimeout(step,1000)}
+function tugPull(){const T=G?.tug;if(!T)return;tugTaps={};T.st='pull';T.pos=0;T.end=Date.now()+TUG_PULL;sfx('bell');push();
+  clearInterval(tugIv);tugIv=setInterval(tugTick,250)}
+function tugTap(id,d){const T=G?.tug;if(!T||T.st!=='pull')return;if(!T.L.includes(id)&&!T.R.includes(id))return;const n=Math.max(0,Math.min(8,d.c|0));tugTaps[id]=(tugTaps[id]||0)+n}
+function tugTick(){
+  const T=G?.tug;if(!T||T.st!=='pull'){clearInterval(tugIv);return}
+  T.L=T.L.filter(tugAlive);T.R=T.R.filter(tugAlive);
+  if(!T.L.length||!T.R.length){tugWin(T.L.length?'L':'R');return}
+  const avg=s=>T[s].reduce((a,id)=>a+(tugTaps[id]||0),0)/T[s].length;
+  T.pos=Math.max(-100,Math.min(100,Math.round((avg('R')-avg('L'))*TUG_K)));
+  if(Math.abs(T.pos)>=100){tugWin(T.pos>0?'R':'L');return}
+  if(Date.now()>=T.end){tugWin(T.pos>0?'R':T.pos<0?'L':(crypto.getRandomValues(new Uint8Array(1))[0]&1?'R':'L'));return}
+  push()}
+function tugWin(side){clearInterval(tugIv);const T=G.tug;T.win=side;T.pos=side==='R'?100:-100;
+  const w=T[side];const last=T.tm||w.length===1;T.st=last?'done':'win';sfx(last?'fanfare':'boxwin');push();tugT=setTimeout(last?tugFinish:tugNext,last?2600:TUG_WIN)}
+function tugNext(){const T=G?.tug;if(!T)return;const pool=T[T.win].filter(tugAlive);if(pool.length<2){T.st='done';T.L=pool;T.R=[];T.win='L';push();tugT=setTimeout(tugFinish,2600);return}
+  const [L,R]=tugSplit(pool);Object.assign(T,{L,R,round:T.round+1,st:'split',pos:0,win:null});sfx('drum');push();tugT=setTimeout(tugCount,TUG_SPLIT)}
+function tugFinish(){clearTimeout(tugT);clearInterval(tugIv);const T=G?.tug;if(!T||G.phase!=='wheel')return;
+  if(T.tm){const ti=T.win==='R'?1:0;G.tug=null;Object.assign(G,{phase:'play',first:ti});tTurn(ti);push();return}
+  const w=T[T.win||'L'].find(tugAlive)||players().find(p=>!p.out)?.pid;const i=G.players.findIndex(p=>p.pid===w);
+  G.tug=null;Object.assign(G,{cur:Math.max(0,i),phase:'play'});G.turn++;turnStart();push()}
+let tugLast=0;
+function tugArena(big){
+  const T=G.tug,av=id=>{const p=pOf(id);return p?`<span class="tgp">${avTag(p,big?'lg':'')}<b>${esc(p.name)}</b></span>`:''};
+  const to=50+T.pos*.4,from=T.st==='pull'?tugLast:to;tugLast=to;
+  if(from!==to)setTimeout(()=>{document.querySelectorAll('.tknot').forEach(k=>k.style.left=to+'%')},30);
+  const fin=T.L.length===1&&T.R.length===1;
+  return `<div class="tug${big?' tgbig':''}${T.win?' w'+T.win:''}" dir="ltr"><div class="tsd L">${T.L.map(av).join('')}</div>
+    <div class="tfield"><i class="tzone L"></i><i class="tzone R"></i><i class="tmidl"></i><div class="trope"></div><div class="tknot" style="left:${from}%"><i></i></div></div>
+    <div class="tsd R">${T.R.map(av).join('')}</div></div>`}
+function tugTitle(){const T=G.tug,fin=!T.tm&&T.L.length===1&&T.R.length===1;return T.tm?t('tugTeams'):fin?t('tugFinal'):t('tugRound',T.round)}
+function tugStatus(){const T=G.tug;
+  if(T.st==='split')return `<p class="tgs">${t('tugSplitP')}</p>`;
+  if(T.st==='count')return `<div class="tgcount">${T.n}</div>`;
+  if(T.st==='pull'){const left=Math.max(0,T.end-Date.now());return `<p class="tgs go">${t('tugGo')}</p><div class="tgbar"><i style="animation-duration:${left}ms"></i></div>`}
+  const w=T[T.win||'L'];
+  if(T.st==='done'){const nm=T.tm?tName(T.win==='R'?1:0):esc(nameOf(w[0]));return `<p class="tgs win">🏆 ${t('tugStarts',nm)}</p>`}
+  return `<p class="tgs win">${t('tugSideWin',w.map(id=>esc(nameOf(id))).join('، '))}</p>`}
+function fmChoiceHTML(){return `<section class="card center fmc"><h2>${t('fmH')}</h2><p>${t('fmP')}</p><div class="fmopts"><button class="fmo" data-a="fmWheel"><span class="fmi">🎡</span><b>${t('fmWheel')}</b><small>${t('fmWheelP')}</small></button><button class="fmo tg" data-a="fmTug"><span class="fmi">🪢</span><b>${t('fmTug')}</b><small>${t('fmTugP')}</small></button></div></section>`}
+function tugHostHTML(){return `<section class="card center tugc"><h2>🪢 ${tugTitle()}</h2>${tugArena(true)}${tugStatus()}</section>`}
+let tugPend=0,tugMine=0,tugFlushIv=0;
+function tugPhoneHTML(){const T=G.tug,side=T.L.includes(pid)?'L':T.R.includes(pid)?'R':'';
+  if(!tugFlushIv)tugFlushIv=setInterval(()=>{if(tugPend&&G?.tug?.st==='pull'){send({type:'tug',c:Math.min(8,tugPend)});tugPend=0}if(!G?.tug){clearInterval(tugFlushIv);tugFlushIv=0;tugMine=0}},250);
+  if(T.st!=='pull')tugMine=0;
+  const sideTx=side?`<p class="tgme s${side}">${t(side==='L'?'tugYouL':'tugYouR')}</p>`:`<p class="tgme">${t('tugWatch')}</p>`;
+  const btn=side&&T.st==='pull'?`<button type="button" class="tugbtn s${side}" data-tug="1" aria-label="${t('tugTap')}"><span>${t('tugTap')}</span><b class="tgn">${tugMine}</b></button>`:'';
+  return `<section class="card center tugc ph"><h2>🪢 ${tugTitle()}</h2>${sideTx}${tugArena(false)}${btn||tugStatus()}</section>`}
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tug]');if(!b)return;e.preventDefault();if(G?.tug?.st!=='pull')return;tugPend++;tugMine++;const n=b.querySelector('.tgn');if(n)n.textContent=tugMine;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');try{navigator.vibrate?.(8)}catch(x){}});
 
 /* ================= TEAMS MODE (2 v 2): a scout finds things out, a hunter guesses ================= */
 const TEAMS=()=>G?.mode==='teams';
@@ -1906,7 +2006,7 @@ function teamsDeal(){
   const combos=shuffle(G.colors.flatMap(c=>G.shapes.map(s=>({c,s}))));SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   stepClear();clearTimeout(cardT);clearTimeout(planT);HID={cards:{},votes:{},tp:{},code:{0:{},1:{}}};
   G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;G.pending=null;
-  Object.assign(G,{teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,final:null,win:null,winWhy:'',leftBy:null,first:0,
+  Object.assign(G,{fm:null,tug:null,teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,final:null,win:null,winWhy:'',leftBy:null,first:0,
     step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'plan',cur:0,ready:{},plan:{end:Date.now()+INTRO_MS+PLAN_MS,total:PLAN_MS}});
   push();playIntro();planArm();
 }
@@ -2004,7 +2104,7 @@ function brkEnd(){
   const st=G.step;if(st&&st.brkP){st.end=now+(st.left||0);st.paused=false;delete st.brkP}
   if(G.cardP&&G.cardP.frz!=null){G.cardP.end=now+G.cardP.frz;delete G.cardP.frz}
   if(G.plan&&G.plan.frz!=null){G.plan.end=now+G.plan.frz;delete G.plan.frz}
-  push();if(G.step)stepArm();if(G.cardP)cardArm();if(G.plan)planArm();
+  push();if(G.step)stepArm();if(G.cardP)cardArm();if(G.plan)planArm();if(G.tug)tugArm();
 }
 const brkLeft=()=>{const b=G?.brk;if(!b||!b.end)return 0;return Math.max(0,(role==='host'?b.end:brkEndLocal)-Date.now())};
 const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -2030,7 +2130,7 @@ function qrModal(){const q=qrSrc();return `<h2>${t('qrH')}</h2><p>${t('qrP')}</p
 document.getElementById('qrBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;openModal(qrModal())});
 function rstHTML(){return `<h2 id="mt">${t('rstH')}</h2><p>${t('rstP')}</p><div class="btns"><button class="big" data-rst="yes">${t('rstYes')}</button><button class="ghost" data-m="close">${t('rstNo')}</button></div>`}
 document.getElementById('rstBtn').addEventListener('click',()=>{if(role!=='host'||!G||G.phase==='lobby'||spinning)return;openModal(rstHTML())});
-const canKick=p=>role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.out&&!p.left&&!G.pending&&!G.box;
+const canKick=p=>role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.out&&!p.left&&!G.pending&&!G.box&&!G.tug;
 const kickBtn=p=>canKick(p)?`<button type="button" class="kickb" data-a="gkick" data-u="${esc(p.pid)}" aria-label="${t('kickAria',esc(p.name))}"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>${t('kickBtn')}</button>`:'';
 document.getElementById('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b||role!=='host')return;const p=pOf(b.dataset.gk);closeModal();if(canKick(p))hostLeave(p.pid,true)});
 document.getElementById('mbody').addEventListener('click',e=>{if(!e.target.closest('[data-rst=yes]')||role!=='host'||!G||G.phase==='lobby')return;closeModal();restartGame()});
@@ -2427,6 +2527,8 @@ function tRevealHTML(){
 }
 function tHostView(nc){
   if(G.phase==='plan')return `${nc}<div class="stage"><section class="card hand">${tPlanHTML(false)}${G.teams?tPlanReady():''}<button class="big" data-a="planGo">${t('tPlanGoF')}</button></section>${tTableHTML()}</div>`;
+  if(G.phase==='wheel'&&!G.fm)return `${nc}${fmChoiceHTML()}`;
+  if(G.phase==='wheel'&&G.tug)return `${nc}${tugHostHTML()}`;
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('tWhoFirst')}</h2><p>${t('tWhoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tTableHTML()}</div>`;
   if(G.phase==='play')return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${tTurnHTML()}${role==='host'?lastBox():lastHTML()}</section>${tTableHTML()}</div>`;
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>${tRevealHTML()}</div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tTableHTML()}</div></div>`;
@@ -2469,6 +2571,7 @@ function tPhoneView(nc,mine){
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}</div><div class="ovB">${scoreHTML()}${tRevealHTML()}</div></div>`;
   if(tt&&pick.tid!==tt.id)pick={t:null,c:null,s:null,tid:tt.id};
   if(G.phase==='plan')main=teamOf(pid)>=0?codeUI():`<section class="card hand">${tPlanHTML(true)}</section>`;
+  else if(G.phase==='wheel'&&G.tug)main=tugPhoneHTML();
   else if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('tWhoFirst')}</p></section>`;
   else if(G.phase==='play'&&tt){
     if(G.pending)main=`<section class="card hand"><p>${t('thinks',esc(nameOf(G.pending.g)),esc(nameOf(G.pending.t)))}</p><div class="dots"><i></i><i></i><i></i></div></section>`;
@@ -2507,6 +2610,8 @@ function hostView(){
     <section class="card setc"><div class="dealrow"><button class="big${okN&&!allR?' forceb':''}" data-a="deal" ${okN?'':'disabled'}>${okN?(allR?t('lrAllGo'):t('lrForce',nR,ps.length)):tmL?t('need4'):t('need2')}</button><button class="ghost cusbtn gmbtn${tmL?' on':''}" data-a="gmode">${t('gmBtn')}: ${tmL?t('gmTeams'):t('gmClassic')}</button>${tmL?'':`<button class="ghost cusbtn${CUS()?' on':''}" data-a="custom">${GEAR}${t('cusBtn')}</button>`}<button class="ghost cusbtn thbtn${TH()?' on':''}" data-a="theme">${t('themeBtn')}: ${esc(TH()?TH()[L()]:THEME_CLASSIC[L()])}</button></div></section></div></div>`;
   }
   if(TEAMS()&&G.teams)return tHostView(nc);
+  if(G.phase==='wheel'&&!G.fm)return `${nc}${fmChoiceHTML()}`;
+  if(G.phase==='wheel'&&G.tug)return `${nc}${tugHostHTML()}`;
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
   if(G.phase==='play'){const c=players()[G.cur];
     return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<p>${t('nowGuessing')}</p>${avTag(c,'lg')}<div class="who">${esc(c?.name)}</div><p>${t('pickOnPhone',esc(c?.name))}</p>`}${lastBox()}</section>${tableHTML()}</div>`}
@@ -2590,7 +2695,8 @@ function phoneView(){
       ${avPicker()}<button class="big" style="margin-top:16px">${t('wrJoin')}</button></form></section>${tb}`}
   if(TEAMS()&&G.teams)return tPhoneView(nc,mine)+emoBar();
   let main='';
-  if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('lookBigP')}</p></section>`;
+  if(G.phase==='wheel'&&G.tug)main=tugPhoneHTML();
+  else if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('lookBigP')}</p></section>`;
   else if(G.phase==='play'){
     if(mine.out&&mine.why!=='left')main=ghostUI(mine)+`<section class="card">${lastHTML()}</section>`;
     else if(mine.out)main=`<section class="card hand"><h2>${t('youLeft')}</h2><p>${t('youLeftP')}</p>${lastHTML()}</section>`;
@@ -3582,6 +3688,8 @@ app.addEventListener('click',e=>{
   else if(a==='custom')openCustom();
   else if(a==='theme'){openModal(themeHTML());document.getElementById('mbody').classList.add('wide','thw')}
   else if(a==='spin')spin();
+  else if(a==='fmWheel'){if(role==='host'&&G?.phase==='wheel'&&!G.fm){G.fm='wheel';push()}}
+  else if(a==='fmTug'){if(role==='host'&&G?.phase==='wheel'&&!G.fm)tugStart()}
   else if(a==='gmode')openModal(gmodeHTML());
   else if(a==='trand'){if(role==='host'&&G?.phase==='lobby'){const ids=shuffle(players().map(p=>p.pid));if(ids.length===4){G.tord=ids;tSel=null;push()}}}
   else if(a==='tsw'){if(role==='host'&&G?.phase==='lobby'){const u=b.dataset.u,T=tPairs();if(!T)return;if(!tSel||tSel===u){tSel=tSel===u?null:u;render();return}
