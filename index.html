@@ -50,7 +50,7 @@ html.fit nav.top,html.fit header,html.fit main{zoom:var(--zf,1)}
 html.fit,html.fit body{overflow:hidden;height:100%}html.fitz,html.fitz body{overflow:auto}
 html.fit main{padding-bottom:12px}html.fit main .card:last-child,html.fit .pgc>.card:last-child,html.fit .stage>.card{margin-bottom:0}
 html.fit .logd .log{max-height:132px;overflow:auto}
-:root:not([data-skin]) :is(.card,.dlg){background-image:linear-gradient(90deg,#ef4444 0 16.67%,#f7931e 0 33.33%,#facc15 0 50%,#22b35e 0 66.67%,#3b6ff6 0 83.33%,#8b45e8 0);background-size:100% 7px;background-repeat:no-repeat;background-position:top}
+:root:not([data-skin]) :is(.card,.dlg){background-image:linear-gradient(90deg,#ef4444 0 16.67%,#3b6ff6 0 33.33%,#22b35e 0 50%,#8b45e8 0 66.67%,#f45bb5 0 83.33%,#f5c400 0);background-size:100% 7px;background-repeat:no-repeat;background-position:top}
 #deco .clp .dt{fill:#7c6cf0;opacity:.2}:root:not([data-mode=light]) #deco .clp .dt{fill:#fff;opacity:.07}#deco.themed .clp{display:none}
 #deco .clp .ol{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;opacity:.32}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);box-shadow:0 16px 0 -6px var(--shadow);margin-bottom:22px}
@@ -132,6 +132,10 @@ body.splash header{display:none}body.splash #app{min-height:calc(100vh - 90px);d
 .throw[aria-pressed=true]{border-color:var(--blue2);background:var(--sel)}
 .throw b{font-size:16px}.throw small{font-size:12px;color:var(--mut);font-weight:700}
 .thprev{display:flex;gap:6px}.thprev svg{width:34px;height:34px}.dealrow .big{flex:1 1 220px}
+.dboxes{display:flex;justify-content:center;gap:14px;margin-top:10px}.dboxes span{position:relative;width:70px}.dboxes svg{width:100%;aspect-ratio:1;overflow:visible}.dboxes .win svg{filter:drop-shadow(0 0 10px #ffd60a)}.dboxes b{position:absolute;top:-6px;inset-inline-end:-6px;background:#ffd60a;color:#111;border-radius:99px;padding:1px 8px;font-size:14px}
+.cusbtn:is(.gmbtn,.thbtn,[data-a=custom]){color:#fff!important;font-weight:900;border:0!important;box-shadow:0 4px 0 var(--cbs)!important;background:var(--cb)!important}
+.cusbtn:is(.gmbtn,.thbtn,[data-a=custom]):hover{filter:brightness(1.08)}.cusbtn:is(.gmbtn,.thbtn,[data-a=custom]):active{transform:translateY(2px);box-shadow:0 2px 0 var(--cbs)!important}
+.cusbtn.gmbtn{--cb:#0d9488;--cbs:#0b6e66}.cusbtn[data-a=custom]{--cb:#ea7a0c;--cbs:#b45309}.cusbtn.thbtn{--cb:#c026d3;--cbs:#86198f}.cusbtn:is(.gmbtn,.thbtn,[data-a=custom]) svg{stroke:#fff}
 .cusbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 auto}.cusbtn svg{width:20px;height:20px}.cusbtn.on{border-color:var(--blue2);color:var(--blue2)}
 .symset .sw{width:18px;height:18px}.setrow.shp svg{width:18px;height:18px;color:var(--mut)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel2);padding:5px;border-radius:16px;margin:6px 0 10px}
@@ -889,7 +893,7 @@ main:has(.hrails){max-width:1560px}
 <rect width="1000" height="1000" fill="var(--bg)"/>
 <g class="clp"><defs><pattern id="cldots" width="26" height="26" patternUnits="userSpaceOnUse"><circle class="dt" cx="13" cy="13" r="2"/></pattern></defs><rect width="1000" height="1000" fill="url(#cldots)"/>
 <circle class="ol" cx="420" cy="600" r="26" stroke="#3b6ff6"/><path class="ol" d="M640 560 l26 44 h-52z" stroke="#ef4444"/><rect class="ol" x="250" y="320" width="44" height="44" rx="6" transform="rotate(18 272 342)" stroke="#22b35e"/>
-<path class="ol" d="M860 470 l16 16 m0 -16 l-16 16" stroke="#8b45e8"/><path class="ol" d="M80 380 q15 -18 30 0 t30 0 t30 0" stroke="#f7931e"/><path class="ol" d="M690 760 l20 0 m-10 -10 l0 20" stroke="#f45bb5"/>
+<path class="ol" d="M860 470 l16 16 m0 -16 l-16 16" stroke="#8b45e8"/><path class="ol" d="M80 380 q15 -18 30 0 t30 0 t30 0" stroke="#f5c400"/><path class="ol" d="M690 760 l20 0 m-10 -10 l0 20" stroke="#f45bb5"/>
 <circle class="ol" cx="560" cy="640" r="18" stroke="#facc15"/><path class="ol" d="M360 760 l22 22 l-22 22 l-22 -22z" stroke="#f45bb5"/><path class="ol" d="M920 330 q15 -18 30 0 t30 0" stroke="#3b6ff6"/><path class="ol" d="M180 520 l14 0 m-7 -7 l0 14" stroke="#22b35e"/></g>
 <g class="sh">
 <rect class="pk" x="40" y="60" width="200" height="200" rx="28" transform="rotate(-12 140 160)"/>
@@ -946,7 +950,7 @@ const ADMIN_HASH='064613fd7da0a2c16c0972407f2049ca134a149df850edb83d982f5a9712c4
 const BROKERS=window.SEEDNY_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
 const TOP=()=>'seedny/v1/'+code+'/';
 const MQ={keepalive:20,reconnectPeriod:3000,connectTimeout:9000,clean:true,protocolVersion:4};
-const COLORS=[{id:'red',hex:'#ef4444'},{id:'blue',hex:'#3b6ff6'},{id:'green',hex:'#22b35e'},{id:'purple',hex:'#8b45e8'},{id:'pink',hex:'#f45bb5'},{id:'orange',hex:'#f7931e'}];
+const COLORS=[{id:'red',hex:'#ef4444'},{id:'blue',hex:'#3b6ff6'},{id:'green',hex:'#22b35e'},{id:'purple',hex:'#8b45e8'},{id:'pink',hex:'#f45bb5'},{id:'orange',hex:'#f5c400'}];
 const SHAPES=['square','circle','triangle','star','diamond','rectangle'];
 const MAXP=12,MAXL=10;
 /* how many colours and shapes are in play depends on the number of players */
@@ -993,7 +997,7 @@ const L=()=>G?.lang==='ar'?'ar':G?.lang==='en'?'en':savedLang;
 const TX={
 en:{
   title:'Seedny',rulesBtn:'Rules',leaveBtn:'Leave game',menu:'Game menu',someone:'Someone',
-  colors:{red:'Red',blue:'Blue',green:'Green',purple:'Purple',pink:'Pink',orange:'Orange'},shapes:{square:'Square',circle:'Circle',triangle:'Triangle',star:'Star',diamond:'Diamond',rectangle:'Rectangle'},
+  colors:{red:'Red',blue:'Blue',green:'Green',purple:'Purple',pink:'Pink',orange:'Yellow'},shapes:{square:'Square',circle:'Circle',triangle:'Triangle',star:'Star',diamond:'Diamond',rectangle:'Rectangle'},
   lab:(c,s)=>`${t('colors')[c]} ${TH()?shName(s).toLowerCase():s}`,
   strikesAria:(n,m)=>`${n} of ${m} wrong guesses`,wheelAria:'Spinning wheel of player names',
   guessed:(g,t)=>`${g} guessed ${t}:`,
@@ -1063,8 +1067,8 @@ en:{
 },
 ar:{
   title:'صيدني',rulesBtn:'القواعد',leaveBtn:'اطلع من اللعبة',menu:'قائمة اللعبة',someone:'لاعب',
-  colors:{red:'أحمر',blue:'أزرق',green:'أخضر',purple:'بنفسجي',pink:'وردي',orange:'برتقالي'},shapes:{square:'مربع',circle:'دائرة',triangle:'مثلث',star:'نجمة',diamond:'دايموند',rectangle:'مستطيل'},
-  lab:(c,s)=>`${shName(s)} ${TH()?.c?(shFem(s)&&TH().c[c]?.arF||TH().c[c]?.ar):shFem(s)?{red:'حمراء',blue:'زرقاء',green:'خضراء',purple:'بنفسجية',pink:'وردية',orange:'برتقالية'}[c]:TX.ar.colors[c]}`,
+  colors:{red:'أحمر',blue:'أزرق',green:'أخضر',purple:'بنفسجي',pink:'وردي',orange:'أصفر'},shapes:{square:'مربع',circle:'دائرة',triangle:'مثلث',star:'نجمة',diamond:'دايموند',rectangle:'مستطيل'},
+  lab:(c,s)=>`${shName(s)} ${TH()?.c?(shFem(s)&&TH().c[c]?.arF||TH().c[c]?.ar):shFem(s)?{red:'حمراء',blue:'زرقاء',green:'خضراء',purple:'بنفسجية',pink:'وردية',orange:'صفراء'}[c]:TX.ar.colors[c]}`,
   strikesAria:(n,m)=>`${n} من ${m} تخمينات غلط`,wheelAria:'عجلة فيها أسماء اللاعبين',
   guessed:(g,t)=>`${g} خمّن رمز ${t}:`,
   correct:'صح!',correctLine:(t,s)=>`رمز ${t} كان ${s}، وطلع من اللعبة.`,
@@ -2137,7 +2141,7 @@ function themeBanner(){const k=G?.theme&&THEMES[G.theme]?G.theme:'',nm=k?THEMES[
   return `<div class="thban${k&&THBG[k]?' thb':k?'':' thcl'}" data-th="${k}" ${thVars(k)}>${k&&THBG[k]?thTileBg(k):''}<span class="thbl">${t('themeBtn')}</span><b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(nm)}</b><span class="thbs">${actS().map(s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="currentColor" color="currentColor" stroke="rgba(0,0,0,.2)" stroke-width="3">${shapeEl(s)}</g></svg>`).join('')}</span></div>`}
 function thFonts(){for(const k in SKINF){if(document.getElementById('skf-'+k))continue;const l=document.createElement('link');l.id='skf-'+k;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+SKINF[k]+'&display=swap';document.head.appendChild(l)}}
 function themeHTML(){thFonts();
-  const cols=['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f7931e'],ids=SHAPES;
+  const cols=['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f5c400'],ids=SHAPES;
   const prev=k=>ids.map((id,i)=>k?`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" color="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="3">${THEMES[k].s[id].svg}</g></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="4">${SHAPE_EL[id]}</g></svg>`).join('');
   const row=(k,name,names)=>`<button class="throw${k&&THBG[k]?' thb':k?'':' thcl'}" data-th="${k||''}" ${thVars(k)} aria-pressed="${(G.theme||'')===(k||'')}">${k&&THBG[k]?thTileBg(k):''}<b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(name)}</b><span class="thprev">${prev(k)}</span><small>${esc(names)}</small></button>`;
   return `${xBtn()}<h2 id="mt">${t('themeH')}</h2><p class="step">${t('themeP')}</p><div class="thlist"><h3 class="thgh">${t('thG').base}</h3>${row(null,THEME_CLASSIC[L()],ids.map(x=>t('shapes')[x]).join(' · '))}${thGroups().map(([g,ks])=>(g==='base'?'':`<h3 class="thgh">${t('thG')[g]}</h3>`)+ks.map(k=>row(k,THEMES[k][L()],ids.map(x=>THEMES[k].s[x][L()]).join(' · '))).join('')).join('')}</div>`;
@@ -2686,7 +2690,7 @@ function thxBack(k,sil){
 function thfxScene(k){return thfxBack(k)+thfxScene0(k)+thfxFront(k)}
 function thfxScene0(k){
   const T=THEMES[k],S=id=>T?T.s[id].svg:SHAPE_EL[id],ic=(id,x,y,sc,fill,cls='',extra='')=>`<g class="${cls}" style="${extra}"><g transform="translate(${x} ${y}) scale(${sc})" filter="url(#sdF)" fill="${fill}" color="${fill}" stroke="rgba(0,0,0,.18)" stroke-width="2">${S(id)}</g></g>`;
-  const C=T&&T.c?id=>T.c[id].hex:id=>(COLORS.find(c=>c.id===id)||COLORS[0]).hex,P=THBG[k]?.pal||['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f7931e'];
+  const C=T&&T.c?id=>T.c[id].hex:id=>(COLORS.find(c=>c.id===id)||COLORS[0]).hex,P=THBG[k]?.pal||['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f5c400'];
   if(!k){const ids=['square','circle','triangle','star','diamond','rectangle'],cs=['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#facc15'];
     return ids.map((id,i)=>{const d=.25+i*.35;return `<g class="fxpop" style="--d:${d.toFixed(2)}s"><g class="fxq${i}" style="--d:${(d+.95).toFixed(2)}s"><g transform="translate(${65+i*150} 272) scale(1.2)" filter="url(#sdF)" fill="${cs[i]}" color="${cs[i]}" stroke="rgba(0,0,0,.18)" stroke-width="2">${SHAPE_EL[id]}</g></g></g>`}).join('')
     +`<g class="fxburst" style="--d:2.5s">${[...Array(18)].map((_,i)=>{const a=i/18*6.283,x=500+Math.cos(a)*380,y=300+Math.sin(a)*210;return `<g transform="translate(${(x-12).toFixed(0)} ${(y-12).toFixed(0)}) scale(.24) rotate(${i*20} 50 50)" fill="${cs[i%6]}">${SHAPE_EL[ids[i%6]]}</g>`}).join('')}</g>`}
@@ -3233,7 +3237,7 @@ function boxSync(){
   const B=G?.box,show=!!B&&B.stage!=='gap'&&(role==='host'||B.stage!=='wait')&&G.phase==='play';
   if(!show){if(!boxEl.hidden&&!boxEl.classList.contains('bxout')){boxEl.classList.add('bxout');clearTimeout(boxHideT);boxHideT=setTimeout(()=>{boxEl.hidden=true;boxEl.classList.remove('bxout');boxEl.innerHTML='';boxEl.dataset.id=''},650)}return}
   clearTimeout(boxHideT);boxEl.classList.remove('bxout');
-  const k=G.theme||'',ty=BOXTY[k]||'gift',P=THBG[k]?.pal||['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f7931e'];
+  const k=G.theme||'',ty=BOXTY[k]||'gift',P=THBG[k]?.pal||['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f5c400'];
   const bkey=B.id+(B.stage==='wait'?'w':'');
   if(boxEl.dataset.id!==bkey&&B.stage==='wait'){
     fxHide();boxEl.dataset.id=bkey;boxSeenShow=0;boxLastSec=-1;
@@ -3414,6 +3418,7 @@ const DECK={
   {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them straight back.','When only two players are left, they guess each other turn by turn.']},
   {ic:'🃏',h:'Secret cards',p:['Everyone gets one secret card to use once, at the start of a turn (30 seconds to decide).'],v:'cards'},
   {ic:'⭐',h:'Points and ghosts',p:['Knock a player out: 1 point. Win: 3 points.','Knocked-out players become ghosts 👻 and vote once for the winner. Right vote: 1 point.','Points add up when you play again.']},
+  {ic:'🎁',h:'Lucky box',p:['After every knockout comes a lucky box round. The big screen counts down 10 seconds first, then the boxes appear on everyone\'s phone.','Every player, still in or knocked out, picks one box within 20 seconds. Each box can be taken only once: first come, first served. No pick in time, no chance.','One box hides +1 point. When everyone has picked or time runs out, the boxes lock for 5 seconds and then open together.','The game waits until the round is over. The host can switch lucky boxes off in Customize.'],v:'boxes'},
   {ic:'🤝',h:'Teams 2 v 2',p:['4 players in two teams. Each player gets one of 18 symbols (3 colours × 6 shapes), and you see your partner\'s symbol on your phone.','Each team shares 4 hearts, and gets 30 seconds at the start to agree on a code.','Roles swap every turn: the scout finds things out, the hunter decides and guesses. Neither can play without the other.']},
   {ic:'📡',h:'A team turn',p:['The scout secretly checks one opponent: their colour, or whether their shape is one of 3. Only the scout sees the result.','The scout sends one signal on the big screen, like 🌊 🔥 🌙. Everyone sees it. No talking.','The hunter guesses or passes. A wrong guess costs a heart and gives a hint.','Once per game the other team can jam: the signal disappears that turn.']},
   {ic:'🏆',h:'Winning as a team',p:['First team to uncover both opponents wins, or when the other team runs out of hearts.','An uncovered player stays in: they scout for good and their partner hunts.','Equal turns: if the team that started wins, the other team gets a last turn. If they uncover both too, a decider round starts.']},
@@ -3427,6 +3432,7 @@ const DECK={
   {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يرد عليه على طول.','إذا بقى لاعبين بس، يخمّنون على بعض دور بدور.']},
   {ic:'🃏',h:'الكروت السرية',p:['كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية دوره (عنده 30 ثانية يقرر).'],v:'cards'},
   {ic:'⭐',h:'النقاط والأشباح',p:['تطلّع لاعب: نقطة. تفوز: 3 نقاط.','اللي يطلعون يصيرون أشباح 👻 ويصوّتون مرة على الفايز. إذا صح تصويتهم: نقطة.','النقاط تتجمع إذا لعبتوا مرة ثانية.']},
+  {ic:'🎁',h:'الصندوق المحظوظ',p:['بعد كل إقصاء تبدأ جولة صناديق. الشاشة الكبيرة تعد 10 ثواني، وبعدها تطلع الصناديق على جوال كل لاعب.','كل لاعب، سواء باقي في اللعبة أو طالع، يختار صندوق واحد خلال 20 ثانية. كل صندوق ياخذه لاعب واحد بس: الأسرع ياخذه. واللي ما يختار في الوقت تروح عليه.','واحد من الصناديق فيه نقطة إضافية. إذا الكل اختار أو خلص الوقت، تتقفل الصناديق 5 ثواني وبعدين تنفتح كلها مع بعض.','اللعبة توقف لين تخلص الجولة. والمضيف يقدر يطفي الصناديق من التخصيص.'],v:'boxes'},
   {ic:'🤝',h:'وضع الفرق 2 ضد 2',p:['4 لاعبين في فريقين. كل لاعب له رمز من 18 (3 ألوان × 6 أشكال)، وتشوف رمز شريكك على جوالك.','لكل فريق 4 قلوب مشتركة، و30 ثانية في البداية تتفقون فيها على شفرة.','الأدوار تتبدل كل دور: الكشّاف يجيب المعلومة، والصيّاد يقرر ويخمّن. وما يقدر واحد منهم يلعب بدون الثاني.']},
   {ic:'📡',h:'دور الفريق',p:['الكشّاف يفحص خصم بالسر: يا يعرف لونه، يا يختار 3 أشكال ويعرف إذا رمزه واحد منها. النتيجة تطلع على جواله بس.','يرسل إشارة وحدة على الشاشة الكبيرة، مثل 🌊 أو 🔥 أو 🌙. الكل يشوفها، والكلام ممنوع.','الصيّاد يخمّن أو يمرّر. الغلط ينقص قلب ويطلع تلميح.','الفريق الثاني يقدر يشوّش مرة وحدة في اللعبة، فتختفي الإشارة ذاك الدور.']},
   {ic:'🏆',h:'الفوز في الفرق',p:['أول فريق يكشف الخصمين، أو إذا خلصت قلوب الفريق الثاني.','اللي ينكشف ما يطلع: يصير كشّاف دائم، وشريكه صيّاد دائم.','أدوار متساوية: إذا فاز الفريق اللي بدأ، ياخذ الثاني دور أخير. وإذا كشف هو بعد الخصمين، تصير جولة حاسمة.']},
@@ -3437,6 +3443,7 @@ function deckVis(v){
     return `<div class="dv tiers">${R.map(r=>`<div><b dir="ltr">${r[0]}</b><small>${L()==='ar'?'لاعب':'players'}</small><span dir="ltr">${r[1]}</span><em>${'❤️'.repeat(+r[2])}</em></div>`).join('')}</div>`}
   if(v==='flow'){const a=L()==='ar'?['اختر','يوافق / يشتّت','خمّن']:['Choose','Agree / distract','Guess'];return `<div class="dv flow">${a.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join(`<b aria-hidden="true">${L()==='ar'?'←':'→'}</b>`)}</div>`}
   if(v==='hints')return `<div class="dv hints">${hintHTML({h:'c'})}${hintHTML({h:'s'})}${hintHTML({h:'n'})}</div>`;
+  if(v==='boxes'){const P=['#ef4444','#3b6ff6','#22b35e','#8b45e8'];return `<div class="dv dboxes">${P.map((c,i)=>`<span class="${i===2?'win':''}">${boxSVG('gift',c)}${i===2?'<b>+1</b>':''}</span>`).join('')}</div>`}
   if(v==='cards')return `<div class="dv dcards">${CARD_KINDS.map(k=>`<div class="k-${k}"><span>${cIc(k)}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>`).join('')}</div>`;
   return '';
 }
