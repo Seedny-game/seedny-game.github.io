@@ -45,6 +45,7 @@ main.phone{max-width:560px}
 @media(min-width:700px){main.phone{max-width:680px}}
 @media(min-width:900px){main.phone:has(.pgrid){max-width:1180px}.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}.pgc>.card:last-child{margin-bottom:0}}
 nav.top,header,main,.symfab,.sympop,.ov>*,.brk>*{zoom:var(--z,1)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html.fit nav.top,html.fit header,html.fit main{zoom:var(--zf,1)}
 html.fit,html.fit body{overflow:hidden;height:100%}html.fitz,html.fitz body{overflow:auto}
 html.fit main{padding-bottom:12px}html.fit main .card:last-child,html.fit .pgc>.card:last-child,html.fit .stage>.card{margin-bottom:0}
@@ -558,7 +559,7 @@ main:has(.hrails){max-width:1560px}
 .throw.thb small{color:var(--mut)}
 .throw.thb[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
 :root[data-mode=light] .thbg .dk,:root:not([data-mode=light]) .thbg .lt{display:none}
-.thb[data-th=qatar] .thbg{-webkit-mask-image:none;mask-image:none;width:34%}
+.thb[data-th=qatar] .thbg{-webkit-mask-image:none;mask-image:none;width:100%}.thb[data-th=qatar]{border-color:#c9a227!important;box-shadow:inset 0 0 0 1px rgba(255,215,140,.35),0 4px 14px -6px rgba(90,10,34,.6)}:root[dir=ltr] .thb[data-th=qatar] .thbg{transform:scaleX(-1)}.thb[data-th=qatar][aria-pressed=true]{outline:3px solid var(--blue2);outline-offset:2px}
 :root[dir=ltr] .throw.thb[data-th=qatar] .thbg{transform:scaleX(-1)}
 .throw.thb[data-th=qatar] .thprev{background:rgba(255,255,255,.92)}.throw.thb[data-th=qatar] small,.thban.thb[data-th=qatar] .thbl{color:#f6dbe3}.throw.thb[data-th=qatar] b,.thban.thb[data-th=qatar] b{color:#fff}
 .fxrise{animation:fxRise 2.4s cubic-bezier(.2,.7,.3,1) .1s both}@keyframes fxRise{from{transform:translateY(300px)}to{transform:none}}
@@ -651,9 +652,9 @@ function fitZ(){
   const H=innerHeight,set=z=>R.style.setProperty('--zf',z.toFixed(3));
   let z=b;set(z);
   const A=document.getElementById('app'),bot=()=>A?A.getBoundingClientRect().bottom+R.scrollTop:R.scrollHeight;
-  const ph=innerWidth<700,ae=document.activeElement;
+  const small=innerWidth<700,ph=small||document.body.dataset.role==='phone',ae=document.activeElement;
   if(ph&&ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return;
-  const zmin=ph?.62:.35;
+  const zmin=small?.62:ph?.8:.35;
   if(bot()>H+1){let lo=zmin,hi=b;set(lo);if(bot()<=H+1){for(let i=0;i<8;i++){const m=(lo+hi)/2;set(m);if(bot()<=H+1)lo=m;else hi=m}}z=lo;set(z)}
   R.classList.toggle('fitz',UZ>1.01||(ph&&bot()>H+1));
   set(z*UZ);
@@ -1171,7 +1172,7 @@ function freshGame(lang){
   newGame(lang);hostStart();
 }
 function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null,keepT=G?G.theme||null:store.get('seedny-theme')||null,keepM=G?G.mode||null:store.get('seedny-gmode')||null;clearTimeout(planT);G={custom:keepC,theme:keepT,mode:keepM,tpair:G?.tpair||0,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
-const EMO=[['laugh','😂','Haha','ضحك'],['cry','😭','Crying','صياح'],['mad','😡','Angry','معصّب'],['sad','😞','Upset','زعلان'],['nerv','😰','Nervous','متوتر'],['cool','😎','Confident','واثق']],EMO_MAX=5,EMO_GAP=4000;
+const EMO=[['laugh','😂','Haha','ضحك'],['cry','😭','Crying','صياح'],['mad','😡','Angry','معصّب'],['sad','😞','Upset','زعلان'],['nerv','😰','Nervous','متوتر'],['cool','😎','Confident','واثق']],EMO_MAX=10,EMO_GAP=4000;
 const emoOn=()=>!!G&&['wheel','plan','play','over'].includes(G.phase)&&!G.brk;
 const emoLeft=id=>Math.max(0,EMO_MAX-((G?.emo&&G.emo.d===G.deal&&G.emo.n[id])||0));
 let emoAt={},emoRT=0;
@@ -1693,14 +1694,17 @@ function symsetHTML(k){
 let cdraft=null;
 function thTileBg(k){
   const B=THBG[k],T=THEMES[k],ids=SHAPES;
-  if(k==='qatar'){let s='';for(let i=0;i<9;i++)s+=`<path d="M70 ${i*100/9} L96 ${(i+.5)*100/9} L70 ${(i+1)*100/9}Z" fill="#fff"/>`;
-    return `<span class="thbg" aria-hidden="true"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><rect width="160" height="100" fill="#8a1538"/><rect width="70" height="100" fill="#fff"/>${s}</svg></span>`}
+  if(k==='qatar'){let d='M0 0 L46 0';for(let i=0;i<9;i++)d+=` L64 ${((i+.5)*100/9).toFixed(2)} L46 ${((i+1)*100/9).toFixed(2)}`;d+=' L0 100Z';
+    return `<span class="thbg" aria-hidden="true"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><defs><linearGradient id="qfw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ece6e2"/></linearGradient>
+<linearGradient id="qfold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".10"/><stop offset=".18" stop-color="#fff" stop-opacity=".10"/><stop offset=".38" stop-color="#000" stop-opacity=".14"/><stop offset=".6" stop-color="#fff" stop-opacity=".12"/><stop offset=".82" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="qsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+<path d="${d}" fill="url(#qfw)"/><path d="${d}" fill="none" stroke="#000" stroke-opacity=".08" stroke-width=".6"/><rect width="160" height="100" fill="url(#qfold)"/><rect width="160" height="100" fill="url(#qsh)"/></svg></span>`}
   const one=(lt)=>{const c=lt?B.l:B.d,id=`tg${k}${lt?'l':'d'}`;
     const ic=[[860,760,300,-14,0],[640,900,170,12,3]].map(([x,y,sz,r,j])=>{const col=B.pal[j%B.pal.length];return `<g opacity="${lt?.28:.35}" transform="translate(${x} ${y}) rotate(${r}) translate(${-sz/2} ${-sz/2}) scale(${sz/100})" fill="${col}" color="${col}">${T.s[ids[j%ids.length]].svg}</g>`}).join('');
     return `<g class="${lt?'lt':'dk'}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="1000" height="1000" fill="url(#${id})"/>${B.sc(lt)}${ic}</g>`};
   return `<span class="thbg" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMax slice">${one(true)}${one(false)}</svg></span>`;
 }
-const thVars=k=>{const B=k&&THBG[k];if(!B)return '';const q=k==='qatar';return `style="--tgl:${q?'#8a1538':`linear-gradient(${B.l[0]},${B.l[1]})`};--tgd:${q?'#8a1538':`linear-gradient(${B.d[0]},${B.d[1]})`}"`};
+const thVars=k=>{const B=k&&THBG[k];if(!B)return '';const q=k==='qatar';const qg='linear-gradient(115deg,#5c0a22 0%,#8a1538 45%,#a01c46 70%,#6e0f2d 100%)';return `style="--tgl:${q?qg:`linear-gradient(${B.l[0]},${B.l[1]})`};--tgd:${q?qg:`linear-gradient(${B.d[0]},${B.d[1]})`}"`};
 function themeBanner(){const k=G?.theme&&THEMES[G.theme]?G.theme:'',nm=k?THEMES[k][L()]:THEME_CLASSIC[L()];
   return `<div class="thban${k&&THBG[k]?' thb':''}" data-th="${k}" ${thVars(k)}>${k&&THBG[k]?thTileBg(k):''}<span class="thbl">${t('themeBtn')}</span><b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(nm)}</b><span class="thbs">${actS().map(s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="currentColor" color="currentColor" stroke="rgba(0,0,0,.2)" stroke-width="3">${shapeEl(s)}</g></svg>`).join('')}</span></div>`}
 function thFonts(){for(const k in SKINF){if(document.getElementById('skf-'+k))continue;const l=document.createElement('link');l.id='skf-'+k;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+SKINF[k]+'&display=swap';document.head.appendChild(l)}}
