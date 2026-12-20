@@ -526,6 +526,26 @@ main:has(.hrails){max-width:1560px}
 .fxsail2{animation:fxSail2 4.6s ease-in-out .1s both}@keyframes fxSail2{from{transform:translateX(-260px)}to{transform:translateX(760px)}}
 .fxrise2{animation:fxRise2 1s cubic-bezier(.3,1.5,.5,1) 2.1s both}@keyframes fxRise2{from{transform:translateY(120px);opacity:0}to{transform:none;opacity:1}}
 .fxflag{animation:fxFlag 1s cubic-bezier(.2,.8,.3,1) .1s both}@keyframes fxFlag{from{transform:translateX(-120px)}to{transform:none}}
+.avgh{grid-column:1/-1;margin:6px 2px 0;font-size:12px;font-weight:900;color:var(--mut);text-align:start;display:flex;align-items:center;gap:6px}.avgh:first-child{margin-top:0}.avgh::after{content:'';flex:1;height:2px;background:var(--line);border-radius:2px}
+.emobar{display:grid;gap:6px;padding:10px 12px}.emobar .emh{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:14px;color:var(--mut)}.emobar .emh b{color:var(--ink)}
+.emos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.emos button{display:grid;justify-items:center;gap:1px;padding:6px 2px;border-radius:14px;background:var(--panel2);border:2px solid var(--line);font-size:11px;font-weight:800;color:var(--ink);min-height:0}
+.emos button i{font-style:normal;font-size:28px;line-height:1.1}.emos button:disabled{opacity:.4}.emos button:not(:disabled):active{transform:scale(.92)}
+.emof{position:fixed;bottom:8vh;z-index:70;display:grid;justify-items:center;gap:4px;pointer-events:none;animation:emoUp 3.6s cubic-bezier(.2,.8,.3,1) forwards}
+.emof .ee{font-size:clamp(70px,9vw,130px);line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:emoWob .5s ease-in-out 3 alternate}
+.emof .en{display:flex;align-items:center;gap:6px;background:var(--panel);color:var(--ink);border:3px solid var(--blue);border-radius:999px;padding:4px 14px 4px 6px;font-weight:900;font-size:clamp(16px,1.8vw,24px);box-shadow:0 6px 0 -2px var(--shadow)}
+.emof .en .av{width:40px;height:40px}.emof .en .av svg{width:100%;height:100%}
+@keyframes emoUp{0%{transform:translateY(80px) scale(.3);opacity:0}12%{transform:translateY(0) scale(1.1);opacity:1}20%{transform:scale(1)}80%{opacity:1}100%{transform:translateY(-46vh) scale(.9);opacity:0}}
+@keyframes emoWob{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.brkph .editme{margin-top:12px}
+.throw.thb{position:relative;overflow:hidden;isolation:isolate;border-width:3px;min-height:86px}
+.throw.thb .thbg{position:absolute;inset:0;z-index:-1;pointer-events:none}.throw.thb .thbg svg{width:100%;height:100%;display:block}
+.throw.thb b{font-size:18px;padding:1px 10px;border-radius:999px;background:color-mix(in srgb,var(--panel) 78%,transparent)}
+.throw.thb .thprev{padding:3px 6px;border-radius:12px;background:color-mix(in srgb,var(--panel) 55%,transparent)}
+.throw.thb small{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--panel) 78%,transparent);color:var(--ink)}
+.throw.thb[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
+:root[data-mode=light] .thbg .dk,:root:not([data-mode=light]) .thbg .lt{display:none}
+.throw.thb[data-th=qatar] b,.throw.thb[data-th=qatar] small{background:rgba(255,255,255,.14);color:#fff}.throw.thb[data-th=qatar] .thprev{background:rgba(255,255,255,.9)}
+:root[dir=ltr] .throw.thb[data-th=qatar] .thbg{transform:scaleX(-1)}
 .fxrise{animation:fxRise 2.4s cubic-bezier(.2,.7,.3,1) .1s both}@keyframes fxRise{from{transform:translateY(300px)}to{transform:none}}
 .fxdrift{animation:fxDrift 7s linear var(--d) both}@keyframes fxDrift{from{transform:translateX(-60px)}to{transform:translateX(140px)}}
 .fxhop{animation:fxHop .5s ease-in-out var(--d) infinite alternate}@keyframes fxHop{to{transform:translateY(-20px)}}
@@ -674,6 +694,7 @@ let role='home';            // home | host | phone
 let code=(qs.get('g')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
 let adminKey=qs.get('admin')||store.get('seedny-admin')||'';
 let pid='',ident=null;
+let editOpen=false,emoT=0;
 let draftAv=store.get('seedny-av')||'',draftName=store.get('seedny-name')||'',savedLang=store.get('seedny-lang')==='ar'?'ar':'en',mode=store.get('seedny-mode')==='dark'?'dark':'light';
 
 /* ---------- shared state ---------- */
@@ -952,6 +973,8 @@ Object.assign(TX.en,{card_life:'Extra life',cardP_life:'You get one extra heart.
 Object.assign(TX.ar,{card_life:'حياة إضافية',cardP_life:'تاخذ قلب زيادة.',use_life:'❤️ خذ الحياة الإضافية',card_double:'تخمين مزدوج',cardP_double:'هالدور تخمّن لونين أو رمزين مرة وحدة.',use_double:'✌️ استخدم التخمين المزدوج',noteLife:n=>`${n} أخذ حياة إضافية`,noteDouble:n=>`${n} عنده تخمين مزدوج هالدور`,dblH:'تخمين مزدوج: لونين أو رمزين',dblC:'لونين',dblS:'رمزين',pick2:'اختر ٢',or:'أو'});
 Object.assign(TX.en,{qrBtn:'QR · Join',qrH:'Join the next round',qrP:'Scan to join. New players wait in the waiting room and come in when this game ends.',waitingN:n=>`Waiting room (${n})`,waitNone:'Nobody waiting yet.',wrH:"You're in the waiting room",wrP:"A game is on now. You'll join as soon as it ends.",wrLeave:'Leave the waiting room',wrJoin:'Join the waiting room',lateP:'Sign up now and wait — you join as soon as this game ends.'});
 Object.assign(TX.ar,{qrBtn:'QR · دخول',qrH:'ادخل الجولة الجاية',qrP:'امسح الكود وادخل. اللي يدخل الحين ينتظر بغرفة الانتظار ويدخل أول ما تخلص اللعبة.',waitingN:n=>`غرفة الانتظار (${n})`,waitNone:'ما فيه أحد ينتظر للحين.',wrH:'أنت بغرفة الانتظار',wrP:'فيه لعبة شغالة الحين. بتدخل أول ما تخلص.',wrLeave:'اطلع من الانتظار',wrJoin:'ادخل غرفة الانتظار',lateP:'سجّل الحين وانتظر، بتدخل أول ما تخلص هاللعبة.'});
+Object.assign(TX.en,{emoH:'Reactions',emoLeft:n=>`${n} left`,avG:{wild:'Predators',sea:'Sea',birds:'Birds',farm:'Pets & farm',forest:'Wild',bugs:'Reptiles & bugs',magic:'Fantasy'},brkEdit:'Change your name or animal'});
+Object.assign(TX.ar,{emoH:'إيحاءات',emoLeft:n=>`باقي ${n}`,avG:{wild:'المفترسات',sea:'البحر',birds:'الطيور',farm:'الأليفة والمزرعة',forest:'البرية',bugs:'الزواحف والحشرات',magic:'خيالية'},brkEdit:'غيّر اسمك أو حيوانك'});
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{if(k==='colors'&&TH()?.c){const C=TH().c,o={};for(const id in C)o[id]=C[id][L()];return o}const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
@@ -1017,9 +1040,11 @@ const AVS=[
 const avSvg=id=>{const a=AVS.find(x=>x.id===id);return a?`<svg viewBox="0 0 100 100" role="img" aria-label="${a[L()]}">${a.svg()}</svg>`:''};
 const avTag=(p,cls='')=>p?.av?`<span class="av ${cls}">${avSvg(p.av)}</span>`:'';
 const nmRow=(p,extra='')=>`<span class="nmrow">${avTag(p)}<span>${esc(p.name)}${extra}</span></span>`;
+const AVG=[['wild',['lion','tiger','cheetah','wolf','fox','bear']],['sea',['fish','octopus','whale','shark','turtle']],['birds',['falcon','owl','parrot','flamingo','penguin','duck','goose']],['farm',['cat','rabbit','horse','camel']],['forest',['elephant','giraffe','panda','monkey','squirrel']],['bugs',['croc','frog','scorpion','bee','butterfly']],['magic',['unicorn','dino']]];
 function avPicker(){
-  const taken=[...players(),...(G?.wait||[])].filter(p=>p.pid!==pid).map(p=>p.av);
-  return `<p class="step">${t('pickAvLbl')}</p><div class="avs" role="group" aria-label="${t('pickAvLbl')}">${AVS.map(a=>`<button type="button" data-a="av" data-v="${a.id}" aria-pressed="${draftAv===a.id}" ${taken.includes(a.id)?'disabled':''}>${avSvg(a.id)}<span>${a[L()]}</span></button>`).join('')}</div>`;
+  const taken=[...players(),...(G?.wait||[])].filter(p=>p.pid!==pid).map(p=>p.av),seen=new Set(AVG.flatMap(g=>g[1])),rest=AVS.filter(a=>!seen.has(a.id)).map(a=>a.id);
+  const btn=a=>`<button type="button" data-a="av" data-v="${a.id}" aria-pressed="${draftAv===a.id}" ${taken.includes(a.id)?'disabled':''}>${avSvg(a.id)}<span>${a[L()]}</span></button>`;
+  return `<p class="step">${t('pickAvLbl')}</p><div class="avs" role="group" aria-label="${t('pickAvLbl')}">${AVG.concat(rest.length?[['magic',rest]]:[]).map(([g,ids])=>`<div class="avgh">${t('avG')[g]}</div>`+ids.map(id=>AVS.find(a=>a.id===id)).filter(Boolean).map(btn).join('')).join('')}</div>`;
 }
 const icon=sh=>TH()?`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" stroke="none">${shapeEl(sh)}</g></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10">${shapeEl(sh)}</g></svg>`;
 
@@ -1129,13 +1154,34 @@ function freshGame(lang){
   newGame(lang);hostStart();
 }
 function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null,keepT=G?G.theme||null:store.get('seedny-theme')||null,keepM=G?G.mode||null:store.get('seedny-gmode')||null;clearTimeout(planT);G={custom:keepC,theme:keepT,mode:keepM,tpair:G?.tpair||0,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
+const EMO=[['laugh','😂','Haha','ضحك'],['cry','😭','Crying','صياح'],['mad','😡','Angry','معصّب'],['sad','😞','Upset','زعلان'],['nerv','😰','Nervous','متوتر'],['cool','😎','Confident','واثق']],EMO_MAX=5,EMO_GAP=4000;
+const emoOn=()=>!!G&&['wheel','plan','play','over'].includes(G.phase)&&!G.brk;
+const emoLeft=id=>Math.max(0,EMO_MAX-((G?.emo&&G.emo.d===G.deal&&G.emo.n[id])||0));
+let emoAt={},emoRT=0;
+function hostEmo(id,d){
+  const p=players().find(x=>x.pid===id),e=EMO.find(x=>x[0]===d.e);if(!p||!e||!emoOn())return;
+  if(!G.emo||G.emo.d!==G.deal)G.emo={d:G.deal,n:{}};
+  if(emoLeft(id)<=0||Date.now()-(emoAt[id]||0)<EMO_GAP-300)return;
+  emoAt[id]=Date.now();G.emo.n[id]=(G.emo.n[id]||0)+1;push();emoShow(p,e);
+}
+function emoShow(p,e){
+  const el=document.createElement('div');el.className='emof';el.setAttribute('role','status');
+  el.style.left=(6+Math.random()*78)+'vw';el.innerHTML=`<span class="ee">${e[1]}</span><span class="en">${avTag(p)}<span>${esc(p.name)} · ${e[L()==='ar'?3:2]}</span></span>`;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),3700);sfx('emo');
+}
+function emoBar(){
+  const me=players()[meIdx()];if(!me||!emoOn())return '';const n=emoLeft(pid),wait=Date.now()-emoT<EMO_GAP;
+  if(wait){clearTimeout(emoRT);emoRT=setTimeout(()=>render(),EMO_GAP-(Date.now()-emoT)+30)}
+  return `<section class="card emobar"><div class="emh"><span>${t('emoH')}</span><b>${t('emoLeft',n)}</b></div><div class="emos">${EMO.map(([k,e,en,ar])=>`<button type="button" data-a="emo" data-v="${k}" ${!n||wait?'disabled':''} aria-label="${L()==='ar'?ar:en}"><i>${e}</i>${L()==='ar'?ar:en}</button>`).join('')}</div></section>`;
+}
 function hostMsg(id,d){
   if(d.type==='ping')return;
   if(d.type==='hello'){
     if(!G)return;
     if(d.join&&G.phase!=='lobby'){
       const name=String(d.name||'').trim().slice(0,14),av=AVS.some(a=>a.id===d.av)?d.av:'',W=G.wait||(G.wait=[]),me=W.find(w=>w.pid===id),all=[...players(),...W];
-      if(players().some(p=>p.pid===id)){}
+      if(players().some(p=>p.pid===id)){const me2=players().find(p=>p.pid===id),oth=[...players(),...W].filter(p=>p.pid!==id);
+        if(G.brk&&name&&av){if(oth.some(p=>p.name.toLowerCase()===name.toLowerCase()))hostErr(id,'nameTaken');else if(oth.some(p=>p.av===av))hostErr(id,'avTaken');else{me2.name=name;me2.av=av}}}
       else if(!name)hostErr(id,'typeName');
       else if(!av)hostErr(id,'pickAv');
       else if(all.some(p=>p.pid!==id&&p.name.toLowerCase()===name.toLowerCase()))hostErr(id,'nameTaken');
@@ -1157,6 +1203,7 @@ function hostMsg(id,d){
     push();return;
   }
   if(!G)return;
+  if(d.type==='emo'){hostEmo(id,d);return}
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='target')hostTarget(id,d);
   else if(['agree','discuss','endtalk','claim'].includes(d.type))hostStepMsg(id,d);
@@ -1615,10 +1662,20 @@ function symsetHTML(k){
 }
 /* ---------- Customize dialog (big screen only) ---------- */
 let cdraft=null;
-function themeHTML(){
+function thTileBg(k){
+  const B=THBG[k],T=THEMES[k],ids=SHAPES;
+  if(k==='qatar'){let s='';for(let i=0;i<9;i++)s+=`<path d="M70 ${i*100/9} L96 ${(i+.5)*100/9} L70 ${(i+1)*100/9}Z" fill="#fff"/>`;
+    return `<span class="thbg" aria-hidden="true"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><rect width="300" height="100" fill="#8a1538"/><rect width="70" height="100" fill="#fff"/>${s}</svg></span>`}
+  const one=(lt)=>{const c=lt?B.l:B.d,id=`tg${k}${lt?'l':'d'}`;
+    const ic=[[860,760,300,-14,0],[640,900,170,12,3]].map(([x,y,sz,r,j])=>{const col=B.pal[j%B.pal.length];return `<g opacity="${lt?.28:.35}" transform="translate(${x} ${y}) rotate(${r}) translate(${-sz/2} ${-sz/2}) scale(${sz/100})" fill="${col}" color="${col}">${T.s[ids[j%ids.length]].svg}</g>`}).join('');
+    return `<g class="${lt?'lt':'dk'}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="1000" height="1000" fill="url(#${id})"/>${B.sc(lt)}${ic}</g>`};
+  return `<span class="thbg" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMax slice">${one(true)}${one(false)}</svg></span>`;
+}
+function thFonts(){for(const k in SKINF){if(document.getElementById('skf-'+k))continue;const l=document.createElement('link');l.id='skf-'+k;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+SKINF[k]+'&display=swap';document.head.appendChild(l)}}
+function themeHTML(){thFonts();
   const cols=['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f7931e'],ids=SHAPES;
   const prev=k=>ids.map((id,i)=>k?`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" color="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="3">${THEMES[k].s[id].svg}</g></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="4">${SHAPE_EL[id]}</g></svg>`).join('');
-  const row=(k,name,names)=>`<button class="throw" data-th="${k||''}" aria-pressed="${(G.theme||'')===(k||'')}"><b>${esc(name)}</b><span class="thprev">${prev(k)}</span><small>${esc(names)}</small></button>`;
+  const row=(k,name,names)=>`<button class="throw${k&&THBG[k]?' thb':''}" data-th="${k||''}" aria-pressed="${(G.theme||'')===(k||'')}">${k&&THBG[k]?thTileBg(k):''}<b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(name)}</b><span class="thprev">${prev(k)}</span><small>${esc(names)}</small></button>`;
   return `<h2 id="mt">${t('themeH')}</h2><p class="step">${t('themeP')}</p><div class="thlist">${row(null,THEME_CLASSIC[L()],ids.map(x=>t('shapes')[x]).join(' · '))}${Object.entries(THEMES).map(([k,v])=>row(k,v[L()],ids.map(x=>v.s[x][L()]).join(' · '))).join('')}</div><div class="btns"><button class="ghost" data-m="close">${t('close')}</button></div>`;
 }
 document.getElementById('mbody').addEventListener('click',e=>{
@@ -1829,9 +1886,10 @@ function gmodeHTML(){
   return `<h2 id="mt">${t('gmH')}</h2><div class="thlist gml">${row('classic','👤',t('gmClassic'),t('gmClassicP'))}${row('teams','🤝',t('gmTeams'),t('gmTeamsP'))}</div><div class="btns"><button class="ghost" data-m="close">${t('close')}</button></div>`;
 }
 function railsWrap(html){
-  if(!G||!['wheel','plan','play'].includes(G.phase))return html;
-  const shp=actS().map(s=>`<div class="ri"><svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="currentColor" color="currentColor" stroke="rgba(0,0,0,.2)" stroke-width="3">${shapeEl(s)}</g></svg><span>${esc(shName(s))}</span></div>`).join('');
-  const col=actC().map(c=>`<div class="ri"><span class="sw" style="background:${hexOf(c.id)}"></span><span>${esc(t('colors')[c.id])}</span></div>`).join('');
+  if(!G||!['lobby','wheel','plan','play'].includes(G.phase))return html;
+  const lt=G.phase==='lobby'&&G.mode==='teams',S=lt?SHAPES.slice():actS(),Cs=lt?COLORS.slice(0,3):actC();
+  const shp=S.map(s=>`<div class="ri"><svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="currentColor" color="currentColor" stroke="rgba(0,0,0,.2)" stroke-width="3">${shapeEl(s)}</g></svg><span>${esc(shName(s))}</span></div>`).join('');
+  const col=Cs.map(c=>`<div class="ri"><span class="sw" style="background:${hexOf(c.id)}"></span><span>${esc(t('colors')[c.id])}</span></div>`).join('');
   return `<div class="hrails"><aside class="rail rs" aria-label="${t('railS')}"><h3>${t('railS')}</h3>${shp}</aside><div class="rmid">${html}</div><aside class="rail rc" aria-label="${t('railC')}"><h3>${t('railC')}</h3>${col}</aside></div>`;
 }
 function hostView(){
@@ -1902,10 +1960,11 @@ function phoneView(){
   const nc=netCard()+bellBar();
   if(!G)return nc||`<section class="card hand"><h2>${t('noGame')}</h2><p>${t('noGameP')}</p></section>`;
   const mi=meIdx(),mine=players()[mi];
-  if(G.brk&&G.phase!=='lobby')return `${nc}<section class="card hand brkph"><h2>${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}</section>`;
+  if(G.brk&&G.phase!=='lobby')return `${nc}<section class="card hand brkph"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${mine?`${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div>
+      <details class="editme"${editOpen?' open':''}><summary>✏️ ${t('brkEdit')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details>`:''}</section>`;
   if(G.phase==='lobby'){
     if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>${TEAMS()?`<p><span class="tag">${t('tModeLobby')}</span>${mateOf(pid)?` <span class="tag">${t('tMateLobby',esc(nameOf(mateOf(pid))))}</span>`:''}</p>`:''}
-      <details class="editme"><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`;
+      <details class="editme"${editOpen?' open':''}><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`;
     if(players().length>=maxPlayers())return `${nc}<section class="card hand"><h2>${t('full')}</h2><p>${t('fullP')}</p></section>`;
     return `${nc}<section class="card"><h2>${t('joinGame')}</h2><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
       ${avPicker()}<button class="big" style="margin-top:16px">${t('join')}</button></form></section>`;
@@ -1915,7 +1974,7 @@ function phoneView(){
     if(players().length+(G.wait?.length||0)>=maxPlayers())return `${nc}<section class="card hand"><h2>${t('running')}</h2><p>${t('runningP')}</p></section>${tb}`;
     return `${nc}<section class="card"><h2>${t('running')}</h2><p>${t('lateP')}</p><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
       ${avPicker()}<button class="big" style="margin-top:16px">${t('wrJoin')}</button></form></section>${tb}`}
-  if(TEAMS()&&G.teams)return tPhoneView(nc,mine);
+  if(TEAMS()&&G.teams)return tPhoneView(nc,mine)+emoBar();
   let main='';
   if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('lookBigP')}</p></section>`;
   else if(G.phase==='play'){
@@ -1928,9 +1987,9 @@ function phoneView(){
     else if(G.step)main=`<section class="card hand">${stepInfoHTML()}</section>`;
     else main=`<section class="card hand"><p>${t('nowGuessing')}</p>${avTag(players()[G.cur],'lg')}<div class="who">${esc(players()[G.cur]?.name)}</div>${lastHTML()}</section>`;
   }
-  else if(G.phase==='over'){const w=ranking()[0];return `${nc}<section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div>${lastHTML()}</section>`+scoreHTML()+revealHTML()}
+  else if(G.phase==='over'){const w=ranking()[0];return `${nc}<section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div>${lastHTML()}</section>`+emoBar()+scoreHTML()+revealHTML()}
   const sw=swapped&&!mine.out?`<section class="card swapc"><b>${t('swappedH')}</b><p>${t('swappedP')}</p><button class="ghost small" data-a="swapOk">${t('gotIt')}</button></section>`:'';
-  return nc+`<div class="pgrid"><div class="pgc">`+sw+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+(mine.out?'':'<div class="fabspace"></div>');
+  return nc+`<div class="pgrid"><div class="pgc">`+sw+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+emoBar()+(mine.out?'':'<div class="fabspace"></div>');
 }
 
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>';
@@ -2208,6 +2267,7 @@ function sfx(k,o){
   if(!soundOn||role!=='host')return;const a=actx();if(!a)return;const n=a.currentTime+.03;
   try{
     if(k==='join'){tone(660,n,.14,'triangle',.28);tone(990,n+.11,.28,'triangle',.28)}
+    else if(k==='emo'){tone(520,n,.09,'sine',.22,880);tone(1040,n+.08,.14,'sine',.16)}
     else if(k==='drum'){const D=SUSPENSE/1000-.15;for(let x=0;x<D;x+=.055)noise(n+x,.07,.04+.3*(x/D)**1.5,1200+Math.random()*500);tone(110,n,D,'sine',.05,180)}
     else if(k==='spin'&&o){
       // a click each time a slice passes the pointer, following the wheel's own ease-out curve, then a ding
@@ -2376,7 +2436,7 @@ function render(){
   document.getElementById('sndBtn').hidden=role!=='host';
   {const lg=document.getElementById('langBtn');lg.hidden=role==='phone';lg.textContent=t('otherLang');lg.lang=L()==='ar'?'en':'ar';lg.setAttribute('aria-label',t('otherLangAria'))}
   applyMode();applySnd();applyFs();applyThemeBg();brkSync();
-  const f=document.activeElement?.id,pos=document.activeElement?.selectionStart;
+  const f=document.activeElement?.id,pos=document.activeElement?.selectionStart,avsc=document.querySelector('.avs')?.scrollTop||0;
   app.className=role==='host'?'':'phone';
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);
    const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;fitSoon();
@@ -2387,6 +2447,7 @@ function render(){
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
   app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView():homeView());
+  {const av=document.querySelector('.avs');if(av&&avsc)av.scrollTop=avsc}
   if(f==='name'||f==='code'){const n=document.getElementById(f);if(n){n.value=f==='name'?draftName:homeCode;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
   const q=document.getElementById('qr');
   if(q){qrSrc();
@@ -2395,6 +2456,7 @@ function render(){
 
 function qrSrc(){const u=joinUrl();if(qrFor!==u&&window.QRCode){const tmp=document.createElement('div');new QRCode(tmp,{text:u,width:512,height:512,colorDark:'#1b0e48',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});qrData=tmp.querySelector('canvas')?.toDataURL()||'';qrFor=u}return qrData}
 /* ---------- events ---------- */
+app.addEventListener('toggle',e=>{if(e.target.classList?.contains('editme'))editOpen=e.target.open},true);
 app.addEventListener('input',e=>{if(e.target.id==='name'){draftName=e.target.value;store.set('seedny-name',draftName)}if(e.target.id==='code')homeCode=e.target.value});
 app.addEventListener('submit',e=>{
   e.preventDefault();
@@ -2435,6 +2497,7 @@ app.addEventListener('click',e=>{
   else if(a==='unwait'){send({type:'leave'});return}
   else if(a==='tolobby'){if(role==='host'&&G?.phase==='over')toLobby()}
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
+  else if(a==='emo'){if(Date.now()-emoT<EMO_GAP||emoLeft(pid)<=0)return;emoT=Date.now();send({type:'emo',e:b.dataset.v});render()}
   else if(a==='t'){pick.t=b.dataset.u;render()}
   else if(a==='c'){if(G?.phase==='play'&&dblOn()&&pick.dm==='c')pick.cs=tog2(pick.cs||[],b.dataset.v);else pick.c=b.dataset.v;render()}
   else if(a==='s'){if(G?.phase==='play'&&dblOn()&&pick.dm==='s')pick.ss=tog2(pick.ss||[],b.dataset.v);else pick.s=b.dataset.v;render()}
