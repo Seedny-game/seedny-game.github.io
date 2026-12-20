@@ -140,6 +140,8 @@ body.splash header{display:none}body.splash #app{min-height:calc(100vh - 90px);d
 .musmenu>b{font-size:13px;color:var(--mut);padding:2px 8px 4px}.musmenu button{display:flex;align-items:center;gap:10px;text-align:start;background:transparent;border:2px solid transparent;border-radius:12px;padding:9px 10px;font-weight:800;color:var(--ink);min-height:0}
 .musmenu button:hover{background:var(--panel2)}.musmenu button[aria-checked=true]{border-color:var(--blue);background:var(--panel2)}.musmenu i{font-style:normal}
 #musBtn.off{opacity:.55}
+.kickb{min-height:0!important;padding:3px 10px!important;font-size:12px!important;font-weight:900;border-radius:999px!important;background:#fecaca!important;color:#b91c1c!important;border:1.5px solid #fca5a5!important;box-shadow:none!important;line-height:1.4}
+.kickb:hover{background:#fca5a5!important}.big.kickgo{background:#f87171!important;box-shadow:0 5px 0 #dc2626!important;color:#fff!important}
 .cusbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 auto}.cusbtn svg{width:20px;height:20px}.cusbtn.on{border-color:var(--blue2);color:var(--blue2)}
 .symset .sw{width:18px;height:18px}.setrow.shp svg{width:18px;height:18px;color:var(--mut)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel2);padding:5px;border-radius:16px;margin:6px 0 10px}
@@ -1328,6 +1330,8 @@ Object.assign(TX.ar,{boxT:'الصندوق المحظوظ!',boxP:w=>`اختار $
 Object.assign(TX.en,{startGame:'Start game',spTag:'Guess the secret symbols. Last one standing wins!'});Object.assign(TX.ar,{startGame:'ابدأ لعبة',spTag:'خمّن رموز الكل… وآخر واحد يصمد هو الفايز!'});
 Object.assign(TX.en,{homeBtn:'🏠 Home',homeArm:'Tap again: end game & go home'});Object.assign(TX.ar,{homeBtn:'🏠 الرئيسية',homeArm:'اضغط مرة ثانية: تسكّر اللعبة وترجع'});
 Object.assign(TX.en,{musH:'Music',musUp:'Upbeat',musCalm:'Calm',musOff:'No music'});Object.assign(TX.ar,{musH:'الموسيقى',musUp:'حماسي',musCalm:'هادي',musOff:'بدون موسيقى'});
+Object.assign(TX.en,{kickBtn:'Kick',kickAria:n=>`Kick ${n} out of the game`,kickQ:n=>`Kick ${n} out?`,kickP:'Their symbol is revealed to everyone and the game carries on without them. If only one player is left, that player wins.',kickPT:'In teams mode, kicking a player ends the game: the other team wins.',kickedTag:'kicked out by the host'});
+Object.assign(TX.ar,{kickBtn:'طرد',kickAria:n=>`اطرد ${n} من اللعبة`,kickQ:n=>`تبي تطرد ${n}؟`,kickP:'رمزه بينكشف للكل واللعبة تكمل بدونه. وإذا بقى لاعب واحد بس، هو الفايز.',kickPT:'في وضع الفرق، طرد لاعب ينهي اللعبة ويفوز الفريق الثاني.',kickedTag:'طرده المضيف'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1352,7 +1356,7 @@ var CARDTH={
 };
 const t=(k,...a)=>{if(k?.startsWith?.('card_')){const o=CARDTH[G?.theme]?.[k.slice(5)];if(o)return o[L()]}if(k==='colors'&&TH()?.c){const C=TH().c,o={};for(const id in C)o[id]=C[id][L()];return o}const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
-const whyText=p=>{const f=TX[L()].why[p.why];return f?f(p.by||'',maxL()):''};
+const whyText=p=>{if(p.kick)return t('kickedTag');const f=TX[L()].why[p.why];return f?f(p.by||'',maxL()):''};
 const rulesList=()=>`<ol>${t('rules').map(r=>`<li>${r}</li>`).join('')}</ol>`;
 function setLang(l){savedLang=l;store.set('seedny-lang',l)}
 
@@ -1578,7 +1582,7 @@ function hostMsg(id,d){
       else if(players().some(p=>p.pid!==id&&p.av===av))hostErr(id,'avTaken');
       else if(me){me.name=name;me.av=av}
       else if(players().length>=maxPlayers())hostErr(id,'full');
-      else{G.players.push({pid:id,name,av,strikes:0,out:false,why:'',by:'',rev:null});sfx('join')}
+      else{G.players.push({pid:id,name,av,strikes:0,out:false,kick:0,why:'',by:'',rev:null});sfx('join')}
     }
     push();return;
   }
@@ -1748,32 +1752,32 @@ function resolvePending(){
   else{G.cur=ok2?nextAlive(ti):ti;if(ok2||gOut)boxBegin('turn');else turnStart()}
   push();
 }
-function hostLeave(id){
+function hostLeave(id,kick){
   if(G.wait?.some(w=>w.pid===id)){G.wait=G.wait.filter(w=>w.pid!==id);push();return}
   const i=players().findIndex(p=>p.pid===id);if(i<0)return;
   if(G.phase==='lobby'){G.players.splice(i,1);push();return}
-  if(TEAMS()&&G.teams)return tLeave(id);
+  if(TEAMS()&&G.teams)return tLeave(id,kick);
   const p=G.players[i];if(p.out||G.phase==='over')return;
   if(G.step&&(G.step.t===id||G.step.g===id))stepClear();
-  p.out=true;p.why='left';p.rev=SEC?.[id]||null;p.outAt=G.outN=(G.outN||0)+1;
+  p.out=true;p.why='left';if(kick)p.kick=1;p.rev=SEC?.[id]||null;p.outAt=G.outN=(G.outN||0)+1;
   if(alive().length===1){finish();G.last=null}
   else if(G.phase==='play'&&G.cur===i){G.cur=nextAlive(i);G.turn++;turnStart()}
   push();
 }
 function mergeWait(){
   const W=G.wait||[];G.wait=[];
-  for(const w of W){if(players().length>=maxPlayers())break;if(players().some(p=>p.pid===w.pid||p.av===w.av||p.name.toLowerCase()===w.name.toLowerCase()))continue;G.players.push({pid:w.pid,name:w.name,av:w.av,strikes:0,out:false,why:'',by:'',rev:null})}
+  for(const w of W){if(players().length>=maxPlayers())break;if(players().some(p=>p.pid===w.pid||p.av===w.av||p.name.toLowerCase()===w.name.toLowerCase()))continue;G.players.push({pid:w.pid,name:w.name,av:w.av,strikes:0,out:false,kick:0,why:'',by:'',rev:null})}
 }
 function toLobby(){
   mergeWait();stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
-  G.players=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0,lie:null}));
+  G.players=G.players.map(p=>({...p,strikes:0,out:false,kick:0,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0,lie:null}));
   Object.assign(G,{lrdy:{},dbl:null,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
   push();
 }
 function deal(){
   if(G.wait?.length&&G.phase!=='lobby'){if(TEAMS())return toLobby();mergeWait()}
   if(TEAMS())return teamsDeal();
-  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0,lie:null}));G.outN=0;
+  const ps=G.players.map(p=>({...p,strikes:0,out:false,kick:0,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0,lie:null}));G.outN=0;
   const set=setFor(G.players.length);G.colors=set.colors;G.shapes=set.shapes;G.nsym=null;G.lives=CUS()?.lives||livesFor(G.players.length);
   const combos=shuffle(set.colors.flatMap(c=>set.shapes.map(s=>({c,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
@@ -1810,7 +1814,7 @@ const foundIn=i=>(G.teams?.[i]||[]).filter(id=>pOf(id)?.found).length;
 let planT=0;
 function teamsDeal(){
   const T=tPairs();if(!T)return;
-  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,found:false,left:false,swapAt:0,shield:false,shieldTurn:0,cu:'',voted:0,xl:0,lie:null}));
+  const ps=G.players.map(p=>({...p,strikes:0,out:false,kick:0,why:'',by:'',rev:null,outAt:0,found:false,left:false,swapAt:0,shield:false,shieldTurn:0,cu:'',voted:0,xl:0,lie:null}));
   G.colors=COLORS.slice(0,3).map(x=>x.id);G.shapes=SHAPES.slice();G.nsym=null;G.lives=T_HEARTS;
   const combos=shuffle(G.colors.flatMap(c=>G.shapes.map(s=>({c,s}))));SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   stepClear();clearTimeout(cardT);clearTimeout(planT);HID={cards:{},votes:{},tp:{},code:{0:{},1:{}}};
@@ -1893,9 +1897,9 @@ function tFinish(w,why){
   G.phase='over';G.win=w;G.winWhy=why;G.reveal=SEC;G.tt=null;G.final=null;G.plan=null;G.outN=(G.outN||0)+1;clearTimeout(planT);
   for(const id of G.teams[w])award(id,3);
 }
-function tLeave(id){
+function tLeave(id,kick){
   if(G.phase==='over')return;const p=pOf(id);if(!p)return;
-  p.left=true;G.pending=null;G.leftBy=id;G.last=null;tFinish(1-teamOf(id),'left');push();
+  p.left=true;if(kick)p.kick=1;G.pending=null;G.leftBy=id;G.last=null;tFinish(1-teamOf(id),'left');push();
 }
 
 /* ---------- break: the host pauses the game; game timers stop until it ends ---------- */
@@ -1939,6 +1943,9 @@ function qrModal(){const q=qrSrc();return `<h2>${t('qrH')}</h2><p>${t('qrP')}</p
 document.getElementById('qrBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;openModal(qrModal())});
 function rstHTML(){return `<h2 id="mt">${t('rstH')}</h2><p>${t('rstP')}</p><div class="btns"><button class="big" data-rst="yes">${t('rstYes')}</button><button class="ghost" data-m="close">${t('rstNo')}</button></div>`}
 document.getElementById('rstBtn').addEventListener('click',()=>{if(role!=='host'||!G||G.phase==='lobby'||spinning)return;openModal(rstHTML())});
+const canKick=p=>role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.out&&!p.left&&!G.pending&&!G.box;
+const kickBtn=p=>canKick(p)?`<button type="button" class="kickb" data-a="gkick" data-u="${esc(p.pid)}" aria-label="${t('kickAria',esc(p.name))}">🚫 ${t('kickBtn')}</button>`:'';
+document.getElementById('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b||role!=='host')return;const p=pOf(b.dataset.gk);closeModal();if(canKick(p))hostLeave(p.pid,true)});
 document.getElementById('mbody').addEventListener('click',e=>{if(!e.target.closest('[data-rst=yes]')||role!=='host'||!G||G.phase==='lobby')return;closeModal();restartGame()});
 function restartGame(){clearTimeout(planT);G.plan=null;G.brk=null;G.win=null;G.winWhy=null;G.final=null;G.emoQ=[];toLobby();sfx('bell')}
 document.getElementById('brkBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;if(G.brk)brkEnd();else openModal(brkHTML())});
@@ -2066,7 +2073,7 @@ function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
     <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''))}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
-      :`<span class="nots">${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
+      :`<span class="nots">${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${kickBtn(p)}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
     ${G.log?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('logHead')} (${G.log.length})</summary><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),glab(l),l.ok||l.sv)}${l.sv?' 🛡️':l.ok?'':' '+hintHTML(l)}${l.mir?' '+MIRI:''}${l.ag?' 🎯':''}</li>`).join('')}</ul></details>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
@@ -2299,7 +2306,7 @@ function tTableHTML(){
   const col=i=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b>${G.T?tHearts(i):''}</div>
    ${T[i].map(id=>{const p=pOf(id);if(!p)return '';
      const rl=tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?t('tScout'):t('tHunter')}</span>`:'';
-     return `<div class="trow2${p.found?' found':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}</span><span class="nots">${rl}${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:notsFor(id).map(notChip).join('')}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span></div>`}).join('')}
+     return `<div class="trow2${p.found?' found':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}</span><span class="nots">${rl}${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:notsFor(id).map(notChip).join('')}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}${kickBtn(p)}</span></div>`}).join('')}
    ${G.T?`<span class="tag jamt${G.T[i].jam?'':' used'}">${G.T[i].jam?t('tJamOk'):t('tJamDone')}</span>`:''}</div>`;
   return `<section class="card"><h2>${t('tTeamsH')}</h2><div class="tcols">${col(0)}${col(1)}</div>
    ${G.tlog?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('tLogH')} (${G.tlog.length})</summary><ul class="log tlog">${G.tlog.slice().reverse().map(tlogLine).join('')}</ul></details>`:''}
@@ -3376,6 +3383,7 @@ app.addEventListener('click',e=>{
   err='';
   if(a==='new'){if(G)freshGame(b.dataset.l);else{newGame(b.dataset.l);if(b.classList.contains('spgo'))playIntro()}}
   else if(a==='retry')hostStart();
+  else if(a==='gkick'){const p=pOf(b.dataset.u);if(!canKick(p))return;openModal(`${xBtn()}<h2 id="mt">${t('kickQ',esc(p.name))}</h2><p>${TEAMS()&&G.teams?t('kickPT'):t('kickP')}</p><div class="btns"><button class="big kickgo" data-gk="${esc(p.pid)}">🚫 ${t('kickBtn')}</button><button class="ghost" data-m="close">${t('cancel')}</button></div>`)}
   else if(a==='kick'){const id=b.dataset.u;G.players=G.players.filter(p=>p.pid!==id);push()}
   else if(a==='deal')deal();
   else if(a==='custom')openCustom();
