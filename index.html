@@ -669,6 +669,14 @@ main:has(.hrails){max-width:1560px}
 .boxov{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:14px;overflow:auto;animation:bfIn .6s ease both}
 .boxov.bxout{animation:bfOut .6s ease both}
 .boxov[hidden]{display:none}
+.boxov.bxlock .bx{animation:bxShake .35s ease-in-out infinite;animation-duration:calc(.5s - var(--d)*0)}
+.boxov.bxlock .bx:nth-child(2n){animation-delay:.1s}.boxov.bxlock .bx:nth-child(3n){animation-delay:.2s}
+.boxov.bxlock .bxgrid{animation:bxGrow 5s ease-in both}
+@keyframes bxShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateY(-2px)}75%{transform:rotate(3deg) translateY(-2px)}}
+@keyframes bxGrow{to{transform:scale(1.04)}}
+.bxln{display:block;font-size:clamp(46px,8vw,110px);line-height:1.1;animation:bxBeat 1s ease-in-out infinite}
+@keyframes bxBeat{0%{transform:scale(1.35);opacity:.6}30%{transform:scale(1);opacity:1}}
+.bxwav{display:block;margin:0 auto 6px;width:fit-content}.bxwav .av{width:clamp(70px,11vw,120px);height:clamp(70px,11vw,120px);background:#fff;border:4px solid #ffd60a;box-shadow:0 0 30px #ffd60aaa;animation:bxIn .7s cubic-bezier(.3,1.7,.5,1) .4s both}
 .bxwrap{width:min(1100px,100%);display:grid;gap:10px;justify-items:center;text-align:center}
 .bxh{margin:0;font:var(--hw,900) clamp(30px,5vw,64px)/1.1 var(--hf,'Lilita One'),Lalezar,Cairo,sans-serif;color:inherit;text-shadow:0 3px 14px rgba(0,0,0,.35);animation:fxTitle .6s cubic-bezier(.3,1.6,.5,1) both}
 .bxsub{margin:0;font-size:clamp(15px,2.2vw,24px);font-weight:800;opacity:.92}
@@ -1256,6 +1264,7 @@ Object.assign(TX.en,{brkWaitEdit:'You are not in this round, so you can still ch
 Object.assign(TX.en,{lrOn:'✅ Ready',lrOff:'⏳ Not ready',lrAllGo:'✅ Everyone is ready: start!',lrForce:(n,m)=>`⏩ Start anyway (${n}/${m} ready)`,lrMe:'✋ I\'m ready',lrMeOn:'✅ Ready! (tap to undo)',lrCount:(n,m)=>`${n} of ${m} players ready`,});Object.assign(TX.ar,{lrOn:'✅ جاهز',lrOff:'⏳ مو جاهز',lrAllGo:'✅ الكل جاهز: ابدأ!',lrForce:(n,m)=>`⏩ ابدأ إجباري (${n}/${m} جاهزين)`,lrMe:'✋ أنا جاهز',lrMeOn:'✅ جاهز! (اضغط للتراجع)',lrCount:(n,m)=>`${n} من ${m} لاعبين جاهزين`,});
 Object.assign(TX.en,{lrTeamOk:'✅ Team ready',lrTeam:n=>`⏳ ${n}/2 ready`});Object.assign(TX.ar,{lrTeamOk:'✅ الفريق جاهز',lrTeam:n=>`⏳ ${n}/2 جاهزين`});
 Object.assign(TX.en,{koMe:"That's you!"});Object.assign(TX.ar,{koMe:'هذا أنت!'});
+Object.assign(TX.en,{boxLock:'Locked in! Opening the boxes…',boxOn:'On',boxOff:'Off',boxOnP:'After every knockout, everyone picks a box on their phone. One hides +1 point.',boxOffP:'No lucky box rounds.'});Object.assign(TX.ar,{boxLock:'تم القفل! نفتح الصناديق…',boxOn:'تشغيل',boxOff:'إيقاف',boxOnP:'بعد كل إقصاء، الكل يختار صندوق من جواله، وواحد منها فيه نقطة إضافية.',boxOffP:'بدون جولة صناديق.'});
 Object.assign(TX.en,{boxT:'Lucky box!',boxP:w=>`Pick a ${w} — one of them hides a bonus point`,boxN:{gift:'box',chest:'treasure chest',oyster:'oyster',file:'encrypted file',env:'envelope',bag:'bag'},boxPick:'Tap one — first come, first served!',boxMine:n=>`You picked #${n} 🤞 waiting for the others…`,boxNoP:'You are not in this round',boxCount:(a,b)=>`${a}/${b} picked`,boxWin:n=>`🎉 ${n} got +1 bonus point!`,boxYouWin:'🎉 You got +1 bonus point!',boxNone:'Nobody picked the lucky one!'});
 Object.assign(TX.ar,{boxT:'الصندوق المحظوظ!',boxP:w=>`اختار ${w}، واحد منها فيه نقطة إضافية`,boxN:{gift:'صندوق',chest:'صندوق كنز',oyster:'محارة',file:'ملف مشفّر',env:'ظرف',bag:'كيس'},boxPick:'اضغط على واحد، اللي يسبق يلحق!',boxMine:n=>`اخترت رقم ${n} 🤞 ننطر الباقين…`,boxNoP:'إنت مو مشارك في هالجولة',boxCount:(a,b)=>`اختاروا ${a} من ${b}`,boxWin:n=>`🎉 ${n} حصل نقطة إضافية!`,boxYouWin:'🎉 حصلت نقطة إضافية!',boxNone:'محد اختار الصندوق المحظوظ!'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
@@ -1457,7 +1466,7 @@ function freshGame(lang){
   hideOutro();fxHide();hideIntro();
   newGame(lang);hostStart();
 }
-function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null,keepK=G?G.cardSet??null:store.get('seedny-cards')??null,keepP=G?G.plMax??null:store.get('seedny-plmax')??null,keepT=G?G.theme||null:store.get('seedny-theme')||null,keepM=G?G.mode||null:store.get('seedny-gmode')||null;clearTimeout(planT);G={custom:keepC,cardSet:keepK,plMax:keepP,theme:keepT,mode:keepM,tpair:G?.tpair||0,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
+function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null,keepK=G?G.cardSet??null:store.get('seedny-cards')??null,keepP=G?G.plMax??null:store.get('seedny-plmax')??null,keepT=G?G.theme||null:store.get('seedny-theme')||null,keepM=G?G.mode||null:store.get('seedny-gmode')||null,keepB=G?!!G.noBox:!!store.get('seedny-nobox');clearTimeout(planT);G={custom:keepC,cardSet:keepK,plMax:keepP,theme:keepT,mode:keepM,noBox:keepB,tpair:G?.tpair||0,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
 const EMO=[['laugh','😂','Haha','ضحك'],['cry','😭','Crying','صياح'],['mad','😡','Angry','معصّب'],['sad','😞','Upset','زعلان'],['nerv','😰','Nervous','متوتر'],['cool','😎','Confident','واثق'],['heart','❤️','Love','قلب'],['rose','🌹','Rose','وردة'],['shake','🤝','Handshake','سلام'],['no','🚫','No way','ممنوع'],['skull','💀','Dead','جمجمة'],['dance','💃','Dance','رقص']],EMO_MAX=10,EMO_GAP=4000;
 const emoOn=()=>!!G&&['wheel','plan','play'].includes(G.phase)&&!G.brk;
 const emoLeft=id=>!emoOn()?EMO_MAX:Math.max(0,EMO_MAX-((G?.emo&&G.emo.d===G.deal&&G.emo.n[id])||0));
@@ -1630,18 +1639,21 @@ function hostGuess(id,m){
 /* ---------- lucky box: after every knockout, each player picks a box on their phone; one hides +1 point ---------- */
 const BOX_MS=window.SEEDNY_BOX_MS||20000,BOX_WAIT=window.SEEDNY_BOX_WAIT||3900,BOX_SHOW=5600;let boxT=0;
 function boxBegin(next){
+  if(G.noBox)return boxNext(next);
   const who=G.players.filter(p=>p.why!=='left').map(p=>p.pid);if(who.length<2)return boxNext(next);
   G.bid=(G.bid||0)+1;G.box={id:G.bid,stage:'wait',n:who.length,who,picks:{},next};HID.boxWin=rndI(who.length);
-  clearTimeout(boxT);boxT=setTimeout(()=>{const B=G?.box;if(!B||B.stage!=='wait')return;B.stage='pick';B.end=Date.now()+BOX_MS;B.total=BOX_MS;push();boxT=setTimeout(boxReveal,BOX_MS)},BOX_WAIT);
+  clearTimeout(boxT);boxT=setTimeout(()=>{const B=G?.box;if(!B||B.stage!=='wait')return;B.stage='pick';B.end=Date.now()+BOX_MS;B.total=BOX_MS;push();boxT=setTimeout(boxLock,BOX_MS)},BOX_WAIT);
 }
 function hostBox(id,d){
   const B=G?.box;if(!B||B.stage!=='pick'||d.b!==B.id||!B.who.includes(id)||B.picks[id]!=null)return;
   const i=Number(d.i);if(!Number.isInteger(i)||i<0||i>=B.n||Object.values(B.picks).includes(i))return;
   B.picks[id]=i;sfx('ping');
-  if(B.who.filter(x=>pOf(x)&&pOf(x).why!=='left').every(x=>B.picks[x]!=null))boxReveal();else push();
+  if(B.who.filter(x=>pOf(x)&&pOf(x).why!=='left').every(x=>B.picks[x]!=null))boxLock();else push();
 }
+const BOX_LOCK=5000;
+function boxLock(){clearTimeout(boxT);const B=G?.box;if(!B||B.stage!=='pick')return;B.stage='lock';B.lockEnd=Date.now()+BOX_LOCK;sfx('roll');push();boxT=setTimeout(boxReveal,BOX_LOCK)}
 function boxReveal(){
-  clearTimeout(boxT);const B=G?.box;if(!B||B.stage!=='pick')return;
+  clearTimeout(boxT);const B=G?.box;if(!B||B.stage!=='lock')return;
   B.stage='show';B.win=HID.boxWin;const w=Object.keys(B.picks).find(x=>B.picks[x]===B.win)||null;B.wp=w;if(w)award(w,1);
   push();boxT=setTimeout(boxEnd,BOX_SHOW);
 }
@@ -2082,7 +2094,7 @@ document.getElementById('mbody').addEventListener('click',e=>{
   G.mode=b.dataset.gm==='teams'?'teams':null;store.set('seedny-gmode',G.mode);closeModal();push();
 });
 let tSel=null;
-function openCustom(){const c=CUS(),mp=c?.maxP||G.plMax||MAXP;cdraft={on:!!c,lives:c?.lives||livesFor(Math.min(mp,Math.max(6,players().length))),maxP:Math.max(mp,players().length,2),colors:(c?.colors||COLORS.slice(0,3).map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice(0,3)).slice(),cards:Array.isArray(G.cardSet)?G.cardSet.slice():CARD_KINDS.slice()};openModal(customHTML());mbody.classList.add('cusw')}
+function openCustom(){const c=CUS(),mp=c?.maxP||G.plMax||MAXP;cdraft={on:!!c,lives:c?.lives||livesFor(Math.min(mp,Math.max(6,players().length))),maxP:Math.max(mp,players().length,2),colors:(c?.colors||COLORS.slice(0,3).map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice(0,3)).slice(),cards:Array.isArray(G.cardSet)?G.cardSet.slice():CARD_KINDS.slice(),box:!G.noBox};openModal(customHTML());mbody.classList.add('cusw')}
 function customHTML(){
   const d=cdraft,k=d.colors.length*d.shapes.length,joined=players().length,minP=Math.max(2,joined),ok=d.maxP>=minP&&(!d.on||(k>=d.maxP&&d.colors.length>=2&&d.shapes.length>=2));
   const stp=(lab,dm,dp,val,d1,d2,ex='')=>`<div class="cstep"><p class="step">${lab}</p><div class="stepper" dir="ltr"><button class="ghost" data-c="${dm}" ${d1?'disabled':''} aria-label="−">−</button><b aria-live="polite">${val}</b><button class="ghost" data-c="${dp}" ${d2?'disabled':''} aria-label="+">+</button>${ex}</div></div>`;
@@ -2092,7 +2104,7 @@ function customHTML(){
     ${d.colors.length<2||d.shapes.length<2?`<p class="err">${t('cusMin')}</p>`:k<d.maxP?`<p class="err">${t('cusBad',k,d.maxP)}</p>`:`<p class="cussum">${t('cusSum',k,d.maxP)}</p>`}`
     :`<p class="small-note">${t('cusAutoP')}</p>`;
   const cds=`<div class="cdsec"><p class="step">${t('cdH')} (${d.cards.length})</p><div class="seg" role="group"><button data-c="cdAll" aria-pressed="${d.cards.length===CARD_KINDS.length}">${t('cdAll')}</button><button data-c="cdNone" aria-pressed="${!d.cards.length}">${t('cdNone')}</button></div>
-    <div class="pick cpick cdpick">${CARD_KINDS.map(k=>`<button data-c="cd" data-v="${k}" aria-pressed="${d.cards.includes(k)}"><i aria-hidden="true">${cIc(k)}</i>${t('card_'+k)}</button>`).join('')}</div><p class="small-note">${d.cards.length?t('cdP'):t('cdOff')}</p></div>`;
+    <div class="pick cpick cdpick">${CARD_KINDS.map(k=>`<button data-c="cd" data-v="${k}" aria-pressed="${d.cards.includes(k)}"><i aria-hidden="true">${cIc(k)}</i>${t('card_'+k)}</button>`).join('')}</div><p class="small-note">${d.cards.length?t('cdP'):t('cdOff')}</p></div><div class="cdsec bxsec"><p class="step">🎁 ${t('boxT')}</p><div class="seg" role="group"><button data-c="bxOn" aria-pressed="${d.box}">${t('boxOn')}</button><button data-c="bxOff" aria-pressed="${!d.box}">${t('boxOff')}</button></div><p class="small-note">${t(d.box?'boxOnP':'boxOffP')}</p></div>`;
   return `${xBtn()}<h2 id="mt">${t('cusH')}</h2><div class="seg" role="group"><button data-c="off" aria-pressed="${!d.on}">${t('cusAuto')}</button><button data-c="on" aria-pressed="${d.on}">${t('cusOn')}</button></div>
     <div class="cusg"><div class="cusA">${steps}${syms}</div><div class="cusB">${cds}</div></div>
     <div class="btns"><button class="big" data-c="save" ${ok?'':'disabled'}>${t('save')}</button><button class="ghost" data-c="cancel">${t('cancel')}</button></div>`;
@@ -2102,12 +2114,13 @@ document.getElementById('mbody').addEventListener('click',e=>{
   if(a==='cancel'){cdraft=null;closeModal();return}
   if(a==='save'){
     G.custom=d.on?{maxP:d.maxP,lives:d.lives,colors:COLORS.map(x=>x.id).filter(id=>d.colors.includes(id)),shapes:SHAPES.filter(x=>d.shapes.includes(x))}:null;
-    store.set('seedny-custom',G.custom);G.plMax=d.on||d.maxP>=MAXP?null:d.maxP;store.set('seedny-plmax',G.plMax);G.cardSet=d.cards.length===CARD_KINDS.length?null:CARD_KINDS.filter(k=>d.cards.includes(k));store.set('seedny-cards',G.cardSet);cdraft=null;closeModal();push();return}
+    store.set('seedny-custom',G.custom);G.plMax=d.on||d.maxP>=MAXP?null:d.maxP;store.set('seedny-plmax',G.plMax);G.cardSet=d.cards.length===CARD_KINDS.length?null:CARD_KINDS.filter(k=>d.cards.includes(k));store.set('seedny-cards',G.cardSet);G.noBox=!d.box;store.set('seedny-nobox',G.noBox);cdraft=null;closeModal();push();return}
   if(a==='on'){d.on=true;const kk=d.colors.length*d.shapes.length;if(kk<d.maxP)d.maxP=Math.max(2,players().length,kk)}else if(a==='off')d.on=false;
   else if(a==='p-')d.maxP=Math.max(2,players().length,d.maxP-1);else if(a==='p+')d.maxP=Math.min(MAXP,d.maxP+1);
   else if(a==='l-')d.lives=Math.max(1,d.lives-1);else if(a==='l+')d.lives=Math.min(MAXL,d.lives+1);
   else if(a==='c'){const v=b.dataset.v;d.colors=d.colors.includes(v)?d.colors.filter(x=>x!==v):d.colors.concat(v)}
   else if(a==='cd'){const v=b.dataset.v;d.cards=d.cards.includes(v)?d.cards.filter(x=>x!==v):d.cards.concat(v)}
+  else if(a==='bxOn')d.box=true;else if(a==='bxOff')d.box=false;
   else if(a==='cdAll')d.cards=CARD_KINDS.slice();else if(a==='cdNone')d.cards=[];
   else if(a==='s'){const v=b.dataset.v;d.shapes=d.shapes.includes(v)?d.shapes.filter(x=>x!==v):d.shapes.concat(v)}
   const foc=a;mbody.innerHTML=customHTML();(mbody.querySelector(`[data-c="${foc}"]${b.dataset.v?`[data-v="${b.dataset.v}"]`:''}`)||mbody.querySelector('[data-c]'))?.focus();
@@ -2930,6 +2943,7 @@ function sfx(k,o){
   try{
     if(k==='join'){tone(660,n,.14,'triangle',.28);tone(990,n+.11,.28,'triangle',.28)}
     else if(k==='emo'){tone(520,n,.09,'sine',.22,880);tone(1040,n+.08,.14,'sine',.16)}
+    else if(k==='roll'){const D=BOX_LOCK/1000-.2;for(let x=0;x<D;x+=.05)noise(n+x,.06,.03+.34*(x/D)**1.6,1000+Math.random()*600);tone(80,n,D,'sine',.08,150);[1,2,3,4].forEach(i=>tone(70,n+i,.25,'sine',.35,45))}
     else if(k==='drum'){const D=SUSPENSE/1000-.15;for(let x=0;x<D;x+=.055)noise(n+x,.07,.04+.3*(x/D)**1.5,1200+Math.random()*500);tone(110,n,D,'sine',.05,180)}
     else if(k==='spin'&&o){
       // a click each time a slice passes the pointer, following the wheel's own ease-out curve, then a ding
@@ -3135,24 +3149,26 @@ function boxSync(){
     boxEl.hidden=false;sfx('bell');
   }
   const owner={};for(const [id,i] of Object.entries(B.picks))owner[i]=id;
-  const me=role==='phone'&&B.who.includes(pid),mine=me?B.picks[pid]:null,canPick=me&&mine==null&&B.stage==='pick';
+  const me=role==='phone'&&B.who.includes(pid),mine=me?B.picks[pid]:null,canPick=me&&mine==null&&B.stage==='pick';boxEl.classList.toggle('bxlock',B.stage==='lock');
   boxEl.querySelectorAll('.bx').forEach(b=>{const i=+b.dataset.i,o=owner[i];
     b.classList.toggle('taken',o!=null);b.classList.toggle('mine',o!=null&&o===pid);b.disabled=!canPick||o!=null;if(canPick&&o==null)b.classList.remove('pend');
     const w=b.querySelector('.bxwho'),tag=o!=null?avTag(pOf(o))+`<em>${esc(nameOf(o))}</em>`:'';if(w.dataset.o!==(o||'')){w.dataset.o=o||'';w.innerHTML=tag}
     if(B.stage==='show'){b.classList.add('open');b.classList.toggle('win',i===B.win);b.classList.toggle('emp',i!==B.win)}});
   boxEl.classList.toggle('canpick',canPick);
   const msg=boxEl.querySelector('.bxmsg');let m='';
-  if(B.stage==='show'){m=B.wp?(B.wp===pid&&role==='phone'?t('boxYouWin'):t('boxWin',esc(nameOf(B.wp)))):t('boxNone');
-    if(boxSeenShow!==B.id){boxSeenShow=B.id;const iw=role==='host'||B.wp===pid;sfx(B.wp&&iw?'win':'card');if(B.wp&&iw&&!reduceMotion())confetti()}}
+  if(B.stage==='show'){m=B.wp?`<span class="bxwav">${avTag(pOf(B.wp))}</span>`+(B.wp===pid&&role==='phone'?t('boxYouWin'):t('boxWin',esc(nameOf(B.wp)))):t('boxNone');
+    if(boxSeenShow!==B.id){boxSeenShow=B.id;sfx(B.wp?'fanfare':'card');if(B.wp&&(role==='host'||B.wp===pid)&&!reduceMotion()){confetti();setTimeout(confetti,900)}}}
+  else if(B.stage==='lock')m=`🔒 ${t('boxLock')}<b class="bxln"></b>`;
   else if(role==='phone'){m=!B.who.includes(pid)?t('boxNoP'):mine!=null?t('boxMine',mine+1):t('boxPick')}
   else m=t('boxCount',Object.keys(B.picks).length,B.who.length);
   if(msg.innerHTML!==m)msg.innerHTML=m;msg.classList.toggle('bxbig',B.stage==='show');
   boxTick();
 }
 function boxTick(){const B=G?.box;if(!B||boxEl.hidden)return;const cd=boxEl.querySelector('.bxcd');if(!cd)return;
+  if(B.stage==='lock'){const ln=boxEl.querySelector('.bxln');if(ln)ln.textContent=Math.max(1,Math.ceil(((B.lockEnd||0)-Date.now())/1000))}
   if(B.stage!=='pick'){cd.style.visibility='hidden';return}cd.style.visibility='';const ms=Math.max(0,(B.end||0)-Date.now());
   cd.querySelector('b').textContent=Math.ceil(ms/1000);cd.querySelector('i').style.width=(100*ms/(B.total||BOX_MS)).toFixed(1)+'%';cd.classList.toggle('low',ms<6000)}
-setInterval(boxTick,250);
+setInterval(boxTick,200);
 boxEl.addEventListener('click',e=>{const b=e.target.closest('.bx');const B=G?.box;if(!b||b.disabled||role!=='phone'||!B||B.stage!=='pick')return;
   boxEl.querySelectorAll('.bx').forEach(x=>x.disabled=true);b.classList.add('pend');send({type:'box',b:B.id,i:+b.dataset.i});sfx('card')});
 function render(){
