@@ -1049,12 +1049,12 @@ main:has(.hrails){max-width:1560px}
 .hteams .trow2 .nm{font-size:22px}.hteams .nmrow .av{width:54px;height:54px}
 .hteams .trow2>.nots{flex:1 1 auto;justify-content:center}
 /* tug of war on the phone: its own full-screen window, the tap button fills the screen */
-.tugfs{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));background:var(--panel);overflow:hidden;touch-action:none}
+.tugfs{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:8px;padding:max(12px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));background:var(--panel);overflow:hidden;touch-action:none}
 .tugfs.sL{background:linear-gradient(180deg,rgba(239,68,68,.16),rgba(239,68,68,.04)),var(--panel)}.tugfs.sR{background:linear-gradient(180deg,rgba(59,111,246,.16),rgba(59,111,246,.04)),var(--panel)}
 .tugfs .tugc{width:100%;max-width:560px;text-align:center;flex:0 0 auto}.tugfs .tugc h2{margin:4px 0;font-size:22px}.tugfs .tgme{margin:2px 0 4px;font-size:18px}
-.tugfs .tug{margin:6px 0}
+.tugfs .tug{margin:18px 0 6px}.tugfs.pull .tugc{margin-top:4vh}
 .tugfs:not(.pull) .tugc{margin:auto 0}
-.tugfs .tugbtn{flex:1 1 auto;width:100%;max-width:700px;height:auto;min-height:0;aspect-ratio:auto;margin:6px 0 4px;border-radius:50%;font-size:clamp(38px,11vw,64px);box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.tugfs .tugbtn{flex:0 0 auto;width:min(84vw,52dvh,520px);height:auto;aspect-ratio:1;margin:0 auto;border-radius:50%;font-size:clamp(38px,11vw,64px);box-shadow:0 14px 0 rgba(0,0,0,.25)}
 .tugfs .tugbtn b{font-size:clamp(26px,7vw,40px)}
 /* ghost vote window */
 .gpbox .ghostic{font-size:60px}.gpbox .opps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gpbox .gpq{font-size:17px}
