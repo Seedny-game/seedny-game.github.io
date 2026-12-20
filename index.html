@@ -464,6 +464,14 @@ body[data-role=host] nav.top{display:grid;grid-template-columns:minmax(max-conte
 .slide:has(.dcards) .dic{display:none}.slide:has(.dcards) h3{margin:0 0 4px}.slide:has(.dcards) ul{margin:0 0 6px}@media (min-width:900px){.dlg .dv.dcards{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media (max-width:600px){.dv.dcards{gap:5px!important}.dv.dcards div{padding:6px 4px 7px!important}.dv.dcards b{font-size:12.5px!important}.dv.dcards small{font-size:10.5px!important}.dv.dcards span{font-size:18px!important}}
 .dv.dcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dv.dcards div{padding:8px 8px 10px;gap:2px;border-radius:14px}.dv.dcards span{font-size:22px!important}.dv.dcards b{font-size:14px}.dv.dcards small{font-size:11.5px!important;line-height:1.25!important}
+.cbgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.cbgrid button{display:grid;justify-items:center;gap:2px;padding:6px 4px;min-height:58px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
+.cbgrid button[aria-pressed=true]{border-color:var(--blue);outline:2px solid var(--blue);background:var(--sel)}
+.cbe{font-size:24px;line-height:1}.cbm{font-size:11px;font-weight:800;display:flex;align-items:center;gap:3px;line-height:1.1;text-align:center}.cbm .sw,.cbopts .sw,.sigm .sw,.sigmean .sw{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.cbopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 8px}.cbopts button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:4px 6px;font-size:13px;border-radius:10px;border:2px solid var(--line);background:var(--panel)}.cbopts button[aria-pressed=true]{border-color:var(--blue);background:var(--sel)}
+.cbst{font-weight:800;color:var(--mut);text-align:center;margin:8px 0}
+.cbteams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cbt{border:3px solid var(--tc);border-radius:14px;padding:10px;display:grid;gap:4px;text-align:center}.cbt b{color:var(--tc)}.cbt span{font-weight:800}
+.sigs button small.sigm{display:flex;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:800;line-height:1.1}.sigmean{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px}
 .reptypes{flex-wrap:wrap;margin:10px 0}
 .replbl{display:block;margin-top:8px}#repTxt{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}#repTxt:focus{outline:3px solid var(--blue);outline-offset:1px}#repTxt::placeholder{color:var(--mut);opacity:.8}
 .shopcats{display:grid;gap:10px;margin:12px 0}
@@ -1093,6 +1101,13 @@ Object.assign(TX.en,{cardCat:{r:'Reveal card',d:'Defence card',x:'Chaos card'},
 });
 Object.assign(TX.en,{cusPlayersN:'Number of players',tRand:'🎲 Random teams',tSwapHint:'Want to choose? Tap ⇄ on one player from each team to swap them.',tSwapPick:n=>`Now tap ⇄ on a player from the other team to swap with ${n}.`,tSwapAria:n=>`Swap ${n}`});Object.assign(TX.ar,{cusPlayersN:'عدد اللاعبين',tRand:'🎲 فرق عشوائية',tSwapHint:'تبي تختار بنفسك؟ اضغط ⇄ على لاعب من كل فريق وبيتبادلون.',tSwapPick:n=>`الحين اضغط ⇄ على لاعب من الفريق الثاني عشان يتبادل مع ${n}.`,tSwapAria:n=>`بدّل ${n}`});
 Object.assign(TX.en,{cdH:'Secret weapons',cdAll:'All of them',cdNone:'No secret weapons',cdP:'Each player gets one random card from the ones you picked.',cdOff:'This game will be played without secret weapons.'});Object.assign(TX.ar,{cdH:'الأسلحة السرية',cdAll:'كلها',cdNone:'بدون أسلحة سرية',cdP:'كل لاعب ياخذ كرت عشوائي من اللي اخترتهم.',cdOff:'القيم بيكون بدون أسلحة سرية.'});
+Object.assign(TX.en,{tPlanP:'Each team has 2 minutes to agree on their code secretly on their phones. When everyone taps “Ready”, the game starts.',tPlanGoF:'⏩ Start now (force)',
+ cbP:n=>`Agree with ${n} on what each signal means. Only your team sees this.`,cbTap:'Tap a signal to give it a meaning.',cbPick:e=>`What does ${e} mean?`,cbClear:'Clear',
+ cm_y:'✓ Shape is one of them',cm_n:'✗ Shape is not',cm_g:'🎯 Guess now',cm_p:'⏭️ Pass',cbReady:'✅ Ready',cbUnready:'↩️ Not ready',cbMateOk:n=>`${n} is ready ✓`,cbMateWait:n=>`${n} is still deciding…`,
+ cbTeamOk:'Ready ✓',cbTeamWait:n=>`Agreeing… (${n}/2 ready)`,cbMeans:'Your code:',});Object.assign(TX.ar,{tPlanP:'كل فريق عنده دقيقتين يتفق على الشفرة بالسر من جواله. لما الكل يضغط «جاهزين» تبدأ اللعبة.',tPlanGoF:'⏩ ابدأ الحين (إجباري)',
+ cbP:n=>`اتفق مع ${n} وش معنى كل إشارة. محد يشوفها غير فريقك.`,cbTap:'اضغط على إشارة عشان تحط لها معنى.',cbPick:e=>`وش معنى ${e}؟`,cbClear:'امسح',
+ cm_y:'✓ الشكل منهم',cm_n:'✗ الشكل مو منهم',cm_g:'🎯 خمّن الحين',cm_p:'⏭️ عدّي',cbReady:'✅ جاهزين',cbUnready:'↩️ مو جاهز',cbMateOk:n=>`${n} جاهز ✓`,cbMateWait:n=>`${n} للحين يتفق…`,
+ cbTeamOk:'جاهزين ✓',cbTeamWait:n=>`يتفقون… (${n}/2 جاهز)`,cbMeans:'معناها عندكم:',});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',player:'Annoying player',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1220,7 +1235,7 @@ async function pubSyms(only){
   if(!G||!SEC||G.phase==='lobby')return;
   for(const p of G.players){
     const id=p.pid,sym=SEC[id],k=KEYS[id];if(!sym||!k)continue;
-    const cd=HID.cards?.[id],body=G.mode==='teams'&&G.teams?{deal:G.deal,sym,m:SEC[mateOf(id)]||null,r:HID.tp?.[id]||null,sd:G.sd||0}:{deal:G.deal,sym,card:cd?.k||null,u:cd?.used?1:0,pk:cd?.pk||null,sp:cd?.sp||null};
+    const cd=HID.cards?.[id],body=G.mode==='teams'&&G.teams?{deal:G.deal,sym,m:SEC[mateOf(id)]||null,r:HID.tp?.[id]||null,sd:G.sd||0,cb:HID.code?.[teamOf(id)]||{}}:{deal:G.deal,sym,card:cd?.k||null,u:cd?.used?1:0,pk:cd?.pk||null,sp:cd?.sp||null};
     const sig=JSON.stringify(body)+'|'+k.n;
     if(ENC[id]?.sig!==sig){
       try{const key=await crypto.subtle.importKey('jwk',{kty:'RSA',n:k.n,e:k.e,alg:'RSA-OAEP-256',ext:true},RSA,false,['encrypt']);
@@ -1338,6 +1353,7 @@ function hostMsg(id,d){
   }
   if(!G)return;
   if(d.type==='report'){if(typeof d.txt!=='string'||!d.txt.trim())return;repN[id]=(repN[id]||0)+1;if(repN[id]>5)return;const p=players().find(x=>x.pid===id);repSave({k:['bug','player','idea','other'].includes(d.k)?d.k:'other',txt:d.txt.slice(0,800),at:Date.now(),name:p?.name||'',ph:G?.phase||''});return}
+  if(d.type==='code'||d.type==='ready'){tPlanMsg(id,d);return}
   if(d.type==='emo'){hostEmo(id,d);return}
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='target')hostTarget(id,d);
@@ -1517,7 +1533,7 @@ function spin(){
 
 /* ================= TEAMS MODE (2 v 2): a scout finds things out, a hunter guesses ================= */
 const TEAMS=()=>G?.mode==='teams';
-const T_HEARTS=4,PLAN_MS=window.SEEDNY_PLAN_MS||30000,INTRO_MS=window.SEEDNY_INTRO_MS??9000;
+const T_HEARTS=4,PLAN_MS=window.SEEDNY_PLAN_MS||120000,INTRO_MS=window.SEEDNY_INTRO_MS??9000;
 const TEAMC=[{hex:'#f7931e',en:'Orange team',ar:'الفريق البرتقالي',sh:{en:'Orange',ar:'البرتقالي'}},{hex:'#8b45e8',en:'Purple team',ar:'الفريق البنفسجي',sh:{en:'Purple',ar:'البنفسجي'}}];
 const SIGS=['🌊','🔥','🌙','⭐','🌴','🐪','⚡','❄️','🍀','🎯','💎','🍉'];
 const tName=i=>TEAMC[i]?.[L()]||'';
@@ -1535,14 +1551,21 @@ function teamsDeal(){
   const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,found:false,left:false,swapAt:0,shield:false,shieldTurn:0,cu:'',voted:0,xl:0,lie:null}));
   G.colors=COLORS.slice(0,3).map(x=>x.id);G.shapes=SHAPES.slice();G.nsym=null;G.lives=T_HEARTS;
   const combos=shuffle(G.colors.flatMap(c=>G.shapes.map(s=>({c,s}))));SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
-  stepClear();clearTimeout(cardT);clearTimeout(planT);HID={cards:{},votes:{},tp:{}};
+  stepClear();clearTimeout(cardT);clearTimeout(planT);HID={cards:{},votes:{},tp:{},code:{0:{},1:{}}};
   G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;G.pending=null;
   Object.assign(G,{teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,final:null,win:null,winWhy:'',leftBy:null,first:0,
-    step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'plan',cur:0,plan:{end:Date.now()+INTRO_MS+PLAN_MS,total:PLAN_MS}});
+    step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'plan',cur:0,ready:{},plan:{end:Date.now()+INTRO_MS+PLAN_MS,total:PLAN_MS}});
   push();playIntro();planArm();
 }
+const CODEV=/^(c:[a-z]+|y|n|g|p)$/;
+function tPlanMsg(id,d){
+  if(!TEAMS()||!G.teams||G.phase!=='plan')return;const tm=teamOf(id);if(tm<0)return;
+  if(d.type==='code'){const i=+d.i,v=String(d.v||'');if(!(i>=0&&i<SIGS.length))return;HID.code=HID.code||{0:{},1:{}};const cb=HID.code[tm]=HID.code[tm]||{};
+    if(!v)delete cb[i];else{if(!CODEV.test(v)||(v.startsWith('c:')&&!G.colors.includes(v.slice(2))))return;cb[i]=v}push();return}
+  if(d.type==='ready'){G.ready=G.ready||{};G.ready[id]=d.on?1:0;if(players().every(p=>G.ready[p.pid])){sfx('bell');planDone();return}push()}
+}
 function planArm(){clearTimeout(planT);if(G?.phase!=='plan'||!G.plan)return;planT=setTimeout(planDone,Math.max(0,G.plan.end-Date.now()))}
-function planDone(){clearTimeout(planT);if(G?.phase!=='plan')return;G.plan=null;G.phase='wheel';sfx('bell');push()}
+function planDone(){clearTimeout(planT);if(G?.phase!=='plan')return;G.plan=null;G.ready=null;G.phase='wheel';sfx('bell');push()}
 // roles swap every turn of a team; once a player is uncovered they scout for good and their partner hunts
 function tTurn(a){
   const m=G.teams[a],f=m.filter(id=>pOf(id)?.found);
@@ -2004,6 +2027,18 @@ function tTableHTML(){
    ${G.tlog?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('tLogH')} (${G.tlog.length})</summary><ul class="log tlog">${G.tlog.slice().reverse().map(tlogLine).join('')}</ul></details>`:''}
    ${G.phase==='play'?`<p class="step">${t('tNote')}</p>`:''}</section>`;
 }
+const myCode=()=>(symBox&&G&&symBox.deal===G.deal&&symBox.cb)||{};
+function mLab(v){if(!v)return '';if(v.startsWith('c:')){const c=v.slice(2);return `<span class="sw" style="background:${hexOf(c)}"></span>${esc(cNm(c))}`}return t('cm_'+v)}
+function codeUI(){
+  const cb=myCode(),sel=pick.cs,mate=mateOf(pid),rd=G.ready||{},me=!!rd[pid],mr=!!rd[mate];
+  const opts=[...G.colors.map(c=>'c:'+c),'y','n','g','p'];
+  return `<section class="card codec"><h2>${t('tPlanH')}</h2><p>${t('cbP',esc(nameOf(mate)))}</p>${G.plan?planCd(false):''}
+   <div class="cbgrid">${SIGS.map((e,i)=>`<button type="button" data-a="cs" data-v="${i}" aria-pressed="${sel===i}"><span class="cbe">${e}</span><span class="cbm">${cb[i]?mLab(cb[i]):'—'}</span></button>`).join('')}</div>
+   ${sel!=null?`<p class="step">${t('cbPick',SIGS[sel])}</p><div class="cbopts">${opts.map(v=>`<button type="button" data-a="cv" data-v="${v}" aria-pressed="${cb[sel]===v}">${mLab(v)}</button>`).join('')}<button type="button" class="ghost" data-a="cv" data-v="">${t('cbClear')}</button></div>`:`<p class="small-note">${t('cbTap')}</p>`}
+   <p class="cbst">${mr?t('cbMateOk',esc(nameOf(mate))):t('cbMateWait',esc(nameOf(mate)))}</p>
+   <button class="big ${me?'ghost':''}" data-a="rdy">${me?t('cbUnready'):t('cbReady')}</button></section>`;
+}
+function tPlanReady(){const rd=G.ready||{};return `<div class="cbteams">${G.teams.map((m,i)=>{const n=m.filter(id=>rd[id]).length;return `<div class="cbt" style="--tc:${tColor(i)}"><b>${esc(tName(i))}</b><span>${n===2?t('cbTeamOk'):t('cbTeamWait',n)}</span></div>`}).join('')}</div>`}
 function tPlanHTML(ph){
   const my=teamOf(pid);
   return `<h2>${t('tPlanH')}</h2><p>${ph&&my>=0?t('tPlanMate',esc(nameOf(mateOf(pid)))):t('tPlanP')}</p>${G.plan?planCd(!ph):''}
@@ -2019,7 +2054,7 @@ function tRevealHTML(){
   return `<section class="card"><h2>${t('everyone')}</h2><div class="grid2">${players().map(p=>{const s=R[p.pid],i=teamOf(p.pid);return `<div class="reveal ${i===G.win?'win':''}" style="border:3px solid ${tColor(i)}">${avTag(p)}${s?`<span class="mini">${sym(s.c,s.s)}</span>`:''}<b>${esc(p.name)}</b><span>${s?lab(s.c,s.s):''}</span></div>`}).join('')}</div></section>`;
 }
 function tHostView(nc){
-  if(G.phase==='plan')return `${nc}<div class="stage"><section class="card hand">${tPlanHTML(false)}<button class="ghost" data-a="planGo">${t('tPlanGo')}</button></section>${tTableHTML()}</div>`;
+  if(G.phase==='plan')return `${nc}<div class="stage"><section class="card hand">${tPlanHTML(false)}${G.teams?tPlanReady():''}<button class="big" data-a="planGo">${t('tPlanGoF')}</button></section>${tTableHTML()}</div>`;
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('tWhoFirst')}</h2><p>${t('tWhoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tTableHTML()}</div>`;
   if(G.phase==='play')return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${tTurnHTML()}${role==='host'?lastBox():lastHTML()}</section>${tTableHTML()}</div>`;
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>${tRevealHTML()}</div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tTableHTML()}</div></div>`;
@@ -2038,7 +2073,7 @@ function probeUI(){
 function signalUI(){
   const r=myProbes().slice(-1)[0],tt=G.tt;
   return `<section class="card"><h2>${t('tSigH')}</h2>${r&&r.n===tt.id?`<div class="presult">${probeRes(r)}</div>`:`<p>${t('gettingRes')}</p>`}
-   <p class="step">${t('tSigP',esc(nameOf(tt.hu)))}</p><div class="sigs">${SIGS.map((e,i)=>`<button data-a="sg" data-v="${i}" aria-pressed="${pick.sg===i}">${e}</button>`).join('')}</div>
+   <p class="step">${t('tSigP',esc(nameOf(tt.hu)))}</p><div class="sigs">${SIGS.map((e,i)=>`<button data-a="sg" data-v="${i}" aria-pressed="${pick.sg===i}">${e}${myCode()[i]?`<small class="sigm">${mLab(myCode()[i])}</small>`:''}</button>`).join('')}</div>
    <button class="big" data-a="sig" ${pick.sg!=null?'':'disabled'}>${pick.sg!=null?t('tSendSig',SIGS[pick.sg]):t('tPickSig')}</button><p class="url">${t('tNoTalk')}</p></section>`;
 }
 function huntUI(){
@@ -2047,7 +2082,7 @@ function huntUI(){
   if(pick.t&&!opps.some(p=>p.pid===pick.t))pick.t=null;if(opps.length===1)pick.t=opps[0].pid;
   const tp=pOf(pick.t),ready=pick.t&&pick.c&&pick.s;
   return `<section class="card"><h2>${t('tYouHunt')}</h2>
-   <div class="sigbox"><span>${t('tMateSig',esc(nameOf(tt.sc)))}</span>${tt.jam?`<div class="sigbig jam" aria-hidden="true">🌫️</div><b>${t('tJammedShort')}</b>`:`<div class="sigbig">${SIGS[tt.sig]??'–'}</div>`}${tt.probe?`<small>${probePub(tt.probe,tt.sc)}</small>`:''}</div>
+   <div class="sigbox"><span>${t('tMateSig',esc(nameOf(tt.sc)))}</span>${tt.jam?`<div class="sigbig jam" aria-hidden="true">🌫️</div><b>${t('tJammedShort')}</b>`:`<div class="sigbig">${SIGS[tt.sig]??'–'}</div>${myCode()[tt.sig]?`<b class="sigmean">${t('cbMeans')} ${mLab(myCode()[tt.sig])}</b>`:''}`}${tt.probe?`<small>${probePub(tt.probe,tt.sc)}</small>`:''}</div>
    <p class="step">${t('tStepT')}</p><div class="opps">${opps.map(p=>`<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}"><span class="nm">${nmRow(p)}</span>${notsFor(p.pid).length?`<span class="nots">${t('notLbl')} ${notsFor(p.pid).map(notChip).join('')}</span>`:''}</button>`).join('')}</div>
    <p class="step">${t('step2')}</p><div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
    <p class="step">${t('step3')}</p><div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
@@ -2061,7 +2096,7 @@ function tPhoneView(nc,mine){
   const my=teamOf(pid),tt=G.tt;let main='';
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}</div><div class="ovB">${scoreHTML()}${tRevealHTML()}</div></div>`;
   if(tt&&pick.tid!==tt.id)pick={t:null,c:null,s:null,tid:tt.id};
-  if(G.phase==='plan')main=`<section class="card hand">${tPlanHTML(true)}</section>`;
+  if(G.phase==='plan')main=teamOf(pid)>=0?codeUI():`<section class="card hand">${tPlanHTML(true)}</section>`;
   else if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('tWhoFirst')}</p></section>`;
   else if(G.phase==='play'&&tt){
     if(G.pending)main=`<section class="card hand"><p>${t('thinks',esc(nameOf(G.pending.g)),esc(nameOf(G.pending.t)))}</p><div class="dots"><i></i><i></i><i></i></div></section>`;
@@ -2780,6 +2815,9 @@ app.addEventListener('click',e=>{
     const o=[...T[0],...T[1]],i=o.indexOf(tSel),j=o.indexOf(u);[o[i],o[j]]=[o[j],o[i]];G.tord=o;tSel=null;push()}}
   else if(a==='tpair'){if(role==='host'&&G?.phase==='lobby'){G.tpair=((G.tpair||0)+1)%3;push()}}
   else if(a==='planGo'){if(role==='host')planDone()}
+  else if(a==='cs'){const v=+b.dataset.v;pick.cs=pick.cs===v?null:v;render()}
+  else if(a==='cv'){if(pick.cs!=null){send({type:'code',i:pick.cs,v:b.dataset.v});pick.cs=null;render()}}
+  else if(a==='rdy'){send({type:'ready',on:!(G.ready||{})[pid]})}
   else if(a==='pt'){pick.pt=b.dataset.u;render()}
   else if(a==='pk2'){pick.pk2=b.dataset.v;render()}
   else if(a==='px'){const v=+b.dataset.v;pick.px=pick.px||[];pick.px=pick.px.includes(v)?pick.px.filter(x=>x!==v):pick.px.length<3?pick.px.concat(v):pick.px;render()}
