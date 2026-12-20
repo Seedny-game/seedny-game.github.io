@@ -997,6 +997,12 @@ main:has(.hrails){max-width:1560px}
 .hsc{display:block;width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}
 .hss{display:block;width:22px;height:22px;color:var(--ink);flex:none}.hss svg{width:100%;height:100%;display:block}
 .hx{position:relative;width:16px;height:16px;opacity:.6}.hx::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;height:2.5px;margin-top:-1px;border-radius:2px;background:#e11d48;transform:rotate(-40deg)}
+/* edit name / animal: its own window */
+.edbtn{margin-top:12px}
+.edov{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(15,10,40,.55);backdrop-filter:blur(3px);animation:edIn .2s ease both}
+.edbox{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--panel);color:var(--ink);border-radius:22px;padding:22px 18px 18px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);text-align:start}
+.edbox .xbtn{top:-12px;left:-6px}.edbox h2{margin:0 0 12px;padding-left:44px}
+@keyframes edIn{from{opacity:0}}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1494,6 +1500,7 @@ Object.assign(TX.en,{cardP_swap:'Swap your symbol for a new one from the draw pi
 Object.assign(TX.ar,{cardP_swap:'تبدّل رمزك برمز جديد من السحبة، والتلميحات القديمة عليك تروح.',use_swap:'🔄 اسحب رمز جديد',note_swap:p=>`${p} بدّل رمزه من السحبة! التلميحات القديمة عليه ما عادت تنفع.`,cardWhen_swap:'الكل قرّب يعرف رمزك: اسحب رمز جديد.',
  cardP_again:'إذا خمّنت غلط هالدور، ما تخسر قلب وتخمّن مرة ثانية على طول. طلقتين على نفس الحياة.',agLine:gn=>`🎯 الطلقة الثانية: ${gn} ما خسر قلب، ويخمّن مرة ثانية الحين.`,agWrong:(tn,s,gn)=>`رمز ${tn} مو ${s}.`,cardWhen_again:'مو متأكد من تخمينك: لو غلطت ما تخسر قلب وتاخذ محاولة ثانية.'});
 Object.assign(TX.en,{hsCol:'Colour',hsShp:'Shape',hsNot:x=>`Not ${x}`});Object.assign(TX.ar,{hsCol:'اللون',hsShp:'الشكل',hsNot:x=>`مو ${x}`});
+Object.assign(TX.en,{edSave:'Save'});Object.assign(TX.ar,{edSave:'احفظ'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -2654,7 +2661,7 @@ function tPhoneView(nc,mine){
 }
 function gmodeHTML(){
   const row=(k,ic,h,p)=>`<button class="throw gmrow" data-gm="${k}" aria-pressed="${(G.mode||'classic')===k}"><b>${h}</b><small>${p}</small></button>`;
-  return `<h2 id="mt">${t('gmH')}</h2><div class="thlist gml">${row('classic','👤',t('gmClassic'),t('gmClassicP'))}${row('teams','🤝',t('gmTeams'),t('gmTeamsP'))}</div><div class="btns"><button class="ghost" data-m="close">${t('close')}</button></div>`;
+  return `${xBtn()}<h2 id="mt">${t('gmH')}</h2><div class="thlist gml">${row('classic','👤',t('gmClassic'),t('gmClassicP'))}${row('teams','🤝',t('gmTeams'),t('gmTeamsP'))}</div>`;
 }
 function railsWrap(html){
   if(!G||!['lobby','wheel','plan','play'].includes(G.phase))return html;
@@ -2737,21 +2744,22 @@ function phoneView(){
   if(!G)return nc||`<section class="card hand"><h2>${t('noGame')}</h2><p>${t('noGameP')}</p></section>`;
   const mi=meIdx(),mine=players()[mi];
   const brkWrap=inner=>`<section class="brk brkin" role="status"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}<div class="card brkcard">${inner}</div><p class="brkwait">${t('brkWaitHost')}</p></section>`;
+  const edUI=()=>`<button type="button" class="ghost edbtn" data-a="edOpen">✏️ ${t('changeName')}</button>${editOpen?`<div class="edov" data-a="edBg"><div class="edbox" role="dialog" aria-modal="true" aria-labelledby="edh"><div class="xbar"><button type="button" class="xbtn" data-a="edClose" aria-label="${t('xClose')}">✕</button></div><h2 id="edh">${t('changeName')}</h2>${err?`<p class="err" role="alert">${esc(err)}</p>`:''}${nmForm(t('edSave'))}</div></div>`:''}`;
   const nmForm=(btn,ph)=>`<form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"${ph?` placeholder="${t('namePh')}"`:''}></label>${avPicker()}<button class="big" style="margin-top:14px">${btn}</button></form>`;
   if(G.brk&&!mine){
     if(G.phase==='lobby')return brkWrap(players().length>=maxPlayers()?`<h2>${t('full')}</h2><p>${t('fullP')}</p>`:`<h2>${t('joinGame')}</h2><p class="small-note">${t('brkLobbyEdit')}</p>${nmForm(t('join'),1)}`);
     const w=G.wait?.find(x=>x.pid===pid);
-    if(w)return brkWrap(`<h3>${t('wrH')}</h3>${avTag(w,'lg')}<div class="who">${esc(w.name)}</div><p class="small-note">${t('brkWaitEdit')}</p><details class="editme"${editOpen?' open':''}><summary>✏️ ${t('changeName')}</summary>${nmForm(t('updateName'))}</details>`);
+    if(w)return brkWrap(`<h3>${t('wrH')}</h3>${avTag(w,'lg')}<div class="who">${esc(w.name)}</div><p class="small-note">${t('brkWaitEdit')}</p>${edUI()}`);
     if(players().length+(G.wait?.length||0)>=maxPlayers())return brkWrap(`<h2>${t('running')}</h2><p>${t('runningP')}</p>`);
     return brkWrap(`<h2>${t('running')}</h2><p class="small-note">${t('lateP')}</p>${nmForm(t('wrJoin'),1)}`);
   }
   if(G.brk&&G.phase!=='lobby')return `${nc}<section class="card hand brkph"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${mine?`${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div>`:''}</section>`;
   if(G.brk&&G.phase==='lobby'&&mine)return `<section class="brk brkin" role="status"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}
-    <div class="card brkcard">${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p class="small-note">${t('brkLobbyEdit')}</p><details class="editme"${editOpen?' open':''}><summary>✏️ ${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></div>
+    <div class="card brkcard">${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p class="small-note">${t('brkLobbyEdit')}</p>${edUI()}</div>
     <p class="brkwait">${t('brkWaitHost')}</p></section>`;
   if(G.phase==='lobby'){
     if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>${(()=>{const rd=G.lrdy||{},me=!!rd[pid],n=players().filter(p=>rd[p.pid]).length;return `<button class="big lrbtn${me?' on':''}" data-a="lrdy">${me?t('lrMeOn'):t('lrMe')}</button><p class="small-note">${t('lrCount',n,players().length)}</p>`})()}${themeBanner()}${TEAMS()?`<p><span class="tag">${t('tModeLobby')}</span>${mateOf(pid)?` <span class="tag">${t('tMateLobby',esc(nameOf(mateOf(pid))))}</span>`:''}</p>`:''}
-      <details class="editme"${editOpen?' open':''}><summary>${t('changeName')}</summary><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"></label>${avPicker()}<button class="big" style="margin-top:14px">${t('updateName')}</button></form></details></section>`+emoBar();
+      ${edUI()}</section>`+emoBar();
     if(players().length>=maxPlayers())return `${nc}<section class="card hand"><h2>${t('full')}</h2><p>${t('fullP')}</p></section>`;
     return `${nc}<section class="card"><h2>${t('joinGame')}</h2><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
       ${avPicker()}<button class="big" style="margin-top:16px">${t('join')}</button></form></section>`;
@@ -3742,7 +3750,7 @@ app.addEventListener('submit',e=>{
   {const all=[...players(),...(G?.wait||[])];
   if(all.some(p=>p.pid!==pid&&p.name.toLowerCase()===name.toLowerCase())){err=t('nameTaken');render();return}
   if(all.some(p=>p.pid!==pid&&p.av===draftAv)){err=t('avTaken');render();return}}
-  err='';send({type:'hello',join:true,name,av:draftAv});if(editOpen){editOpen=false;scrollTo(0,0)}render();
+  err='';send({type:'hello',join:true,name,av:draftAv});if(editOpen){editOpen=false}render();
 });
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -3783,6 +3791,8 @@ app.addEventListener('click',e=>{
   else if(a==='again')deal();
   else if(a==='unwait'){send({type:'leave'});return}
   else if(a==='tolobby'){if(role==='host'&&G?.phase==='over')toLobby()}
+  else if(a==='edOpen'){const me=players().find(p=>p.pid===pid)||G?.wait?.find(w=>w.pid===pid);if(me){draftName=me.name;draftAv=me.av}err='';editOpen=true;render();setTimeout(()=>document.getElementById('name')?.focus(),50)}
+  else if(a==='edClose'||(a==='edBg'&&e.target===b)){editOpen=false;err='';render()}
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
   else if(a==='emo'){if(Date.now()-emoT<EMO_GAP||emoLeft(pid)<=0)return;emoT=Date.now();send({type:'emo',e:b.dataset.v});render()}
   else if(a==='t'){pick.t=b.dataset.u;render()}
@@ -3822,7 +3832,7 @@ const modal=document.getElementById('modal'),mbody=document.getElementById('mbod
 function openModal(html){lastFocus=document.activeElement;mbody.classList.remove('wide','thw');mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
 function closeModal(){modal.hidden=true;mbody.classList.remove('shopw','repw','cusw');lastFocus?.focus?.()}
 modal.addEventListener('click',e=>{if(e.target===modal)return closeModal();const b=e.target.closest('[data-m]');if(!b)return;closeModal();if(b.dataset.m==='leave'){leaving=true;send({type:'leave'})}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();else if(e.key==='Escape'&&editOpen){editOpen=false;err='';render()}});
 /* ---------- rules as a short slide deck ---------- */
 let deckI=0;
 const DECK={
