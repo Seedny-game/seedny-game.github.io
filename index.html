@@ -156,7 +156,7 @@ body.splash header{display:none}body.splash #app{min-height:calc(100vh - 90px);d
 .empty{color:var(--mut);background:transparent!important;border:2px dashed var(--line)}
 .wheelwrap{width:min(420px,84vw);margin:4px auto 18px}
 .wheel{width:100%;display:block}
-#rot{transform-box:fill-box;transform-origin:center;transition:transform 4.2s cubic-bezier(.12,.72,.12,1)}
+#rot{transform-box:fill-box;transform-origin:center}@keyframes wspin{from{transform:rotate(var(--wf))}to{transform:rotate(var(--wt))}}
 .opps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
 .opp{display:grid;gap:6px;text-align:left;background:var(--panel2);border:3px solid transparent;padding:12px 14px;align-content:start}
 .opp[aria-pressed=true]{border-color:var(--blue2);background:var(--sel)}
@@ -1063,6 +1063,10 @@ main:has(.hrails){max-width:1560px}
 :root:not([data-mode=light]) .fmsvg circle[fill="#fff"]{fill:#f5f3ff}
 .tgic{display:inline-block;vertical-align:middle;height:1.3em}.tgic .fmsvg{height:100%;width:auto}
 .dfirst i .fmsvg{height:44px;width:auto}
+/* who-goes-first windows: wheel + host tug, full screen */
+.whfs .tugc{display:flex;flex-direction:column;align-items:center;gap:8px}.whfs .wheelwrap{width:min(88vw,58dvh,640px);margin:6px auto}
+.whfs .tugc h2{font-size:clamp(22px,3.4vw,40px)}.whfs #spinBtn{width:auto;min-width:min(80vw,360px);padding-inline:40px;font-size:clamp(20px,2.4vw,28px)}
+.tugfs.hfs .tugc{max-width:1200px}.tugfs.hfs .tugc h2{font-size:clamp(24px,3.4vw,42px)}.tugfs.hfs{touch-action:auto}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1567,6 +1571,7 @@ Object.assign(TX.ar,{cpUsed:k=>`استخدمت «${k}»`,cpScout:n=>`شكل رم
  cpOnYou:(n,k)=>`${n} استخدم «${k}» عليك!`,cpOnYou_scout:'صار يعرف شكل رمزك.',cpOnYou_peek:'صار يعرف لون رمزك.',cpOnYou_spy:'صار يعرف كرتك السري.',cpOnYou_redirect:'حوّل دوره عليك: لازم تخمّن الحين!'});
 Object.assign(TX.en,{logNone:'No guesses yet.',logAll:'All guesses, newest first'});Object.assign(TX.ar,{logNone:'ما في تخمينات للحين.',logAll:'كل التخمينات، الأحدث فوق'});
 Object.assign(TX.en,{gpVote:'Vote now for who you think will win. If you\'re right, you get 1 point!'});Object.assign(TX.ar,{gpVote:'صوّت الحين للي تتوقع بيفوز. إذا طلع صح تاخذ نقطة!'});
+Object.assign(TX.en,{spinWait:'The host is about to spin the wheel…',spinGo:'Spinning…',tugOT:n=>`It's a tie! First to ${n} taps wins!`});Object.assign(TX.ar,{spinWait:'المضيف بيدوّر العجلة الحين…',spinGo:'العجلة تدور…',tugOT:n=>`تعادل! أول واحد يوصل ${n} ضغطة يفوز!`});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -2055,21 +2060,33 @@ function deal(){
   Object.assign(G,{dbl:null,step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0,fm:null,tug:null});
   push();playIntro(true);
 }
+const SPIN_MS=4500;let spinSeen={};
+function spinT0(S){if(!spinSeen[S.id])spinSeen[S.id]=Date.now();return spinSeen[S.id]}
 function spin(){
-  if(spinning||!G)return;spinning=true;
+  if(spinning||!G||G.spin)return;spinning=true;
   const tm=TEAMS()&&G.teams,n=tm?2:G.players.length,live=tm?[0,1]:G.players.map((p,k)=>p.out?-1:k).filter(k=>k>=0),i=live[crypto.getRandomValues(new Uint32Array(1))[0]%live.length],deg=360/n;
   const rot=Math.ceil((G.rot||0)/360)*360+360*6+(360-(i+.5)*deg);
-  document.getElementById('rot').style.transform=`rotate(${rot}deg)`;
-  document.getElementById('spinBtn').disabled=true;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  sfx('spin',{from:G.rot||0,to:rot,n,reduce});
-  setTimeout(()=>{spinning=false;if(tm){Object.assign(G,{rot,phase:'play',first:i});tTurn(i);push();return}Object.assign(G,{rot,cur:i,phase:'play'});G.turn++;turnStart();push()},reduce?400:4500);
+  G.spin={id:(Date.now()%1e9)+1,from:G.rot||0,to:rot,i,n,res:0};spinSeen[G.spin.id]=Date.now();
+  sfx('spin',{from:G.rot||0,to:rot,n,reduce});push();
+  setTimeout(()=>{if(!G?.spin)return;G.spin.res=1;G.rot=rot;push();setTimeout(spinEnd,2600)},reduce?400:SPIN_MS);
 }
+function spinEnd(){
+  const S=G?.spin;spinning=false;if(!S)return;G.spin=null;G.rot=S.to;if(G.phase!=='wheel'){push();return}
+  if(TEAMS()&&G.teams){Object.assign(G,{phase:'play',first:S.i});tTurn(S.i);push();return}
+  Object.assign(G,{cur:S.i,phase:'play'});G.turn++;turnStart();push()}
+function wheelRot(){const S=G.spin;if(!S||S.res)return `transform:rotate(${S?S.to:G.rot||0}deg)`;
+  const el=Date.now()-spinT0(S),D=4200;if(el>=D||matchMedia('(prefers-reduced-motion: reduce)').matches)return `transform:rotate(${S.to}deg)`;
+  return `--wf:${S.from}deg;--wt:${S.to}deg;animation:wspin ${D}ms cubic-bezier(.12,.72,.12,1) ${-el}ms both`}
+function spinWinName(){const S=G.spin;return TEAMS()&&G.teams?tName(S.i):esc(G.players[S.i]?.name||'')}
+function spinFS(host){const S=G.spin,tm=TEAMS()&&G.teams;
+  const foot=S?.res?`<p class="tgs win">🏆 ${t('tugStarts',spinWinName())}</p>`:S?`<p class="tgs">${t('spinGo')}</p>`:host?`<button class="big" id="spinBtn" data-a="spin">${t('spin')}</button>`:`<p class="tgs">${t('spinWait')}</p>`;
+  return `<div class="tugfs whfs${host?' hfs':''}" role="dialog" aria-modal="true" aria-label="${t('fmWheel')}"><section class="tugc"><h2><span class="tgic">${FMWHL}</span> ${t(tm?'tWhoFirst':'whoFirst')}</h2><div class="wheelwrap">${wheelSVG()}</div>${foot}</section></div>`}
 
 /* ================= TUG OF WAR: who starts =================
    live players split into two sides; phones mash a button; the side with the higher taps-per-player pulls the knot over.
    the winning side splits again until it is 1 v 1; that winner starts. In teams mode it is one round, team vs team. */
-const TUG_SPLIT=window.SEEDNY_TUG_SPLIT||3500,TUG_PULL=window.SEEDNY_TUG_PULL||15000,TUG_WIN=window.SEEDNY_TUG_WIN||3200,TUG_K=7;
+const TUG_SPLIT=window.SEEDNY_TUG_SPLIT||3500,TUG_PULL=window.SEEDNY_TUG_PULL||15000,TUG_WIN=window.SEEDNY_TUG_WIN||3200,TUG_K=7,TUG_OT=window.SEEDNY_TUG_OT||250;
 let tugT=0,tugIv=0,tugTaps={};
 function tugAlive(id){const p=pOf(id);return !!p&&!p.out&&!p.left&&players().some(x=>x.pid===id)}
 function tugSplit(pool){const s=shuffle(pool.slice()),h=Math.ceil(s.length/2);return [s.slice(0,h),s.slice(h)]}
@@ -2094,8 +2111,10 @@ function tugTick(){
   if(!T.L.length||!T.R.length){tugWin(T.L.length?'L':'R');return}
   const avg=s=>T[s].reduce((a,id)=>a+(tugTaps[id]||0),0)/T[s].length;
   T.pos=Math.max(-100,Math.min(100,Math.round((avg('R')-avg('L'))*TUG_K)));
-  if(Math.abs(T.pos)>=100){tugWin(T.pos>0?'R':'L');return}
-  if(Date.now()>=T.end){tugWin(T.pos>0?'R':T.pos<0?'L':(crypto.getRandomValues(new Uint8Array(1))[0]&1?'R':'L'));return}
+  if(!T.ot&&Math.abs(T.pos)>=100){tugWin(T.pos>0?'R':'L');return}
+  const a=avg('L'),b=avg('R'),coin=()=>crypto.getRandomValues(new Uint8Array(1))[0]&1?'R':'L';
+  if(T.ot){if(a>=T.ot||b>=T.ot){tugWin(a>b?'L':b>a?'R':coin());return}if(Date.now()>=T.end){tugWin(a>b?'L':b>a?'R':coin());return}}
+  else if(Date.now()>=T.end){if(a===b){T.ot=Math.max(TUG_OT,Math.ceil(a)+30);T.end=Date.now()+60000;sfx('drum');push();return}tugWin(b>a?'R':'L');return}
   push()}
 function tugWin(side){clearInterval(tugIv);const T=G.tug;T.win=side;T.pos=side==='R'?100:-100;
   const w=T[side];const last=T.tm||w.length===1;T.st=last?'done':'win';sfx(last?'fanfare':'boxwin');push();tugT=setTimeout(last?tugFinish:tugNext,last?2600:TUG_WIN)}
@@ -2118,20 +2137,21 @@ function tugTitle(){const T=G.tug,fin=!T.tm&&T.L.length===1&&T.R.length===1;retu
 function tugStatus(){const T=G.tug;
   if(T.st==='split')return `<p class="tgs">${t('tugSplitP')}</p>`;
   if(T.st==='count')return `<div class="tgcount">${T.n}</div>`;
+  if(T.st==='pull'&&T.ot)return `<p class="tgs go">${t('tugOT',T.ot)}</p>`;
   if(T.st==='pull'){const left=Math.max(0,T.end-Date.now());return `<p class="tgs go">${t('tugGo')}</p><div class="tgbar"><i style="animation-duration:${left}ms"></i></div>`}
   const w=T[T.win||'L'];
   if(T.st==='done'){const nm=T.tm?tName(T.win==='R'?1:0):esc(nameOf(w[0]));return `<p class="tgs win">🏆 ${t('tugStarts',nm)}</p>`}
   return `<p class="tgs win">${t('tugSideWin',w.map(id=>esc(nameOf(id))).join('، '))}</p>`}
 function fmChoiceHTML(){return `<section class="card center fmc"><h2>${t('fmH')}</h2><p>${t('fmP')}</p><div class="fmopts"><button class="fmo" data-a="fmWheel"><span class="fmi">${FMWHL}</span><b>${t('fmWheel')}</b><small>${t('fmWheelP')}</small></button><button class="fmo tg" data-a="fmTug"><span class="fmi">${FMTUG}</span><b>${t('fmTug')}</b><small>${t('fmTugP')}</small></button></div></section>`}
-function tugHostHTML(){return `<section class="card center tugc"><h2><span class="tgic">${FMTUG}</span> ${tugTitle()}</h2>${tugArena(true)}${tugStatus()}</section>`}
+function tugHostHTML(){return `<div class="tugfs hfs" role="dialog" aria-modal="true" aria-label="${t('fmTug')}"><section class="tugc"><h2><span class="tgic">${FMTUG}</span> ${tugTitle()}</h2>${tugArena(true)}${tugStatus()}</section></div>`}
 let tugPend=0,tugMine=0,tugFlushIv=0;
 function tugPhoneHTML(){const T=G.tug,side=T.L.includes(pid)?'L':T.R.includes(pid)?'R':'';
   if(!tugFlushIv)tugFlushIv=setInterval(()=>{if(tugPend&&G?.tug?.st==='pull'){send({type:'tug',c:Math.min(8,tugPend)});tugPend=0}if(!G?.tug){clearInterval(tugFlushIv);tugFlushIv=0;tugMine=0}},250);
   if(T.st!=='pull')tugMine=0;
   const sideTx=side?`<p class="tgme s${side}">${t(side==='L'?'tugYouL':'tugYouR')}</p>`:`<p class="tgme">${t('tugWatch')}</p>`;
   const btn=side&&T.st==='pull'?`<button type="button" class="tugbtn s${side}" data-tug="1" aria-label="${t('tugTap')}"><span>${t('tugTap')}</span><b class="tgn">${tugMine}</b></button>`:'';
-  return `<div class="tugfs${side?' s'+side:''}${btn?' pull':''}" role="dialog" aria-modal="true" aria-label="${t('fmTug')}"><section class="tugc ph"><h2><span class="tgic">${FMTUG}</span> ${tugTitle()}</h2>${sideTx}${tugArena(false)}${btn?'':tugStatus()}</section>${btn}</div>`}
-app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tug]');if(!b)return;e.preventDefault();if(G?.tug?.st!=='pull')return;tugPend++;tugMine++;const n=b.querySelector('.tgn');if(n)n.textContent=tugMine;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');try{navigator.vibrate?.(8)}catch(x){}});
+  return `<div class="tugfs${side?' s'+side:''}${btn?' pull':''}" role="dialog" aria-modal="true" aria-label="${t('fmTug')}"><section class="tugc ph"><h2><span class="tgic">${FMTUG}</span> ${tugTitle()}</h2>${sideTx}${tugArena(false)}${btn?(T.ot?tugStatus():''):tugStatus()}</section>${btn}</div>`}
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tug]');if(!b)return;e.preventDefault();if(!e.isPrimary||G?.tug?.st!=='pull')return;tugPend++;tugMine++;const n=b.querySelector('.tgn');if(n)n.textContent=tugMine;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');try{navigator.vibrate?.(8)}catch(x){}});
 
 /* ================= TEAMS MODE (2 v 2): a scout finds things out, a hunter guesses ================= */
 const TEAMS=()=>G?.mode==='teams';
@@ -2356,6 +2376,7 @@ async function phoneMsg(k,raw){
       if(prev&&G.deal!==prev.deal&&['wheel','plan'].includes(G.phase))playIntro(true);
       {const N=G.note;if(N&&N.id!==cpSeen){const fresh=!!prev&&prev.note?.id!==N.id&&cpSeen!==-1;cpSeen=N.id;const ck=['scout','peek','spy','life','swap','liar','redirect','secret'];if(fresh&&role==='phone'&&ck.includes(N.k)){if(N.p===pid)cardPop={me:1,t:N.t,x:N.x,id:N.id};else if(N.t===pid&&N.k!=='secret')cardPop={me:0,k:N.k,p:N.p,id:N.id};if(cardPop?.id===N.id&&!cardPop.me)chosenBell()}}else if(!N&&cpSeen===-1)cpSeen=0}
       if(role==='phone'&&prev&&G.phase==='play'&&prev.deal===G.deal){const was=prev.players?.find(x=>x.pid===pid),now=G.players?.find(x=>x.pid===pid);if(was&&now&&!was.out&&now.out&&now.why!=='left'&&now.why!=='kick'){clearTimeout(ghostT);ghostT=setTimeout(()=>{const me=G?.players?.find(x=>x.pid===pid);if(G?.phase==='play'&&me?.out&&!me.voted){ghostPop=true;chosenBell();render()}},4200)}}
+      if(role==='phone'&&G.spin&&!G.spin.res&&!spinSeen[G.spin.id]){spinT0(G.spin);if(prev)sfx('spin',{from:G.spin.from,to:G.spin.to,n:G.spin.n,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches})}
       if(G.nudge&&G.nudge.pid===pid&&G.nudge.id!==nudgeSeen){const fresh=!!prev&&prev.nudge?.id!==G.nudge.id;nudgeSeen=G.nudge.id;if(fresh&&role==='phone'){chosenBell();nudgeShow()}}
       if(G.lang&&G.lang!==savedLang)setLang(G.lang);
       if(G.turn>sentTurn)sentTurn=-1;
@@ -2395,7 +2416,7 @@ function wheelSVG(){
     <text transform="rotate(${m}) translate(0,${radial?-63:-62})${radial?' rotate(-90)':''}" text-anchor="middle" dominant-baseline="middle" fill="${hk?'#4ade80':'#fff'}" font-family="${hk?'ui-monospace,Menlo,monospace,Cairo':'Nunito,Cairo,sans-serif'}" font-weight="800" font-size="${radial?(n>9?10:11):n>4?13:16}">${esc(nm)}</text>`}).join('');
   const svg=`<svg class="wheel" viewBox="-116 -122 232 238" role="img" aria-label="${t('wheelAria')}">
   <circle r="110" fill="${hk?'#000':'#0f0730'}"/><circle r="106" fill="${hk?'#22c55e':'#8aa8ff'}"/>
-  <g id="rot" style="transform:rotate(${G.rot||0}deg)">${segs}</g>
+  <g id="rot" style="${wheelRot()}">${segs}</g>
   ${hk?`<circle r="20" fill="#000" stroke="#22c55e" stroke-width="3"/><text y="1" text-anchor="middle" dominant-baseline="middle" font-size="16">💀</text>`:`<circle r="20" fill="#f6f3ff" stroke="#1b0e48" stroke-width="4"/><circle r="7" fill="#7c4dff"/>`}
   <polygon points="-13,-121 13,-121 0,-94" fill="${hk?'#22c55e':'#f6f3ff'}" stroke="${hk?'#000':'#1b0e48'}" stroke-width="3" stroke-linejoin="round"/></svg>`;
   if(!hk)return svg;
@@ -2698,7 +2719,7 @@ function tHostView(nc){
   if(G.phase==='plan')return `${nc}<div class="stage"><section class="card hand">${tPlanHTML(false)}${G.teams?tPlanReady():''}<button class="big" data-a="planGo">${t('tPlanGoF')}</button></section>${tTableHTML()}</div>`;
   if(G.phase==='wheel'&&!G.fm)return `${nc}${fmChoiceHTML()}`;
   if(G.phase==='wheel'&&G.tug)return `${nc}${tugHostHTML()}`;
-  if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('tWhoFirst')}</h2><p>${t('tWhoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tTableHTML()}</div>`;
+  if(G.phase==='wheel')return `${nc}${spinFS(true)}`;
   if(G.phase==='play')return `${nc}<div class="hplay hteams">${turnBarHTML()}${tTableHTML()}</div>`;
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>${tRevealHTML()}</div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tTableHTML()}</div></div>`;
   return '';
@@ -2742,7 +2763,7 @@ function tPhoneView(nc,mine){
   if(tt&&pick.tid!==tt.id)pick={t:null,c:null,s:null,tid:tt.id};
   if(G.phase==='plan')main=teamOf(pid)>=0?codeUI():`<section class="card hand">${tPlanHTML(true)}</section>`;
   else if(G.phase==='wheel'&&G.tug)main=tugPhoneHTML();
-  else if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('tWhoFirst')}</p></section>`;
+  else if(G.phase==='wheel')main=G.fm==='wheel'?spinFS(false):`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('tWhoFirst')}</p></section>`;
   else if(G.phase==='play'&&tt){
     if(G.pending)main='';
     else if(tt.team===my){
@@ -2783,7 +2804,7 @@ function hostView(){
   if(TEAMS()&&G.teams)return tHostView(nc);
   if(G.phase==='wheel'&&!G.fm)return `${nc}${fmChoiceHTML()}`;
   if(G.phase==='wheel'&&G.tug)return `${nc}${tugHostHTML()}`;
-  if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
+  if(G.phase==='wheel')return `${nc}${spinFS(true)}`;
   if(G.phase==='play'){const c=players()[G.cur];
     return `${nc}<div class="hplay">${turnBarHTML()}${tableHTML()}</div>`}
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${rankCard()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section></div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${allSymHTML()}</div></div>`;
@@ -2869,7 +2890,7 @@ function phoneView(){
   if(TEAMS()&&G.teams)return tPhoneView(nc,mine)+emoBar();
   let main='';
   if(G.phase==='wheel'&&G.tug)main=tugPhoneHTML();
-  else if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('lookBigP')}</p></section>`;
+  else if(G.phase==='wheel')main=G.fm==='wheel'?spinFS(false):`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('lookBigP')}</p></section>`;
   else if(G.phase==='play'){
     if(mine.out&&mine.why!=='left')main=ghostUI(mine);
     else if(mine.out)main=`<section class="card hand"><h2>${t('youLeft')}</h2><p>${t('youLeftP')}</p></section>`;
@@ -3800,7 +3821,6 @@ boxEl.addEventListener('click',e=>{const b=e.target.closest('.bx');const B=G?.bo
   boxEl.querySelectorAll('.bx').forEach(x=>x.disabled=true);b.classList.add('pend');send({type:'box',b:B.id,i:+b.dataset.i});sfx('card')});
 function render(){
   fxCheck();endCheck();emoCheck();boxSync();
-  if(spinning)return;
   const lang=L(),root=document.documentElement;
   root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
   document.title=t('title')+(L()==='ar'?' · Seedny':' · صيدني');
