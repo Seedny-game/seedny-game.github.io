@@ -552,7 +552,7 @@ main:has(.hrails){max-width:1560px}
 .thban{position:relative;overflow:hidden;isolation:isolate;display:grid;width:100%;box-sizing:border-box;justify-items:start;gap:2px;margin:10px 0;padding:10px 14px;border-radius:16px;border:2px solid var(--line);text-align:start;color:var(--ink)}
 .thban .thbl{font-size:12px;font-weight:800;color:var(--mut)}.thban b{font-size:clamp(20px,2.4vw,28px);line-height:1.15}.thban .thbs{display:flex;gap:4px;color:var(--blue2)}.thban .thbs svg{width:26px;height:26px}
 .throw.thb{position:relative;overflow:hidden;isolation:isolate;border-width:3px;min-height:86px}
-.throw.thb,.thban{background:var(--panel2)}.thb .thbg{position:absolute;top:0;bottom:0;inset-inline-end:0;width:48%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}:root[dir=ltr] .thb .thbg{-webkit-mask-image:linear-gradient(to left,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent)}.thb .thbg svg{width:100%;height:100%;display:block}
+:root[data-mode=light] .thb{background:var(--tgl)}:root:not([data-mode=light]) .thb{background:var(--tgd)}.thb[data-th=qatar]{color:#fff}.thb[data-th=qatar] :is(small,.thbl){color:#f6dbe3}.thb[data-th=qatar] .thprev,.thb[data-th=qatar] .thbs{background:rgba(255,255,255,.92);border-radius:12px;padding:3px 6px}.thb .thbg{position:absolute;top:0;bottom:0;inset-inline-end:0;width:48%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}:root[dir=ltr] .thb .thbg{-webkit-mask-image:linear-gradient(to left,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent)}.thb .thbg svg{width:100%;height:100%;display:block}
 .throw.thb b{font-size:18px}
 .throw.thb .thprev{padding:3px 6px;border-radius:12px;background:color-mix(in srgb,var(--panel) 55%,transparent)}
 .throw.thb small{color:var(--mut)}
@@ -560,6 +560,7 @@ main:has(.hrails){max-width:1560px}
 :root[data-mode=light] .thbg .dk,:root:not([data-mode=light]) .thbg .lt{display:none}
 .thb[data-th=qatar] .thbg{-webkit-mask-image:none;mask-image:none;width:34%}
 :root[dir=ltr] .throw.thb[data-th=qatar] .thbg{transform:scaleX(-1)}
+.throw.thb[data-th=qatar] .thprev{background:rgba(255,255,255,.92)}.throw.thb[data-th=qatar] small,.thban.thb[data-th=qatar] .thbl{color:#f6dbe3}.throw.thb[data-th=qatar] b,.thban.thb[data-th=qatar] b{color:#fff}
 .fxrise{animation:fxRise 2.4s cubic-bezier(.2,.7,.3,1) .1s both}@keyframes fxRise{from{transform:translateY(300px)}to{transform:none}}
 .fxdrift{animation:fxDrift 7s linear var(--d) both}@keyframes fxDrift{from{transform:translateX(-60px)}to{transform:translateX(140px)}}
 .fxhop{animation:fxHop .5s ease-in-out var(--d) infinite alternate}@keyframes fxHop{to{transform:translateY(-20px)}}
@@ -629,7 +630,7 @@ main:has(.hrails){max-width:1560px}
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
 </g><g id="thdeco"></g></svg><svg id="thscene" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div>
-<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="brkBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
+<nav class="top" aria-label="Game menu"><div class="tl"><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="fsBtn" hidden></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><button class="ghost" id="brkBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a><button class="leave" id="endBtn"></button></div></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="intro" id="intro" hidden aria-hidden="true"></div>
@@ -680,8 +681,8 @@ const MAXP=12,MAXL=10;
 const TIERS=[{max:6,n:3},{max:9,n:4},{max:12,n:5}];
 const tierFor=k=>TIERS.find(x=>k<=x.max)||TIERS[TIERS.length-1];
 /* the player who made the last guess can't be guessed on the next turn, unless only two players are left */
-/* a used Shield works like being safe: it protects its owner for one turn in which they could otherwise be guessed */
-const shieldOn=p=>!!(p&&p.shield&&p.shieldTurn&&p.shieldTurn===G?.turn);
+/* a used Shield protects its owner from guesses and secret cards until the owner's next turn */
+const shieldOn=p=>!!(p&&p.shield&&p.shieldTurn);
 const protOf=p=>!!p&&(p.pid===safeId()||shieldOn(p));
 const safeId=()=>{const g=G?.last?.g;if(!g||G.phase!=='play'||alive().length<=2)return null;const p=players().find(x=>x.pid===g);return p&&!p.out?g:null};
 const livesFor=k=>k<=6?3:4;
@@ -731,10 +732,10 @@ en:{
   why:{found:b=>`found by ${b}`,strikes:(b,m)=>m===1?'a wrong guess':`${m} wrong guesses`,left:()=>'left the game'},
   hintC:'The colour is right',hintS:'The shape is right',hintN:'Neither is right',tagC:'colour✓',tagS:'shape✓',
   card_shield:'Shield',card_swap:'Swap symbol',card_peek:'Peek',
-  cardP_shield:'Works like "Safe this turn": it protects you from being guessed for one turn. You can\'t use it while you\'re already safe.',cardP_swap:'Your symbol changes to a new random one. Old hints about you stop counting.',cardP_peek:'Pick one opponent and see their colour, on your phone only.',
+  cardP_shield:'Nobody can guess you or use a secret card on you until your next turn.',cardP_swap:'Your symbol changes to a new random one. Old hints about you stop counting.',cardP_peek:'Pick one opponent and see their colour, on your phone only.',
   cardTurn:'Your secret card',use_shield:'🛡️ Use the Shield',use_swap:'🔄 Swap my symbol',usePeek:n=>`👁️ See ${n}'s colour`,pickPeekFirst:'Tap an opponent above',cardUse:'Use it',cardSkip:'Not now, keep it',cardOnce:'One use only, at the start of one of your turns. If you don\'t choose in 30 seconds, you keep the card for later.',
   pickPeek:'Whose colour do you want to see?',cardWait:n=>`${n} is deciding whether to use a secret card…`,yourCard:'Your secret card',cardUsed:'used',
-  noteSkip:n=>`${n} has nobody to guess, so the turn passes on.`,noteShield:n=>`${n} used a Shield: they are safe for one turn.`,shieldNo:'You are already safe right now, so you can\'t use the Shield this turn.',
+  noteSkip:n=>`${n} has nobody to guess, so the turn passes on.`,noteShield:n=>`${n} used a Shield: nobody can guess them or use a card on them until their next turn.`,shieldNo:'You are already safe right now, so you can\'t use the Shield this turn.',
   noteSwap:n=>`${n} swapped their symbol! Old hints about them no longer count.`,notePeek:(n,tn)=>`${n} took a secret peek at ${tn}'s colour.`,
   shieldTag:'Shield',peekTitle:'Only you can see this',swappedH:'Your symbol changed!',swappedP:'Hold "Your secret symbol" to see the new one.',gotIt:'Got it',
   ghostH:'You are a ghost now',voteP:'Vote for who you think will win. If they win, you get 1 point.',voted:n=>`You voted for ${n}.`,votedP:'If they win, you get a point.',ghostVoted:'👻 voted',votedFor:n=>`voted ${n}`,
@@ -749,7 +750,7 @@ en:{
     'On your turn, pick an opponent on your phone and guess their colour and shape.',
     'Guess right and they are out. Guess wrong and you lose a try. You get 3 wrong guesses with 2 to 6 players, and 4 with 7 to 12 players. Use them all up and you are out.',
     'Themes (optional): the host can pick a theme in the lobby, such as Sea & diving or The majlis. It swaps the shapes for six pictures from that theme; everything else stays the same.',
-    'Secret cards: everyone gets one secret card to use once, at the start of one of their turns (30 seconds to decide). Shield: works like "Safe this turn" and protects you for one turn; you can\'t use it while you\'re already safe. Swap: your symbol changes to a new random one. Peek: see one opponent\'s colour on your phone only.',
+    'Secret cards: everyone gets one secret card to use once, at the start of one of their turns (30 seconds to decide). Shield: until your next turn nobody can guess you or use a secret card on you. Swap: your symbol changes to a new random one. Peek: see one opponent\'s colour on your phone only.',
     'Points: knock a player out for 1 point, win for 3 points. Knocked-out players become ghosts and vote once for who will win; if that player wins, the ghost gets 1 point.',
     'After a wrong guess everyone sees a hint: the colour is right, the shape is right, or neither. Every guess is a clue for the whole table.',
     'The turn then passes to the player you guessed. If they were knocked out, it passes to the next player still in.',
@@ -801,10 +802,10 @@ ar:{
   why:{found:b=>`كشفه ${b}`,strikes:(b,m)=>m===1?'غلط مرة':m===2?'غلط مرتين':`غلط ${m} مرات`,left:()=>'طلع بنفسه'},
   hintC:'اللون صح',hintS:'الشكل صح',hintN:'ولا شي صح',tagC:'لون✓',tagS:'شكل✓',
   card_shield:'درع',card_swap:'تبديل الرمز',card_peek:'نظرة',
-  cardP_shield:'مثل «محمي هالدور»: يحميك من التخمين دور واحد. ما تقدر تستخدمه وأنت محمي.',cardP_swap:'رمزك يتغيّر تلقائياً لرمز جديد، والتلميحات القديمة عليك تروح.',cardP_peek:'اختر خصم واحد وتشوف لونه في جوالك بس.',
+  cardP_shield:'محد يقدر يخمّن عليك أو يستخدم ضدك كرت سري لين يرجع دورك.',cardP_swap:'رمزك يتغيّر تلقائياً لرمز جديد، والتلميحات القديمة عليك تروح.',cardP_peek:'اختر خصم واحد وتشوف لونه في جوالك بس.',
   cardTurn:'كرتك السري',use_shield:'🛡️ استخدم الدرع',use_swap:'🔄 بدّل رمزي',usePeek:n=>`👁️ شوف لون ${n}`,pickPeekFirst:'اضغط على خصم فوق',cardUse:'استخدمه',cardSkip:'مو الحين، خلّه عندي',cardOnce:'تستخدمه مرة وحدة بس، في بداية واحد من أدوارك. إذا ما اخترت خلال 30 ثانية، يبقى الكرت عندك لبعدين.',
   pickPeek:'لون مين تبي تشوف؟',cardWait:n=>`${n} يفكر يستخدم كرت سري…`,yourCard:'كرتك السري',cardUsed:'مستخدم',
-  noteSkip:n=>`${n} ما عنده أحد يخمّن عليه، فالدور راح للي بعده.`,noteShield:n=>`${n} استخدم الدرع: محمي دور واحد.`,shieldNo:'أنت محمي الحين، فما تقدر تستخدم الدرع هالدور.',
+  noteSkip:n=>`${n} ما عنده أحد يخمّن عليه، فالدور راح للي بعده.`,noteShield:n=>`${n} استخدم الدرع: محد يقدر يخمّن عليه أو يستخدم ضده كرت لين يرجع دوره.`,shieldNo:'أنت محمي الحين، فما تقدر تستخدم الدرع هالدور.',
   noteSwap:n=>`${n} بدّل رمزه! التلميحات القديمة عليه ما عادت تنفع.`,notePeek:(n,tn)=>`${n} ألقى نظرة سرية على لون ${tn}.`,
   shieldTag:'درع',peekTitle:'أنت بس تشوف هذا',swappedH:'رمزك تغيّر!',swappedP:'اضغط مطوّل على «رمزك السري» عشان تشوف الجديد.',gotIt:'تمام',
   ghostH:'صرت شبح',voteP:'صوّت للي تتوقع بيفوز. إذا فاز تاخذ نقطة.',voted:n=>`صوّت لـ ${n}.`,votedP:'إذا فاز تاخذ نقطة.',ghostVoted:'👻 صوّت',votedFor:n=>`صوّت لـ ${n}`,
@@ -819,7 +820,7 @@ ar:{
     'في دورك، اختر خصم من جوالك وخمّن لونه وشكله.',
     'إذا خمّنت صح، الخصم يطلع من اللعبة. وإذا خمّنت غلط تنحسب عليك غلطة. المسموح: 3 غلطات من 2 إلى 6 لاعبين، و4 غلطات من 7 إلى 12 لاعب. إذا خلصت غلطاتك تطلع.',
     'الثيمات (اختياري): المضيف يقدر يختار ثيم من شاشة الانتظار، مثل البحر والغوص أو المجلس. الثيم يبدّل الأشكال بست صور من الثيم، وكل شي ثاني يبقى نفسه.',
-    'الكروت السرية: كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية واحد من أدواره (عنده 30 ثانية يقرر). الدرع: مثل «محمي هالدور»، يحميك دور واحد، وما تقدر تستخدمه وأنت محمي. التبديل: رمزك يتغيّر تلقائياً لرمز جديد. النظرة: تشوف لون خصم واحد في جوالك بس.',
+    'الكروت السرية: كل لاعب ياخذ كرت سري يستخدمه مرة وحدة، في بداية واحد من أدواره (عنده 30 ثانية يقرر). الدرع: لين يرجع دورك، محد يقدر يخمّن عليك أو يستخدم ضدك كرت سري. التبديل: رمزك يتغيّر تلقائياً لرمز جديد. النظرة: تشوف لون خصم واحد في جوالك بس.',
     'النقاط: تطلّع لاعب تاخذ نقطة، وتفوز تاخذ 3 نقاط. اللي يطلعون يصيرون أشباح ويصوّتون مرة وحدة على مين بيفوز، وإذا فاز ياخذ الشبح نقطة.',
     'بعد كل تخمين غلط يطلع تلميح للكل: «اللون صح» أو «الشكل صح» أو «ولا شي صح». كل تخمين يصير معلومة للكل.',
     'بعدها ينتقل الدور للاعب اللي خمّنت رمزه. وإذا طلع من اللعبة، ينتقل للي بعده من اللاعبين الباقين.',
@@ -934,7 +935,7 @@ Object.assign(TX.en,{
   noGameP:'Waiting for the host…',inAs:'',waitDeal:()=>'Waiting for the host to start…',changeName:'Edit',fullP:'',runningP:'Join the next one.',lookBigP:'',youLeftP:'',youOutP:w=>w,
   bellOn:'Turn on the bell',bellOnP:"So your phone rings when you're picked",themeP:'',cusAutoP:'Colours and shapes grow with the number of players.',cusLives:'Hearts',
   waitAns:n=>`${n}: agree or discuss?`,youChosenP:'Agree or discuss?',talkNowP:()=>'You have one minute.',stGuess:g=>`${g} is guessing…`,closedP:'Scan the new code on the big screen.',
-  cardTurn:'You have a card',cardP_shield:'Protects you for one turn.',cardP_swap:'Your symbol changes to a new one.',cardP_peek:"See one opponent's colour.",
+  cardTurn:'You have a card',cardP_shield:'Protects you until your next turn.',cardP_swap:'Your symbol changes to a new one.',cardP_peek:"See one opponent's colour.",
   use_shield:'Use the shield',use_swap:'Swap my symbol',usePeek:n=>`See ${n}'s colour`,pickPeekFirst:'Pick an opponent',cardSkip:'Not now',cardOnce:'',pickPeek:'',
   cardWait:n=>`${n} has a card…`,noteSkip:n=>`${n} has nobody to guess, next player`,noteShield:n=>`${n} used the shield`,noteSwap:n=>`${n} swapped their symbol`,notePeek:(n,tn)=>`${n} saw ${tn}'s colour`,
   shieldNo:"You're already safe, so not now.",swappedP:'Hold your symbol to see it.',
@@ -956,7 +957,7 @@ Object.assign(TX.ar,{
   noGameP:'بانتظار المضيف…',inAs:'',waitDeal:()=>'بانتظار المضيف يبدأ…',changeName:'تعديل',fullP:'',runningP:'تقدر تدخل الجاية.',lookBigP:'',youLeftP:'',youOutP:w=>w,
   bellOn:'شغّل الجرس',bellOnP:'عشان يرن جوالك لما أحد يختارك',themeP:'',cusAutoP:'الألوان والأشكال تزيد مع عدد اللاعبين.',cusLives:'القلوب',
   waitAns:n=>`${n}: يوافق ولا يناقش؟`,youChosenP:'توافق ولا تناقش؟',talkNowP:()=>'عندك دقيقة.',stGuess:g=>`${g} يخمّن…`,closedP:'امسح الكود الجديد على الشاشة الكبيرة.',
-  cardTurn:'عندك كرت',cardP_shield:'يحميك دور واحد.',cardP_swap:'رمزك يتغيّر لرمز جديد.',cardP_peek:'تشوف لون خصم واحد.',
+  cardTurn:'عندك كرت',cardP_shield:'يحميك لين يرجع دورك.',cardP_swap:'رمزك يتغيّر لرمز جديد.',cardP_peek:'تشوف لون خصم واحد.',
   use_shield:'استخدم الدرع',use_swap:'بدّل رمزي',usePeek:n=>`شوف لون ${n}`,pickPeekFirst:'اختر خصم',cardSkip:'مو الحين',cardOnce:'',pickPeek:'',
   cardWait:n=>`${n} عنده كرت…`,noteSkip:n=>`${n} ما عنده أحد يخمّن عليه، الدور للي بعده`,noteShield:n=>`${n} استخدم الدرع`,noteSwap:n=>`${n} بدّل رمزه`,notePeek:(n,tn)=>`${n} شاف لون ${tn}`,
   shieldNo:'أنت محمي الحين، خلّه لبعدين.',swappedP:'اضغط مطوّل على رمزك تشوفه.',
@@ -989,6 +990,8 @@ Object.assign(TX.en,{qrBtn:'QR · Join',qrH:'Join the next round',qrP:'Scan to j
 Object.assign(TX.ar,{qrBtn:'QR · دخول',qrH:'ادخل الجولة الجاية',qrP:'امسح الكود وادخل. اللي يدخل الحين ينتظر بغرفة الانتظار ويدخل أول ما تخلص اللعبة.',waitingN:n=>`غرفة الانتظار (${n})`,waitNone:'ما فيه أحد ينتظر للحين.',wrH:'أنت بغرفة الانتظار',wrP:'فيه لعبة شغالة الحين. بتدخل أول ما تخلص.',wrLeave:'اطلع من الانتظار',wrJoin:'ادخل غرفة الانتظار',lateP:'سجّل الحين وانتظر، بتدخل أول ما تخلص هاللعبة.'});
 Object.assign(TX.en,{emoH:'Reactions',emoLeft:n=>`${n} left`,avG:{wild:'Predators',sea:'Sea',birds:'Birds',farm:'Pets & farm',forest:'Wild',bugs:'Reptiles & bugs',magic:'Fantasy'},brkEdit:'Change your name or animal'});
 Object.assign(TX.ar,{emoH:'إيحاءات',emoLeft:n=>`باقي ${n}`,avG:{wild:'المفترسات',sea:'البحر',birds:'الطيور',farm:'الأليفة والمزرعة',forest:'البرية',bugs:'الزواحف والحشرات',magic:'خيالية'},brkEdit:'غيّر اسمك أو حيوانك'});
+Object.assign(TX.en,{rstBtn:'🔁 Restart game',rstH:'Restart the game?',rstP:'This game ends now and everyone goes back to the lobby with the same players. You can change the settings, then start again.',rstYes:'Yes, restart',rstNo:'No, keep playing'});
+Object.assign(TX.ar,{rstBtn:'🔁 عيد اللعبة',rstH:'متأكد تبي تعيد اللعبة؟',rstP:'اللعبة الحالية بتنتهي، والكل يرجع لصفحة الانتظار بنفس اللاعبين. تقدر تغيّر الإعدادات وبعدين تبدأ من جديد.',rstYes:'إيه، عيدها',rstNo:'لا، كمّل اللعب'});
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{if(k==='colors'&&TH()?.c){const C=TH().c,o={};for(const id in C)o[id]=C[id][L()];return o}const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
@@ -1271,10 +1274,10 @@ function turnStart(n=0){
   clearTimeout(cardT);G.cardP=null;
   if(G.phase!=='play')return;
   const p=G.players[G.cur];if(!p||p.out)return;
-  // shields: one used shield covers the first later turn where its owner isn't already safe, then it is gone
+  // shields: a used shield protects its owner from guesses and secret cards until the owner's next turn starts
   for(const q of G.players){if(!q.shield)continue;
-    if(q.shieldTurn&&G.turn>q.shieldTurn){q.shield=false;q.shieldTurn=0;continue}
-    if(!q.shieldTurn&&!q.out&&q.pid!==p.pid&&q.pid!==safeId())q.shieldTurn=G.turn}
+    if(q.shieldTurn&&q.pid===p.pid){q.shield=false;q.shieldTurn=0;continue}
+    if(!q.shieldTurn&&!q.out&&q.pid!==p.pid)q.shieldTurn=G.turn}
   if(!targetsFor(p.pid).length&&n<G.players.length){
     G.nid=(G.nid||0)+1;G.turn++;G.note={k:'skip',p:p.pid,id:G.nid,at:G.turn};G.cur=nextAlive(G.cur);return turnStart(n+1)}
   const c=HID.cards?.[p.pid];
@@ -1290,7 +1293,7 @@ function hostCard(id,d){
   else if(c.k==='swap'){const f=freeSyms();if(!f.length){G.cardP=null;clearTimeout(cardT);push();return}SEC[id]=f[rndI(f.length)];p.swapAt=G.log.length}
   else if(c.k==='life'){p.xl=(p.xl||0)+1}
   else if(c.k==='double'){G.dbl={pid:id,turn:G.turn}}
-  else if(c.k==='peek'){const tp=pOf(d.t);if(!tp||tp.out||tp.pid===id)return;t=tp.pid;c.pk={t,c:SEC[t].c}}
+  else if(c.k==='peek'){const tp=pOf(d.t);if(!tp||tp.out||tp.pid===id||protOf(tp)||tp.shield)return;t=tp.pid;c.pk={t,c:SEC[t].c}}
   c.used=true;p.cu=c.k;G.nid=(G.nid||0)+1;G.note={k:c.k,p:id,t,id:G.nid,at:G.turn};
   G.cardP=null;clearTimeout(cardT);sfx('card');push();
 }
@@ -1369,7 +1372,7 @@ function deal(){
   const combos=shuffle(set.colors.flatMap(c=>set.shapes.map(s=>({c,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   stepClear();clearTimeout(cardT);G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;
-  {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:free?['shield','swap','peek','life','double']:['shield','peek','life','double'];HID={cards:{},votes:{}};ps.forEach(p=>HID.cards[p.pid]={k:kinds[crypto.getRandomValues(new Uint32Array(1))[0]%kinds.length],used:false})}
+  {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:free?['shield','swap','peek','life','double']:['shield','peek','life','double'];HID={cards:{},votes:{}};const KK=window.SEEDNY_CARD_KIND;ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:kinds[crypto.getRandomValues(new Uint32Array(1))[0]%kinds.length],used:false})}
   Object.assign(G,{dbl:null,step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
   push();playIntro();
 }
@@ -1520,6 +1523,10 @@ document.getElementById('mbody').addEventListener('click',e=>{const b=e.target.c
 function waitList(){const W=G?.wait||[];return W.length?`<p class="step">${t('waitingN',W.length)}</p><div class="wavs">${W.map(w=>`<span class="wav">${avTag(w)}<b>${esc(w.name)}</b></span>`).join('')}</div>`:`<p class="small-note">${t('waitNone')}</p>`}
 function qrModal(){const q=qrSrc();return `<h2>${t('qrH')}</h2><p>${t('qrP')}</p><div class="qr qrm">${q?`<img src="${q}" alt="${t('qrAlt')}">`:`<p style="color:#1b0e48">${t('qrNone')}</p>`}</div><div class="codebig qrcode" dir="ltr">${esc(code)}</div><div id="waitL">${waitList()}</div><button class="ghost" data-m="close">${t('close')}</button>`}
 document.getElementById('qrBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;openModal(qrModal())});
+function rstHTML(){return `<h2 id="mt">${t('rstH')}</h2><p>${t('rstP')}</p><div class="btns"><button class="big" data-rst="yes">${t('rstYes')}</button><button class="ghost" data-m="close">${t('rstNo')}</button></div>`}
+document.getElementById('rstBtn').addEventListener('click',()=>{if(role!=='host'||!G||G.phase==='lobby'||spinning)return;openModal(rstHTML())});
+document.getElementById('mbody').addEventListener('click',e=>{if(!e.target.closest('[data-rst=yes]')||role!=='host'||!G||G.phase==='lobby')return;closeModal();restartGame()});
+function restartGame(){clearTimeout(planT);G.plan=null;G.brk=null;G.win=null;G.winWhy=null;G.final=null;G.emoQ=[];toLobby();sfx('bell')}
 document.getElementById('brkBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;if(G.brk)brkEnd();else openModal(brkHTML())});
 
 /* ================= PHONE ================= */
@@ -1693,13 +1700,14 @@ function thTileBg(k){
     return `<g class="${lt?'lt':'dk'}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="1000" height="1000" fill="url(#${id})"/>${B.sc(lt)}${ic}</g>`};
   return `<span class="thbg" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMax slice">${one(true)}${one(false)}</svg></span>`;
 }
+const thVars=k=>{const B=k&&THBG[k];if(!B)return '';const q=k==='qatar';return `style="--tgl:${q?'#8a1538':`linear-gradient(${B.l[0]},${B.l[1]})`};--tgd:${q?'#8a1538':`linear-gradient(${B.d[0]},${B.d[1]})`}"`};
 function themeBanner(){const k=G?.theme&&THEMES[G.theme]?G.theme:'',nm=k?THEMES[k][L()]:THEME_CLASSIC[L()];
-  return `<div class="thban${k&&THBG[k]?' thb':''}" data-th="${k}">${k&&THBG[k]?thTileBg(k):''}<span class="thbl">${t('themeBtn')}</span><b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(nm)}</b><span class="thbs">${actS().map(s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="currentColor" color="currentColor" stroke="rgba(0,0,0,.2)" stroke-width="3">${shapeEl(s)}</g></svg>`).join('')}</span></div>`}
+  return `<div class="thban${k&&THBG[k]?' thb':''}" data-th="${k}" ${thVars(k)}>${k&&THBG[k]?thTileBg(k):''}<span class="thbl">${t('themeBtn')}</span><b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(nm)}</b><span class="thbs">${actS().map(s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="currentColor" color="currentColor" stroke="rgba(0,0,0,.2)" stroke-width="3">${shapeEl(s)}</g></svg>`).join('')}</span></div>`}
 function thFonts(){for(const k in SKINF){if(document.getElementById('skf-'+k))continue;const l=document.createElement('link');l.id='skf-'+k;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+SKINF[k]+'&display=swap';document.head.appendChild(l)}}
 function themeHTML(){thFonts();
   const cols=['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f7931e'],ids=SHAPES;
   const prev=k=>ids.map((id,i)=>k?`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" color="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="3">${THEMES[k].s[id].svg}</g></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="4">${SHAPE_EL[id]}</g></svg>`).join('');
-  const row=(k,name,names)=>`<button class="throw${k&&THBG[k]?' thb':''}" data-th="${k||''}" aria-pressed="${(G.theme||'')===(k||'')}">${k&&THBG[k]?thTileBg(k):''}<b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(name)}</b><span class="thprev">${prev(k)}</span><small>${esc(names)}</small></button>`;
+  const row=(k,name,names)=>`<button class="throw${k&&THBG[k]?' thb':''}" data-th="${k||''}" ${thVars(k)} aria-pressed="${(G.theme||'')===(k||'')}">${k&&THBG[k]?thTileBg(k):''}<b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(name)}</b><span class="thprev">${prev(k)}</span><small>${esc(names)}</small></button>`;
   return `<h2 id="mt">${t('themeH')}</h2><p class="step">${t('themeP')}</p><div class="thlist">${row(null,THEME_CLASSIC[L()],ids.map(x=>t('shapes')[x]).join(' · '))}${Object.entries(THEMES).map(([k,v])=>row(k,v[L()],ids.map(x=>v.s[x][L()]).join(' · '))).join('')}</div><div class="btns"><button class="ghost" data-m="close">${t('close')}</button></div>`;
 }
 document.getElementById('mbody').addEventListener('click',e=>{
@@ -1756,12 +1764,12 @@ function cardUI(){
   // compact: card, (opponents for a peek), one clear action button and Not now, all on one screen
   if(!myCard)return `<section class="card hand"><p>${t('gettingSym')}</p></section>`;
   const k=myCard.k,opps=players().filter(p=>!p.out&&p.pid!==pid),noSh=k==='shield'&&(protOf(pOf(pid))||pOf(pid)?.shield);
-  if(pick.pk&&!opps.some(p=>p.pid===pick.pk))pick.pk=null;
+  if(pick.pk&&!opps.some(p=>p.pid===pick.pk&&!protOf(p)&&!p.shield))pick.pk=null;
   const ready=!noSh&&(k!=='peek'||pick.pk);
   const label=k==='peek'?(pick.pk?t('usePeek',esc(nameOf(pick.pk))):t('pickPeekFirst')):t('use_'+k);
   return `<section class="card pcard k-${k}"><div class="phead"><h2>${t('cardTurn')}</h2><span class="tpill" role="timer"><b data-ccd>${Math.ceil(cardLeft()/1000)}</b></span></div>
   <div class="cardtile"><span class="cic">${CARDIC[k]}</span><span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></span></div>
-  ${k==='peek'?`<p class="step">${t('pickPeek')}</p><div class="pkgrid">${opps.map(p=>`<button type="button" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}">${avTag(p,'lg')}<span>${esc(p.name)}</span></button>`).join('')}</div>`:''}
+  ${k==='peek'?`<p class="step">${t('pickPeek')}</p><div class="pkgrid">${opps.map(p=>{const sh=protOf(p)||p.shield;return `<button type="button" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}" ${sh?'disabled':''}>${avTag(p,'lg')}<span>${esc(p.name)}${sh?' 🛡️':''}</span></button>`}).join('')}</div>`:''}
   ${noSh?`<p class="err">${t('shieldNo')}</p>`:''}
   <button class="big usebtn" data-a="cardUse" ${ready?'':'disabled'}>${label}</button>
   <button class="ghost skipbtn" data-a="cardSkip">${t('cardSkip')}</button>
@@ -2481,6 +2489,7 @@ function render(){
   app.className=role==='host'?'':'phone';
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);
    const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;fitSoon();
+   {const rb=document.getElementById('rstBtn');rb.hidden=!G||G.phase==='lobby';rb.textContent=t('rstBtn')}
    const qb=document.getElementById('qrBtn');qb.hidden=!G||G.phase==='lobby';qb.innerHTML=`${t('qrBtn')}${G?.wait?.length?` <b class="qcnt">${G.wait.length}</b>`:''}`;
    {const wl=document.getElementById('waitL');if(wl&&!modal.hidden)wl.innerHTML=waitList()}
    const bb=document.getElementById('brkBtn');bb.textContent=G?.brk?t('brkEnd'):t('brkBtn');bb.classList.toggle('on',!!G?.brk);
