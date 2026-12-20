@@ -905,6 +905,41 @@ main:has(.hrails){max-width:1560px}
 .fxlitS{opacity:0;animation:fxLitS 1.2s ease var(--d) infinite}
 @keyframes fxLitS{0%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.5) rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){.thfx *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+/* ---- polish layer ---- */
+:root{--ease:cubic-bezier(.22,.8,.24,1)}
+html{-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,.spt{text-wrap:balance}p,.small-note{text-wrap:pretty}
+button,a.btnlink,input{touch-action:manipulation}
+button,a.btnlink{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background-color .2s,color .2s,border-color .2s,filter .2s,opacity .2s}
+@media (hover:hover){button:not(:disabled):hover,a.btnlink:hover{filter:brightness(1.05) saturate(1.03)}.big:not(:disabled):hover{transform:translateY(-1px)}.top button:not(:disabled):hover{transform:translateY(-1px)}}
+button:not(:disabled):active{transform:translateY(1px) scale(.99)}
+input{transition:border-color .2s,box-shadow .2s}input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+::selection{background:color-mix(in srgb,var(--blue) 28%,transparent)}
+.codebig,.qcnt,.timer,.tnum{font-variant-numeric:tabular-nums}
+.uic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
+.tbi i{display:inline-grid;place-items:center;line-height:0}
+.top #homeBtn,.top #rstBtn,.top #qrBtn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.top #homeBtn.armed{display:block}
+/* calmer utility buttons: tinted, not shouting */
+#shopBtn{background:#e8f7ee;color:#127238;border:1.5px solid #bfe6cf}#shopBtn:hover{background:#dbf2e5}
+#repBtn{background:#fdecee;color:#b3202e;border:1.5px solid #f5c6cc}#repBtn:hover{background:#fbdfe3}
+:root:not([data-mode=light]) #shopBtn{background:rgba(34,197,94,.14);color:#8ff0b5;border-color:rgba(34,197,94,.38)}
+:root:not([data-mode=light]) #repBtn{background:rgba(244,63,94,.14);color:#ffb3be;border-color:rgba(244,63,94,.4)}
+/* ready pills with a status dot instead of emoji */
+.kickb,.kickgo{display:inline-flex;align-items:center;justify-content:center;gap:5px}.kickb .uic{width:14px;height:14px}
+.rdtag{display:inline-flex;align-items:center;gap:5px}
+.rdtag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
+.rdtag.on{background:#dcf5e5;color:#127238}.rdtag.on::before{opacity:1;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+:root:not([data-mode=light]) .rdtag.on{background:rgba(34,197,94,.18);color:#8ff0b5}
+/* classic look: softer, layered depth instead of hard offset shadows */
+:root:not([data-skin]) .card{border-width:1.5px;background-size:100% 5px;box-shadow:0 1px 2px rgba(36,22,104,.05),0 8px 16px -8px rgba(36,22,104,.10),0 26px 48px -26px rgba(36,22,104,.30)}
+:root:not([data-skin]):not([data-mode=light]) .card{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 48px -22px rgba(0,0,0,.65)}
+:where(:root:not([data-skin])) .top .ghost{background:var(--panel);border:1.5px solid var(--line);box-shadow:0 1px 2px rgba(36,22,104,.06)}
+:where(:root:not([data-skin])) .top .ghost:hover{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+:root:not([data-skin]) .plist li{transition:background-color .2s,box-shadow .2s,transform .2s var(--ease)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -926,7 +961,7 @@ main:has(.hrails){max-width:1560px}
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
 </g><g id="thdeco"></g></svg><svg id="thscene" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div>
-<nav class="top" aria-label="Game menu"><div class="tl" id="tlA"><button class="ghost icon" id="fsBtn" hidden></button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="musBtn" aria-haspopup="true" aria-expanded="false"></button><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><span class="tl" id="xtraB"><button class="ghost tbi" id="shopBtn" aria-haspopup="dialog"><i aria-hidden="true">🛒</i><span></span></button><button class="ghost tbi" id="repBtn" aria-haspopup="dialog"><i aria-hidden="true">🚩</i><span></span></button></span></div><div class="tmid" id="tmid" hidden><button class="ghost" id="brkBtn"></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><div id="hcol"><button class="leave" id="homeBtn"></button><button class="leave" id="endBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a></div></div></nav>
+<nav class="top" aria-label="Game menu"><div class="tl" id="tlA"><button class="ghost icon" id="fsBtn" hidden></button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="musBtn" aria-haspopup="true" aria-expanded="false"></button><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost" id="langBtn" hidden>العربية</button><span class="tl" id="xtraB"><button class="ghost tbi" id="shopBtn" aria-haspopup="dialog"><i aria-hidden="true"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></i><span></span></button><button class="ghost tbi" id="repBtn" aria-haspopup="dialog"><i aria-hidden="true"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4.5c4-2 7 2 11 0v8.5c-4 2-7-2-11 0"/></svg></i><span></span></button></span></div><div class="tmid" id="tmid" hidden><button class="ghost" id="brkBtn"></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><div id="hcol"><button class="leave" id="homeBtn"></button><button class="leave" id="endBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a></div></div></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="intro" id="intro" hidden aria-hidden="true"></div>
@@ -1286,8 +1321,8 @@ Object.assign(TX.en,{qrBtn:'QR · Join',qrH:'Join the next round',qrP:'Scan to j
 Object.assign(TX.ar,{qrBtn:'QR · دخول',qrH:'ادخل الجولة الجاية',qrP:'امسح الكود وادخل. اللي يدخل الحين ينتظر بغرفة الانتظار ويدخل أول ما تخلص اللعبة.',waitingN:n=>`غرفة الانتظار (${n})`,waitNone:'ما فيه أحد ينتظر للحين.',wrH:'أنت بغرفة الانتظار',wrP:'فيه لعبة شغالة الحين. بتدخل أول ما تخلص.',wrLeave:'اطلع من الانتظار',wrJoin:'ادخل غرفة الانتظار',lateP:'سجّل الحين وانتظر، بتدخل أول ما تخلص هاللعبة.'});
 Object.assign(TX.en,{emoH:'Reactions',emoLeft:n=>`${n} left`,avG:{wild:'Predators',sea:'Sea',birds:'Birds',farm:'Pets & farm',forest:'Wild',bugs:'Reptiles & bugs',magic:'Fantasy'},brkEdit:'Change your name or animal'});
 Object.assign(TX.ar,{emoH:'إيحاءات',emoLeft:n=>`باقي ${n}`,avG:{wild:'المفترسات',sea:'البحر',birds:'الطيور',farm:'الأليفة والمزرعة',forest:'البرية',bugs:'الزواحف والحشرات',magic:'خيالية'},brkEdit:'غيّر اسمك أو حيوانك'});
-Object.assign(TX.en,{rstBtn:'🔁 Restart game',rstH:'Restart the game?',rstP:'This game ends now and everyone goes back to the lobby with the same players. You can change the settings, then start again.',rstYes:'Yes, restart',rstNo:'No, keep playing'});
-Object.assign(TX.ar,{rstBtn:'🔁 عيد اللعبة',rstH:'متأكد تبي تعيد اللعبة؟',rstP:'اللعبة الحالية بتنتهي، والكل يرجع لصفحة الانتظار بنفس اللاعبين. تقدر تغيّر الإعدادات وبعدين تبدأ من جديد.',rstYes:'إيه، عيدها',rstNo:'لا، كمّل اللعب'});
+Object.assign(TX.en,{rstBtn:'Restart game',rstH:'Restart the game?',rstP:'This game ends now and everyone goes back to the lobby with the same players. You can change the settings, then start again.',rstYes:'Yes, restart',rstNo:'No, keep playing'});
+Object.assign(TX.ar,{rstBtn:'عيد اللعبة',rstH:'متأكد تبي تعيد اللعبة؟',rstP:'اللعبة الحالية بتنتهي، والكل يرجع لصفحة الانتظار بنفس اللاعبين. تقدر تغيّر الإعدادات وبعدين تبدأ من جديد.',rstYes:'إيه، عيدها',rstNo:'لا، كمّل اللعب'});
 Object.assign(TX.en,{cardCat:{r:'Reveal card',d:'Defence card',x:'Chaos card'},
  card_scout:'The Torch',card_spy:'The Spy',card_again:'Second Shot',card_shield:'The Shield',card_mirror:'The Mirror',card_life:'Extra life',card_swap:'The Swap',card_liar:'The Liar',card_redirect:'The Redirect',
  cardP_scout:"See one opponent's full symbol — only on your phone.",cardP_spy:"Find out an opponent's secret card, or that they already used it.",cardP_again:'If you guess wrong this turn, you guess again straight away.',
@@ -1334,7 +1369,7 @@ Object.assign(TX.en,{cardAsk:'Use it now?',cardWhenH:'Good when:',cardKeep:'💾
  cardWhen_redirect:'ما تدري على منو تخمّن: ارمي الدور على غيرك.',});
 Object.assign(TX.en,{brkLobbyEdit:'The game hasn\'t started yet, so you can still change your name and animal.'});Object.assign(TX.ar,{brkLobbyEdit:'اللعبة للحين ما بدت، تقدر تغيّر اسمك وحيوانك.'});
 Object.assign(TX.en,{brkWaitEdit:'You are not in this round, so you can still change your name and animal.'});Object.assign(TX.ar,{brkWaitEdit:'أنت مو داخل هالجولة، تقدر تغيّر اسمك وحيوانك.'});
-Object.assign(TX.en,{lrOn:'✅ Ready',lrOff:'⏳ Not ready',lrAllGo:'✅ Everyone is ready: start!',lrForce:(n,m)=>`⏩ Start anyway (${n}/${m} ready)`,lrMe:'✋ I\'m ready',lrMeOn:'✅ Ready! (tap to undo)',lrCount:(n,m)=>`${n} of ${m} players ready`,});Object.assign(TX.ar,{lrOn:'✅ جاهز',lrOff:'⏳ مو جاهز',lrAllGo:'✅ الكل جاهز: ابدأ!',lrForce:(n,m)=>`⏩ ابدأ إجباري (${n}/${m} جاهزين)`,lrMe:'✋ أنا جاهز',lrMeOn:'✅ جاهز! (اضغط للتراجع)',lrCount:(n,m)=>`${n} من ${m} لاعبين جاهزين`,});
+Object.assign(TX.en,{lrOn:'Ready',lrOff:'Not ready',lrAllGo:'Everyone is ready: start!',lrForce:(n,m)=>`Start anyway (${n}/${m} ready)`,lrMe:'✋ I\'m ready',lrMeOn:'✅ Ready! (tap to undo)',lrCount:(n,m)=>`${n} of ${m} players ready`,});Object.assign(TX.ar,{lrOn:'جاهز',lrOff:'مو جاهز',lrAllGo:'الكل جاهز: ابدأ!',lrForce:(n,m)=>`ابدأ إجباري (${n}/${m} جاهزين)`,lrMe:'✋ أنا جاهز',lrMeOn:'✅ جاهز! (اضغط للتراجع)',lrCount:(n,m)=>`${n} من ${m} لاعبين جاهزين`,});
 Object.assign(TX.en,{lrTeamOk:'✅ Team ready',lrTeam:n=>`⏳ ${n}/2 ready`});Object.assign(TX.ar,{lrTeamOk:'✅ الفريق جاهز',lrTeam:n=>`⏳ ${n}/2 جاهزين`});
 Object.assign(TX.en,{koMe:"That's you!"});Object.assign(TX.ar,{koMe:'هذا أنت!'});
 Object.assign(TX.en,{boxLock:'Locked in! Opening the boxes…',boxOn:'On',boxOff:'Off',boxOnP:'After every knockout, everyone picks a box on their phone. One hides +1 point.',boxOffP:'No lucky box rounds.'});Object.assign(TX.ar,{boxLock:'تم القفل! نفتح الصناديق…',boxOn:'تشغيل',boxOff:'إيقاف',boxOnP:'بعد كل إقصاء، الكل يختار صندوق من جواله، وواحد منها فيه نقطة إضافية.',boxOffP:'بدون جولة صناديق.'});
@@ -1342,7 +1377,7 @@ Object.assign(TX.en,{boxSoon:'The lucky box round starts in…'});Object.assign(
 Object.assign(TX.en,{boxT:'Lucky box!',boxP:w=>`Pick a ${w} — one of them hides a bonus point`,boxN:{gift:'box',chest:'treasure chest',oyster:'oyster',file:'encrypted file',env:'envelope',bag:'bag'},boxPick:'Tap one — first come, first served!',boxMine:n=>`You picked #${n} 🤞 waiting for the others…`,boxNoP:'You are not in this round',boxCount:(a,b)=>`${a}/${b} picked`,boxWin:n=>`🎉 ${n} got +1 bonus point!`,boxYouWin:'🎉 You got +1 bonus point!',boxNone:'Nobody picked the lucky one!'});
 Object.assign(TX.ar,{boxT:'الصندوق المحظوظ!',boxP:w=>`اختار ${w}، واحد منها فيه نقطة إضافية`,boxN:{gift:'صندوق',chest:'صندوق كنز',oyster:'محارة',file:'ملف مشفّر',env:'ظرف',bag:'كيس'},boxPick:'اضغط على واحد، اللي يسبق يلحق!',boxMine:n=>`اخترت رقم ${n} 🤞 ننطر الباقين…`,boxNoP:'إنت مو مشارك في هالجولة',boxCount:(a,b)=>`اختاروا ${a} من ${b}`,boxWin:n=>`🎉 ${n} حصل نقطة إضافية!`,boxYouWin:'🎉 حصلت نقطة إضافية!',boxNone:'محد اختار الصندوق المحظوظ!'});
 Object.assign(TX.en,{startGame:'Start game',spTag:'Guess the secret symbols. Last one standing wins!'});Object.assign(TX.ar,{startGame:'ابدأ لعبة',spTag:'خمّن رموز الكل… وآخر واحد يصمد هو الفايز!'});
-Object.assign(TX.en,{homeBtn:'🏠 Home',homeArm:'Tap again: end game & go home'});Object.assign(TX.ar,{homeBtn:'🏠 الرئيسية',homeArm:'اضغط مرة ثانية: تسكّر اللعبة وترجع'});
+Object.assign(TX.en,{homeBtn:'Home',homeArm:'Tap again: end game & go home'});Object.assign(TX.ar,{homeBtn:'الرئيسية',homeArm:'اضغط مرة ثانية: تسكّر اللعبة وترجع'});
 Object.assign(TX.en,{musH:'Music',musEpic:'Epic adventure',musUp:'Upbeat',musCalm:'Calm',musOff:'No music'});Object.assign(TX.ar,{musH:'الموسيقى',musEpic:'ملحمي (مغامرة)',musUp:'حماسي',musCalm:'هادي',musOff:'بدون موسيقى'});
 Object.assign(TX.en,{kickBtn:'Kick',kickAria:n=>`Kick ${n} out of the game`,kickQ:n=>`Kick ${n} out?`,kickP:'Their symbol is revealed to everyone and the game carries on without them. If only one player is left, that player wins.',kickPT:'In teams mode, kicking a player ends the game: the other team wins.',kickedTag:'kicked out by the host'});
 Object.assign(TX.ar,{kickBtn:'طرد',kickAria:n=>`اطرد ${n} من اللعبة`,kickQ:n=>`تبي تطرد ${n}؟`,kickP:'رمزه بينكشف للكل واللعبة تكمل بدونه. وإذا بقى لاعب واحد بس، هو الفايز.',kickPT:'في وضع الفرق، طرد لاعب ينهي اللعبة ويفوز الفريق الثاني.',kickedTag:'طرده المضيف'});
@@ -1959,7 +1994,7 @@ document.getElementById('qrBtn').addEventListener('click',()=>{if(role!=='host'|
 function rstHTML(){return `<h2 id="mt">${t('rstH')}</h2><p>${t('rstP')}</p><div class="btns"><button class="big" data-rst="yes">${t('rstYes')}</button><button class="ghost" data-m="close">${t('rstNo')}</button></div>`}
 document.getElementById('rstBtn').addEventListener('click',()=>{if(role!=='host'||!G||G.phase==='lobby'||spinning)return;openModal(rstHTML())});
 const canKick=p=>role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.out&&!p.left&&!G.pending&&!G.box;
-const kickBtn=p=>canKick(p)?`<button type="button" class="kickb" data-a="gkick" data-u="${esc(p.pid)}" aria-label="${t('kickAria',esc(p.name))}">🚫 ${t('kickBtn')}</button>`:'';
+const kickBtn=p=>canKick(p)?`<button type="button" class="kickb" data-a="gkick" data-u="${esc(p.pid)}" aria-label="${t('kickAria',esc(p.name))}"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>${t('kickBtn')}</button>`:'';
 document.getElementById('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b||role!=='host')return;const p=pOf(b.dataset.gk);closeModal();if(canKick(p))hostLeave(p.pid,true)});
 document.getElementById('mbody').addEventListener('click',e=>{if(!e.target.closest('[data-rst=yes]')||role!=='host'||!G||G.phase==='lobby')return;closeModal();restartGame()});
 function restartGame(){clearTimeout(planT);G.plan=null;G.brk=null;G.win=null;G.winWhy=null;G.final=null;G.emoQ=[];toLobby();sfx('bell')}
@@ -3018,6 +3053,7 @@ const EP_STEP=60/118/4,EP_ROOT=[146.83,116.54,130.81,110],EP_CH=[[293.66,349.23,
 const EP_OST=[0,0,7,0,0,7,0,7,0,0,7,0,12,7,0,7];
 const EP_MEL=[[587.33,0,0,440,587.33,659.25,698.46,0],[698.46,0,659.25,587.33,0,0,698.46,783.99],[880,0,783.99,698.46,659.25,0,523.25,0],[659.25,0,0,0,554.37,0,659.25,0],
   [880,0,0,698.46,880,987.77,1046.5,0],[932.33,0,880,783.99,698.46,0,783.99,880],[1046.5,0,987.77,880,783.99,0,698.46,659.25],[880,0,0,0,0,0,0,0]];
+const UIC={home:'<svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5v10h12v-10"/><path d="M10 19.5v-5h4v5"/></svg>',rst:'<svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4v4.5H9"/></svg>',qr:'<svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><path d="M14 14h2.5v2.5M20 14v.01M17.5 20H20v-3M14 20v.01"/></svg>'};
 let bgmStyle=store.get('seedny-bgm')||'epic';
 function bgmWant(){return role==='host'&&soundOn&&bgmStyle!=='off'&&introEl.hidden&&(!G||G.phase==='lobby')&&!document.getElementById('thfx')&&!G?.brk}
 function bgmNote(f,t,d,v,type='sine',f2){const a=ac,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
@@ -3385,11 +3421,11 @@ function render(){
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);document.getElementById('tmid').hidden=ht.hidden;
    {const xb=document.getElementById('xtraB'),eb0=document.getElementById('hcol');xb.hidden=!G;if(!ht.hidden){if(xb.nextElementSibling!==eb0)ht.insertBefore(xb,eb0)}else if(xb.parentElement!==document.getElementById('tlA'))document.getElementById('tlA').appendChild(xb)}
    const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;fitSoon();
-   {const rb=document.getElementById('rstBtn');rb.hidden=!G||G.phase==='lobby';rb.textContent=t('rstBtn')}
-   const qb=document.getElementById('qrBtn');qb.hidden=!G||G.phase==='lobby';qb.innerHTML=`${t('qrBtn')}${G?.wait?.length?` <b class="qcnt">${G.wait.length}</b>`:''}`;
+   {const rb=document.getElementById('rstBtn');rb.hidden=!G||G.phase==='lobby';rb.innerHTML=UIC.rst+'<span>'+esc(t('rstBtn'))+'</span>'}
+   const qb=document.getElementById('qrBtn');qb.hidden=!G||G.phase==='lobby';qb.innerHTML=`${UIC.qr}${t('qrBtn')}${G?.wait?.length?` <b class="qcnt">${G.wait.length}</b>`:''}`;
    {const wl=document.getElementById('waitL');if(wl&&!modal.hidden)wl.innerHTML=waitList()}
    const bb=document.getElementById('brkBtn');bb.textContent=G?.brk?t('brkEnd'):t('brkBtn');bb.classList.toggle('on',!!G?.brk);
-   const eb=document.getElementById('endBtn');eb.textContent=endArm?t('endArm'):t('end');eb.classList.toggle('armed',endArm);const hb=document.getElementById('homeBtn');hb.textContent=homeArm?t('homeArm'):t('homeBtn');hb.classList.toggle('armed',homeArm)}
+   const eb=document.getElementById('endBtn');eb.textContent=endArm?t('endArm'):t('end');eb.classList.toggle('armed',endArm);const hb=document.getElementById('homeBtn');hb.innerHTML=homeArm?esc(t('homeArm')):UIC.home+'<span>'+esc(t('homeBtn'))+'</span>';hb.classList.toggle('armed',homeArm)}
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
   const oldBrk=app.querySelector('.brkin');
@@ -3424,7 +3460,7 @@ app.addEventListener('click',e=>{
   err='';
   if(a==='new'){if(G)freshGame(b.dataset.l);else if(b.classList.contains('spgo')){setLang(b.dataset.l);playIntro(true);newGame(b.dataset.l)}else newGame(b.dataset.l)}
   else if(a==='retry')hostStart();
-  else if(a==='gkick'){const p=pOf(b.dataset.u);if(!canKick(p))return;openModal(`${xBtn()}<h2 id="mt">${t('kickQ',esc(p.name))}</h2><p>${TEAMS()&&G.teams?t('kickPT'):t('kickP')}</p><div class="btns"><button class="big kickgo" data-gk="${esc(p.pid)}">🚫 ${t('kickBtn')}</button><button class="ghost" data-m="close">${t('cancel')}</button></div>`)}
+  else if(a==='gkick'){const p=pOf(b.dataset.u);if(!canKick(p))return;openModal(`${xBtn()}<h2 id="mt">${t('kickQ',esc(p.name))}</h2><p>${TEAMS()&&G.teams?t('kickPT'):t('kickP')}</p><div class="btns"><button class="big kickgo" data-gk="${esc(p.pid)}"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>${t('kickBtn')}</button><button class="ghost" data-m="close">${t('cancel')}</button></div>`)}
   else if(a==='kick'){const id=b.dataset.u;G.players=G.players.filter(p=>p.pid!==id);push()}
   else if(a==='deal')deal();
   else if(a==='custom')openCustom();
