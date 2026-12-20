@@ -1056,6 +1056,8 @@ main:has(.hrails){max-width:1560px}
 .tugfs:not(.pull) .tugc{margin:auto 0}
 .tugfs .tugbtn{flex:1 1 auto;width:100%;max-width:700px;height:auto;min-height:0;aspect-ratio:auto;margin:6px 0 4px;border-radius:50%;font-size:clamp(38px,11vw,64px);box-shadow:0 14px 0 rgba(0,0,0,.25)}
 .tugfs .tugbtn b{font-size:clamp(26px,7vw,40px)}
+/* ghost vote window */
+.gpbox .ghostic{font-size:60px}.gpbox .opps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gpbox .gpq{font-size:17px}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1184,7 +1186,7 @@ const gameN=()=>G?.nsym||tierFor(Math.max(2,G?.players?.length||2)).n;
 /* custom settings (host's Customize button): G.custom={maxP,colors:[ids],shapes:[ids]}; without it the automatic tiers apply */
 const CUS=()=>G?.custom||null;
 const maxPlayers=()=>G?.mode==='teams'?4:CUS()?.maxP||G?.plMax||MAXP;
-const setFor=k=>{const c=CUS();if(c)return {colors:c.colors.slice(),shapes:c.shapes.slice()};const n=tierFor(Math.max(2,k)).n;return {colors:COLORS.slice(0,n).map(x=>x.id),shapes:SHAPES.slice(0,n)}};
+const setFor=k=>{const c=CUS();if(c)return {colors:c.colors.slice(),shapes:c.shapes.slice()};return {colors:COLORS.map(x=>x.id),shapes:SHAPES.slice()}};
 const actC=()=>{const ids=G?.colors||setFor(G?.players?.length||2).colors;return COLORS.filter(x=>ids.includes(x.id))},actS=()=>{const ids=G?.shapes||setFor(G?.players?.length||2).shapes;return SHAPES.filter(x=>ids.includes(x))};
 const WHEEL=['#ef4444','#3b6ff6','#22b35e','#f7931e','#8b45e8','#f45bb5','#0ea5b7','#ca8a04','#1e3a8a','#65a30d','#a0522d','#be123c'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1258,7 +1260,7 @@ en:{
   endArm:'Tap again to close this game',end:'Close game and start over',playToo:'Play from this device too',otherLang:'عربي',otherLangAria:'Switch the game to Arabic',
   toLight:'Switch to light mode',fsOn:'Full screen',fsOff:'Exit full screen',sndOff:'Turn sound off',sndOn:'Turn sound on',thinks:(g,t)=>`${g} says ${t} is…`,tapClose:'Tap to close',toDark:'Switch to dark mode',
   scan:'Scan to join',codeIs:'Game code',qrAria:'QR code to join the game',qrAlt:'QR code linking to the join page',qrNone:'QR code unavailable: open the link below on your phone.',
-  playersN:n=>`Players ${n}/${maxPlayers()}`,symSet:n=>`Symbols for this many players: ${n} colours × ${n} shapes`,symSetC:(c,s)=>`Custom game: ${c} colours × ${s} shapes`,livesN:n=>`· ${n} wrong ${n===1?'guess':'guesses'} allowed`,remove:'Remove',removeAria:n=>`Remove ${n}`,waitSlot:'Waiting for a player…',deal:'Start the game',need2:'Need at least 2 players',
+  playersN:n=>`Players ${n}/${maxPlayers()}`,symSet:n=>`Symbols: ${n} colours × ${n} shapes`,symSetC:(c,s)=>`Custom game: ${c} colours × ${s} shapes`,livesN:n=>`· ${n} wrong ${n===1?'guess':'guesses'} allowed`,remove:'Remove',removeAria:n=>`Remove ${n}`,waitSlot:'Waiting for a player…',deal:'Start the game',need2:'Need at least 2 players',
   whoFirst:'Who guesses first?',whoFirstP:'Everyone has their symbol. Spin the wheel!',spin:'Spin the wheel',
   nowGuessing:'Now guessing',pickOnPhone:n=>`${n}, pick an opponent and make your guess on your phone.`,
   again:'Play again, same players',newPlayers:'New game with new players',
@@ -1273,7 +1275,7 @@ en:{
   lookBig:'Look at the big screen',lookBigP:'The wheel decides who guesses first.',
   youLeft:'You left the game',youLeftP:'You can still watch how it ends.',youOut:"You're out",youOutP:w=>`Out: ${w}. Stay and watch who wins!`,
   bellOn:'Tap to turn on the bell',bellOnP:'So your phone rings when someone chooses you. Turn off silent mode too.',
-  themeBtn:'Theme',themeH:'Choose a theme',themeP:'Optional. A theme only changes the pictures and names of the symbols; the colours and the rules stay the same.',close:'Close',cusBtn:'Customize',cusH:'Customize the game',cusAuto:'Standard',cusOn:'Custom',cusAutoP:'Standard rules: the colours and shapes grow with the number of players (up to 12).',cusPlayers:'Most players',cusLives:'Lives (wrong guesses allowed)',cusColors:'Colours',cusShapes:'Shapes',cusSum:(k,n)=>`${k} different symbols for up to ${n} players.`,cusBad:(k,n)=>`Only ${k} symbols for ${n} players. Pick more colours or shapes, or fewer players.`,cusMin:'Pick at least 2.',cusTooFew:n=>`${n} players have already joined, so the limit can't go lower.`,save:'Save',cancel:'Cancel',chooseBtn:n=>`Choose ${n}`,waitAns:n=>`Waiting for ${n} to agree or discuss…`,talking:n=>`${n} is talking to you. Listen, then make your guess.`,youChosen:n=>`${n} chose you!`,youChosenP:'Agree, or discuss to try to throw them off. No answer in 30 seconds counts as agree.',agree:'Agree',discuss:'Discuss',talkNow:'Talk now!',talkNowP:n=>`You have one minute to talk to ${n} and shake their guess.`,endTime:'End time',beingGuessed:n=>`${n} is guessing your symbol now…`,chose:(g,tn)=>`${g} chose ${tn}`,stAsk:n=>`Waiting for ${n}: agree or discuss?`,stTalk:n=>`Discussion: ${n} has the floor`,stGuess:(g,tn)=>`${g} is picking a colour and shape for ${tn}`,pausedT:'Paused',tEnd:'End time',tRestart:'Restart time',tPause:'Pause',tResume:'Resume',guessOn:n=>`Your guess for ${n}`,closedH:'This game is closed',closedP:'Scan the new QR code on the big screen to join the next game.',youWin:'You win!',wins:n=>`${n} wins`,gameOver:'Game over!',winsBig:n=>`${n} wins!`,place:['Winner','2nd','3rd'],ranking:'Final ranking',
+  themeBtn:'Theme',themeH:'Choose a theme',themeP:'Optional. A theme only changes the pictures and names of the symbols; the colours and the rules stay the same.',close:'Close',cusBtn:'Customize',cusH:'Customize the game',cusAuto:'Standard',cusOn:'Custom',cusAutoP:'Standard rules: all colours and all shapes are always in play (up to 12 players).',cusPlayers:'Most players',cusLives:'Lives (wrong guesses allowed)',cusColors:'Colours',cusShapes:'Shapes',cusSum:(k,n)=>`${k} different symbols for up to ${n} players.`,cusBad:(k,n)=>`Only ${k} symbols for ${n} players. Pick more colours or shapes, or fewer players.`,cusMin:'Pick at least 2.',cusTooFew:n=>`${n} players have already joined, so the limit can't go lower.`,save:'Save',cancel:'Cancel',chooseBtn:n=>`Choose ${n}`,waitAns:n=>`Waiting for ${n} to agree or discuss…`,talking:n=>`${n} is talking to you. Listen, then make your guess.`,youChosen:n=>`${n} chose you!`,youChosenP:'Agree, or discuss to try to throw them off. No answer in 30 seconds counts as agree.',agree:'Agree',discuss:'Discuss',talkNow:'Talk now!',talkNowP:n=>`You have one minute to talk to ${n} and shake their guess.`,endTime:'End time',beingGuessed:n=>`${n} is guessing your symbol now…`,chose:(g,tn)=>`${g} chose ${tn}`,stAsk:n=>`Waiting for ${n}: agree or discuss?`,stTalk:n=>`Discussion: ${n} has the floor`,stGuess:(g,tn)=>`${g} is picking a colour and shape for ${tn}`,pausedT:'Paused',tEnd:'End time',tRestart:'Restart time',tPause:'Pause',tResume:'Resume',guessOn:n=>`Your guess for ${n}`,closedH:'This game is closed',closedP:'Scan the new QR code on the big screen to join the next game.',youWin:'You win!',wins:n=>`${n} wins`,gameOver:'Game over!',winsBig:n=>`${n} wins!`,place:['Winner','2nd','3rd'],ranking:'Final ranking',
   subs:{lobby:'Waiting for players',wheel:'Spin for first guess',play:"Find everyone's secret symbol",over:'Game over'},
   subPhone:'Your phone · ',subBig:'Big screen · ',subNone:'No game open',
   typeName:'Type a name first.',nameTaken:'Someone already has that name. Pick another.',
@@ -1328,7 +1330,7 @@ ar:{
   endArm:'اضغط مرة ثانية عشان تسكّر اللعبة',end:'سكّر اللعبة وابدأ من جديد',playToo:'العب من هذا الجهاز بعد',otherLang:'ENG',otherLangAria:'حوّل اللعبة للإنجليزي',
   toLight:'حوّل للوضع الفاتح',fsOn:'ملء الشاشة',fsOff:'الخروج من ملء الشاشة',sndOff:'اطفي الصوت',sndOn:'شغّل الصوت',thinks:(g,t)=>`${g} يقول إن رمز ${t}…`,tapClose:'اضغط للإغلاق',toDark:'حوّل للوضع الداكن',
   scan:'امسح الكود وادخل',codeIs:'كود اللعبة',qrAria:'كود QR للدخول للعبة',qrAlt:'كود QR يفتح صفحة الدخول',qrNone:'كود QR مو متوفر: افتح الرابط اللي تحت من جوالك.',
-  playersN:n=>`اللاعبين ${n}/${maxPlayers()}`,symSetC:(c,s)=>`لعبة مخصصة: ${c===2?'لونين':c+' ألوان'} × ${s===2?'شكلين':s+' أشكال'}`,livesN:n=>`· المسموح ${n===1?'غلطة وحدة':n===2?'غلطتين':n<11?n+' غلطات':n+' غلطة'}`,symSet:n=>`الرموز لهذا العدد: ${n===2?'لونين × شكلين':`${n} ألوان × ${n} أشكال`}`,remove:'شيله',removeAria:n=>`شيل ${n}`,waitSlot:'بانتظار لاعب…',deal:'ابدأ اللعبة',need2:'لازم لاعبين اثنين على الأقل',
+  playersN:n=>`اللاعبين ${n}/${maxPlayers()}`,symSetC:(c,s)=>`لعبة مخصصة: ${c===2?'لونين':c+' ألوان'} × ${s===2?'شكلين':s+' أشكال'}`,livesN:n=>`· المسموح ${n===1?'غلطة وحدة':n===2?'غلطتين':n<11?n+' غلطات':n+' غلطة'}`,symSet:n=>`الرموز: ${n===2?'لونين × شكلين':`${n} ألوان × ${n} أشكال`}`,remove:'شيله',removeAria:n=>`شيل ${n}`,waitSlot:'بانتظار لاعب…',deal:'ابدأ اللعبة',need2:'لازم لاعبين اثنين على الأقل',
   whoFirst:'مين يخمّن أول؟',whoFirstP:'كل واحد عنده رمزه. دوّر العجلة!',spin:'دوّر العجلة',
   nowGuessing:'الدور على',pickOnPhone:n=>`${n}، اختر خصم وخمّن من جوالك.`,
   again:'العب مرة ثانية بنفس اللاعبين',newPlayers:'لعبة جديدة بلاعبين جدد',
@@ -1343,7 +1345,7 @@ ar:{
   lookBig:'شوف الشاشة الكبيرة',lookBigP:'العجلة تحدد مين يخمّن أول.',
   youLeft:'طلعت من اللعبة',youLeftP:'تقدر تتابع لين تخلص.',youOut:'خسرت',youOutP:w=>`طلعت: ${w}. خلك وتابع مين يفوز!`,
   bellOn:'اضغط هنا عشان تشغّل الجرس',bellOnP:'عشان يرن جوالك لما أحد يختارك. وشيل الجوال من الصامت.',
-  themeBtn:'الثيم',themeH:'اختر ثيم',themeP:'اختياري. الثيم يغيّر بس صور الرموز وأسماءها؛ الألوان والقواعد نفسها.',close:'سكّر',cusBtn:'تخصيص',cusH:'خصّص اللعبة',cusAuto:'عادي',cusOn:'مخصص',cusAutoP:'القواعد العادية: الألوان والأشكال تزيد مع عدد اللاعبين (لين 12).',cusPlayers:'أكثر عدد لاعبين',cusLives:'عدد الحياة (الغلطات المسموحة)',cusColors:'الألوان',cusShapes:'الأشكال',cusSum:(k,n)=>`${k} ${k<11?'رموز مختلفة':'رمز مختلف'} لين ${n} ${n<11?'لاعبين':'لاعب'}.`,cusBad:(k,n)=>`فيه ${k} ${k<11?'رموز':'رمز'} بس لـ ${n} ${n<11?'لاعبين':'لاعب'}. اختر ألوان أو أشكال أكثر، أو قلّل عدد اللاعبين.`,cusMin:'اختر 2 على الأقل.',cusTooFew:n=>`دخل ${n} لاعبين، فما تقدر تنزّل العدد أقل من كذا.`,save:'احفظ',cancel:'إلغاء',chooseBtn:n=>`اختر ${n}`,waitAns:n=>`بانتظار ${n} يوافق أو يناقش…`,talking:n=>`${n} يكلمك الحين. اسمع، وبعدها خمّن.`,youChosen:n=>`${n} اختارك!`,youChosenP:'وافق، أو ناقش وحاول تشتته. إذا ما رديت خلال 30 ثانية تنحسب موافقة.',agree:'وافق',discuss:'ناقش',talkNow:'تكلّم الحين!',talkNowP:n=>`عندك دقيقة وحدة تكلّم فيها ${n} وتحاول تأثر على تخمينه.`,endTime:'انهِ الوقت',beingGuessed:n=>`${n} يخمّن رمزك الحين…`,chose:(g,tn)=>`${g} اختار ${tn}`,stAsk:n=>`بانتظار ${n}: يوافق ولا يناقش؟`,stTalk:n=>`نقاش: الكلام عند ${n}`,stGuess:(g,tn)=>`${g} يختار اللون والشكل لـ ${tn}`,pausedT:'موقوف',tEnd:'انهِ الوقت',tRestart:'أعد الوقت',tPause:'وقّف الوقت',tResume:'كمّل الوقت',guessOn:n=>`تخمينك على ${n}`,closedH:'هذي اللعبة تسكّرت',closedP:'امسح كود QR الجديد اللي على الشاشة الكبيرة عشان تدخل اللعبة الجاية.',youWin:'فزت!',wins:n=>`${n} فاز`,gameOver:'انتهت اللعبة!',winsBig:n=>`${n} هو الفائز!`,place:['الفائز','الثاني','الثالث'],ranking:'الترتيب النهائي',
+  themeBtn:'الثيم',themeH:'اختر ثيم',themeP:'اختياري. الثيم يغيّر بس صور الرموز وأسماءها؛ الألوان والقواعد نفسها.',close:'سكّر',cusBtn:'تخصيص',cusH:'خصّص اللعبة',cusAuto:'عادي',cusOn:'مخصص',cusAutoP:'القواعد العادية: كل الألوان وكل الأشكال موجودة دايماً (لين 12 لاعب).',cusPlayers:'أكثر عدد لاعبين',cusLives:'عدد الحياة (الغلطات المسموحة)',cusColors:'الألوان',cusShapes:'الأشكال',cusSum:(k,n)=>`${k} ${k<11?'رموز مختلفة':'رمز مختلف'} لين ${n} ${n<11?'لاعبين':'لاعب'}.`,cusBad:(k,n)=>`فيه ${k} ${k<11?'رموز':'رمز'} بس لـ ${n} ${n<11?'لاعبين':'لاعب'}. اختر ألوان أو أشكال أكثر، أو قلّل عدد اللاعبين.`,cusMin:'اختر 2 على الأقل.',cusTooFew:n=>`دخل ${n} لاعبين، فما تقدر تنزّل العدد أقل من كذا.`,save:'احفظ',cancel:'إلغاء',chooseBtn:n=>`اختر ${n}`,waitAns:n=>`بانتظار ${n} يوافق أو يناقش…`,talking:n=>`${n} يكلمك الحين. اسمع، وبعدها خمّن.`,youChosen:n=>`${n} اختارك!`,youChosenP:'وافق، أو ناقش وحاول تشتته. إذا ما رديت خلال 30 ثانية تنحسب موافقة.',agree:'وافق',discuss:'ناقش',talkNow:'تكلّم الحين!',talkNowP:n=>`عندك دقيقة وحدة تكلّم فيها ${n} وتحاول تأثر على تخمينه.`,endTime:'انهِ الوقت',beingGuessed:n=>`${n} يخمّن رمزك الحين…`,chose:(g,tn)=>`${g} اختار ${tn}`,stAsk:n=>`بانتظار ${n}: يوافق ولا يناقش؟`,stTalk:n=>`نقاش: الكلام عند ${n}`,stGuess:(g,tn)=>`${g} يختار اللون والشكل لـ ${tn}`,pausedT:'موقوف',tEnd:'انهِ الوقت',tRestart:'أعد الوقت',tPause:'وقّف الوقت',tResume:'كمّل الوقت',guessOn:n=>`تخمينك على ${n}`,closedH:'هذي اللعبة تسكّرت',closedP:'امسح كود QR الجديد اللي على الشاشة الكبيرة عشان تدخل اللعبة الجاية.',youWin:'فزت!',wins:n=>`${n} فاز`,gameOver:'انتهت اللعبة!',winsBig:n=>`${n} هو الفائز!`,place:['الفائز','الثاني','الثالث'],ranking:'الترتيب النهائي',
   subs:{lobby:'بانتظار اللاعبين',wheel:'دوّر العجلة لأول تخمين',play:'اكشف رموز الكل السرية',over:'انتهت اللعبة'},
   subPhone:'جوالك · ',subBig:'الشاشة الكبيرة · ',subNone:'ما فيه لعبة',
   typeName:'اكتب اسمك أول.',nameTaken:'فيه أحد أخذ هذا الاسم. اختر غيره.',
@@ -1426,7 +1428,7 @@ Object.assign(TX.en,{
   whoFirstP:'',pickOnPhone:()=>'',again:'Play again',newPlayers:'New players',gettingSym:'One moment…',yourSym:'Your symbol',cover:'Hides when you let go',
   sent:'Sent',sentP:'Watch the big screen.',yourTurn:'Your turn',step1:'Pick an opponent',step2:'Colour',step3:'Shape',guessOn:n=>`Guess ${n}'s symbol`,
   noGameP:'Waiting for the host…',inAs:'',waitDeal:()=>'Waiting for the host to start…',changeName:'Edit',fullP:'',runningP:'Join the next one.',lookBigP:'',youLeftP:'',youOutP:w=>w,
-  bellOn:'Turn on the bell',bellOnP:"So your phone rings when you're picked",themeP:'',cusAutoP:'Colours and shapes grow with the number of players.',cusLives:'Hearts',
+  bellOn:'Turn on the bell',bellOnP:"So your phone rings when you're picked",themeP:'',cusAutoP:'All colours and all shapes are always in play.',cusLives:'Hearts',
   waitAns:n=>`${n}: agree or discuss?`,youChosenP:'Agree or discuss?',talkNowP:()=>'You have one minute.',stGuess:g=>`${g} is guessing…`,closedP:'Scan the new code on the big screen.',
   cardTurn:'You have a card',cardP_shield:'Protects you until your next turn.',cardP_swap:'Your symbol changes to a new one.',cardP_peek:"See one opponent's colour.",
   use_shield:'Use the shield',use_swap:'Swap my symbol',usePeek:n=>`See ${n}'s colour`,pickPeekFirst:'Pick an opponent',cardSkip:'Not now',cardOnce:'',pickPeek:'',
@@ -1448,7 +1450,7 @@ Object.assign(TX.ar,{
   whoFirstP:'',pickOnPhone:()=>'',again:'العب مرة ثانية',newPlayers:'لاعبين جدد',gettingSym:'لحظة…',yourSym:'رمزك',cover:'يختفي أول ما تشيل إصبعك',
   sent:'وصل',sentP:'شوف الشاشة الكبيرة.',yourTurn:'دورك',step1:'اختر خصم',step2:'اللون',step3:'الشكل',guessOn:n=>`خمّن رمز ${n}`,
   noGameP:'بانتظار المضيف…',inAs:'',waitDeal:()=>'بانتظار المضيف يبدأ…',changeName:'تعديل',fullP:'',runningP:'تقدر تدخل الجاية.',lookBigP:'',youLeftP:'',youOutP:w=>w,
-  bellOn:'شغّل الجرس',bellOnP:'عشان يرن جوالك لما أحد يختارك',themeP:'',cusAutoP:'الألوان والأشكال تزيد مع عدد اللاعبين.',cusLives:'القلوب',
+  bellOn:'شغّل الجرس',bellOnP:'عشان يرن جوالك لما أحد يختارك',themeP:'',cusAutoP:'كل الألوان وكل الأشكال موجودة دايماً.',cusLives:'القلوب',
   waitAns:n=>`${n}: يوافق ولا يناقش؟`,youChosenP:'توافق ولا تناقش؟',talkNowP:()=>'عندك دقيقة.',stGuess:g=>`${g} يخمّن…`,closedP:'امسح الكود الجديد على الشاشة الكبيرة.',
   cardTurn:'عندك كرت',cardP_shield:'يحميك لين يرجع دورك.',cardP_swap:'رمزك يتغيّر لرمز جديد.',cardP_peek:'تشوف لون خصم واحد.',
   use_shield:'استخدم الدرع',use_swap:'بدّل رمزي',usePeek:n=>`شوف لون ${n}`,pickPeekFirst:'اختر خصم',cardSkip:'مو الحين',cardOnce:'',pickPeek:'',
@@ -1559,6 +1561,7 @@ Object.assign(TX.en,{cpUsed:k=>`You used ${k}`,cpScout:n=>`${n}'s shape is:`,cpP
 Object.assign(TX.ar,{cpUsed:k=>`استخدمت «${k}»`,cpScout:n=>`شكل رمز ${n}:`,cpPeek:n=>`لون رمز ${n}:`,cpSpy:n=>`كرت ${n} السري:`,cpLiar:x=>`أعلنت للكل: «رمزي ${x}»`,cpRedirect:n=>`${n} لازم يخمّن الحين بدالك.`,
  cpOnYou:(n,k)=>`${n} استخدم «${k}» عليك!`,cpOnYou_scout:'صار يعرف شكل رمزك.',cpOnYou_peek:'صار يعرف لون رمزك.',cpOnYou_spy:'صار يعرف كرتك السري.',cpOnYou_redirect:'حوّل دوره عليك: لازم تخمّن الحين!'});
 Object.assign(TX.en,{logNone:'No guesses yet.',logAll:'All guesses, newest first'});Object.assign(TX.ar,{logNone:'ما في تخمينات للحين.',logAll:'كل التخمينات، الأحدث فوق'});
+Object.assign(TX.en,{gpVote:'Vote now for who you think will win. If you\'re right, you get 1 point!'});Object.assign(TX.ar,{gpVote:'صوّت الحين للي تتوقع بيفوز. إذا طلع صح تاخذ نقطة!'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1686,6 +1689,12 @@ const hintSlots=id=>{const k=hintKnow(id);
   const sBox=k.ks?`<span class="hsv"><i class="hss">${icon(k.ks)}</i><b>${esc(shName(k.ks))}</b></span>`:k.xs.length?`<span class="hsv">${k.xs.map(s=>`<span class="hxi" title="${t('hsNot',esc(shName(s)))}"><i class="hss hx">${icon(s)}</i><s>${esc(shName(s))}</s></span>`).join('')}</span>`:`<span class="hsv"><em>؟</em></span>`;
   return `<span class="hslots"><span class="hslot${k.kc?' ok':''}"><small>${t('hsCol')}</small>${cBox}</span><span class="hslot${k.ks?' ok':''}"><small>${t('hsShp')}</small>${sBox}</span></span>`};
 /* secret card popup on the phone: what you used and what you found out, or who used a card on you */
+/* knocked out: a window asking the new ghost to vote for the winner */
+function ghostPopHTML(){if(!ghostPop||!G||G.phase!=='play'){ghostPop=false;return ''}const me=players().find(p=>p.pid===pid);if(!me?.out){ghostPop=false;return ''}
+  const vt=G.votes?.[pid]||store.get('seedny-vote')?.[G.deal],done=me.voted||vt;
+  return `<div class="edov gpov" data-a="gpBg"><div class="edbox cpbox gpbox" role="dialog" aria-modal="true" aria-labelledby="gph"><div class="xbar"><button type="button" class="xbtn" data-a="gpClose" aria-label="${t('xClose')}">✕</button></div><div class="ghostic" aria-hidden="true">👻</div><h2 id="gph">${t('ghostH')}</h2><p>${t('youOutP',esc(whyText(me)))}</p>
+   ${done?`<p><b>${t('voted',esc(nameOf(vt)))}</b></p><p class="url">${t('votedP')}</p><button type="button" class="big" data-a="gpClose">${t('gotIt')}</button>`
+   :`<p class="gpq"><b>${t('gpVote')}</b></p><div class="opps">${alive().map(p=>`<button class="opp" data-a="vote" data-u="${esc(p.pid)}"><span class="nm">${nmRow(p)}</span></button>`).join('')}</div>`}</div></div>`}
 function cardPopHTML(){const P=cardPop;if(!P||!G||G.phase!=='play')return '';
   let ic,h,body='';
   if(P.me){const k=myCard?.k;if(!k)return '';ic=cIc(k);h=t('cpUsed',t('card_'+k));const tn=P.t?esc(nameOf(P.t)):'';
@@ -2269,7 +2278,7 @@ const canKick=p=>role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.ou
 const kickBtn=p=>{const k=canKick(p),nd=canNudge(p);if(!k&&!nd)return '';const id=esc(p.pid);
   return `<span class="pmw"><button type="button" class="pmb" data-a="pmenu" data-u="${id}" aria-haspopup="true" aria-expanded="${pmOpen===p.pid}" aria-label="${t('pmAria',esc(p.name))}"><i></i><i></i><i></i></button>${pmOpen===p.pid?`<span class="pmm" role="menu">${nd?`<button type="button" role="menuitem" data-a="nudge" data-u="${id}">🔔 ${t('nudgeBtn')}</button>`:''}${k?`<button type="button" role="menuitem" class="pmk" data-a="gkick" data-u="${id}">${t('kickBtn')}</button>`:''}</span>`:''}</span>`};
 const canNudge=p=>role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.out&&!p.left;
-let pmOpen=null,nudgeSeen=0,nudgeT=0,htT=0,cpSeen=-1,cardPop=null;
+let pmOpen=null,nudgeSeen=0,nudgeT=0,htT=0,cpSeen=-1,cardPop=null,ghostPop=false,ghostT=0;
 function hostToast(s){clearTimeout(htT);let el=document.getElementById('htoast');if(!el){el=document.createElement('div');el.id='htoast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=s;el.className='htoast on';htT=setTimeout(()=>{el.className='htoast'},2200)}
 document.addEventListener('click',e=>{if(pmOpen&&!e.target.closest?.('.pmw')){pmOpen=null;render()}});
 function nudgeShow(){clearTimeout(nudgeT);let el=document.getElementById('nudge');if(!el){el=document.createElement('div');el.id='nudge';el.setAttribute('role','alert');document.body.appendChild(el)}
@@ -2341,6 +2350,7 @@ async function phoneMsg(k,raw){
       if(prev&&G.phase==='play'&&!(TEAMS()&&G.teams)&&players()[G.cur]?.pid===pid&&!players()[G.cur].out){const tk=G.deal+':'+G.turn;if(tk!==rungTurn){rungTurn=tk;chosenBell()}}
       if(prev&&G.deal!==prev.deal&&['wheel','plan'].includes(G.phase))playIntro(true);
       {const N=G.note;if(N&&N.id!==cpSeen){const fresh=!!prev&&prev.note?.id!==N.id&&cpSeen!==-1;cpSeen=N.id;const ck=['scout','peek','spy','life','swap','liar','redirect','secret'];if(fresh&&role==='phone'&&ck.includes(N.k)){if(N.p===pid)cardPop={me:1,t:N.t,x:N.x,id:N.id};else if(N.t===pid&&N.k!=='secret')cardPop={me:0,k:N.k,p:N.p,id:N.id};if(cardPop?.id===N.id&&!cardPop.me)chosenBell()}}else if(!N&&cpSeen===-1)cpSeen=0}
+      if(role==='phone'&&prev&&G.phase==='play'&&prev.deal===G.deal){const was=prev.players?.find(x=>x.pid===pid),now=G.players?.find(x=>x.pid===pid);if(was&&now&&!was.out&&now.out&&now.why!=='left'&&now.why!=='kick'){clearTimeout(ghostT);ghostT=setTimeout(()=>{const me=G?.players?.find(x=>x.pid===pid);if(G?.phase==='play'&&me?.out&&!me.voted){ghostPop=true;chosenBell();render()}},4200)}}
       if(G.nudge&&G.nudge.pid===pid&&G.nudge.id!==nudgeSeen){const fresh=!!prev&&prev.nudge?.id!==G.nudge.id;nudgeSeen=G.nudge.id;if(fresh&&role==='phone'){chosenBell();nudgeShow()}}
       if(G.lang&&G.lang!==savedLang)setLang(G.lang);
       if(G.turn>sentTurn)sentTurn=-1;
@@ -2508,7 +2518,7 @@ document.getElementById('mbody').addEventListener('click',e=>{
   G.mode=b.dataset.gm==='teams'?'teams':null;store.set('seedny-gmode',G.mode);closeModal();push();
 });
 let tSel=null;
-function openCustom(){const c=CUS(),mp=c?.maxP||G.plMax||MAXP;cdraft={on:!!c,lives:c?.lives||livesFor(Math.min(mp,Math.max(6,players().length))),maxP:Math.max(mp,players().length,2),colors:(c?.colors||COLORS.slice(0,3).map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice(0,3)).slice(),cards:Array.isArray(G.cardSet)?G.cardSet.slice():CARD_KINDS.slice(),box:!G.noBox};openModal(customHTML());mbody.classList.add('cusw')}
+function openCustom(){const c=CUS(),mp=c?.maxP||G.plMax||MAXP;cdraft={on:!!c,lives:c?.lives||livesFor(Math.min(mp,Math.max(6,players().length))),maxP:Math.max(mp,players().length,2),colors:(c?.colors||COLORS.map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice()).slice(),cards:Array.isArray(G.cardSet)?G.cardSet.slice():CARD_KINDS.slice(),box:!G.noBox};openModal(customHTML());mbody.classList.add('cusw')}
 function customHTML(){
   const d=cdraft,k=d.colors.length*d.shapes.length,joined=players().length,minP=Math.max(2,joined),ok=d.maxP>=minP&&(!d.on||(k>=d.maxP&&d.colors.length>=2&&d.shapes.length>=2));
   const stp=(lab,dm,dp,val,d1,d2,ex='')=>`<div class="cstep"><p class="step">${lab}</p><div class="stepper" dir="ltr"><button class="ghost" data-c="${dm}" ${d1?'disabled':''} aria-label="−">−</button><b aria-live="polite">${val}</b><button class="ghost" data-c="${dp}" ${d2?'disabled':''} aria-label="+">+</button>${ex}</div></div>`;
@@ -3809,7 +3819,7 @@ function render(){
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
   const oldBrk=app.querySelector('.brkin');
   if(!modal.hidden&&mbody.querySelector('[data-logm]')){const sc=mbody.scrollTop;mbody.innerHTML=logModalHTML();mbody.scrollTop=sc}
-  app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView()+cardPopHTML():homeView());
+  app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView()+(ghostPop?ghostPopHTML():cardPopHTML()):homeView());
   {const nb=app.querySelector('.brkin');if(nb&&!oldBrk)nb.classList.add('bfin');if(oldBrk&&!nb&&!document.getElementById('brk').classList.contains('on')){const c=oldBrk.cloneNode(true);c.classList.remove('bfin');c.classList.add('bfout');c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>c.remove(),1150)}}
   {const av=document.querySelector('.avs');if(av&&avsc)av.scrollTop=avsc}
   if(f==='name'||f==='code'){const n=document.getElementById(f);if(n){n.value=f==='name'?draftName:homeCode;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
@@ -3873,6 +3883,7 @@ app.addEventListener('click',e=>{
   else if(a==='again')deal();
   else if(a==='unwait'){send({type:'leave'});return}
   else if(a==='tolobby'){if(role==='host'&&G?.phase==='over')toLobby()}
+  else if(a==='gpClose'||(a==='gpBg'&&e.target===b)){ghostPop=false;render()}
   else if(a==='cpClose'||(a==='cpBg'&&e.target===b)){cardPop=null;render()}
   else if(a==='logOpen'){openModal(logModalHTML());mbody.classList.add('wide')}
   else if(a==='edOpen'){const me=players().find(p=>p.pid===pid)||G?.wait?.find(w=>w.pid===pid);if(me){draftName=me.name;draftAv=me.av}err='';editOpen=true;render();setTimeout(()=>document.getElementById('name')?.focus(),50)}
@@ -3923,7 +3934,7 @@ const DECK={
  en:[
   {ic:'🎯',h:'The idea',p:['Everyone gets a secret symbol: a colour and a shape.','Work out the others\' symbols and knock them out.','The last player standing wins.'],v:'syms'},
   {ic:'📱',h:'Join in',p:['Scan the QR code on the big screen.','Type your name and pick an animal. 2 to 12 players.','Hold "Your secret symbol" to peek. Let go and it hides.']},
-  {ic:'🧩',h:'Symbols and lives',p:['No two players ever share a symbol.','More players means more colours and shapes, and an extra life from 7 players.'],v:'tiers'},
+  {ic:'🧩',h:'Symbols and lives',p:['No two players ever share a symbol.','All 6 colours and all 6 shapes are always in play, whatever the number of players. From 7 players you get an extra life. The host can change this in Customize.'],v:'tiers'},
   {ic:'🪢',h:'Who goes first?',p:['After the symbols are dealt, the host picks how to decide who starts.','Spin the wheel: luck picks the first player.','Tug of war: players split into left and right. Tap the big button on your phone as fast as you can; the faster side pulls the rope and wins.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.'],v:'first'},
   {ic:'🔁',h:'Your turn',p:['Choose an opponent.','They agree, or distract you: they tell you a symbol, the truth or a bluff. 30 seconds with no answer counts as agree.','Then guess their colour and shape.'],v:'flow'},
   {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point.','Wrong: you lose a heart, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
@@ -3939,7 +3950,7 @@ const DECK={
  ar:[
   {ic:'🎯',h:'الفكرة',p:['كل لاعب عنده رمز سري: لون وشكل.','اكشف رموز الباقين وطلّعهم من اللعبة.','آخر واحد يبقى هو الفايز.'],v:'syms'},
   {ic:'📱',h:'الدخول',p:['امسح كود QR اللي على الشاشة الكبيرة.','اكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.','اضغط مطوّل على «رمزك السري» عشان تشوفه، وشيل إصبعك يختفي.']},
-  {ic:'🧩',h:'الرموز والغلطات',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل ما زاد العدد زادت الألوان والأشكال، ومن 7 لاعبين تزيد غلطة.'],v:'tiers'},
+  {ic:'🧩',h:'الرموز والغلطات',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل الألوان الـ6 وكل الأشكال الـ6 موجودة دايماً، مهما كان عدد اللاعبين. ومن 7 لاعبين تزيد غلطة. والمضيف يقدر يغيّرها من التخصيص.'],v:'tiers'},
   {ic:'🪢',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار طريقة تحدد مين يبدأ.','عجلة الحظ: العجلة تختار أول لاعب.','شد الحبل: اللعيبة يتوزعون يسار ويمين. اضغطوا الزر الكبير في جوالاتكم بأسرع ما تقدرون، والجهة الأسرع تسحب الحبل وتفوز.','الفايزين يتوزعون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق تكون جولة وحدة، فريق ضد فريق.'],v:'first'},
   {ic:'🔁',h:'دورك',p:['اختر خصم.','هو يوافق، أو يشتّتك: يقول لك رمز، صج ولا كذب. إذا ما رد خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله.'],v:'flow'},
   {ic:'💡',h:'صح أو غلط',p:['صح: يطلع من اللعبة وتاخذ نقطة.','غلط: تخسر قلب، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
@@ -3954,7 +3965,7 @@ const DECK={
   {ic:'🎨',h:'إضافات للمضيف',p:['اختر طريقة اللعب: كلاسيك أو فرق 2 ضد 2.','اختر ثيم: البحر، المجلس، البر، القرنقعوه، الأكل الشعبي أو ألعاب الفريج.','خصّص عدد اللاعبين والألوان والأشكال والغلطات.','وقّف وقت التشتيت أو أعده أو انهِه من الشاشة الكبيرة.']}]};
 function deckVis(v){
   if(v==='syms')return `<div class="dv syms">${[['red','square'],['blue','circle'],['green','triangle']].map(([c,sh])=>`<span class="dsym">${sym(c,sh)}</span>`).join('')}</div>`;
-  if(v==='tiers'){const R=L()==='ar'?[['2–6','3 × 3','3'],['7–9','4 × 4','4'],['10–12','5 × 5','4']]:[['2–6','3 × 3','3'],['7–9','4 × 4','4'],['10–12','5 × 5','4']];
+  if(v==='tiers'){const R=[['2–6','6 × 6','3'],['7–12','6 × 6','4']];
     return `<div class="dv tiers">${R.map(r=>`<div><b dir="ltr">${r[0]}</b><small>${L()==='ar'?'لاعب':'players'}</small><span dir="ltr">${r[1]}</span><em>${'❤️'.repeat(+r[2])}</em></div>`).join('')}</div>`}
   if(v==='flow'){const a=L()==='ar'?['اختر','يوافق / يشتّت','خمّن']:['Choose','Agree / distract','Guess'];return `<div class="dv flow">${a.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join(`<b aria-hidden="true">${L()==='ar'?'←':'→'}</b>`)}</div>`}
   if(v==='hints')return `<div class="dv hints">${hintHTML({h:'c'})}${hintHTML({h:'s'})}${hintHTML({h:'n'})}</div>`;
