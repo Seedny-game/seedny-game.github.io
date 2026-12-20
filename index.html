@@ -2182,18 +2182,18 @@ function tugPhoneHTML(){const T=G.tug,side=T.L.includes(pid)?'L':T.R.includes(pi
 app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tug]');if(!b)return;e.preventDefault();if(!e.isPrimary||G?.tug?.st!=='pull')return;tugPend++;tugMine++;const n=b.querySelector('.tgn');if(n)n.textContent=tugMine;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');try{navigator.vibrate?.(8)}catch(x){}});
 
 /* ================= STOP THE CLOCK: who starts =================
-   the big screen shows a random time (5–20 s). Phones run a clock that is visible for 3 s then hides;
-   each player taps STOP. Closest to the target starts; an exact tie (to 1/100 s) replays between the tied players. */
+   the big screen shows a random time (10–25 s, to 1/1000 s). Phones run a clock that is visible for 3 s then hides;
+   each player taps STOP. Closest to the target starts; an exact tie (to 1/1000 s, same distance either side) replays between the tied players. */
 const STP_SHOW=3000,STP_MAX=window.SEEDNY_STP_MAX||12000,STP_DONE=window.SEEDNY_STP_DONE||5500,STP_TIE=window.SEEDNY_STP_TIE||4000;
 let stpT=0,stpSeen=0,stpT0=0,stpMine=null;
-const stpFmt=ms=>(Math.round(ms/10)/100).toFixed(2);
+const stpFmt=ms=>(Math.round(ms)/1000).toFixed(3);
 const stpPool=()=>players().filter(p=>!p.out&&!p.left).map(p=>p.pid);
-function stpTarget(){if(window.SEEDNY_STP_TARGET)return window.SEEDNY_STP_TARGET;return (500+crypto.getRandomValues(new Uint32Array(1))[0]%1501)*10}
+function stpTarget(){if(window.SEEDNY_STP_TARGET)return window.SEEDNY_STP_TARGET;return 10000+crypto.getRandomValues(new Uint32Array(1))[0]%15001}
 function stpStart(){clearTimeout(stpT);G.fm='stp';G.stp={ids:stpPool(),round:1,st:'ready',target:stpTarget(),res:{},win:null,tie:null,id:0};sfx('drum');push()}
 function stpGo(){const S=G?.stp;if(!S||S.st!=='ready')return;S.ids=S.ids.filter(tugAlive);S.st='run';S.res={};S.tie=null;S.id=(Date.now()%1e9)+1;sfx('bell');push();clearTimeout(stpT);stpT=setTimeout(stpEval,S.target+STP_MAX)}
 function stpHit(id,d){const S=G?.stp;if(!S||S.st!=='run'||d.r!==S.id||!S.ids.includes(id)||S.res[id]!=null)return;
   S.res[id]=Math.max(0,Math.min(600000,Math.round(+d.ms||0)));sfx('tick');push();if(S.ids.filter(tugAlive).every(x=>S.res[x]!=null))stpEval()}
-const stpDist=(S,x)=>Math.abs(Math.round(S.res[x]/10)-Math.round(S.target/10));
+const stpDist=(S,x)=>Math.abs(Math.round(S.res[x])-Math.round(S.target));
 function stpEval(){clearTimeout(stpT);const S=G?.stp;if(!S||S.st!=='run')return;
   S.ids=S.ids.filter(tugAlive);const got=S.ids.filter(x=>S.res[x]!=null);
   if(!got.length){if(!S.ids.length){S.win=stpPool()[0]||null;S.st='done';push();stpT=setTimeout(stpFinish,STP_DONE);return}
@@ -2223,14 +2223,14 @@ function stpPhoneHTML(){const S=G.stp,inn=S.ids.includes(pid);
   if(S.st==='run'&&stpSeen!==S.id){stpSeen=S.id;stpT0=performance.now();stpMine=null}
   const mineDone=S.st==='run'&&(stpMine!=null||S.res[pid]!=null);
   let mid='';
-  if(S.st==='run'&&inn&&!mineDone){const el=performance.now()-stpT0;mid=`<div class="stpclk${el>=STP_SHOW?' hid':''}" data-stpclk dir="ltr">${el>=STP_SHOW?'?.??':stpFmt(el)}</div><p class="stphint">${t('stpHide')}</p>
+  if(S.st==='run'&&inn&&!mineDone){const el=performance.now()-stpT0;mid=`<div class="stpclk${el>=STP_SHOW?' hid':''}" data-stpclk dir="ltr">${el>=STP_SHOW?'?.???':stpFmt(el)}</div><p class="stphint">${t('stpHide')}</p>
     <button type="button" class="tugbtn sR stpbtn" data-stp="1" aria-label="${t('stpStop')}"><span>${t('stpStop')}</span></button>`}
   else if(S.st==='run'&&inn)mid=`<p class="tgs">${t('stpDone')}</p>`;
   else if(S.st==='run'||(S.st==='ready'&&!inn))mid=`<p class="tgwait">${t('stpWatch')}</p>`;
   const big=S.st==='run'&&inn&&!mineDone;
   return `<div class="tugfs stpfs${big?' pull':''}" role="dialog" aria-modal="true" aria-label="${t('fmStp')}"><section class="tugc ph">${stpHead()}${big?'':stpStatus(false)}${big?'':stpRows()}</section>${mid}</div>`}
 setInterval(()=>{const e=document.querySelector('[data-stpclk]');if(!e||G?.stp?.st!=='run')return;const el=performance.now()-stpT0;
-  if(el>=STP_SHOW){if(!e.classList.contains('hid')){e.classList.add('hid');e.textContent='?.??'}}else e.textContent=stpFmt(el)},40);
+  if(el>=STP_SHOW){if(!e.classList.contains('hid')){e.classList.add('hid');e.textContent='?.???'}}else e.textContent=stpFmt(el)},40);
 app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-stp]');if(!b)return;e.preventDefault();const S=G?.stp;
   if(!e.isPrimary||!S||S.st!=='run'||stpMine!=null||stpSeen!==S.id)return;stpMine=performance.now()-stpT0;send({type:'stp',r:S.id,ms:Math.round(stpMine)});
   try{navigator.vibrate?.(30)}catch(x){}sfx('tick');render()});
@@ -4053,7 +4053,7 @@ const DECK={
   {ic:'🎯',h:'The idea',p:['Everyone gets a secret symbol: a colour and a shape.','Work out the others\' symbols and knock them out.','The last player standing wins.'],v:'syms'},
   {ic:'📱',h:'Join in',p:['Scan the QR code on the big screen.','Type your name and pick an animal. 2 to 12 players.','Hold "Your secret symbol" to peek. Let go and it hides.']},
   {ic:'🧩',h:'Symbols and lives',p:['No two players ever share a symbol.','All 6 colours and all 6 shapes are always in play, whatever the number of players. From 7 players you get an extra life. The host can change this in Customize.'],v:'tiers'},
-  {ic:'🎡',h:'Who goes first?',p:['After the symbols are dealt, the host picks how to decide who starts.','Spin the wheel: luck picks the first player.','Stop the clock: the big screen shows a random time between 5 and 20 seconds. After the host presses Start, a clock runs on your phone; it shows for 3 seconds then hides. Press Stop when you think the time is reached. Closest to the time starts; anyone tied exactly plays again.','Tug of war: players split into left and right. The host presses Start, then a 5-second countdown. Tap the big button with one finger as fast as you can; the faster side pulls the rope and wins. On a tie, the first to 250 taps wins.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.'],v:'first'},
+  {ic:'🎡',h:'Who goes first?',p:['After the symbols are dealt, the host picks how to decide who starts.','Spin the wheel: luck picks the first player.','Stop the clock: the big screen shows a random time between 10 and 25 seconds, to the thousandth of a second. After the host presses Start, a clock runs on your phone; it shows for 3 seconds then hides. Press Stop when you think the time is reached. Closest to the time starts. If two or more are exactly as close (for 15.000: 14.500 and 15.500), only they play again; everyone else is out, until one winner is left.','Tug of war: players split into left and right. The host presses Start, then a 5-second countdown. Tap the big button with one finger as fast as you can; the faster side pulls the rope and wins. On a tie, the first to 250 taps wins.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.'],v:'first'},
   {ic:'🔁',h:'Your turn',p:['Choose an opponent.','They agree, or distract you: they tell you a symbol, the truth or a bluff. 30 seconds with no answer counts as agree.','Then guess their colour and shape.'],v:'flow'},
   {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point.','Wrong: you lose a heart, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
   {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them straight back.','When only two players are left, they guess each other turn by turn.']},
@@ -4069,7 +4069,7 @@ const DECK={
   {ic:'🎯',h:'الفكرة',p:['كل لاعب عنده رمز سري: لون وشكل.','اكشف رموز الباقين وطلّعهم من اللعبة.','آخر واحد يبقى هو الفايز.'],v:'syms'},
   {ic:'📱',h:'الدخول',p:['امسح كود QR اللي على الشاشة الكبيرة.','اكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.','اضغط مطوّل على «رمزك السري» عشان تشوفه، وشيل إصبعك يختفي.']},
   {ic:'🧩',h:'الرموز والغلطات',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل الألوان الـ6 وكل الأشكال الـ6 موجودة دايماً، مهما كان عدد اللاعبين. ومن 7 لاعبين تزيد غلطة. والمضيف يقدر يغيّرها من التخصيص.'],v:'tiers'},
-  {ic:'🎡',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار طريقة تحدد مين يبدأ.','عجلة الحظ: العجلة تختار أول لاعب.','وقّف الوقت: الشاشة الكبيرة تعرض وقت عشوائي بين ٥ و٢٠ ثانية. بعد ما يضغط المضيف ابدأ، يمشي الوقت في جوالك ويبين أول ٣ ثواني وبعدين يختفي. اضغط وقّف لما تحس إنك وصلت الوقت. أقرب واحد للوقت يبدأ، واللي يتعادلون بالضبط يعيدون.','شد الحبل: اللعيبة يتوزعون يسار ويمين. المضيف يضغط ابدأ وبعدها عد تنازلي ٥ ثواني. اضغطوا الزر الكبير بإصبع واحد بأسرع ما تقدرون، والجهة الأسرع تسحب الحبل وتفوز. وإذا تعادلوا، أول واحد يوصل ٢٥٠ ضغطة يفوز.','الفايزين يتوزعون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق تكون جولة وحدة، فريق ضد فريق.'],v:'first'},
+  {ic:'🎡',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار طريقة تحدد مين يبدأ.','عجلة الحظ: العجلة تختار أول لاعب.','وقّف الوقت: الشاشة الكبيرة تعرض وقت عشوائي بين ١٠ و٢٥ ثانية، لين جزء من ألف من الثانية. بعد ما يضغط المضيف ابدأ، يمشي الوقت في جوالك ويبين أول ٣ ثواني وبعدين يختفي. اضغط وقّف لما تحس إنك وصلت الوقت. أقرب واحد للوقت يبدأ. وإذا تعادل اثنين أو أكثر بنفس القرب بالضبط (مثلاً الوقت 15.000 وواحد جاب 14.500 والثاني 15.500) يعيدون هم بس، والباقين يطلعون، لين يبقى فايز واحد.','شد الحبل: اللعيبة يتوزعون يسار ويمين. المضيف يضغط ابدأ وبعدها عد تنازلي ٥ ثواني. اضغطوا الزر الكبير بإصبع واحد بأسرع ما تقدرون، والجهة الأسرع تسحب الحبل وتفوز. وإذا تعادلوا، أول واحد يوصل ٢٥٠ ضغطة يفوز.','الفايزين يتوزعون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق تكون جولة وحدة، فريق ضد فريق.'],v:'first'},
   {ic:'🔁',h:'دورك',p:['اختر خصم.','هو يوافق، أو يشتّتك: يقول لك رمز، صج ولا كذب. إذا ما رد خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله.'],v:'flow'},
   {ic:'💡',h:'صح أو غلط',p:['صح: يطلع من اللعبة وتاخذ نقطة.','غلط: تخسر قلب، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
   {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يرد عليه على طول.','إذا بقى لاعبين بس، يخمّنون على بعض دور بدور.']},
