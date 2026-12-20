@@ -486,6 +486,8 @@ body[data-role=host] nav.top{display:grid;grid-template-columns:minmax(max-conte
 .miri{width:1.25em;height:1.25em;vertical-align:-.25em;display:inline-block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}.cic .miri,.dcards .miri{width:1.1em;height:1.1em}
 @media (max-width:600px){.dlg .dv.dcards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}.dlg .dv.dcards div{grid-template-columns:auto 1fr;grid-template-rows:auto auto;justify-items:start;text-align:start;column-gap:6px;row-gap:1px;padding:6px 8px!important;align-items:center}.dlg .dv.dcards div span{grid-row:1/3;font-size:22px!important}.dlg .dv.dcards div small{font-size:10px!important;line-height:1.25}
 .cusw .cdpick button{min-height:32px!important;padding:3px 4px!important;font-size:11.5px!important;white-space:nowrap;overflow:hidden}.cusw .cdpick button i{margin-inline-end:2px}.cusw .cdpick{margin-top:4px!important}.cusw .cusg{row-gap:1px!important}}
+@media (max-width:600px) and (max-height:780px){.slide .dic{display:none}.deck .dtop{margin-bottom:4px}}
+.ovA,.ovB{container-type:inline-size;min-width:0}.overg .rankc .podium{--pw:clamp(58px,27cqw,170px)!important;gap:clamp(4px,2cqw,18px);max-width:100%}.overg .podium>*{min-width:0}.overg .pname{font-size:clamp(13px,3.6cqw,24px)}.overg .ppts{font-size:clamp(12px,2.8cqw,18px)}.overg .pblock small{font-size:clamp(10px,2.4cqw,16px)}
 .reptypes{flex-wrap:wrap;margin:10px 0}
 .replbl{display:block;margin-top:8px}#repTxt{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}#repTxt:focus{outline:3px solid var(--blue);outline-offset:1px}#repTxt::placeholder{color:var(--mut);opacity:.8}
 .shopcats{display:grid;gap:10px;margin:12px 0}
@@ -2984,7 +2986,9 @@ function deckHTML(){
   <div class="dnav"><button class="ghost" data-d="prev" ${i?'':'disabled'} aria-label="${L()==='ar'?'السابق':'Previous'}">${L()==='ar'?'→':'←'}</button>
   ${last?`<button class="big" data-m="close">${t('letsPlay')}</button>`:`<button class="big" data-d="next">${L()==='ar'?'التالي':'Next'}</button>`}</div></div>`;
 }
-function deckGo(n){deckI=n;mbody.innerHTML=deckHTML();mbody.querySelector('[data-d=next],[data-m=close]')?.focus()}
+function deckFit(){const s=mbody.querySelector('[data-deck] .slide');if(!s||modal.hidden)return;s.style.zoom='';let z=1;for(let i=0;i<20&&mbody.scrollHeight>mbody.clientHeight+2&&z>.45;i++){z-=.035;s.style.zoom=z.toFixed(3)}}
+function deckGo(n){deckI=n;mbody.innerHTML=deckHTML();deckFit();mbody.querySelector('[data-d=next],[data-m=close]')?.focus()}
+addEventListener('resize',()=>requestAnimationFrame(deckFit));document.fonts?.ready.then(()=>deckFit());
 const TH_GROUPS=[['gulf',['qatar','saudi','kuwait','bahrain','uae','oman']],['heritage',['islamic','menwear','majlis','desert','garangao','food','games']],['world',['sea','farm','fruits','space','continents']],['sport',['heroes','gym','cars']],['life',['people','girls','body','phones']]];
 function thGroups(){const seen=new Set(),out=[];for(const [g,ks] of TH_GROUPS){const f=ks.filter(k=>THEMES[k]);f.forEach(k=>seen.add(k));if(f.length)out.push([g,f])}const rest=Object.keys(THEMES).filter(k=>!seen.has(k));if(rest.length)out.push(['more',rest]);return out}
 const xBtn=()=>`<div class="xbar"><button type="button" class="xbtn" data-m="close" aria-label="${t('xClose')}">✕</button></div>`;
@@ -3015,7 +3019,7 @@ mbody.addEventListener('click',e=>{
   const sc=e.target.closest('[data-shop]');if(sc){mbody.innerHTML=shopHTML(sc.dataset.shop);mbody.scrollTop=0;mbody.querySelector('button:not(.xbtn)')?.focus();return}
   const by=e.target.closest('[data-buy]');if(by){mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('shopOkH')}</h2><p>${t('shopOkP',SHOPN[L()][by.dataset.buy])}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button><button class="ghost" data-shop="">${t('shopBack')}</button></div>`;return}
 });
-document.getElementById('rulesBtn').addEventListener('click',()=>{deckI=0;openModal(deckHTML());mbody.classList.add('wide')});
+document.getElementById('rulesBtn').addEventListener('click',()=>{deckI=0;openModal(deckHTML());mbody.classList.add('wide');deckFit();requestAnimationFrame(deckFit)});
 mbody.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,a=b.dataset.d;deckGo(a==='prev'?Math.max(0,deckI-1):a==='next'?Math.min(D.length-1,deckI+1):+a)});
 addEventListener('keydown',e=>{if(modal.hidden||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,fw=L()==='ar'?'ArrowLeft':'ArrowRight',bk=L()==='ar'?'ArrowRight':'ArrowLeft';if(e.key===fw&&deckI<D.length-1)deckGo(deckI+1);else if(e.key===bk&&deckI>0)deckGo(deckI-1)});
 {let sx=null;mbody.addEventListener('touchstart',e=>{sx=mbody.querySelector('[data-deck]')?e.touches[0].clientX:null},{passive:true});
