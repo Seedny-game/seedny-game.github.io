@@ -1357,7 +1357,7 @@ Object.assign(TX.en,{
   tFinalTag:'Last turn',tSdTag:'Decider',tHeartsAria:(h,m)=>`${h} of ${m} team hearts left`,
   tJamOk:'🌫️ Jam ready',tJamDone:'🌫️ Jam used',tLogH:'Signals and guesses',tLogPass:n=>`${n} passed`,
   tNote:"Each line: the signal, what the scout checked, then the guess. Try to crack the other team's code!",tFoundTag:'Uncovered',
-  tPlanH:'Agree on your code',tPlanP:'Each team has 30 seconds to agree what each signal means. Whisper!',
+  tPlanH:'Agree on your code',tPlanP:'Each team has 1 minute to agree what each signal means. Whisper!',
   tPlanMate:n=>`Your partner is ${n}. Agree quietly what each signal means. Hold "Your secret symbol" to see your symbol and theirs.`,
   tPlanTip:'After this, no talking. Signals only!',tPlanGo:'Start now',tWhoFirst:'Which team starts?',tWhoFirstP:'Spin the wheel!',
   tYouScout:'You are the scout',tYouScoutP:n=>`Secretly check one opponent. Only you see the result. Then send ${n} one signal.`,
@@ -1390,7 +1390,7 @@ Object.assign(TX.ar,{
   tFinalTag:'دور أخير',tSdTag:'جولة حاسمة',tHeartsAria:(h,m)=>`باقي ${h} من ${m} قلوب للفريق`,
   tJamOk:'🌫️ التشويش متاح',tJamDone:'🌫️ استخدموا التشويش',tLogH:'الإشارات والتخمينات',tLogPass:n=>`${n} مرّر`,
   tNote:'كل سطر: الإشارة، وش فحص الكشّاف، وبعدها التخمين. حاولوا تفكون شفرة الفريق الثاني!',tFoundTag:'انكشف',
-  tPlanH:'اتفقوا على الشفرة',tPlanP:'كل فريق عنده 30 ثانية يتفق وش معنى كل إشارة. بصوت واطي!',
+  tPlanH:'اتفقوا على الشفرة',tPlanP:'كل فريق عنده دقيقة يتفق وش معنى كل إشارة. بصوت واطي!',
   tPlanMate:n=>`شريكك ${n}. اتفق معاه بصوت واطي وش معنى كل إشارة. اضغط مطوّل على «رمزك السري» تشوف رمزك ورمز شريكك.`,
   tPlanTip:'بعدها الكلام ممنوع. بس إشارات!',tPlanGo:'ابدأ الحين',tWhoFirst:'أي فريق يبدأ؟',tWhoFirstP:'دوّر العجلة!',
   tYouScout:'أنت الكشّاف',tYouScoutP:n=>`افحص خصم بالسر. النتيجة تطلع لك بس، وبعدها ترسل لـ${n} إشارة وحدة.`,
@@ -1500,10 +1500,10 @@ Object.assign(TX.en,{cardCat:{r:'Reveal card',d:'Defence card',x:'Chaos card'},
 });
 Object.assign(TX.en,{cusPlayersN:'Number of players',tRand:'🎲 Random teams',tSwapHint:'Want to choose? Tap ⇄ on one player from each team to swap them.',tSwapPick:n=>`Now tap ⇄ on a player from the other team to swap with ${n}.`,tSwapAria:n=>`Swap ${n}`});Object.assign(TX.ar,{cusPlayersN:'عدد اللاعبين',tRand:'🎲 فرق عشوائية',tSwapHint:'تبي تختار بنفسك؟ اضغط ⇄ على لاعب من كل فريق وبيتبادلون.',tSwapPick:n=>`الحين اضغط ⇄ على لاعب من الفريق الثاني عشان يتبادل مع ${n}.`,tSwapAria:n=>`بدّل ${n}`});
 Object.assign(TX.en,{cdH:'Secret weapons',cdAll:'All of them',cdNone:'No secret weapons',cdP:'Each player gets one random card from the ones you picked.',cdOff:'This game will be played without secret weapons.'});Object.assign(TX.ar,{cdH:'الأسلحة السرية',cdAll:'كلها',cdNone:'بدون أسلحة سرية',cdP:'كل لاعب ياخذ كرت عشوائي من اللي اخترتهم.',cdOff:'القيم بيكون بدون أسلحة سرية.'});
-Object.assign(TX.en,{tPlanP:'Each team has 2 minutes to agree on their code secretly on their phones. When everyone taps “Ready”, the game starts.',tPlanGoF:'⏩ Start now (force)',
+Object.assign(TX.en,{tPlanP:'Each team has 1 minute to agree on their code secretly on their phones. When everyone taps “Ready”, the game starts. The host can also start it for them.',tPlanGoF:'⏩ Start now (force)',
  cbP:n=>`Agree with ${n} on what each signal means. Only your team sees this.`,cbTap:'Tap a signal to give it a meaning.',cbPick:e=>`What does ${e} mean?`,cbClear:'Clear',
  cm_y:'✓ Shape is one of them',cm_n:'✗ Shape is not',cm_g:'🎯 Guess now',cm_p:'⏭️ Pass',cbReady:'✅ Ready',cbUnready:'↩️ Not ready',cbMateOk:n=>`${n} is ready ✓`,cbMateWait:n=>`${n} is still deciding…`,
- cbTeamOk:'Ready ✓',cbTeamWait:n=>`Agreeing… (${n}/2 ready)`,cbMeans:'Your code:',});Object.assign(TX.ar,{tPlanP:'كل فريق عنده دقيقتين يتفق على الشفرة بالسر من جواله. لما الكل يضغط «جاهزين» تبدأ اللعبة.',tPlanGoF:'⏩ ابدأ الحين (إجباري)',
+ cbTeamOk:'Ready ✓',cbTeamWait:n=>`Agreeing… (${n}/2 ready)`,cbMeans:'Your code:',});Object.assign(TX.ar,{tPlanP:'كل فريق عنده دقيقة يتفق على الشفرة بالسر من جواله. لما الكل يضغط «جاهزين» تبدأ اللعبة، والمضيف يقدر يبدأها عنهم.',tPlanGoF:'⏩ ابدأ الحين (إجباري)',
  cbP:n=>`اتفق مع ${n} وش معنى كل إشارة. محد يشوفها غير فريقك.`,cbTap:'اضغط على إشارة عشان تحط لها معنى.',cbPick:e=>`وش معنى ${e}؟`,cbClear:'امسح',
  cm_y:'✓ الشكل منهم',cm_n:'✗ الشكل مو منهم',cm_g:'🎯 خمّن الحين',cm_p:'⏭️ عدّي',cbReady:'✅ جاهزين',cbUnready:'↩️ مو جاهز',cbMateOk:n=>`${n} جاهز ✓`,cbMateWait:n=>`${n} للحين يتفق…`,
  cbTeamOk:'جاهزين ✓',cbTeamWait:n=>`يتفقون… (${n}/2 جاهز)`,cbMeans:'معناها عندكم:',});
@@ -2113,7 +2113,7 @@ app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tug]');if
 
 /* ================= TEAMS MODE (2 v 2): a scout finds things out, a hunter guesses ================= */
 const TEAMS=()=>G?.mode==='teams';
-const T_HEARTS=4,PLAN_MS=window.SEEDNY_PLAN_MS||120000,INTRO_MS=window.SEEDNY_INTRO_MS??9000;
+const T_HEARTS=4,PLAN_MS=window.SEEDNY_PLAN_MS||60000,INTRO_MS=window.SEEDNY_INTRO_MS??9000;
 const TEAMC=[{hex:'#f7931e',en:'Orange team',ar:'الفريق البرتقالي',sh:{en:'Orange',ar:'البرتقالي'}},{hex:'#8b45e8',en:'Purple team',ar:'الفريق البنفسجي',sh:{en:'Purple',ar:'البنفسجي'}}];
 const SIGS=['🌊','🔥','🌙','⭐','🌴','🐪','⚡','❄️','🍀','🎯','💎','🍉'];
 const tName=i=>TEAMC[i]?.[L()]||'';
@@ -3924,7 +3924,7 @@ const DECK={
   {ic:'⭐',h:'Points',p:['Uncover a player\'s symbol and knock them out: 1 point.','Win the game (be the last one standing): 3 points.','Win the lucky box: 1 bonus point.','As a ghost, vote for the right winner: 1 point.','Teams mode: uncover an opponent: 1 point. Your team wins: 3 points each.','Points add up while you keep playing with the same players.']},
   {ic:'👻',h:'Ghosts',p:['You become a ghost when your hearts run out, or when someone uncovers your symbol.','A ghost doesn\'t guess and nobody can guess them, but they stay in the game.','Vote once for who you think will win. If they win, you get 1 point.','Ghosts still play the lucky box rounds and can win a point.','Send reactions to everyone to cheer them on, or to throw them off!','Teams mode has no ghosts: a player who is uncovered becomes their team\'s scout.']},
   {ic:'🎁',h:'Lucky box',p:['After every knockout comes a lucky box round. The big screen counts down 10 seconds first, then the boxes appear on everyone\'s phone.','Every player, still in or knocked out, picks one box within 20 seconds. Each box can be taken only once: first come, first served. No pick in time, no chance.','One box hides +1 point. When everyone has picked or time runs out, the boxes lock for 5 seconds and then open together.','The game waits until the round is over. The host can switch lucky boxes off in Customize.'],v:'boxes'},
-  {ic:'🤝',h:'Teams 2 v 2',p:['4 players in two teams. Each player gets one of 18 symbols (3 colours × 6 shapes), and you see your partner\'s symbol on your phone.','Each team shares 4 hearts, and gets 30 seconds at the start to agree on a code.','Roles swap every turn: the scout finds things out, the hunter decides and guesses. Neither can play without the other.']},
+  {ic:'🤝',h:'Teams 2 v 2',p:['4 players in two teams. Each player gets one of 18 symbols (3 colours × 6 shapes), and you see your partner\'s symbol on your phone.','Each team shares 4 hearts, and gets 1 minute at the start to agree on a code. When you\'re done, tap “Ready”; the host can also start the game for you.','Roles swap every turn: the scout finds things out, the hunter decides and guesses. Neither can play without the other.']},
   {ic:'📡',h:'A team turn',p:['The scout secretly checks one opponent: their colour, or whether their shape is one of 3. Only the scout sees the result.','The scout sends one signal on the big screen, like 🌊 🔥 🌙. Everyone sees it. No talking.','The hunter guesses or passes. A wrong guess costs a heart and gives a hint.','Once per game the other team can jam: the signal disappears that turn.']},
   {ic:'🏆',h:'Winning as a team',p:['First team to uncover both opponents wins, or when the other team runs out of hearts.','An uncovered player stays in: they scout for good and their partner hunts.','Equal turns: if the team that started wins, the other team gets a last turn. If they uncover both too, a decider round starts.']},
   {ic:'🎨',h:'Extras for the host',p:['Choose the game mode: classic or teams 2 v 2.','Pick a theme: sea, majlis, desert, Garangao, food or neighbourhood games.','Customize players, colours, shapes and lives.','Pause, restart or end the distract time from the big screen.']}],
@@ -3940,7 +3940,7 @@ const DECK={
   {ic:'⭐',h:'النقاط',p:['تكشف رمز لاعب وتطلّعه: نقطة.','تفوز باللعبة (آخر واحد يبقى): 3 نقاط.','تفوز بالصندوق المحظوظ: نقطة إضافية.','إذا كنت شبح وصوّتت صح على الفايز: نقطة.','في وضع الفرق: تكشف خصم نقطة، وإذا فاز فريقك كل واحد ياخذ 3 نقاط.','النقاط تتجمع إذا كملتوا تلعبون بنفس اللاعبين.']},
   {ic:'👻',h:'الأشباح',p:['تصير شبح إذا خلصت قلوبك، أو إذا أحد كشف رمزك.','الشبح ما يخمّن ومحد يخمّن عليه، بس يبقى معانا في اللعبة.','تصوّت مرة وحدة على اللي تتوقع بيفوز. إذا فاز تاخذ نقطة.','تقدر تلعب جولات الصندوق المحظوظ وتكسب نقطة.','ترسل إيحاءات للكل، تشجّعهم أو تلخبطهم!','في وضع الفرق ما في أشباح: اللي ينكشف رمزه يصير كشّاف لفريقه.']},
   {ic:'🎁',h:'الصندوق المحظوظ',p:['بعد كل إقصاء تبدأ جولة صناديق. الشاشة الكبيرة تعد 10 ثواني، وبعدها تطلع الصناديق على جوال كل لاعب.','كل لاعب، سواء باقي في اللعبة أو طالع، يختار صندوق واحد خلال 20 ثانية. كل صندوق ياخذه لاعب واحد بس: الأسرع ياخذه. واللي ما يختار في الوقت تروح عليه.','واحد من الصناديق فيه نقطة إضافية. إذا الكل اختار أو خلص الوقت، تتقفل الصناديق 5 ثواني وبعدين تنفتح كلها مع بعض.','اللعبة توقف لين تخلص الجولة. والمضيف يقدر يطفي الصناديق من التخصيص.'],v:'boxes'},
-  {ic:'🤝',h:'وضع الفرق 2 ضد 2',p:['4 لاعبين في فريقين. كل لاعب له رمز من 18 (3 ألوان × 6 أشكال)، وتشوف رمز شريكك على جوالك.','لكل فريق 4 قلوب مشتركة، و30 ثانية في البداية تتفقون فيها على شفرة.','الأدوار تتبدل كل دور: الكشّاف يجيب المعلومة، والصيّاد يقرر ويخمّن. وما يقدر واحد منهم يلعب بدون الثاني.']},
+  {ic:'🤝',h:'وضع الفرق 2 ضد 2',p:['4 لاعبين في فريقين. كل لاعب له رمز من 18 (3 ألوان × 6 أشكال)، وتشوف رمز شريكك على جوالك.','لكل فريق 4 قلوب مشتركة، ودقيقة في البداية تتفقون فيها على شفرة. لما تخلصون اضغطوا «جاهزين»، والمضيف يقدر يبدأ اللعبة عنكم.','الأدوار تتبدل كل دور: الكشّاف يجيب المعلومة، والصيّاد يقرر ويخمّن. وما يقدر واحد منهم يلعب بدون الثاني.']},
   {ic:'📡',h:'دور الفريق',p:['الكشّاف يفحص خصم بالسر: يا يعرف لونه، يا يختار 3 أشكال ويعرف إذا رمزه واحد منها. النتيجة تطلع على جواله بس.','يرسل إشارة وحدة على الشاشة الكبيرة، مثل 🌊 أو 🔥 أو 🌙. الكل يشوفها، والكلام ممنوع.','الصيّاد يخمّن أو يمرّر. الغلط ينقص قلب ويطلع تلميح.','الفريق الثاني يقدر يشوّش مرة وحدة في اللعبة، فتختفي الإشارة ذاك الدور.']},
   {ic:'🏆',h:'الفوز في الفرق',p:['أول فريق يكشف الخصمين، أو إذا خلصت قلوب الفريق الثاني.','اللي ينكشف ما يطلع: يصير كشّاف دائم، وشريكه صيّاد دائم.','أدوار متساوية: إذا فاز الفريق اللي بدأ، ياخذ الثاني دور أخير. وإذا كشف هو بعد الخصمين، تصير جولة حاسمة.']},
   {ic:'🎨',h:'إضافات للمضيف',p:['اختر طريقة اللعب: كلاسيك أو فرق 2 ضد 2.','اختر ثيم: البحر، المجلس، البر، القرنقعوه، الأكل الشعبي أو ألعاب الفريج.','خصّص عدد اللاعبين والألوان والأشكال والغلطات.','وقّف وقت التشتيت أو أعده أو انهِه من الشاشة الكبيرة.']}]};
