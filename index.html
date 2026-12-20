@@ -300,7 +300,7 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 .brk[hidden]{display:none}.brk>h2{font-size:clamp(48px,10vw,120px);margin:0}.brk>p{font-size:clamp(18px,3vw,30px);font-weight:700;margin:0;opacity:.9}
 .brk .btime{font:400 clamp(64px,16vw,200px)/1 'Lilita One',Nunito,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:2px}
 .brk .btime.done{color:#ffc53d}.brk>button{margin-top:10px;background:#fff;color:#1e2a78;width:auto;min-width:240px;padding:12px 40px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
-.brk>.brkwait{font-size:clamp(15px,2.4vw,22px);opacity:.75;margin-top:8px}.brk.brkin{overflow:auto;align-content:start;padding-top:max(24px,6vh)}.brk.brkin h2{font-size:clamp(40px,12vw,90px)}.brk.brkin .btime{font-size:clamp(56px,18vw,120px)}.brkcard{color:var(--ink);width:min(440px,100%);margin:0 auto;text-align:center;justify-self:center}.brkcard .editme{margin-top:10px;text-align:start}.brk.bfin{animation:bfIn .5s ease both}.brk.bfout{animation:bfOut .45s ease both}@keyframes bfIn{from{opacity:0}to{opacity:1}}@keyframes bfOut{from{opacity:1}to{opacity:0}}.brkph{text-align:center}.brkph .btime{font:400 64px/1 'Lilita One',Nunito,sans-serif;color:var(--blue2);margin:10px 0}
+.brk>.brkwait{font-size:clamp(15px,2.4vw,22px);opacity:.75;margin-top:8px}.brk.brkin{overflow:auto;align-content:start;padding-top:max(24px,6vh)}.brk.brkin h2{font-size:clamp(40px,12vw,90px)}.brk.brkin .btime{font-size:clamp(56px,18vw,120px)}.brkcard{color:var(--ink);width:min(440px,100%);margin:0 auto;text-align:center;justify-self:center}.brkcard .editme{margin-top:10px;text-align:start}.brk.bfin{animation:bfIn .9s ease both}.brk.bfout{animation:bfOut .8s ease both}.intro.iout{animation:bfOut .8s ease both!important}@keyframes bfIn{from{opacity:0}to{opacity:1}}@keyframes bfOut{from{opacity:1}to{opacity:0}}.brkph{text-align:center}.brkph .btime{font:400 64px/1 'Lilita One',Nunito,sans-serif;color:var(--blue2);margin:10px 0}
 .brkopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.brkopts button{min-height:60px;font-size:18px}.brkopts .wide{grid-column:1/-1}
 .brkopts .brkc{background:var(--c);color:#fff;border:2px solid color-mix(in srgb,var(--c) 80%,#000);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000);font-weight:900;border-radius:16px}.brkopts .brkc:hover{filter:brightness(1.08)}.brkopts .brkc:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000)}
 .btns .brkx{background:#dc2626;color:#fff;border:2px solid #b91c1c;box-shadow:0 4px 0 #7f1d1d;font-weight:900;border-radius:14px}.btns .brkx:hover{background:#b91c1c}
@@ -402,7 +402,7 @@ ol{padding-inline-start:22px;margin:10px 0 0}li{margin-bottom:6px}
 @keyframes itDrop{0%,24%{transform:translateY(-70vh) scale(.6);opacity:0}33%{transform:translateY(0) scale(1.08);opacity:1}37%{transform:scale(1)}60%{transform:scale(1.05)}70%,90%{transform:scale(1);opacity:1}100%{transform:scale(1.6);opacity:0}}
 @keyframes itSub{0%,35%{opacity:0;transform:translateY(16px)}42%,90%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes itShine{0%{text-shadow:0 6px 0 #ff5fa2,0 12px 0 #4f7dff,0 22px 34px rgba(0,0,0,.5)}33%{text-shadow:0 6px 0 #ffc53d,0 12px 0 #2ecc71,0 22px 34px rgba(0,0,0,.5)}66%{text-shadow:0 6px 0 #a06bff,0 12px 0 #ff4b4b,0 22px 34px rgba(0,0,0,.5)}}
-@keyframes inBg{0%{opacity:0}3%{opacity:1}93%{opacity:1}100%{opacity:0}}
+@keyframes inBg{0%{opacity:0}9%{opacity:1}90%{opacity:1}100%{opacity:0}}
 .intro .ring{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:6px solid #fff;opacity:0;animation:ring 9s ease-out var(--d) both}
 @keyframes ring{0%,25%{opacity:0;transform:scale(1)}27%{opacity:.9}40%{opacity:0;transform:scale(60)}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.intro,.intro *{animation-duration:.01ms!important;animation-delay:0s!important}.intro .ip{display:none}.intro .ititle{opacity:1}}
@@ -1697,7 +1697,7 @@ const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%
 function brkTimeHTML(){const b=G.brk;if(!b.end)return '';const ms=brkLeft();return `<div class="btime${ms?'':' done'}" data-btime dir="ltr">${mmss(ms)}</div>`}
 function brkSync(){
   const el=document.getElementById('brk'),on=!!G?.brk&&(role==='host'||(G.phase!=='lobby'&&players().some(p=>p.pid===pid)));if(on&&role!=='host'){closeModal();document.activeElement?.blur?.()}
-  if(!on){if(!el.hidden&&!el.classList.contains('bfout')){el.classList.remove('bfin','on');el.classList.add('bfout');clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true;el.innerHTML='';el.classList.remove('bfout')},480)}return}
+  if(!on){if(!el.hidden&&!el.classList.contains('bfout')){el.classList.remove('bfin','on');el.classList.add('bfout');clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true;el.innerHTML='';el.classList.remove('bfout')},830)}return}
   if(el.classList.contains('bfout')){clearTimeout(el._t);el.classList.remove('bfout')}
   const k=G.brk.id+':'+L()+':'+role;if(el.dataset.k!==k||el.hidden){el.dataset.k=k;const host=role==='host';
     el.innerHTML=`<h2>${host?'':'☕ '}${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${host?`<button class="big" data-brk="end">${t('brkEnd')}</button>`:`<p class="brkwait">${t('brkWaitHost')}</p>`}`;if(el.hidden)el.classList.add('bfin');el.classList.add('on');el.hidden=false}
@@ -2760,13 +2760,14 @@ function playIntro(){
   for(let i=0;i<16;i++){const sh=SHAPES[i%6],s=18+Math.random()*30,ang=Math.random()*Math.PI*2,r=Math.max(W,H)*.6;
     h+=`<div class="ip" style="--s:${s}px;--d:${(1.2+Math.random()*1.4).toFixed(2)}s;--x0:${rnd(W*.6)}px;--y0:${-H*.7}px;--r0:${rnd(360)}deg;--gx:${Math.cos(ang)*r*.55}px;--gy:${Math.sin(ang)*r*.45}px;--ex:${Math.cos(ang)*r*.75}px;--ey:${Math.sin(ang)*r*.6}px;--x1:${Math.cos(ang)*r*1.4}px;--y1:${Math.sin(ang)*r*1.4}px;--r1:${rnd(720)}deg;opacity:.8"><svg viewBox="0 0 100 100"><g fill="${IPAL[i%9]}">${shapeEl(sh)}</g></svg></div>`}
   h+=`<div class="ititle" lang="${L()}" dir="${L()==='ar'?'rtl':'ltr'}"><b>${t('title')}</b><span>${t('introSub')}</span></div>`;
-  introEl.innerHTML=h;introEl.hidden=false;
+  introEl.classList.remove('iout');introEl.innerHTML=h;introEl.hidden=false;
   introEl.style.animation='none';void introEl.offsetWidth;introEl.style.animation='';
   sfx('intro');
   introT=setTimeout(hideIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?2200:9000);
 }
-function hideIntro(){clearTimeout(introT);introEl.hidden=true;introEl.innerHTML=''}
-introEl.addEventListener('click',hideIntro);
+function hideIntro(){clearTimeout(introT);introEl.classList.remove('iout');introEl.hidden=true;introEl.innerHTML=''}
+function fadeIntro(){if(introEl.hidden||introEl.classList.contains('iout'))return;clearTimeout(introT);introEl.classList.add('iout');introT=setTimeout(hideIntro,820)}
+introEl.addEventListener('click',fadeIntro);
 function fxHide(){clearTimeout(fxT);fxEl.hidden=true;fxEl.innerHTML='';document.querySelectorAll('.conf').forEach(c=>c.remove())}
 fxEl.addEventListener('click',fxHide);
 function fxCheck(){
@@ -2854,7 +2855,7 @@ function render(){
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
   const oldBrk=app.querySelector('.brkin');
   app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView():homeView());
-  {const nb=app.querySelector('.brkin');if(nb&&!oldBrk)nb.classList.add('bfin');if(oldBrk&&!nb&&!document.getElementById('brk').classList.contains('on')){const c=oldBrk.cloneNode(true);c.classList.remove('bfin');c.classList.add('bfout');c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>c.remove(),500)}}
+  {const nb=app.querySelector('.brkin');if(nb&&!oldBrk)nb.classList.add('bfin');if(oldBrk&&!nb&&!document.getElementById('brk').classList.contains('on')){const c=oldBrk.cloneNode(true);c.classList.remove('bfin');c.classList.add('bfout');c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>c.remove(),850)}}
   {const av=document.querySelector('.avs');if(av&&avsc)av.scrollTop=avsc}
   if(f==='name'||f==='code'){const n=document.getElementById(f);if(n){n.value=f==='name'?draftName:homeCode;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
   const q=document.getElementById('qr');
