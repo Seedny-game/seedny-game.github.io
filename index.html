@@ -975,6 +975,8 @@ main:has(.hrails){max-width:1560px}
 .nudge.on{transform:translate(-50%,0);animation:ndShake .5s .35s 2}.nudge b{font-size:26px}
 @keyframes ndShake{25%{rotate:-3deg}75%{rotate:3deg}}
 .htoast{position:fixed;left:50%;bottom:22px;z-index:90;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;opacity:0;transform:translate(-50%,10px);transition:.25s;pointer-events:none}.htoast.on{opacity:1;transform:translate(-50%,0)}
+/* rules deck: fixed page height, content zooms inside */
+.slide{box-sizing:border-box;overflow:hidden}.slide .sin{display:flex;flex-direction:column;align-items:center;width:100%}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1467,6 +1469,10 @@ Object.assign(TX.en,{fmH:'Who goes first?',fmP:'Pick how to decide',fmWheel:'Spi
 Object.assign(TX.ar,{fmH:'مين يبدأ أول؟',fmP:'اختار طريقة',fmWheel:'عجلة الحظ',fmWheelP:'الحظ يقرر',fmTug:'شد الحبل',fmTugP:'اضغطوا بسرعة في جوالاتكم!',tugRound:n=>`شد الحبل · الجولة ${n}`,tugFinal:'النهائي · واحد ضد واحد',tugTeams:'شد الحبل · فريق ضد فريق',tugSplitP:'استعدوا: اليسار ضد اليمين!',tugGo:'اسحبوا! اضغطوا بسرعة!',tugSideWin:n=>`${n} سحبوا الحبل!`,tugStarts:n=>`${n} يبدأ أول!`,tugYouL:'أنت في جهة اليسار',tugYouR:'أنت في جهة اليمين',tugWatch:'تابع الشاشة الكبيرة',tugTap:'اضغط!'});
 Object.assign(TX.en,{pmAria:n=>`Options for ${n}`,nudgeBtn:'Nudge',nudgeSent:n=>`Nudged ${n} 🔔`,nudgeMe:'The host is nudging you: your move!'});
 Object.assign(TX.ar,{pmAria:n=>`خيارات ${n}`,nudgeBtn:'تنبيه',nudgeSent:n=>`تم تنبيه ${n} 🔔`,nudgeMe:'المضيف ينبّهك: يلا العب!'});
+Object.assign(TX.en,{cardP_swap:'Swap your symbol for a new one from the draw pile. Old hints about you stop counting.',use_swap:'🔄 Draw a new symbol',note_swap:p=>`${p} swapped their symbol from the draw pile! Old hints about them no longer count.`,cardWhen_swap:'everyone is close to your symbol: draw a new one.',
+ cardP_again:'If you guess wrong this turn, you lose no heart and guess again straight away. Two shots, one life.',agLine:gn=>`🎯 Second Shot: no heart lost, ${gn} guesses again now.`,agWrong:(tn,s,gn)=>`${tn} is not ${s}.`,cardWhen_again:'you are not sure of your guess: if you miss, you lose no heart and get one more try.'});
+Object.assign(TX.ar,{cardP_swap:'تبدّل رمزك برمز جديد من السحبة، والتلميحات القديمة عليك تروح.',use_swap:'🔄 اسحب رمز جديد',note_swap:p=>`${p} بدّل رمزه من السحبة! التلميحات القديمة عليه ما عادت تنفع.`,cardWhen_swap:'الكل قرّب يعرف رمزك: اسحب رمز جديد.',
+ cardP_again:'إذا خمّنت غلط هالدور، ما تخسر قلب وتخمّن مرة ثانية على طول. طلقتين على نفس الحياة.',agLine:gn=>`🎯 الطلقة الثانية: ${gn} ما خسر قلب، ويخمّن مرة ثانية الحين.`,agWrong:(tn,s,gn)=>`رمز ${tn} مو ${s}.`,cardWhen_again:'مو متأكد من تخمينك: لو غلطت ما تخسر قلب وتاخذ محاولة ثانية.'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1786,7 +1792,7 @@ function turnStart(n=0,nc=false){
   if(c&&!c.used&&!nc){G.cardP={pid:p.pid,end:Date.now()+CARD_MS,total:CARD_MS};cardArm()}
 }
 function cardArm(){clearTimeout(cardT);const c=G?.cardP;if(!c)return;cardT=setTimeout(()=>{if(G?.cardP){G.cardP=null;push()}},Math.max(0,c.end-Date.now()))}
-const CARD_KINDS=['scout','peek','spy','again','shield','mirror','life','swap','liar','redirect'],CARD_T=['scout','peek','spy','swap','redirect'];
+const CARD_KINDS=['scout','peek','spy','again','shield','mirror','life','swap','liar','redirect'],CARD_T=['scout','peek','spy','redirect'];
 const armOf=id=>{HID.arm=HID.arm||{};return HID.arm[id]=HID.arm[id]||{}};
 function symChanged(id){for(const c of Object.values(HID.cards||{}))if(c.pk?.t===id)c.pk=null;const p=pOf(id);if(p)p.lie=null}
 if(window.SEEDNY_DEBUG)window.__dbg=()=>({G,SEC,HID,bgm:!!bgm,bgmSt:bgm?.st,tugTaps});
@@ -1803,7 +1809,7 @@ function hostCard(id,d){
   else if(c.k==='shield'){A.sh=1;nk='secret'}
   else if(c.k==='mirror'){A.mir=1;nk='secret'}
   else if(c.k==='life'){p.xl=(p.xl||0)+1}
-  else if(c.k==='swap'){const tp=pOf(t),o=SEC[id];SEC[id]=SEC[t];SEC[t]=o;p.swapAt=tp.swapAt=G.log.length;symChanged(id);symChanged(t)}
+  else if(c.k==='swap'){const f=freeSyms();if(!f.length)return;SEC[id]=f[rndI(f.length)];p.swapAt=G.log.length;symChanged(id)}
   else if(c.k==='liar'){if(d.lc&&actC().some(z=>z.id===d.lc))x={c:d.lc};else if(d.ls&&actS().includes(d.ls))x={s:d.ls};else return}
   else if(c.k!=='redirect')return;
   if(x)p.lie=x;
@@ -1875,9 +1881,10 @@ function resolvePending(){
   const m=P;
   const tp=G.players[ti],secret=SEC[tp.pid],combos=[{c:m.c,s:m.s}];if(m.c2)combos.push({c:m.c2,s:m.s});if(m.s2)combos.push({c:m.c,s:m.s2});
   const hit=combos.find(x=>x.c===secret.c&&x.s===secret.s),ok=!!hit,cm=combos.some(x=>x.c===secret.c),sm=combos.some(x=>x.s===secret.s);let gOut=false;
-  const TA=HID.arm?.[tp.pid]||{},sv=!!(ok&&TA.sh),mi=!!(!ok&&TA.mir),ok2=ok&&!sv;
+  const TA=HID.arm?.[tp.pid]||{},sv=!!(ok&&TA.sh),mi=!!(!ok&&TA.mir&&HID.arm?.[g.pid]?.again!==G.turn),ok2=ok&&!sv;
   if(sv){delete TA.sh;tp.cu='shield';const f=freeSyms();if(f.length)SEC[tp.pid]=f[rndI(f.length)];else{const o=SEC[tp.pid];SEC[tp.pid]=SEC[g.pid];SEC[g.pid]=o;g.swapAt=G.log.length;symChanged(g.pid)}tp.swapAt=G.log.length;symChanged(tp.pid)}
   else if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret;tp.outAt=G.outN=(G.outN||0)+1;award(g.pid,1)}
+  else if(!ok&&HID.arm?.[g.pid]?.again===G.turn){}
   else{if(mi){delete TA.mir;tp.cu='mirror'}g.strikes=Math.min(mL(g),g.strikes+(mi?2:1));if(g.strikes>=mL(g)){g.out=true;gOut=true;g.why='strikes';g.rev=SEC[g.pid];g.outAt=G.outN=(G.outN||0)+1}}
   const h=ok?'':cm?'c':sm?'s':'n';
   const entry={g:g.pid,t:tp.pid,c:hit?hit.c:m.c,s:hit?hit.s:m.s,ok:ok2,sv:sv?1:0,mir:mi?1:0,gOut,h,id:P.id,k:g.strikes,m:mL(g),cl:P.cl||null,tr:P.cl&&ok?(P.cl.c===secret.c&&P.cl.s===secret.s?1:0):null};
@@ -1919,7 +1926,7 @@ function deal(){
   const combos=shuffle(set.colors.flatMap(c=>set.shapes.map(s=>({c,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   stepClear();clearTimeout(cardT);G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;
-  {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:Array.isArray(G.cardSet)?G.cardSet.filter(k=>CARD_KINDS.includes(k)):CARD_KINDS;HID={cards:{},votes:{},arm:{}};const KK=window.SEEDNY_CARD_KIND;if(kinds.length)ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:kinds[crypto.getRandomValues(new Uint32Array(1))[0]%kinds.length],used:false})}
+  {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:Array.isArray(G.cardSet)?G.cardSet.filter(k=>CARD_KINDS.includes(k)):CARD_KINDS;HID={cards:{},votes:{},arm:{}};const KK=window.SEEDNY_CARD_KIND,kd=free?kinds:kinds.filter(k=>k!=='swap');if(kd.length)ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:kd[crypto.getRandomValues(new Uint32Array(1))[0]%kd.length],used:false})}
   Object.assign(G,{dbl:null,step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0,fm:null,tug:null});
   push();playIntro(true);
 }
@@ -3526,7 +3533,7 @@ function fxResult(Ls){
     sfx('win');if(!reduceMotion())confetti();
   }else{
     fxEl.innerHTML=`<div class="fxbox shake"><div class="xmark"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ff3b3b" opacity=".14"/><path d="M29 29 L71 71 M71 29 L29 71" stroke="#ff3b3b" stroke-width="14" stroke-linecap="round"/></svg></div>
-      <div class="boo">${Ls.gOut?t('wrong2'):t('wrong')}</div>${Ls.gOut?koHTML(g):''}${hintHTML(Ls,true)}<p>${Ls.tm?t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k):Ls.gOut?t('wrong2Line',tn,s,gn):t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}</p>${Ls.mir?`<p class="cardfx"><b>${t('mirLine',gn)}</b></p>`:''}${Ls.ag?`<p class="cardfx"><b>${t('agLine',gn)}</b></p>`:''}<p class="small-note">${t('tapClose')}</p></div>`;
+      <div class="boo">${Ls.gOut?t('wrong2'):t('wrong')}</div>${Ls.gOut?koHTML(g):''}${hintHTML(Ls,true)}<p>${Ls.tm?t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k):Ls.gOut?t('wrong2Line',tn,s,gn):Ls.ag?t('agWrong',tn,s,gn):t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}</p>${Ls.mir?`<p class="cardfx"><b>${t('mirLine',gn)}</b></p>`:''}${Ls.ag?`<p class="cardfx"><b>${t('agLine',gn)}</b></p>`:''}<p class="small-note">${t('tapClose')}</p></div>`;
     sfx('buzz');
   }
   fxEl.hidden=false;fxT=setTimeout(fxHide,3800);
@@ -3829,12 +3836,17 @@ function deckVis(v){
 function deckHTML(){
   const D=DECK[L()]||DECK.en,i=Math.max(0,Math.min(deckI,D.length-1)),sl=D[i],last=i===D.length-1;
   return `${xBtn()}<div class="deck" data-deck><div class="dtop"><h2 id="mt">${t('howTo')}</h2><span class="dnum" dir="ltr">${i+1} / ${D.length}</span></div>
-  <div class="slide" aria-live="polite"><div class="dic" aria-hidden="true">${i+1}</div><h3>${sl.h}</h3><ul>${sl.p.map(x=>`<li>${x}</li>`).join('')}</ul>${sl.v?deckVis(sl.v):''}</div>
+  <div class="slide" aria-live="polite"><div class="dic" aria-hidden="true">${i+1}</div>${slideIn(sl)}</div>
   <div class="dots">${D.map((_,k)=>`<button data-d="${k}" aria-label="${k+1}" aria-current="${k===i}"></button>`).join('')}</div>
   <div class="dnav"><button class="ghost" data-d="prev" ${i?'':'disabled'} aria-label="${L()==='ar'?'السابق':'Previous'}">${L()==='ar'?'→':'←'}</button>
   ${last?`<button class="big" data-m="close">${t('letsPlay')}</button>`:`<button class="big" data-d="next">${L()==='ar'?'التالي':'Next'}</button>`}</div></div>`;
 }
-function deckFit(){const s=mbody.querySelector('[data-deck] .slide');if(!s||modal.hidden)return;s.style.zoom='';let z=1;for(let i=0;i<20&&mbody.scrollHeight>mbody.clientHeight+2&&z>.45;i++){z-=.035;s.style.zoom=z.toFixed(3)}}
+const slideIn=sl=>`<div class="sin"><h3>${sl.h}</h3><ul>${sl.p.map(x=>`<li>${x}</li>`).join('')}</ul>${sl.v?deckVis(sl.v):''}</div>`;let deckM={};document.fonts?.addEventListener?.('loadingdone',()=>{deckM={};if(!modal.hidden)deckFit()});
+/* every rules page gets the height of the tallest one, so the box never grows or shrinks between pages */
+function deckFit(){const s=mbody.querySelector('[data-deck] .slide'),n=s?.querySelector('.sin');if(!s||!n||modal.hidden)return;n.style.zoom='';s.style.height='';
+  const w=s.clientWidth;if(deckM.w!==w||deckM.l!==L()||deckM.f!==document.fonts?.status){const tmp=document.createElement('div');tmp.className='slide';tmp.style.cssText=`position:fixed;left:-9999px;top:0;visibility:hidden;animation:none;width:${w}px;box-sizing:border-box;min-height:0`;s.parentNode.appendChild(tmp);let mx=0;for(const sl of (DECK[L()]||DECK.en)){tmp.innerHTML='<div class="dic">1</div>'+slideIn(sl);mx=Math.max(mx,tmp.offsetHeight)}tmp.remove();deckM={w,l:L(),h:mx,f:document.fonts?.status}}
+  let H=Math.max(deckM.h,s.offsetHeight);s.style.height=H+'px';const ov=mbody.scrollHeight-mbody.clientHeight;if(ov>2){H=Math.max(220,H-ov);s.style.height=H+'px'}
+  const room=H-(s.scrollHeight-n.offsetHeight);let z=1;for(let i=0;i<24&&s.scrollHeight>H+1&&z>.45;i++){z-=.025;n.style.zoom=z.toFixed(3)}}
 function deckGo(n){deckI=n;mbody.innerHTML=deckHTML();deckFit();mbody.querySelector('[data-d=next],[data-m=close]')?.focus()}
 addEventListener('resize',()=>requestAnimationFrame(deckFit));document.fonts?.ready.then(()=>deckFit());
 const TH_GROUPS=[['base',['fruits','cars']],['gulf',['qatar','saudi','kuwait','bahrain','uae','oman']],['heritage',['islamic','majlis','desert','garangao','food','games','souq','wedding','pearling']],['world',['sea','beach','port','farm','dunes','space','planets','continents']],['sport',['heroes','gym']],['life',['people','menwear','girls','body','phones']],['mystery',['horror','detective','hackers','pirates','cyber']],['fun',['funfair','babies','office','grocery','bathroom']]];
