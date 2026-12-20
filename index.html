@@ -443,6 +443,20 @@ body[data-role=host] nav.top{display:grid;grid-template-columns:minmax(max-conte
 .note.n-scout{background:#fff1c2;color:#7a5200}.note.n-spy{background:#e2e8f0;color:#1e293b}.note.n-secret{background:#ede9fe;color:#4c1d95}.note.n-again{background:#fee2e2;color:#991b1b}.note.n-liar{background:#f3e8ff;color:#6b21a8;font-weight:800}.note.n-redirect{background:#d1fae5;color:#065f46}
 .cardfx{color:var(--vio);font-weight:900}
 .cdsec{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}.cdpick{margin-top:10px}.cdpick button i{font-style:normal;margin-inline-end:4px}
+.dlg.cusw{width:min(900px,100%)}
+.cusw h2{margin-bottom:6px}.cusw .seg{margin:4px 0 8px}.cusw .seg button{min-height:38px;font-size:15px}
+.cusw .step{margin:8px 0 5px;font-size:14px}
+.cusg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 22px;align-items:start}
+.cusw .cdsec{margin-top:0;padding-top:0;border-top:0}
+.csteps{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:end}
+.cusw .stepper{gap:8px}.cusw .stepper button{width:36px;height:36px;min-height:0;font-size:20px;border-radius:10px}.cusw .stepper b{font-size:26px;min-width:34px}
+.cusw .hearts-prev{max-width:110px}.cusw .hearts-prev svg{width:13px;height:13px}
+.cusw .cpick{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cusw .cpick button{min-height:38px;padding:5px 6px;font-size:13.5px;gap:5px;border-radius:10px;border-width:2px;line-height:1.1}
+.cusw .cpick button svg{width:18px;height:18px}.cusw .cpick .sw{width:14px;height:14px}
+.cusw .small-note,.cusw .err,.cusw .cussum{margin:6px 0 0;font-size:13px}
+.cusw .btns{margin-top:12px}.cusw .btns .big,.cusw .btns .ghost{min-height:46px}
+@media (max-width:720px){.cusg{grid-template-columns:1fr;gap:4px}.csteps{grid-template-columns:1fr 1fr}.dlg.cusw{padding:14px 14px 16px}.cusw .cpick button{min-height:32px;padding:3px 4px;font-size:12.5px}.cusw .seg button{min-height:32px;font-size:13.5px}.cusw .step{margin:6px 0 4px;font-size:13px}.cusw .cdsec .small-note{display:none}.cusw .btns{margin-top:8px}.cusw .btns .big,.cusw .btns .ghost{min-height:40px}.cusw h2{font-size:20px}}
 .reptypes{flex-wrap:wrap;margin:10px 0}
 .replbl{display:block;margin-top:8px}#repTxt{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}#repTxt:focus{outline:3px solid var(--blue);outline-offset:1px}#repTxt::placeholder{color:var(--mut);opacity:.8}
 .shopcats{display:grid;gap:10px;margin:12px 0}
@@ -747,7 +761,7 @@ const maxL=()=>G?.lives||3;const mL=p=>maxL()+(p?.xl||0);
 const gameN=()=>G?.nsym||tierFor(Math.max(2,G?.players?.length||2)).n;
 /* custom settings (host's Customize button): G.custom={maxP,colors:[ids],shapes:[ids]}; without it the automatic tiers apply */
 const CUS=()=>G?.custom||null;
-const maxPlayers=()=>G?.mode==='teams'?4:CUS()?.maxP||MAXP;
+const maxPlayers=()=>G?.mode==='teams'?4:CUS()?.maxP||G?.plMax||MAXP;
 const setFor=k=>{const c=CUS();if(c)return {colors:c.colors.slice(),shapes:c.shapes.slice()};const n=tierFor(Math.max(2,k)).n;return {colors:COLORS.slice(0,n).map(x=>x.id),shapes:SHAPES.slice(0,n)}};
 const actC=()=>{const ids=G?.colors||setFor(G?.players?.length||2).colors;return COLORS.filter(x=>ids.includes(x.id))},actS=()=>{const ids=G?.shapes||setFor(G?.players?.length||2).shapes;return SHAPES.filter(x=>ids.includes(x))};
 const WHEEL=['#ef4444','#3b6ff6','#22b35e','#f7931e','#8b45e8','#f45bb5','#0ea5b7','#ca8a04','#1e3a8a','#65a30d','#a0522d','#be123c'];
@@ -1070,6 +1084,7 @@ Object.assign(TX.en,{cardCat:{r:'Reveal card',d:'Defence card',x:'Chaos card'},
  note_swap:(p,tn)=>`${p} بدّل رمزه مع ${tn}! شيكوا رموزكم الجديدة.`,note_liar:(p,tn,x)=>`${p} يقول: «رمزي ${x}» — صدق ولا كذب؟`,note_redirect:(p,tn)=>`${p} حوّل الدور على ${tn} — ${tn} لازم يخمّن الحين!`,
  svH:'🛡️ الدرع!',svLine:(tn,s,gn)=>`${gn} كان صح إن رمز ${tn} ${s}، بس ${tn} عنده درع: يبقى في اللعبة وياخذ رمز جديد.`,mirLine:gn=>`🪞 مراية! انحسبت على ${gn} غلطتين.`,agLine:gn=>`🎯 الطلقة الثانية: ${gn} بيخمّن مرة ثانية الحين.`,
 });
+Object.assign(TX.en,{cusPlayersN:'Number of players'});Object.assign(TX.ar,{cusPlayersN:'عدد اللاعبين'});
 Object.assign(TX.en,{cdH:'Secret weapons',cdAll:'All of them',cdNone:'No secret weapons',cdP:'Each player gets one random card from the ones you picked.',cdOff:'This game will be played without secret weapons.'});Object.assign(TX.ar,{cdH:'الأسلحة السرية',cdAll:'كلها',cdNone:'بدون أسلحة سرية',cdP:'كل لاعب ياخذ كرت عشوائي من اللي اخترتهم.',cdOff:'القيم بيكون بدون أسلحة سرية.'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',more:'More'},
@@ -1260,7 +1275,7 @@ function freshGame(lang){
   hideOutro();fxHide();hideIntro();
   newGame(lang);hostStart();
 }
-function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null,keepK=G?G.cardSet??null:store.get('seedny-cards')??null,keepT=G?G.theme||null:store.get('seedny-theme')||null,keepM=G?G.mode||null:store.get('seedny-gmode')||null;clearTimeout(planT);G={custom:keepC,cardSet:keepK,theme:keepT,mode:keepM,tpair:G?.tpair||0,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
+function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null,keepK=G?G.cardSet??null:store.get('seedny-cards')??null,keepP=G?G.plMax??null:store.get('seedny-plmax')??null,keepT=G?G.theme||null:store.get('seedny-theme')||null,keepM=G?G.mode||null:store.get('seedny-gmode')||null;clearTimeout(planT);G={custom:keepC,cardSet:keepK,plMax:keepP,theme:keepT,mode:keepM,tpair:G?.tpair||0,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
 const EMO=[['laugh','😂','Haha','ضحك'],['cry','😭','Crying','صياح'],['mad','😡','Angry','معصّب'],['sad','😞','Upset','زعلان'],['nerv','😰','Nervous','متوتر'],['cool','😎','Confident','واثق'],['heart','❤️','Love','قلب'],['rose','🌹','Rose','وردة'],['shake','🤝','Handshake','سلام'],['no','🚫','No way','ممنوع'],['skull','💀','Dead','جمجمة'],['dance','💃','Dance','رقص']],EMO_MAX=10,EMO_GAP=4000;
 const emoOn=()=>!!G&&['wheel','plan','play'].includes(G.phase)&&!G.brk;
 const emoLeft=id=>!emoOn()?EMO_MAX:Math.max(0,EMO_MAX-((G?.emo&&G.emo.d===G.deal&&G.emo.n[id])||0));
@@ -1848,18 +1863,19 @@ document.getElementById('mbody').addEventListener('click',e=>{
   const b=e.target.closest('[data-gm]');if(!b||role!=='host'||!G||G.phase!=='lobby')return;
   G.mode=b.dataset.gm==='teams'?'teams':null;store.set('seedny-gmode',G.mode);closeModal();push();
 });
-function openCustom(){const c=CUS();cdraft={on:!!c,lives:c?.lives||livesFor(c?.maxP||Math.max(6,players().length)),maxP:c?.maxP||Math.max(6,players().length),colors:(c?.colors||COLORS.slice(0,3).map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice(0,3)).slice(),cards:Array.isArray(G.cardSet)?G.cardSet.slice():CARD_KINDS.slice()};openModal(customHTML())}
+function openCustom(){const c=CUS(),mp=c?.maxP||G.plMax||MAXP;cdraft={on:!!c,lives:c?.lives||livesFor(Math.min(mp,Math.max(6,players().length))),maxP:Math.max(mp,players().length,2),colors:(c?.colors||COLORS.slice(0,3).map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice(0,3)).slice(),cards:Array.isArray(G.cardSet)?G.cardSet.slice():CARD_KINDS.slice()};openModal(customHTML());mbody.classList.add('cusw')}
 function customHTML(){
-  const d=cdraft,k=d.colors.length*d.shapes.length,joined=players().length,ok=!d.on||(k>=d.maxP&&d.colors.length>=2&&d.shapes.length>=2&&d.maxP>=Math.max(2,joined));
-  const body=d.on?`<p class="step">${t('cusPlayers')}</p><div class="stepper" dir="ltr"><button class="ghost" data-c="p-" ${d.maxP<=Math.max(2,joined)?'disabled':''} aria-label="−">−</button><b aria-live="polite">${d.maxP}</b><button class="ghost" data-c="p+" ${d.maxP>=MAXP?'disabled':''} aria-label="+">+</button></div>${joined>2&&d.maxP<=joined?`<p class="small-note">${t('cusTooFew',joined)}</p>`:''}
-    <p class="step">${t('cusLives')}</p><div class="stepper" dir="ltr"><button class="ghost" data-c="l-" ${d.lives<=1?'disabled':''} aria-label="−">−</button><b aria-live="polite">${d.lives}</b><button class="ghost" data-c="l+" ${d.lives>=MAXL?'disabled':''} aria-label="+">+</button><span class="hearts-prev">${Array.from({length:d.lives},()=>`<svg viewBox="0 0 24 24" aria-hidden="true">${HEART}</svg>`).join('')}</span></div>
-    <p class="step">${t('cusColors')} (${d.colors.length})</p><div class="pick">${COLORS.map(c=>`<button data-c="c" data-v="${c.id}" aria-pressed="${d.colors.includes(c.id)}"><span class="sw" style="background:${hexOf(c.id)}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
-    <p class="step">${t('cusShapes')} (${d.shapes.length})</p><div class="pick">${SHAPES.map(s=>`<button data-c="s" data-v="${s}" aria-pressed="${d.shapes.includes(s)}">${icon(s)}${shName(s)}</button>`).join('')}</div>
+  const d=cdraft,k=d.colors.length*d.shapes.length,joined=players().length,minP=Math.max(2,joined),ok=d.maxP>=minP&&(!d.on||(k>=d.maxP&&d.colors.length>=2&&d.shapes.length>=2));
+  const stp=(lab,dm,dp,val,d1,d2,ex='')=>`<div class="cstep"><p class="step">${lab}</p><div class="stepper" dir="ltr"><button class="ghost" data-c="${dm}" ${d1?'disabled':''} aria-label="−">−</button><b aria-live="polite">${val}</b><button class="ghost" data-c="${dp}" ${d2?'disabled':''} aria-label="+">+</button>${ex}</div></div>`;
+  const steps=`<div class="csteps">${stp(t('cusPlayersN'),'p-','p+',d.maxP,d.maxP<=minP,d.maxP>=MAXP)}${d.on?stp(t('cusLives'),'l-','l+',d.lives,d.lives<=1,d.lives>=MAXL,`<span class="hearts-prev">${Array.from({length:d.lives},()=>`<svg viewBox="0 0 24 24" aria-hidden="true">${HEART}</svg>`).join('')}</span>`):''}</div>${joined>2&&d.maxP<=joined?`<p class="small-note">${t('cusTooFew',joined)}</p>`:''}`;
+  const syms=d.on?`<p class="step">${t('cusColors')} (${d.colors.length})</p><div class="pick cpick">${COLORS.map(c=>`<button data-c="c" data-v="${c.id}" aria-pressed="${d.colors.includes(c.id)}"><span class="sw" style="background:${hexOf(c.id)}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
+    <p class="step">${t('cusShapes')} (${d.shapes.length})</p><div class="pick cpick">${SHAPES.map(s=>`<button data-c="s" data-v="${s}" aria-pressed="${d.shapes.includes(s)}">${icon(s)}${shName(s)}</button>`).join('')}</div>
     ${d.colors.length<2||d.shapes.length<2?`<p class="err">${t('cusMin')}</p>`:k<d.maxP?`<p class="err">${t('cusBad',k,d.maxP)}</p>`:`<p class="cussum">${t('cusSum',k,d.maxP)}</p>`}`
-    :`<p>${t('cusAutoP')}</p>`;
+    :`<p class="small-note">${t('cusAutoP')}</p>`;
   const cds=`<div class="cdsec"><p class="step">${t('cdH')} (${d.cards.length})</p><div class="seg" role="group"><button data-c="cdAll" aria-pressed="${d.cards.length===CARD_KINDS.length}">${t('cdAll')}</button><button data-c="cdNone" aria-pressed="${!d.cards.length}">${t('cdNone')}</button></div>
-    <div class="pick cdpick">${CARD_KINDS.map(k=>`<button data-c="cd" data-v="${k}" aria-pressed="${d.cards.includes(k)}"><i aria-hidden="true">${CARDIC[k]}</i>${t('card_'+k)}</button>`).join('')}</div><p class="small-note">${d.cards.length?t('cdP'):t('cdOff')}</p></div>`;
-  return `${xBtn()}<h2 id="mt">${t('cusH')}</h2><div class="seg" role="group"><button data-c="off" aria-pressed="${!d.on}">${t('cusAuto')}</button><button data-c="on" aria-pressed="${d.on}">${t('cusOn')}</button></div>${body}${cds}
+    <div class="pick cpick cdpick">${CARD_KINDS.map(k=>`<button data-c="cd" data-v="${k}" aria-pressed="${d.cards.includes(k)}"><i aria-hidden="true">${CARDIC[k]}</i>${t('card_'+k)}</button>`).join('')}</div><p class="small-note">${d.cards.length?t('cdP'):t('cdOff')}</p></div>`;
+  return `${xBtn()}<h2 id="mt">${t('cusH')}</h2><div class="seg" role="group"><button data-c="off" aria-pressed="${!d.on}">${t('cusAuto')}</button><button data-c="on" aria-pressed="${d.on}">${t('cusOn')}</button></div>
+    <div class="cusg"><div class="cusA">${steps}${syms}</div><div class="cusB">${cds}</div></div>
     <div class="btns"><button class="big" data-c="save" ${ok?'':'disabled'}>${t('save')}</button><button class="ghost" data-c="cancel">${t('cancel')}</button></div>`;
 }
 document.getElementById('mbody').addEventListener('click',e=>{
@@ -1867,8 +1883,8 @@ document.getElementById('mbody').addEventListener('click',e=>{
   if(a==='cancel'){cdraft=null;closeModal();return}
   if(a==='save'){
     G.custom=d.on?{maxP:d.maxP,lives:d.lives,colors:COLORS.map(x=>x.id).filter(id=>d.colors.includes(id)),shapes:SHAPES.filter(x=>d.shapes.includes(x))}:null;
-    store.set('seedny-custom',G.custom);G.cardSet=d.cards.length===CARD_KINDS.length?null:CARD_KINDS.filter(k=>d.cards.includes(k));store.set('seedny-cards',G.cardSet);cdraft=null;closeModal();push();return}
-  if(a==='on')d.on=true;else if(a==='off')d.on=false;
+    store.set('seedny-custom',G.custom);G.plMax=d.on||d.maxP>=MAXP?null:d.maxP;store.set('seedny-plmax',G.plMax);G.cardSet=d.cards.length===CARD_KINDS.length?null:CARD_KINDS.filter(k=>d.cards.includes(k));store.set('seedny-cards',G.cardSet);cdraft=null;closeModal();push();return}
+  if(a==='on'){d.on=true;const kk=d.colors.length*d.shapes.length;if(kk<d.maxP)d.maxP=Math.max(2,players().length,kk)}else if(a==='off')d.on=false;
   else if(a==='p-')d.maxP=Math.max(2,players().length,d.maxP-1);else if(a==='p+')d.maxP=Math.min(MAXP,d.maxP+1);
   else if(a==='l-')d.lives=Math.max(1,d.lives-1);else if(a==='l+')d.lives=Math.min(MAXL,d.lives+1);
   else if(a==='c'){const v=b.dataset.v;d.colors=d.colors.includes(v)?d.colors.filter(x=>x!==v):d.colors.concat(v)}
@@ -2800,7 +2816,7 @@ for(const ev of ['blur','pagehide'])addEventListener(ev,()=>{if(showSym)setPeek(
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&showSym)setPeek(false)});
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');let lastFocus=null;
 function openModal(html){lastFocus=document.activeElement;mbody.classList.remove('wide','thw');mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
-function closeModal(){modal.hidden=true;mbody.classList.remove('shopw','repw');lastFocus?.focus?.()}
+function closeModal(){modal.hidden=true;mbody.classList.remove('shopw','repw','cusw');lastFocus?.focus?.()}
 modal.addEventListener('click',e=>{if(e.target===modal)return closeModal();const b=e.target.closest('[data-m]');if(!b)return;closeModal();if(b.dataset.m==='leave'){leaving=true;send({type:'leave'})}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
 /* ---------- rules as a short slide deck ---------- */
