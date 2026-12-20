@@ -434,6 +434,14 @@ body[data-role=host] nav.top{display:grid;grid-template-columns:minmax(max-conte
 .tbi{display:inline-flex;align-items:center;gap:6px}.tbi i{font-style:normal}
 @media (max-width:620px){.tbi span{display:none}.tbi{padding-inline:10px}}
 .emlock{margin:4px 0 8px;font-size:13px;font-weight:800;color:var(--mut);text-align:center}.emos.locked{opacity:.45;filter:grayscale(.6)}
+
+.pcard.k-scout .cardtile,.dv.dcards .k-scout{background:linear-gradient(160deg,#f59e0b,#b45309)}.pcard.k-spy .cardtile,.dv.dcards .k-spy{background:linear-gradient(160deg,#64748b,#1e293b)}.pcard.k-again .cardtile,.dv.dcards .k-again{background:linear-gradient(160deg,#ef4444,#991b1b)}
+.pcard.k-mirror .cardtile,.dv.dcards .k-mirror{background:linear-gradient(160deg,#22d3ee,#0e7490)}.pcard.k-liar .cardtile,.dv.dcards .k-liar{background:linear-gradient(160deg,#c084fc,#6b21a8)}.pcard.k-redirect .cardtile,.dv.dcards .k-redirect{background:linear-gradient(160deg,#10b981,#047857)}
+.cardtile .ccat{display:block;font-style:normal;font-size:11px;font-weight:900;letter-spacing:.5px;opacity:.85;text-transform:uppercase}
+.liegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}.liegrid button{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;min-height:48px;font-size:14px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}.liegrid button[aria-pressed=true]{border-color:var(--blue);background:var(--sel);outline:2px solid var(--blue)}.liegrid .sw{width:16px;height:16px;border-radius:50%;flex:none}.liegrid svg{width:24px;height:24px;flex:none}
+.tag.lie{background:#f3e8ff;color:#6b21a8}.tag.peek .mini{display:inline-flex;width:18px;height:18px}.tag.peek .mini svg{width:100%;height:100%}
+.note.n-scout{background:#fff1c2;color:#7a5200}.note.n-spy{background:#e2e8f0;color:#1e293b}.note.n-secret{background:#ede9fe;color:#4c1d95}.note.n-again{background:#fee2e2;color:#991b1b}.note.n-liar{background:#f3e8ff;color:#6b21a8;font-weight:800}.note.n-redirect{background:#d1fae5;color:#065f46}
+.cardfx{color:var(--vio);font-weight:900}
 .reptypes{flex-wrap:wrap;margin:10px 0}
 .replbl{display:block;margin-top:8px}#repTxt{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}#repTxt:focus{outline:3px solid var(--blue);outline-offset:1px}#repTxt::placeholder{color:var(--mut);opacity:.8}
 .shopcats{display:grid;gap:10px;margin:12px 0}
@@ -1040,6 +1048,27 @@ Object.assign(TX.en,{emoH:'Reactions',emoLeft:n=>`${n} left`,avG:{wild:'Predator
 Object.assign(TX.ar,{emoH:'إيحاءات',emoLeft:n=>`باقي ${n}`,avG:{wild:'المفترسات',sea:'البحر',birds:'الطيور',farm:'الأليفة والمزرعة',forest:'البرية',bugs:'الزواحف والحشرات',magic:'خيالية'},brkEdit:'غيّر اسمك أو حيوانك'});
 Object.assign(TX.en,{rstBtn:'🔁 Restart game',rstH:'Restart the game?',rstP:'This game ends now and everyone goes back to the lobby with the same players. You can change the settings, then start again.',rstYes:'Yes, restart',rstNo:'No, keep playing'});
 Object.assign(TX.ar,{rstBtn:'🔁 عيد اللعبة',rstH:'متأكد تبي تعيد اللعبة؟',rstP:'اللعبة الحالية بتنتهي، والكل يرجع لصفحة الانتظار بنفس اللاعبين. تقدر تغيّر الإعدادات وبعدين تبدأ من جديد.',rstYes:'إيه، عيدها',rstNo:'لا، كمّل اللعب'});
+Object.assign(TX.en,{cardCat:{r:'Reveal card',d:'Defence card',x:'Chaos card'},
+ card_scout:'The Torch',card_spy:'The Spy',card_again:'Second Shot',card_shield:'The Shield',card_mirror:'The Mirror',card_life:'Extra life',card_swap:'The Swap',card_liar:'The Liar',card_redirect:'The Redirect',
+ cardP_scout:"See one opponent's full symbol — only on your phone.",cardP_spy:"Find out an opponent's secret card, or that they already used it.",cardP_again:'If you guess wrong this turn, you guess again straight away.',
+ cardP_shield:'If someone finds you, you stay in the game and get a new symbol. Nobody knows you played it.',cardP_mirror:'Until your next turn: whoever guesses you wrong takes two strikes. Nobody knows you played it.',cardP_life:'You get one extra heart.',
+ cardP_swap:'Swap your symbol with an opponent. Each of you sees your new symbol.',cardP_liar:'Announce something about your symbol on the big screen — true or a lie. Let them wonder!',cardP_redirect:'Throw your turn to another player and force them to guess now.',
+ use_scout:n=>`🔦 See ${n}'s symbol`,use_spy:n=>`👂 Spy on ${n}`,use_again:'🎯 Load the second shot',use_shield:'🛡️ Raise the shield',use_mirror:'🪞 Set the mirror',use_life:'❤️ Take the extra life',use_swap:n=>`🔄 Swap my symbol with ${n}`,use_liar:x=>`🎭 Announce: my symbol is ${x}`,use_redirect:n=>`⏭️ Pass my turn to ${n}`,
+ pickT_scout:'Pick an opponent:',pickT_spy:'Pick an opponent:',pickT_swap:'Swap with:',pickT_redirect:'Who has to guess now?',pickLie:'Pick a colour or a shape to announce:',pickLieFirst:'Pick what to announce',spyNone:'no card',
+ note_scout:(p,tn)=>`${p} shone the Torch on ${tn}'s symbol!`,note_spy:(p,tn)=>`${p} spied on ${tn}'s secret card.`,note_secret:p=>`${p} played a secret card…`,note_again:p=>`Second Shot! ${p} guesses again.`,note_life:p=>`${p} got an extra life`,
+ note_swap:(p,tn)=>`${p} swapped symbols with ${tn}! Check your new symbols.`,note_liar:(p,tn,x)=>`${p} says: “My symbol is ${x}” — true or a lie?`,note_redirect:(p,tn)=>`${p} passed the turn to ${tn} — ${tn} has to guess now!`,
+ svH:'🛡️ Shield!',svLine:(tn,s,gn)=>`${gn} was right that ${tn} is ${s}, but ${tn} had a Shield: ${tn} stays in and gets a new symbol.`,mirLine:gn=>`🪞 Mirror! ${gn} takes two strikes.`,agLine:gn=>`🎯 Second Shot: ${gn} guesses again now.`,
+});Object.assign(TX.ar,{cardCat:{r:'كرت كشف',d:'كرت دفاع',x:'كرت فوضى'},
+ card_scout:'الكشّاف',card_spy:'الجاسوس',card_again:'الطلقة الثانية',card_shield:'الدرع',card_mirror:'المراية',card_life:'حياة إضافية',card_swap:'التبديل',card_liar:'الكذّاب',card_redirect:'التحويل',
+ cardP_scout:'تعرف رمز خصمك كامل، والنتيجة على جوالك بس.',cardP_spy:'تعرف وش الكرت السري للخصم، أو إنه استخدمه.',cardP_again:'إذا خمّنت غلط هالدور، تخمّن مرة ثانية على طول.',
+ cardP_shield:'إذا أحد كشفك، تبقى في اللعبة وتاخذ رمز جديد. محد يدري إنك لعبته.',cardP_mirror:'لين يرجع دورك: اللي يخمّن عليك غلط تنحسب عليه غلطتين. محد يدري إنك لعبتها.',cardP_life:'تاخذ قلب زيادة.',
+ cardP_swap:'تتبادل رمزك مع خصم، وكل واحد منكم يشوف رمزه الجديد.',cardP_liar:'تعلن على الشاشة معلومة عن رمزك — صدق أو كذب، والكل يحتار!',cardP_redirect:'ترمي دورك على لاعب ثاني وتجبره يخمّن الحين.',
+ use_scout:n=>`🔦 اكشف رمز ${n}`,use_spy:n=>`👂 تجسس على ${n}`,use_again:'🎯 جهّز الطلقة الثانية',use_shield:'🛡️ فعّل الدرع',use_mirror:'🪞 حط المراية',use_life:'❤️ خذ الحياة الإضافية',use_swap:n=>`🔄 بدّل رمزي مع ${n}`,use_liar:x=>`🎭 أعلن: رمزي ${x}`,use_redirect:n=>`⏭️ حوّل الدور لـ ${n}`,
+ pickT_scout:'اختار خصم:',pickT_spy:'اختار خصم:',pickT_swap:'تبدّل مع منو؟',pickT_redirect:'منو لازم يخمّن الحين؟',pickLie:'اختار لون أو شكل تعلنه:',pickLieFirst:'اختار شنو تعلن',spyNone:'ما عنده كرت',
+ note_scout:(p,tn)=>`${p} سلّط الكشّاف على رمز ${tn}!`,note_spy:(p,tn)=>`${p} تجسس على كرت ${tn} السري.`,note_secret:p=>`${p} لعب كرت سري…`,note_again:p=>`الطلقة الثانية! ${p} بيخمّن مرة ثانية.`,note_life:p=>`${p} أخذ حياة إضافية`,
+ note_swap:(p,tn)=>`${p} بدّل رمزه مع ${tn}! شيكوا رموزكم الجديدة.`,note_liar:(p,tn,x)=>`${p} يقول: «رمزي ${x}» — صدق ولا كذب؟`,note_redirect:(p,tn)=>`${p} حوّل الدور على ${tn} — ${tn} لازم يخمّن الحين!`,
+ svH:'🛡️ الدرع!',svLine:(tn,s,gn)=>`${gn} كان صح إن رمز ${tn} ${s}، بس ${tn} عنده درع: يبقى في اللعبة وياخذ رمز جديد.`,mirLine:gn=>`🪞 مراية! انحسبت على ${gn} غلطتين.`,agLine:gn=>`🎯 الطلقة الثانية: ${gn} بيخمّن مرة ثانية الحين.`,
+});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',player:'Annoying player',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1167,7 +1196,7 @@ async function pubSyms(only){
   if(!G||!SEC||G.phase==='lobby')return;
   for(const p of G.players){
     const id=p.pid,sym=SEC[id],k=KEYS[id];if(!sym||!k)continue;
-    const cd=HID.cards?.[id],body=G.mode==='teams'&&G.teams?{deal:G.deal,sym,m:SEC[mateOf(id)]||null,r:HID.tp?.[id]||null,sd:G.sd||0}:{deal:G.deal,sym,card:cd?.k||null,u:cd?.used?1:0,pk:cd?.pk||null};
+    const cd=HID.cards?.[id],body=G.mode==='teams'&&G.teams?{deal:G.deal,sym,m:SEC[mateOf(id)]||null,r:HID.tp?.[id]||null,sd:G.sd||0}:{deal:G.deal,sym,card:cd?.k||null,u:cd?.used?1:0,pk:cd?.pk||null,sp:cd?.sp||null};
     const sig=JSON.stringify(body)+'|'+k.n;
     if(ENC[id]?.sig!==sig){
       try{const key=await crypto.subtle.importKey('jwk',{kty:'RSA',n:k.n,e:k.e,alg:'RSA-OAEP-256',ext:true},RSA,false,['encrypt']);
@@ -1330,32 +1359,43 @@ const CARD_MS=window.SEEDNY_CARD_MS||30000;let cardT=0;
 const rndI=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 function freeSyms(){const used=new Set(Object.values(SEC||{}).map(x=>x.c+'|'+x.s));return (G.colors||[]).flatMap(c=>(G.shapes||[]).map(s=>({c,s}))).filter(x=>!used.has(x.c+'|'+x.s))}
 const targetsFor=id=>alive().filter(p=>p.pid!==id&&!protOf(p));
-function turnStart(n=0){
+function turnStart(n=0,nc=false){
   clearTimeout(cardT);G.cardP=null;
   if(G.phase!=='play')return;
   const p=G.players[G.cur];if(!p||p.out)return;
-  // shields: a used shield protects its owner from guesses and secret cards until the owner's next turn starts
-  for(const q of G.players){if(!q.shield)continue;
-    if(q.shieldTurn&&q.pid===p.pid){q.shield=false;q.shieldTurn=0;continue}
-    if(!q.shieldTurn&&!q.out&&q.pid!==p.pid)q.shieldTurn=G.turn}
+  // a mirror lasts until its owner's next turn starts
+  if(HID.arm?.[p.pid]?.mir)delete HID.arm[p.pid].mir;
   if(!targetsFor(p.pid).length&&n<G.players.length){
     G.nid=(G.nid||0)+1;G.turn++;G.note={k:'skip',p:p.pid,id:G.nid,at:G.turn};G.cur=nextAlive(G.cur);return turnStart(n+1)}
   const c=HID.cards?.[p.pid];
-  if(c&&!c.used){G.cardP={pid:p.pid,end:Date.now()+CARD_MS,total:CARD_MS};cardArm()}
+  if(c&&!c.used&&!nc){G.cardP={pid:p.pid,end:Date.now()+CARD_MS,total:CARD_MS};cardArm()}
 }
 function cardArm(){clearTimeout(cardT);const c=G?.cardP;if(!c)return;cardT=setTimeout(()=>{if(G?.cardP){G.cardP=null;push()}},Math.max(0,c.end-Date.now()))}
+const CARD_KINDS=['scout','spy','again','shield','mirror','life','swap','liar','redirect'],CARD_T=['scout','spy','swap','redirect'];
+const armOf=id=>{HID.arm=HID.arm||{};return HID.arm[id]=HID.arm[id]||{}};
+function symChanged(id){for(const c of Object.values(HID.cards||{}))if(c.pk?.t===id)c.pk=null;const p=pOf(id);if(p)p.lie=null}
+if(window.SEEDNY_DEBUG)window.__dbg=()=>({G,SEC,HID});
 function hostCard(id,d){
   const cp=G.cardP;if(G.phase!=='play'||!cp||cp.pid!==id||d.seq!==G.turn)return;
   const c=HID.cards?.[id],p=pOf(id);
   if(d.skip||!c||c.used||!p){G.cardP=null;clearTimeout(cardT);push();return}
-  let t=null;
-  if(c.k==='shield'){if(protOf(p)||p.shield)return;p.shield=true;p.shieldTurn=0}
-  else if(c.k==='swap'){const f=freeSyms();if(!f.length){G.cardP=null;clearTimeout(cardT);push();return}SEC[id]=f[rndI(f.length)];p.swapAt=G.log.length}
+  let t=null,x=null,nk=c.k;const A=armOf(id);
+  if(CARD_T.includes(c.k)){const tp=pOf(d.t);if(!tp||tp.out||tp.pid===id||protOf(tp))return;if(c.k==='redirect'&&!targetsFor(tp.pid).length)return;t=tp.pid}
+  if(c.k==='scout')c.pk={t,c:SEC[t].c,s:SEC[t].s};
+  else if(c.k==='spy'){const tc=HID.cards?.[t];c.sp={t,k:tc?.k||null,u:tc?.used?1:0}}
+  else if(c.k==='again'){A.again=G.turn;nk='secret'}
+  else if(c.k==='shield'){A.sh=1;nk='secret'}
+  else if(c.k==='mirror'){A.mir=1;nk='secret'}
   else if(c.k==='life'){p.xl=(p.xl||0)+1}
-  else if(c.k==='double'){G.dbl={pid:id,turn:G.turn}}
-  else if(c.k==='peek'){const tp=pOf(d.t);if(!tp||tp.out||tp.pid===id||protOf(tp)||tp.shield)return;t=tp.pid;c.pk={t,c:SEC[t].c}}
-  c.used=true;p.cu=c.k;G.nid=(G.nid||0)+1;G.note={k:c.k,p:id,t,id:G.nid,at:G.turn};
-  G.cardP=null;clearTimeout(cardT);sfx('card');push();
+  else if(c.k==='swap'){const tp=pOf(t),o=SEC[id];SEC[id]=SEC[t];SEC[t]=o;p.swapAt=tp.swapAt=G.log.length;symChanged(id);symChanged(t)}
+  else if(c.k==='liar'){if(d.lc&&actC().some(z=>z.id===d.lc))x={c:d.lc};else if(d.ls&&actS().includes(d.ls))x={s:d.ls};else return}
+  else if(c.k!=='redirect')return;
+  if(x)p.lie=x;
+  c.used=true;if(nk!=='secret')p.cu=c.k;
+  G.cardP=null;clearTimeout(cardT);G.nid=(G.nid||0)+1;
+  if(c.k==='redirect'){G.turn++;G.cur=G.players.findIndex(q=>q.pid===t);G.note={k:'redirect',p:id,t,id:G.nid,at:G.turn};sfx('card');turnStart(0,true);push();return}
+  G.note={k:nk,p:id,t,x,id:G.nid,at:G.turn};
+  sfx('card');push();
 }
 /* ---------- ghosts and points ---------- */
 function award(id,n){G.pts=G.pts||{};G.score=G.score||{};G.pts[id]=(G.pts[id]||0)+n;G.score[id]=(G.score[id]||0)+n}
@@ -1392,14 +1432,18 @@ function resolvePending(){
   const m=P;
   const tp=G.players[ti],secret=SEC[tp.pid],combos=[{c:m.c,s:m.s}];if(m.c2)combos.push({c:m.c2,s:m.s});if(m.s2)combos.push({c:m.c,s:m.s2});
   const hit=combos.find(x=>x.c===secret.c&&x.s===secret.s),ok=!!hit,cm=combos.some(x=>x.c===secret.c),sm=combos.some(x=>x.s===secret.s);let gOut=false;
-  if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret;tp.outAt=G.outN=(G.outN||0)+1;award(g.pid,1)}
-  else{g.strikes++;if(g.strikes>=mL(g)){g.out=true;gOut=true;g.why='strikes';g.rev=SEC[g.pid];g.outAt=G.outN=(G.outN||0)+1}}
+  const TA=HID.arm?.[tp.pid]||{},sv=!!(ok&&TA.sh),mi=!!(!ok&&TA.mir),ok2=ok&&!sv;
+  if(sv){delete TA.sh;tp.cu='shield';const f=freeSyms();if(f.length)SEC[tp.pid]=f[rndI(f.length)];else{const o=SEC[tp.pid];SEC[tp.pid]=SEC[g.pid];SEC[g.pid]=o;g.swapAt=G.log.length;symChanged(g.pid)}tp.swapAt=G.log.length;symChanged(tp.pid)}
+  else if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret;tp.outAt=G.outN=(G.outN||0)+1;award(g.pid,1)}
+  else{if(mi){delete TA.mir;tp.cu='mirror'}g.strikes=Math.min(mL(g),g.strikes+(mi?2:1));if(g.strikes>=mL(g)){g.out=true;gOut=true;g.why='strikes';g.rev=SEC[g.pid];g.outAt=G.outN=(G.outN||0)+1}}
   const h=ok?'':cm?'c':sm?'s':'n';
-  const entry={g:g.pid,t:tp.pid,c:hit?hit.c:m.c,s:hit?hit.s:m.s,ok,gOut,h,id:P.id,k:g.strikes,m:mL(g),cl:P.cl||null,tr:P.cl&&ok?(P.cl.c===secret.c&&P.cl.s===secret.s?1:0):null};
+  const entry={g:g.pid,t:tp.pid,c:hit?hit.c:m.c,s:hit?hit.s:m.s,ok:ok2,sv:sv?1:0,mir:mi?1:0,gOut,h,id:P.id,k:g.strikes,m:mL(g),cl:P.cl||null,tr:P.cl&&ok?(P.cl.c===secret.c&&P.cl.s===secret.s?1:0):null};
   if(!ok&&(m.c2||m.s2)){if(m.c2)entry.c2=m.c2;if(m.s2)entry.s2=m.s2;if(cm)entry.hc=secret.c;if(sm)entry.hs=secret.s}
+  const ag=!ok&&!gOut&&HID.arm?.[g.pid]?.again===G.turn;if(ag){delete HID.arm[g.pid].again;entry.ag=1;g.cu='again'}
   G.log.push(entry);G.last=entry;G.turn++;
   if(alive().length===1)finish();
-  else{G.cur=ok?nextAlive(ti):ti;turnStart()}
+  else if(ag){G.sid=(G.sid||0)+1;G.step={id:G.sid,g:g.pid,t:tp.pid,stage:'guess',end:0,left:0,total:0,paused:false,how:'again'};G.nid=(G.nid||0)+1;G.note={k:'again',p:g.pid,t:tp.pid,id:G.nid,at:G.turn}}
+  else{G.cur=ok2?nextAlive(ti):ti;turnStart()}
   push();
 }
 function hostLeave(id){
@@ -1420,19 +1464,19 @@ function mergeWait(){
 }
 function toLobby(){
   mergeWait();stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
-  G.players=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0}));
+  G.players=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0,lie:null}));
   Object.assign(G,{dbl:null,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
   push();
 }
 function deal(){
   if(G.wait?.length&&G.phase!=='lobby'){if(TEAMS())return toLobby();mergeWait()}
   if(TEAMS())return teamsDeal();
-  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0}));G.outN=0;
+  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0,lie:null}));G.outN=0;
   const set=setFor(G.players.length);G.colors=set.colors;G.shapes=set.shapes;G.nsym=null;G.lives=CUS()?.lives||livesFor(G.players.length);
   const combos=shuffle(set.colors.flatMap(c=>set.shapes.map(s=>({c,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   stepClear();clearTimeout(cardT);G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;
-  {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:free?['shield','swap','peek','life','double']:['shield','peek','life','double'];HID={cards:{},votes:{}};const KK=window.SEEDNY_CARD_KIND;ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:kinds[crypto.getRandomValues(new Uint32Array(1))[0]%kinds.length],used:false})}
+  {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:CARD_KINDS;HID={cards:{},votes:{},arm:{}};const KK=window.SEEDNY_CARD_KIND;ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:kinds[crypto.getRandomValues(new Uint32Array(1))[0]%kinds.length],used:false})}
   Object.assign(G,{dbl:null,step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0});
   push();playIntro();
 }
@@ -1464,7 +1508,7 @@ const foundIn=i=>(G.teams?.[i]||[]).filter(id=>pOf(id)?.found).length;
 let planT=0;
 function teamsDeal(){
   const T=tPairs();if(!T)return;
-  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,found:false,left:false,swapAt:0,shield:false,shieldTurn:0,cu:'',voted:0,xl:0}));
+  const ps=G.players.map(p=>({...p,strikes:0,out:false,why:'',by:'',rev:null,outAt:0,found:false,left:false,swapAt:0,shield:false,shieldTurn:0,cu:'',voted:0,xl:0,lie:null}));
   G.colors=COLORS.slice(0,3).map(x=>x.id);G.shapes=SHAPES.slice();G.nsym=null;G.lives=T_HEARTS;
   const combos=shuffle(G.colors.flatMap(c=>G.shapes.map(s=>({c,s}))));SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   stepClear();clearTimeout(cardT);clearTimeout(planT);HID={cards:{},votes:{},tp:{}};
@@ -1603,7 +1647,7 @@ async function loadIdent(){
   pid=await idOf(ident.k);
 }
 let rungTurn='';let cl={c:null,s:null},rungKey='',myCard=null,swapped=false,cardEndLocal=0,rungId=0,stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
-function applySym(){const ok=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid);mySym=ok?symBox.sym:null;myMate=ok&&symBox.m&&okC(symBox.m.c)&&okS(symBox.m.s)?symBox.m:null;myCard=ok&&symBox.card?{k:symBox.card,u:!!symBox.u,pk:symBox.pk||null}:null}
+function applySym(){const ok=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid);mySym=ok?symBox.sym:null;myMate=ok&&symBox.m&&okC(symBox.m.c)&&okS(symBox.m.s)?symBox.m:null;myCard=ok&&symBox.card?{k:symBox.card,u:!!symBox.u,pk:symBox.pk||null,sp:symBox.sp||null}:null}
 function phoneNet(){
   const was=net;
   if(!cli?.connected)net=gotState?'lost':tries>=Math.min(2,BROKERS.length)?'notfound':'connecting';
@@ -1693,21 +1737,24 @@ function lastHTML(){
   const Ls=G?.last;if(!Ls)return '';
   const tn=esc(nameOf(Ls.t)),gn=esc(nameOf(Ls.g)),s=glab(Ls);
   const line=Ls.tm?(Ls.ok?`<strong class="good">${t('tFound')}</strong>${t('tFoundLine',tn,s,gn)}`:`<strong class="bad">${t('wrong')}</strong>${t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k)}`)
+    :Ls.sv?`<strong class="good">${t('svH')}</strong>${t('svLine',tn,s,gn)}`
     :Ls.ok?`<strong class="good">${t('correct')}</strong>${t('correctLine',tn,s)}`
     :Ls.gOut?`<strong class="bad">${t('wrong2')}</strong>${t('wrong2Line',tn,s,gn)}`
     :`<strong class="bad">${t('wrong')}</strong>${t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}`;
-  const clL=Ls.cl?`<div class="small-note">${t(Ls.tr==null?'claimSaid':Ls.tr?'claimTrue':'claimLie',tn,lab(Ls.cl.c,Ls.cl.s))}</div>`:'';
-  return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span>${sym2(Ls)?`<span class="mini">${sym2(Ls)}</span>`:''}<div><span>${t('guessed',gn,tn)}</span>${line}${clL}${Ls.ok?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
+  const xL=(Ls.mir?`<div class="small-note cardfx">${t('mirLine',gn)}</div>`:'')+(Ls.ag?`<div class="small-note cardfx">${t('agLine',gn)}</div>`:'');const clL=xL+(Ls.cl?`<div class="small-note">${t(Ls.tr==null?'claimSaid':Ls.tr?'claimTrue':'claimLie',tn,lab(Ls.cl.c,Ls.cl.s))}</div>`:'');
+  return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span>${sym2(Ls)?`<span class="mini">${sym2(Ls)}</span>`:''}<div><span>${t('guessed',gn,tn)}</span>${line}${clL}${Ls.ok||Ls.sv?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
 }
 function lastBox(){const L=G?.last;if(!L)return '';return `<div class="lastbox ${L.ok?'ok':'no'}"><div class="lbh">${t('lastG')}</div>${lastHTML()}</div>`}
 const scoreTag=p=>G.phase==='over'&&G.score&&Object.keys(G.score).length?`<span class="tag star">⭐ ${G.score[p.pid]||0}</span>`:'';
-const peekTag=p=>role==='phone'&&myCard?.pk?.t===p.pid&&okC(myCard.pk.c)?`<span class="tag peek" title="${t('peekTitle')}"><span class="sw" style="background:${hexOf(myCard.pk.c)}"></span>${t('colors')[myCard.pk.c]}</span>`:'';
+const peekTag=p=>{let o='';if(p.lie&&!p.out)o+=`<span class="tag lie">🎭 ${esc(lieTxt(p.lie))}؟</span>`;if(role!=='phone'||!myCard)return o;const k=myCard.pk;
+  if(k?.t===p.pid&&okC(k.c))o+=`<span class="tag peek" title="${t('peekTitle')}">🔦 ${k.s&&okS(k.s)?`<span class="mini">${sym(k.c,k.s)}</span>${lab(k.c,k.s)}`:`<span class="sw" style="background:${hexOf(k.c)}"></span>${cNm(k.c)}`}</span>`;
+  const sp=myCard.sp;if(sp?.t===p.pid)o+=`<span class="tag peek">👂 ${sp.k?`${CARDIC[sp.k]||''} ${t('card_'+sp.k)}${sp.u?' · '+t('cardUsed'):''}`:t('spyNone')}</span>`;return o};
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
     <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''))}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
       :`<span class="nots">${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${notsFor(p.pid).map(notChip).join('')}${strikes(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`}</div>`).join('')}</div>
-    ${G.log?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('logHead')} (${G.log.length})</summary><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),glab(l),l.ok)}${l.ok?'':' '+hintHTML(l)}</li>`).join('')}</ul></details>`:''}
+    ${G.log?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('logHead')} (${G.log.length})</summary><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),glab(l),l.ok||l.sv)}${l.sv?' 🛡️':l.ok?'':' '+hintHTML(l)}${l.mir?' 🪞':''}${l.ag?' 🎯':''}</li>`).join('')}</ul></details>`:''}
     <p class="step">${t('tableNote')}</p></section>`;
 }
 /* final ranking: the last one standing first, then whoever was knocked out latest */
@@ -1832,26 +1879,29 @@ function cardCdHTML(big){const ms=cardLeft(),C=276.5;
 setInterval(()=>{const c=G?.cardP;if(!c)return;const ms=cardLeft(),sec=Math.ceil(ms/1000),C=276.5;
   document.querySelectorAll('[data-ccd]').forEach(e=>{if(e.textContent!==String(sec))e.textContent=sec});
   document.querySelectorAll('[data-cring]').forEach(e=>e.style.strokeDashoffset=(C*(1-ms/(c.total||1))).toFixed(1))},200);
-const CARDIC={shield:'🛡️',swap:'🔄',peek:'👁️',life:'❤️',double:'✌️'};
+const CARDIC={scout:'🔦',spy:'👂',again:'🎯',shield:'🛡️',mirror:'🪞',life:'❤️',swap:'🔄',liar:'🎭',redirect:'⏭️',peek:'👁️',double:'✌️',secret:'🤫'};
+const CARDCAT={scout:'r',spy:'r',again:'r',shield:'d',mirror:'d',life:'d',swap:'x',liar:'x',redirect:'x'};
+const cNm=c=>TH()?.c?.[c]?.[L()]||t('colors')[c]||'';const lieTxt=x=>x?.c?cNm(x.c):x?.s?shName(x.s):'';
 function noteHTML(){
   const n=G?.note;if(!n||n.at!==G.turn)return '';
   const pn=esc(nameOf(n.p)),tn=esc(nameOf(n.t));
-  const txt=n.k==='pass'?t('notePass',pn):n.k==='final'?t('noteFinal',esc(tName(G.tt?.team??0))):n.k==='sd'?t('noteSd'):n.k==='skip'?t('noteSkip',pn):n.k==='shield'?t('noteShield',pn):n.k==='swap'?t('noteSwap',pn):n.k==='life'?t('noteLife',pn):n.k==='double'?t('noteDouble',pn):t('notePeek',pn,tn);
+  const txt=n.k==='pass'?t('notePass',pn):n.k==='final'?t('noteFinal',esc(tName(G.tt?.team??0))):n.k==='sd'?t('noteSd'):n.k==='skip'?t('noteSkip',pn):t('note_'+n.k,pn,tn,n.x?esc(lieTxt(n.x)):'');
   return `<div class="note n-${n.k}">${CARDIC[n.k]?`<span class="nic">${CARDIC[n.k]}</span>`:''}<span>${txt}</span></div>`;
 }
 function cardWaitHTML(){const cp=G.cardP,pn=esc(nameOf(cp.pid));
   return `<div class="stepinfo">${avTag(pOf(cp.pid),'lg')}<p><b>${t('cardWait',pn)}</b></p>${cardCdHTML(role==='host')}</div>`}
 function cardUI(){
-  // compact: card, (opponents for a peek), one clear action button and Not now, all on one screen
   if(!myCard)return `<section class="card hand"><p>${t('gettingSym')}</p></section>`;
-  const k=myCard.k,opps=players().filter(p=>!p.out&&p.pid!==pid),noSh=k==='shield'&&(protOf(pOf(pid))||pOf(pid)?.shield);
-  if(pick.pk&&!opps.some(p=>p.pid===pick.pk&&!protOf(p)&&!p.shield))pick.pk=null;
-  const ready=!noSh&&(k!=='peek'||pick.pk);
-  const label=k==='peek'?(pick.pk?t('usePeek',esc(nameOf(pick.pk))):t('pickPeekFirst')):t('use_'+k);
+  const k=myCard.k,need=CARD_T.includes(k),liar=k==='liar',opps=players().filter(p=>!p.out&&p.pid!==pid);
+  const okT=p=>!protOf(p)&&(k!=='redirect'||targetsFor(p.pid).length>0);
+  if(pick.pk&&!opps.some(p=>p.pid===pick.pk&&okT(p)))pick.pk=null;
+  const lx=pick.lc?{c:pick.lc}:pick.ls?{s:pick.ls}:null;
+  const ready=need?!!pick.pk:liar?!!lx:true;
+  const label=need?(pick.pk?t('use_'+k,esc(nameOf(pick.pk))):t('pickPeekFirst')):liar?(lx?t('use_liar',esc(lieTxt(lx))):t('pickLieFirst')):t('use_'+k);
   return `<section class="card pcard k-${k}"><div class="phead"><h2>${t('cardTurn')}</h2><span class="tpill" role="timer"><b data-ccd>${Math.ceil(cardLeft()/1000)}</b></span></div>
-  <div class="cardtile"><span class="cic">${CARDIC[k]}</span><span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></span></div>
-  ${k==='peek'?`<p class="step">${t('pickPeek')}</p><div class="pkgrid">${opps.map(p=>{const sh=protOf(p)||p.shield;return `<button type="button" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}" ${sh?'disabled':''}>${avTag(p,'lg')}<span>${esc(p.name)}${sh?' 🛡️':''}</span></button>`}).join('')}</div>`:''}
-  ${noSh?`<p class="err">${t('shieldNo')}</p>`:''}
+  <div class="cardtile"><span class="cic">${CARDIC[k]||'🃏'}</span><span><em class="ccat">${t('cardCat')[CARDCAT[k]]||''}</em><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></span></div>
+  ${need?`<p class="step">${t('pickT_'+k)}</p><div class="pkgrid">${opps.map(p=>{const dis=!okT(p);return `<button type="button" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}" ${dis?'disabled':''}>${avTag(p,'lg')}<span>${esc(p.name)}</span></button>`}).join('')}</div>`:''}
+  ${liar?`<p class="step">${t('pickLie')}</p><div class="liegrid">${actC().map(c=>`<button type="button" data-a="lc" data-v="${c.id}" aria-pressed="${pick.lc===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${esc(cNm(c.id))}</button>`).join('')}${actS().map(s=>`<button type="button" data-a="ls" data-v="${s}" aria-pressed="${pick.ls===s}">${icon(s)}${esc(shName(s))}</button>`).join('')}</div>`:''}
   <button class="big usebtn" data-a="cardUse" ${ready?'':'disabled'}>${label}</button>
   <button class="ghost skipbtn" data-a="cardSkip">${t('cardSkip')}</button>
   <p class="url">${t('cardOnce')}</p></section>`;
@@ -2589,12 +2639,14 @@ function fxSuspense(P){
 }
 function fxResult(Ls){
   const g=pOf(Ls.g),tp=pOf(Ls.t),tn=esc(tp?.name||''),gn=esc(g?.name||''),s=glab(Ls);clearTimeout(fxT);
-  if(Ls.ok){
+  if(Ls.sv){
+    fxEl.innerHTML=`<div class="fxbox"><div class="cheer">${t('svH')}</div>${avTag(tp,'lg')}<p>${t('svLine',tn,s,gn)}</p><p class="small-note">${t('tapClose')}</p></div>`;sfx('card');
+  }else if(Ls.ok){
     fxEl.innerHTML=`<div class="fxbox"><div class="cheer">${Ls.tm?t('tFound'):t('correct')}</div>${avTag(tp,'lg')}<p>${Ls.tm?t('tFoundLine',tn,s,gn):t('correctLine',tn,s)}</p><p class="small-note">${t('tapClose')}</p></div>`;
     sfx('win');if(!reduceMotion())confetti();
   }else{
     fxEl.innerHTML=`<div class="fxbox shake"><div class="xmark"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ff3b3b" opacity=".14"/><path d="M29 29 L71 71 M71 29 L29 71" stroke="#ff3b3b" stroke-width="14" stroke-linecap="round"/></svg></div>
-      <div class="boo">${Ls.gOut?t('wrong2'):t('wrong')}</div>${hintHTML(Ls,true)}<p>${Ls.tm?t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k):Ls.gOut?t('wrong2Line',tn,s,gn):t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}</p><p class="small-note">${t('tapClose')}</p></div>`;
+      <div class="boo">${Ls.gOut?t('wrong2'):t('wrong')}</div>${hintHTML(Ls,true)}<p>${Ls.tm?t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k):Ls.gOut?t('wrong2Line',tn,s,gn):t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}</p>${Ls.mir?`<p class="cardfx"><b>${t('mirLine',gn)}</b></p>`:''}${Ls.ag?`<p class="cardfx"><b>${t('agLine',gn)}</b></p>`:''}<p class="small-note">${t('tapClose')}</p></div>`;
     sfx('buzz');
   }
   fxEl.hidden=false;fxT=setTimeout(fxHide,3800);
@@ -2713,7 +2765,9 @@ app.addEventListener('click',e=>{
   else if(a==='dm'){pick.dm=b.dataset.v;render()}
   else if(a==='bellon'){unlockPhone(true)}
   else if(a==='pk'){pick.pk=b.dataset.u;render()}
-  else if(a==='cardUse'){if(myCard?.k==='peek'&&!pick.pk)return;send({type:'card',seq:G.turn,t:pick.pk||null});b.disabled=true}
+  else if(a==='lc'){pick.lc=b.dataset.v;pick.ls=null;render()}
+  else if(a==='ls'){pick.ls=b.dataset.v;pick.lc=null;render()}
+  else if(a==='cardUse'){if(CARD_T.includes(myCard?.k)&&!pick.pk)return;if(myCard?.k==='liar'&&!pick.lc&&!pick.ls)return;send({type:'card',seq:G.turn,t:pick.pk||null,lc:pick.lc||null,ls:pick.ls||null});b.disabled=true}
   else if(a==='cardSkip'){send({type:'card',seq:G.turn,skip:1});b.disabled=true}
   else if(a==='vote'){const v=b.dataset.u;send({type:'vote',t:v});const m=store.get('seedny-vote')||{};m[G.deal]=v;store.set('seedny-vote',m);render()}
   else if(a==='swapOk'){swapped=false;render()}
@@ -2778,7 +2832,7 @@ function deckVis(v){
     return `<div class="dv tiers">${R.map(r=>`<div><b dir="ltr">${r[0]}</b><small>${L()==='ar'?'لاعب':'players'}</small><span dir="ltr">${r[1]}</span><em>${'❤️'.repeat(+r[2])}</em></div>`).join('')}</div>`}
   if(v==='flow'){const a=L()==='ar'?['اختر','يوافق / يشتّت','خمّن']:['Choose','Agree / distract','Guess'];return `<div class="dv flow">${a.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join(`<b aria-hidden="true">${L()==='ar'?'←':'→'}</b>`)}</div>`}
   if(v==='hints')return `<div class="dv hints">${hintHTML({h:'c'})}${hintHTML({h:'s'})}${hintHTML({h:'n'})}</div>`;
-  if(v==='cards')return `<div class="dv dcards">${['shield','swap','peek','life','double'].map(k=>`<div class="k-${k}"><span>${CARDIC[k]}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>`).join('')}</div>`;
+  if(v==='cards')return `<div class="dv dcards">${CARD_KINDS.map(k=>`<div class="k-${k}"><span>${CARDIC[k]}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>`).join('')}</div>`;
   return '';
 }
 function deckHTML(){
