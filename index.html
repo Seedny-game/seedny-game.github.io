@@ -2980,20 +2980,23 @@ function actx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;i
 addEventListener('pointerdown',()=>{if(soundOn&&role==='host'){actx();bgmSync()}},{passive:true});
 /* ---------- calm background tune for the host: start page and waiting room only ---------- */
 let bgm=null;
-const BGM_STEP=60/72/2,BGM_CH=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,329.63]],BGM_BASS=[130.81,110,87.31,98];
-const BGM_MEL=[[659.25,0,783.99,0,880,0,783.99,0],[659.25,0,0,523.25,587.33,0,659.25,0],[523.25,0,659.25,0,587.33,0,523.25,0],[587.33,0,493.88,0,587.33,0,0,0],
-  [783.99,0,659.25,0,587.33,659.25,0,0],[523.25,0,0,0,659.25,0,587.33,0],[440,0,523.25,0,587.33,0,659.25,0],[587.33,0,0,0,493.88,0,0,0]];
+const BGM_STEP=60/112/2,BGM_CH=[[261.63,329.63,392],[246.94,293.66,392],[220,261.63,329.63],[261.63,349.23,440]],BGM_BASS=[130.81,98,110,87.31];
+const BGM_MEL=[[783.99,0,783.99,880,783.99,0,659.25,0],[587.33,0,587.33,659.25,587.33,0,493.88,0],[523.25,0,659.25,0,783.99,0,880,0],[880,783.99,659.25,0,587.33,0,0,0],
+  [659.25,783.99,880,0,1046.5,0,880,0],[783.99,0,659.25,0,587.33,659.25,783.99,0],[880,0,783.99,659.25,0,523.25,659.25,0],[698.46,0,659.25,0,587.33,0,523.25,0]];
 function bgmWant(){return role==='host'&&soundOn&&(!G||G.phase==='lobby')&&!document.getElementById('thfx')&&!G?.brk}
-function bgmNote(f,t,d,v,type='sine'){const a=ac,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(d>1.5?.7:.015));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
+function bgmNote(f,t,d,v,type='sine',f2){const a=ac,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bgm.out);o.start(t);o.stop(t+d+.05)}
+function bgmHat(t,v){const a=ac,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=bgm.nb;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(f).connect(g).connect(bgm.out);s.start(t,Math.random()*.5);s.stop(t+.07)}
 function bgmTick(){if(!bgm||!ac)return;const now=ac.currentTime;
-  while(bgm.t<now+.6){const s=bgm.s,bar=Math.floor(s/8)%4,i=s%8,t=bgm.t,loop=Math.floor(s/32)%2;
-    if(i===0)BGM_CH[bar].forEach(f=>bgmNote(f,t,BGM_STEP*8+.9,.016));
-    if(i===0||i===4)bgmNote(BGM_BASS[bar],t,BGM_STEP*3.5,.045);
-    const m=BGM_MEL[bar+loop*4][i];if(m){bgmNote(m,t,1.4,.03);bgmNote(m*2,t,.5,.006)}
+  while(bgm.t<now+.5){const s=bgm.s,bar=Math.floor(s/8)%4,i=s%8,t=bgm.t,loop=Math.floor(s/32)%2,intro=s<16;
+    if(i%2===0)bgmNote(150,t,.2,intro?.05:.085,'sine',45);
+    else{bgmHat(t,.018);if(!intro)BGM_CH[bar].forEach(f=>bgmNote(f,t,.16,.012,'triangle'))}
+    bgmNote(BGM_BASS[bar]*(i%2?2:1),t,.22,.05,'triangle');
+    if(!intro){const m=BGM_MEL[bar+loop*4][i];if(m){bgmNote(m,t,.38,.032,'triangle');bgmNote(m*2,t,.18,.006)}}
     bgm.s++;bgm.t+=BGM_STEP}}
 function bgmSync(){const want=bgmWant();
-  if(want&&!bgm){const a=actx();if(!a)return;const out=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;out.gain.setValueAtTime(0,a.currentTime);out.gain.linearRampToValueAtTime(.85,a.currentTime+2.5);out.connect(lp).connect(a.destination);
-    bgm={out,s:0,t:a.currentTime+.1,iv:setInterval(bgmTick,150)};bgmTick()}
+  if(want&&!bgm){const a=actx();if(!a)return;const out=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;out.gain.setValueAtTime(0,a.currentTime);out.gain.linearRampToValueAtTime(.8,a.currentTime+1.5);out.connect(lp).connect(a.destination);
+    const nb=a.createBuffer(1,a.sampleRate,a.sampleRate),ch=nb.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+    bgm={out,nb,s:0,t:a.currentTime+.1,iv:setInterval(bgmTick,120)};bgmTick()}
   else if(!want&&bgm){const b=bgm;bgm=null;clearInterval(b.iv);try{b.out.gain.cancelScheduledValues(ac.currentTime);b.out.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>{try{b.out.disconnect()}catch(e){}},1500)}catch(e){}}}
 setInterval(bgmSync,400);
 // Phones stay silent, except for one bell when this player is chosen.
