@@ -940,6 +940,18 @@ input{transition:border-color .2s,box-shadow .2s}input:focus{outline:none;border
 :where(:root:not([data-skin])) .top .ghost:hover{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
 :root:not([data-skin]) .plist li{transition:background-color .2s,box-shadow .2s,transform .2s var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+
+/* lobby settings: one shared style, gentle hue per button */
+.cusbtn:is(.gmbtn,.thbtn,[data-a=custom]){background:var(--cbg)!important;color:var(--cfg)!important;border:1.5px solid var(--cbd)!important;box-shadow:0 1px 2px rgba(36,22,104,.06)!important;font-weight:800}
+.cusbtn:is(.gmbtn,.thbtn,[data-a=custom]):hover{filter:none;background:var(--cbh)!important}
+.cusbtn:is(.gmbtn,.thbtn,[data-a=custom]):active{box-shadow:none!important}
+.cusbtn:is(.gmbtn,.thbtn,[data-a=custom]) svg{stroke:currentColor}
+.cusbtn.gmbtn{--cbg:#e7f6f3;--cbh:#d8f0eb;--cfg:#0f766e;--cbd:#b6e2da}
+.cusbtn[data-a=custom]{--cbg:#eef1ff;--cbh:#e2e7ff;--cfg:#3446c9;--cbd:#cbd4fb}
+.cusbtn.thbtn{--cbg:#f6eefe;--cbh:#eddffd;--cfg:#8b2fc9;--cbd:#e0c9f8}
+:root:not([data-mode=light]) .cusbtn.gmbtn{--cbg:rgba(20,184,166,.14);--cbh:rgba(20,184,166,.22);--cfg:#7fe3d6;--cbd:rgba(20,184,166,.4)}
+:root:not([data-mode=light]) .cusbtn[data-a=custom]{--cbg:rgba(99,125,255,.16);--cbh:rgba(99,125,255,.24);--cfg:#b4c2ff;--cbd:rgba(99,125,255,.42)}
+:root:not([data-mode=light]) .cusbtn.thbtn{--cbg:rgba(192,38,211,.15);--cbh:rgba(192,38,211,.23);--cfg:#ecb6f7;--cbd:rgba(192,38,211,.42)}
 </style>
 </head>
 <body>
