@@ -3680,7 +3680,7 @@ app.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a!=='end')endArm=false;
   err='';
-  if(a==='new'){if(G)freshGame(b.dataset.l);else if(b.classList.contains('spgo')){setLang(b.dataset.l);playIntro(true);newGame(b.dataset.l)}else newGame(b.dataset.l)}
+  if(a==='new'){if(G)freshGame(b.dataset.l);else if(b.classList.contains('spgo')){store.set('seedny-theme',null);setLang(b.dataset.l);playIntro(true);newGame(b.dataset.l)}else newGame(b.dataset.l)}
   else if(a==='retry')hostStart();
   else if(a==='gkick'){const p=pOf(b.dataset.u);if(!canKick(p))return;openModal(`${xBtn()}<h2 id="mt">${t('kickQ',esc(p.name))}</h2><p>${TEAMS()&&G.teams?t('kickPT'):t('kickP')}</p><div class="btns"><button class="big kickgo" data-gk="${esc(p.pid)}"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>${t('kickBtn')}</button><button class="ghost" data-m="close">${t('cancel')}</button></div>`)}
   else if(a==='kick'){const id=b.dataset.u;G.players=G.players.filter(p=>p.pid!==id);push()}
