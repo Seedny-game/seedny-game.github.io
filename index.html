@@ -1048,6 +1048,14 @@ main:has(.hrails){max-width:1560px}
 .hteams .trow2{padding:12px 14px;border-radius:16px;min-height:84px}.hteams .trow2:has(.pmw){padding-left:40px}
 .hteams .trow2 .nm{font-size:22px}.hteams .nmrow .av{width:54px;height:54px}
 .hteams .trow2>.nots{flex:1 1 auto;justify-content:center}
+/* tug of war on the phone: its own full-screen window, the tap button fills the screen */
+.tugfs{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));background:var(--panel);overflow:hidden;touch-action:none}
+.tugfs.sL{background:linear-gradient(180deg,rgba(239,68,68,.16),rgba(239,68,68,.04)),var(--panel)}.tugfs.sR{background:linear-gradient(180deg,rgba(59,111,246,.16),rgba(59,111,246,.04)),var(--panel)}
+.tugfs .tugc{width:100%;max-width:560px;text-align:center;flex:0 0 auto}.tugfs .tugc h2{margin:4px 0;font-size:22px}.tugfs .tgme{margin:2px 0 4px;font-size:18px}
+.tugfs .tug{margin:6px 0}
+.tugfs:not(.pull) .tugc{margin:auto 0}
+.tugfs .tugbtn{flex:1 1 auto;width:100%;max-width:700px;height:auto;min-height:0;aspect-ratio:auto;margin:6px 0 4px;border-radius:50%;font-size:clamp(38px,11vw,64px);box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.tugfs .tugbtn b{font-size:clamp(26px,7vw,40px)}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2108,7 +2116,7 @@ function tugPhoneHTML(){const T=G.tug,side=T.L.includes(pid)?'L':T.R.includes(pi
   if(T.st!=='pull')tugMine=0;
   const sideTx=side?`<p class="tgme s${side}">${t(side==='L'?'tugYouL':'tugYouR')}</p>`:`<p class="tgme">${t('tugWatch')}</p>`;
   const btn=side&&T.st==='pull'?`<button type="button" class="tugbtn s${side}" data-tug="1" aria-label="${t('tugTap')}"><span>${t('tugTap')}</span><b class="tgn">${tugMine}</b></button>`:'';
-  return `<section class="card center tugc ph"><h2>🪢 ${tugTitle()}</h2>${sideTx}${tugArena(false)}${btn||tugStatus()}</section>`}
+  return `<div class="tugfs${side?' s'+side:''}${btn?' pull':''}" role="dialog" aria-modal="true" aria-label="${t('fmTug')}"><section class="tugc ph"><h2>🪢 ${tugTitle()}</h2>${sideTx}${tugArena(false)}${btn?'':tugStatus()}</section>${btn}</div>`}
 app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tug]');if(!b)return;e.preventDefault();if(G?.tug?.st!=='pull')return;tugPend++;tugMine++;const n=b.querySelector('.tgn');if(n)n.textContent=tugMine;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');try{navigator.vibrate?.(8)}catch(x){}});
 
 /* ================= TEAMS MODE (2 v 2): a scout finds things out, a hunter guesses ================= */
