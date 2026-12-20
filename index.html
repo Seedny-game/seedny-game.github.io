@@ -1209,12 +1209,12 @@ Object.assign(TX.en,{lrOn:'✅ Ready',lrOff:'⏳ Not ready',lrAllGo:'✅ Everyon
 Object.assign(TX.en,{lrTeamOk:'✅ Team ready',lrTeam:n=>`⏳ ${n}/2 ready`});Object.assign(TX.ar,{lrTeamOk:'✅ الفريق جاهز',lrTeam:n=>`⏳ ${n}/2 جاهزين`});
 Object.assign(TX.en,{koMe:"That's you!"});Object.assign(TX.ar,{koMe:'هذا أنت!'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
- thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',near:'Close to home',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
+ thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
  shopH:'Shop',shopP:'What would you like to get?',shopTry:'Trial version: no real payment yet.',shopCat:{themes:['🎨','Buy themes','New theme packs for your gatherings'],emo:['😂','More reactions','Send more reactions each game'],avs:['🦁','Unlock all animals','Every avatar, including exclusive ones']},
  shopBack:'Back',shopBuy:'Buy',shopOkH:'Purchase (trial) ✓',shopOkP:x=>`You picked: ${x}. This is a trial — real purchases are coming soon, and nothing was charged.`,cur:'QAR',
 });Object.assign(TX.ar,{xClose:'سكّر',emoLock:'🔒 الإيحاءات تنفتح لمّا يبدا القيم.',shopBtn:'شراء',repBtn:'بلّغ',
- thG:{base:'الأساسي',gulf:'الخليج',heritage:'تراثنا',world:'الطبيعة والعالم',sport:'رياضة وأبطال',life:'ناس ويوميات',near:'قريبة منّا',mystery:'مغامرة وغموض',fun:'خفيفة ومضحكة',more:'منوعات'},
+ thG:{base:'الأساسي',gulf:'الخليج',heritage:'تراثنا',world:'الطبيعة والعالم',sport:'رياضة وأبطال',life:'ناس ويوميات',mystery:'مغامرة وغموض',fun:'خفيفة ومضحكة',more:'منوعات'},
  repH:'بلّغ عن مشكلة',repP:'اختار نوع البلاغ واكتب لنا شنو صار.',repTypes:{bug:'مشكلة تقنية',idea:'اقتراح',other:'شي ثاني'},repPh:'اشرح مشكلتك هنا',repNeed:'اكتب المشكلة أول عشان تقدر ترسل البلاغ.',repSend:'بلّغ',repOkH:'تم إرسال البلاغ ✓',repOkP:'مشكور! وصلنا بلاغك وبنشوفه.',repDone:'تم',
  shopH:'المتجر',shopP:'شنو تبي تشتري؟',shopTry:'نسخة تجريبية: ما في دفع حقيقي للحين.',shopCat:{themes:['🎨','شراء ثيمات','باقات ثيمات جديدة للمّتكم'],emo:['😂','زيد عدد الإيحاءات','أرسل إيحاءات أكثر في كل قيم'],avs:['🦁','فتح جميع الحيوانات','كل الحيوانات، وفيها حيوانات حصرية']},
  shopBack:'رجوع',shopBuy:'اشتري',shopOkH:'تم الشراء (تجربة) ✓',shopOkP:x=>`اخترت: ${x}. هذي تجربة — الشراء الحقيقي قريب، وما انخصم منك شي.`,cur:'ر.ق',
@@ -3149,7 +3149,7 @@ function deckHTML(){
 function deckFit(){const s=mbody.querySelector('[data-deck] .slide');if(!s||modal.hidden)return;s.style.zoom='';let z=1;for(let i=0;i<20&&mbody.scrollHeight>mbody.clientHeight+2&&z>.45;i++){z-=.035;s.style.zoom=z.toFixed(3)}}
 function deckGo(n){deckI=n;mbody.innerHTML=deckHTML();deckFit();mbody.querySelector('[data-d=next],[data-m=close]')?.focus()}
 addEventListener('resize',()=>requestAnimationFrame(deckFit));document.fonts?.ready.then(()=>deckFit());
-const TH_GROUPS=[['gulf',['qatar','saudi','kuwait','bahrain','uae','oman']],['heritage',['islamic','majlis','desert','garangao','food','games','souq','wedding']],['world',['sea','farm','fruits','space','continents']],['sport',['heroes','gym']],['life',['people','menwear','girls','body','phones','cars']],['near',['port']],['mystery',['detective','hackers','pirates','cyber']],['fun',['office']]];
+const TH_GROUPS=[['gulf',['qatar','saudi','kuwait','bahrain','uae','oman']],['heritage',['islamic','majlis','desert','garangao','food','games','souq','wedding']],['world',['sea','port','farm','fruits','space','continents']],['sport',['heroes','gym']],['life',['people','menwear','girls','body','phones','cars']],['mystery',['detective','hackers','pirates','cyber']],['fun',['office']]];
 function thGroups(){const seen=new Set(),out=[];for(const [g,ks] of TH_GROUPS){const f=ks.filter(k=>THEMES[k]);f.forEach(k=>seen.add(k));if(f.length)out.push([g,f])}const rest=Object.keys(THEMES).filter(k=>!seen.has(k));if(rest.length)out.push(['more',rest]);return out}
 const xBtn=()=>`<div class="xbar"><button type="button" class="xbtn" data-m="close" aria-label="${t('xClose')}">✕</button></div>`;
 let repT='bug';
