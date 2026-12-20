@@ -1068,6 +1068,10 @@ main:has(.hrails){max-width:1560px}
 .whfs .tugc h2{font-size:clamp(22px,3.4vw,40px)}.whfs #spinBtn{width:auto;min-width:min(80vw,360px);padding-inline:40px;font-size:clamp(20px,2.4vw,28px)}
 .tugfs.hfs .tugc{max-width:1200px}.tugfs.hfs .tugc h2{font-size:clamp(24px,3.4vw,42px)}.tugfs.hfs{touch-action:auto}
 .tggo{width:auto;min-width:min(80vw,320px);padding-inline:40px;margin:10px auto 0;font-size:clamp(20px,2.4vw,28px)}.tgwait{opacity:.75;font-weight:700;margin:6px 0}
+.ov.ontop{z-index:60}
+.brk>button.big{color:#1e2a78!important;background:#fff!important}
+.brk .brkrules{margin-top:6px;width:auto;min-width:200px;padding:10px 28px;border-radius:999px;background:rgba(255,255,255,.14)!important;color:#fff!important;border:2px solid rgba(255,255,255,.55)!important;font-weight:800;font-size:clamp(16px,2vw,20px);box-shadow:none}
+.brk .brkrules:hover{background:rgba(255,255,255,.24)!important}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2280,16 +2284,18 @@ const brkLeft=()=>{const b=G?.brk;if(!b||!b.end)return 0;return Math.max(0,(role
 const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function brkTimeHTML(){const b=G.brk;if(!b.end)return '';const ms=brkLeft();return `<div class="btime${ms?'':' done'}" data-btime dir="ltr">${mmss(ms)}</div>`}
 function brkSync(){
-  const el=document.getElementById('brk'),on=!!G?.brk&&(role==='host'||(G.phase!=='lobby'&&players().some(p=>p.pid===pid)));if(on&&role!=='host'){closeModal();document.activeElement?.blur?.()}
+  const el=document.getElementById('brk'),on=!!G?.brk&&(role==='host'||(G.phase!=='lobby'&&players().some(p=>p.pid===pid)));if(on&&role!=='host'&&(el.hidden||el.dataset.bid!==String(G.brk.id))){el.dataset.bid=G.brk.id;closeModal();document.activeElement?.blur?.()}
   if(!on){if(!el.hidden&&!el.classList.contains('bfout')){el.classList.remove('bfin','on');el.classList.add('bfout');clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true;el.innerHTML='';el.classList.remove('bfout')},1130)}return}
   if(el.classList.contains('bfout')){clearTimeout(el._t);el.classList.remove('bfout')}
   const k=G.brk.id+':'+L()+':'+role;if(el.dataset.k!==k||el.hidden){el.dataset.k=k;const host=role==='host';
-    el.innerHTML=`<h2>${host?'':'☕ '}${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${host?`<button class="big" data-brk="end">${t('brkEnd')}</button>`:`<p class="brkwait">${t('brkWaitHost')}</p>`}`;if(el.hidden)el.classList.add('bfin');el.classList.add('on');el.hidden=false}
+    el.innerHTML=`<h2>${host?'':'☕ '}${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${host?`<button class="big" data-brk="end">${t('brkEnd')}</button>${brkRulesBtn()}`:`<p class="brkwait">${t('brkWaitHost')}</p>${brkRulesBtn()}`}`;if(el.hidden)el.classList.add('bfin');el.classList.add('on');el.hidden=false}
 }
 setInterval(()=>{const b=G?.brk;if(!b||!b.end)return;const ms=brkLeft();
   document.querySelectorAll('[data-btime]').forEach(e=>{const v=mmss(ms);if(e.textContent!==v)e.textContent=v;e.classList.toggle('done',!ms)});
   if(!ms){document.querySelectorAll('[data-bsub]').forEach(e=>e.textContent=t('brkDone'));if(role==='host'&&brkRang!==b.id){brkRang=b.id;sfx('bell');brkEnd()}}},250);
+function brkRulesBtn(){return `<button type="button" class="brkrules" data-brk="rules">📖 ${t('rulesBtn')}</button>`}
 document.getElementById('brk').addEventListener('click',e=>{if(e.target.closest('[data-brk=end]')&&role==='host')brkEnd()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-brk=rules]'))openRules()});
 function brkHTML(){
   const o=[[2,t('brkMin',2)],[5,t('brkMin',5)],[10,t('brkMin',10)],[15,t('brkQuarter')]];
   return `<h2 id="mt">${t('brkH')}</h2><div class="brkopts">${o.map(([m,l],i)=>`<button class="brkc" style="--c:${['#2563eb','#3b59ec','#514fec','#6644ed'][i]}" data-bm="${m}">${l}</button>`).join('')}<button class="brkc wide" style="--c:#7c3aed" data-bm="0">${t('brkNoTimer')}</button></div><div class="btns"><button class="brkx" data-m="close">${t('cancel')}</button></div>`;
@@ -2862,7 +2868,7 @@ function phoneView(){
   const nc=netCard()+bellBar();
   if(!G)return nc||`<section class="card hand"><h2>${t('noGame')}</h2><p>${t('noGameP')}</p></section>`;
   const mi=meIdx(),mine=players()[mi];
-  const brkWrap=inner=>`<section class="brk brkin" role="status"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}<div class="card brkcard">${inner}</div><p class="brkwait">${t('brkWaitHost')}</p></section>`;
+  const brkWrap=inner=>`<section class="brk brkin" role="status"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}<div class="card brkcard">${inner}</div><p class="brkwait">${t('brkWaitHost')}</p>${brkRulesBtn()}</section>`;
   const edUI=()=>`<button type="button" class="ghost edbtn" data-a="edOpen">✏️ ${t('changeName')}</button>${editOpen?`<div class="edov" data-a="edBg"><div class="edbox" role="dialog" aria-modal="true" aria-labelledby="edh"><div class="xbar"><button type="button" class="xbtn" data-a="edClose" aria-label="${t('xClose')}">✕</button></div><h2 id="edh">${t('changeName')}</h2>${err?`<p class="err" role="alert">${esc(err)}</p>`:''}${nmForm(t('edSave'))}</div></div>`:''}`;
   const nmForm=(btn,ph)=>`<form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"${ph?` placeholder="${t('namePh')}"`:''}></label>${avPicker()}<button class="big" style="margin-top:14px">${btn}</button></form>`;
   if(G.brk&&!mine){
@@ -2875,7 +2881,7 @@ function phoneView(){
   if(G.brk&&G.phase!=='lobby')return `${nc}<section class="card hand brkph"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${mine?`${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div>`:''}</section>`;
   if(G.brk&&G.phase==='lobby'&&mine)return `<section class="brk brkin" role="status"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}
     <div class="card brkcard">${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p class="small-note">${t('brkLobbyEdit')}</p>${edUI()}</div>
-    <p class="brkwait">${t('brkWaitHost')}</p></section>`;
+    <p class="brkwait">${t('brkWaitHost')}</p>${brkRulesBtn()}</section>`;
   if(G.phase==='lobby'){
     if(mine)return `${nc}<section class="card hand"><p>${t('inAs')}</p>${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p>${t('waitDeal',players().length)}</p>${(()=>{const rd=G.lrdy||{},me=!!rd[pid],n=players().filter(p=>rd[p.pid]).length;return `<button class="big lrbtn${me?' on':''}" data-a="lrdy">${me?t('lrMeOn'):t('lrMe')}</button><p class="small-note">${t('lrCount',n,players().length)}</p>`})()}${themeBanner()}${TEAMS()?`<p><span class="tag">${t('tModeLobby')}</span>${mateOf(pid)?` <span class="tag">${t('tMateLobby',esc(nameOf(mateOf(pid))))}</span>`:''}</p>`:''}
       ${edUI()}</section>`+emoBar();
@@ -3953,7 +3959,7 @@ for(const ev of ['blur','pagehide'])addEventListener(ev,()=>{if(showSym)setPeek(
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&showSym)setPeek(false)});
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');let lastFocus=null;
 function openModal(html){lastFocus=document.activeElement;mbody.classList.remove('wide','thw');mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
-function closeModal(){modal.hidden=true;mbody.classList.remove('shopw','repw','cusw');lastFocus?.focus?.()}
+function closeModal(){modal.hidden=true;modal.classList.remove('ontop');mbody.classList.remove('shopw','repw','cusw');lastFocus?.focus?.()}
 modal.addEventListener('click',e=>{if(e.target===modal)return closeModal();const b=e.target.closest('[data-m]');if(!b)return;closeModal();if(b.dataset.m==='leave'){leaving=true;send({type:'leave'})}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();else if(e.key==='Escape'&&editOpen){editOpen=false;err='';render()}});
 /* ---------- rules as a short slide deck ---------- */
@@ -4048,7 +4054,8 @@ mbody.addEventListener('click',e=>{
   const sc=e.target.closest('[data-shop]');if(sc){mbody.innerHTML=shopHTML(sc.dataset.shop);mbody.scrollTop=0;mbody.querySelector('button:not(.xbtn)')?.focus();return}
   const by=e.target.closest('[data-buy]');if(by){mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('shopOkH')}</h2><p>${t('shopOkP',SHOPN[L()][by.dataset.buy])}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button><button class="ghost" data-shop="">${t('shopBack')}</button></div>`;return}
 });
-document.getElementById('rulesBtn').addEventListener('click',()=>{deckI=0;openModal(deckHTML());mbody.classList.add('wide');deckFit();requestAnimationFrame(deckFit)});
+function openRules(){deckI=0;openModal(deckHTML());modal.classList.toggle('ontop',!!G?.brk);mbody.classList.add('wide');deckFit();requestAnimationFrame(deckFit)}
+document.getElementById('rulesBtn').addEventListener('click',openRules);
 mbody.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,a=b.dataset.d;deckGo(a==='prev'?Math.max(0,deckI-1):a==='next'?Math.min(D.length-1,deckI+1):+a)});
 addEventListener('keydown',e=>{if(modal.hidden||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,fw=L()==='ar'?'ArrowLeft':'ArrowRight',bk=L()==='ar'?'ArrowRight':'ArrowLeft';if(e.key===fw&&deckI<D.length-1)deckGo(deckI+1);else if(e.key===bk&&deckI>0)deckGo(deckI-1)});
 {let sx=null;mbody.addEventListener('touchstart',e=>{sx=mbody.querySelector('[data-deck]')?e.touches[0].clientX:null},{passive:true});
