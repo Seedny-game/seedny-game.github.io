@@ -1058,6 +1058,11 @@ main:has(.hrails){max-width:1560px}
 .tugfs .tugbtn b{font-size:clamp(26px,7vw,40px)}
 /* ghost vote window */
 .gpbox .ghostic{font-size:60px}.gpbox .opps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gpbox .gpq{font-size:17px}
+/* who-goes-first pictures */
+.fmo .fmi{display:grid;place-items:center;height:110px}.fmo .fmi .fmsvg{height:100%;width:auto;max-width:100%}
+:root:not([data-mode=light]) .fmsvg circle[fill="#fff"]{fill:#f5f3ff}
+.tgic{display:inline-block;vertical-align:middle;height:1.3em}.tgic .fmsvg{height:100%;width:auto}
+.dfirst i .fmsvg{height:44px;width:auto}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2117,15 +2122,15 @@ function tugStatus(){const T=G.tug;
   const w=T[T.win||'L'];
   if(T.st==='done'){const nm=T.tm?tName(T.win==='R'?1:0):esc(nameOf(w[0]));return `<p class="tgs win">🏆 ${t('tugStarts',nm)}</p>`}
   return `<p class="tgs win">${t('tugSideWin',w.map(id=>esc(nameOf(id))).join('، '))}</p>`}
-function fmChoiceHTML(){return `<section class="card center fmc"><h2>${t('fmH')}</h2><p>${t('fmP')}</p><div class="fmopts"><button class="fmo" data-a="fmWheel"><span class="fmi">🎡</span><b>${t('fmWheel')}</b><small>${t('fmWheelP')}</small></button><button class="fmo tg" data-a="fmTug"><span class="fmi">🪢</span><b>${t('fmTug')}</b><small>${t('fmTugP')}</small></button></div></section>`}
-function tugHostHTML(){return `<section class="card center tugc"><h2>🪢 ${tugTitle()}</h2>${tugArena(true)}${tugStatus()}</section>`}
+function fmChoiceHTML(){return `<section class="card center fmc"><h2>${t('fmH')}</h2><p>${t('fmP')}</p><div class="fmopts"><button class="fmo" data-a="fmWheel"><span class="fmi">${FMWHL}</span><b>${t('fmWheel')}</b><small>${t('fmWheelP')}</small></button><button class="fmo tg" data-a="fmTug"><span class="fmi">${FMTUG}</span><b>${t('fmTug')}</b><small>${t('fmTugP')}</small></button></div></section>`}
+function tugHostHTML(){return `<section class="card center tugc"><h2><span class="tgic">${FMTUG}</span> ${tugTitle()}</h2>${tugArena(true)}${tugStatus()}</section>`}
 let tugPend=0,tugMine=0,tugFlushIv=0;
 function tugPhoneHTML(){const T=G.tug,side=T.L.includes(pid)?'L':T.R.includes(pid)?'R':'';
   if(!tugFlushIv)tugFlushIv=setInterval(()=>{if(tugPend&&G?.tug?.st==='pull'){send({type:'tug',c:Math.min(8,tugPend)});tugPend=0}if(!G?.tug){clearInterval(tugFlushIv);tugFlushIv=0;tugMine=0}},250);
   if(T.st!=='pull')tugMine=0;
   const sideTx=side?`<p class="tgme s${side}">${t(side==='L'?'tugYouL':'tugYouR')}</p>`:`<p class="tgme">${t('tugWatch')}</p>`;
   const btn=side&&T.st==='pull'?`<button type="button" class="tugbtn s${side}" data-tug="1" aria-label="${t('tugTap')}"><span>${t('tugTap')}</span><b class="tgn">${tugMine}</b></button>`:'';
-  return `<div class="tugfs${side?' s'+side:''}${btn?' pull':''}" role="dialog" aria-modal="true" aria-label="${t('fmTug')}"><section class="tugc ph"><h2>🪢 ${tugTitle()}</h2>${sideTx}${tugArena(false)}${btn?'':tugStatus()}</section>${btn}</div>`}
+  return `<div class="tugfs${side?' s'+side:''}${btn?' pull':''}" role="dialog" aria-modal="true" aria-label="${t('fmTug')}"><section class="tugc ph"><h2><span class="tgic">${FMTUG}</span> ${tugTitle()}</h2>${sideTx}${tugArena(false)}${btn?'':tugStatus()}</section>${btn}</div>`}
 app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tug]');if(!b)return;e.preventDefault();if(G?.tug?.st!=='pull')return;tugPend++;tugMine++;const n=b.querySelector('.tgn');if(n)n.textContent=tugMine;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');try{navigator.vibrate?.(8)}catch(x){}});
 
 /* ================= TEAMS MODE (2 v 2): a scout finds things out, a hunter guesses ================= */
@@ -2430,6 +2435,7 @@ function tableHTML(){
 }
 /* final ranking: the last one standing first, then whoever was knocked out latest */
 const ranking=()=>players().slice().sort((a,b)=>((G?.pts?.[b.pid]||0)-(G?.pts?.[a.pid]||0))||((b.out?b.outAt||0:1e9)-(a.out?a.outAt||0:1e9)));
+const FMWHL='<svg class="fmsvg" viewBox="0 0 64 66" aria-hidden="true"><circle cx="32" cy="34" r="29" fill="#fff" stroke="#1f1a3d" stroke-width="3"/><path d="M32 34L32.0 7.0A27 27 0 0 1 55.4 20.5Z" fill="#ef4444"/><path d="M32 34L55.4 20.5A27 27 0 0 1 55.4 47.5Z" fill="#f5c400"/><path d="M32 34L55.4 47.5A27 27 0 0 1 32.0 61.0Z" fill="#22b35e"/><path d="M32 34L32.0 61.0A27 27 0 0 1 8.6 47.5Z" fill="#3b6ff6"/><path d="M32 34L8.6 47.5A27 27 0 0 1 8.6 20.5Z" fill="#8b45e8"/><path d="M32 34L8.6 20.5A27 27 0 0 1 32.0 7.0Z" fill="#f45bb5"/><circle cx="32" cy="34" r="5" fill="#fff" stroke="#1f1a3d" stroke-width="2.5"/><path d="M26 2h12l-6 11z" fill="#1f1a3d"/></svg>',FMTUG='<svg class="fmsvg" viewBox="0 0 120 66" aria-hidden="true"><path d="M4 60H116" stroke="#cbb68f" stroke-width="3" stroke-linecap="round"/><path d="M8 34H112" stroke="#a0703a" stroke-width="4.5" stroke-linecap="round"/><path d="M8 34H112" stroke="#d9a866" stroke-width="2" stroke-dasharray="3 4"/><path d="M60 34v12l7-6z" fill="#facc15" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/><path d="M60 30v8" stroke="#6b7280" stroke-width="2"/><g stroke="#ef4444" stroke-width="5" stroke-linecap="round" fill="none"><path d="M17 23 L25 40"/><path d="M25 40 L37 58"/><path d="M25 40 L28 58"/><path d="M17 23 L36 34"/></g><circle cx="13" cy="15" r="6.5" fill="#ef4444"/><g stroke="#3b6ff6" stroke-width="5" stroke-linecap="round" fill="none"><path d="M103 23 L95 40"/><path d="M95 40 L83 58"/><path d="M95 40 L92 58"/><path d="M103 23 L84 34"/></g><circle cx="107" cy="15" r="6.5" fill="#3b6ff6"/></svg>';
 const CROWN='<svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 36 L8 8 L22 22 L32 4 L42 22 L56 8 L60 36 Z" fill="#ffc53d" stroke="#e09a00" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="24" r="4" fill="#ff4b6e"/><circle cx="16" cy="27" r="3" fill="#4f7dff"/><circle cx="48" cy="27" r="3" fill="#2ecc71"/></svg>';
 function podiumHTML(anim){
   const r=ranking().slice(0,3),order=r.length>=3?[1,0,2]:[1,0];
@@ -3935,7 +3941,7 @@ const DECK={
   {ic:'🎯',h:'The idea',p:['Everyone gets a secret symbol: a colour and a shape.','Work out the others\' symbols and knock them out.','The last player standing wins.'],v:'syms'},
   {ic:'📱',h:'Join in',p:['Scan the QR code on the big screen.','Type your name and pick an animal. 2 to 12 players.','Hold "Your secret symbol" to peek. Let go and it hides.']},
   {ic:'🧩',h:'Symbols and lives',p:['No two players ever share a symbol.','All 6 colours and all 6 shapes are always in play, whatever the number of players. From 7 players you get an extra life. The host can change this in Customize.'],v:'tiers'},
-  {ic:'🪢',h:'Who goes first?',p:['After the symbols are dealt, the host picks how to decide who starts.','Spin the wheel: luck picks the first player.','Tug of war: players split into left and right. Tap the big button on your phone as fast as you can; the faster side pulls the rope and wins.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.'],v:'first'},
+  {ic:'🎡',h:'Who goes first?',p:['After the symbols are dealt, the host picks how to decide who starts.','Spin the wheel: luck picks the first player.','Tug of war: players split into left and right. Tap the big button on your phone as fast as you can; the faster side pulls the rope and wins.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.'],v:'first'},
   {ic:'🔁',h:'Your turn',p:['Choose an opponent.','They agree, or distract you: they tell you a symbol, the truth or a bluff. 30 seconds with no answer counts as agree.','Then guess their colour and shape.'],v:'flow'},
   {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point.','Wrong: you lose a heart, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
   {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them straight back.','When only two players are left, they guess each other turn by turn.']},
@@ -3951,7 +3957,7 @@ const DECK={
   {ic:'🎯',h:'الفكرة',p:['كل لاعب عنده رمز سري: لون وشكل.','اكشف رموز الباقين وطلّعهم من اللعبة.','آخر واحد يبقى هو الفايز.'],v:'syms'},
   {ic:'📱',h:'الدخول',p:['امسح كود QR اللي على الشاشة الكبيرة.','اكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.','اضغط مطوّل على «رمزك السري» عشان تشوفه، وشيل إصبعك يختفي.']},
   {ic:'🧩',h:'الرموز والغلطات',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل الألوان الـ6 وكل الأشكال الـ6 موجودة دايماً، مهما كان عدد اللاعبين. ومن 7 لاعبين تزيد غلطة. والمضيف يقدر يغيّرها من التخصيص.'],v:'tiers'},
-  {ic:'🪢',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار طريقة تحدد مين يبدأ.','عجلة الحظ: العجلة تختار أول لاعب.','شد الحبل: اللعيبة يتوزعون يسار ويمين. اضغطوا الزر الكبير في جوالاتكم بأسرع ما تقدرون، والجهة الأسرع تسحب الحبل وتفوز.','الفايزين يتوزعون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق تكون جولة وحدة، فريق ضد فريق.'],v:'first'},
+  {ic:'🎡',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار طريقة تحدد مين يبدأ.','عجلة الحظ: العجلة تختار أول لاعب.','شد الحبل: اللعيبة يتوزعون يسار ويمين. اضغطوا الزر الكبير في جوالاتكم بأسرع ما تقدرون، والجهة الأسرع تسحب الحبل وتفوز.','الفايزين يتوزعون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق تكون جولة وحدة، فريق ضد فريق.'],v:'first'},
   {ic:'🔁',h:'دورك',p:['اختر خصم.','هو يوافق، أو يشتّتك: يقول لك رمز، صج ولا كذب. إذا ما رد خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله.'],v:'flow'},
   {ic:'💡',h:'صح أو غلط',p:['صح: يطلع من اللعبة وتاخذ نقطة.','غلط: تخسر قلب، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
   {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يرد عليه على طول.','إذا بقى لاعبين بس، يخمّنون على بعض دور بدور.']},
@@ -3969,7 +3975,7 @@ function deckVis(v){
     return `<div class="dv tiers">${R.map(r=>`<div><b dir="ltr">${r[0]}</b><small>${L()==='ar'?'لاعب':'players'}</small><span dir="ltr">${r[1]}</span><em>${'❤️'.repeat(+r[2])}</em></div>`).join('')}</div>`}
   if(v==='flow'){const a=L()==='ar'?['اختر','يوافق / يشتّت','خمّن']:['Choose','Agree / distract','Guess'];return `<div class="dv flow">${a.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join(`<b aria-hidden="true">${L()==='ar'?'←':'→'}</b>`)}</div>`}
   if(v==='hints')return `<div class="dv hints">${hintHTML({h:'c'})}${hintHTML({h:'s'})}${hintHTML({h:'n'})}</div>`;
-  if(v==='first')return `<div class="dv dfirst"><span><i>🎡</i><b>${t('fmWheel')}</b></span><em>${L()==='ar'?'أو':'or'}</em><span><i>🪢</i><b>${t('fmTug')}</b></span></div>`;
+  if(v==='first')return `<div class="dv dfirst"><span><i>${FMWHL}</i><b>${t('fmWheel')}</b></span><em>${L()==='ar'?'أو':'or'}</em><span><i>${FMTUG}</i><b>${t('fmTug')}</b></span></div>`;
   if(v==='boxes'){const P=['#ef4444','#3b6ff6','#22b35e','#8b45e8'];return `<div class="dv dboxes">${P.map((c,i)=>`<span class="${i===2?'win':''}">${boxSVG('gift',c)}${i===2?'<b>+1</b>':''}</span>`).join('')}</div>`}
   if(v==='cards')return `<div class="dv dcards">${CARD_KINDS.map(k=>`<div class="k-${k}"><span>${cIc(k)}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>`).join('')}</div>`;
   return '';
