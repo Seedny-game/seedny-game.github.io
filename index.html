@@ -610,6 +610,8 @@ main:has(.hrails){max-width:1560px}
 /* ---------- theme intro scenes ---------- */
 .thfx{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:1fr auto;place-items:center;cursor:pointer;overflow:hidden;animation:fxIn .35s ease both}
 .thfx.out{animation:fxOut .38s ease forwards}
+.kme{padding:3px 12px;border-radius:999px;background:var(--kc);color:#fff;font-weight:900;font-size:15px;animation:kIn .3s ease both}
+@media (max-width:520px){.ko-plank .kstage{transform:scale(.85)}}
 .ko{display:grid;justify-items:center;gap:8px;margin:6px auto}
 .kstage{position:relative;display:grid;place-items:center;min-width:150px;min-height:120px}
 .kav{position:relative;z-index:2}
@@ -1205,6 +1207,7 @@ Object.assign(TX.en,{brkLobbyEdit:'The game hasn\'t started yet, so you can stil
 Object.assign(TX.en,{brkWaitEdit:'You are not in this round, so you can still change your name and animal.'});Object.assign(TX.ar,{brkWaitEdit:'أنت مو داخل هالجولة، تقدر تغيّر اسمك وحيوانك.'});
 Object.assign(TX.en,{lrOn:'✅ Ready',lrOff:'⏳ Not ready',lrAllGo:'✅ Everyone is ready: start!',lrForce:(n,m)=>`⏩ Start anyway (${n}/${m} ready)`,lrMe:'✋ I\'m ready',lrMeOn:'✅ Ready! (tap to undo)',lrCount:(n,m)=>`${n} of ${m} players ready`,});Object.assign(TX.ar,{lrOn:'✅ جاهز',lrOff:'⏳ مو جاهز',lrAllGo:'✅ الكل جاهز: ابدأ!',lrForce:(n,m)=>`⏩ ابدأ إجباري (${n}/${m} جاهزين)`,lrMe:'✋ أنا جاهز',lrMeOn:'✅ جاهز! (اضغط للتراجع)',lrCount:(n,m)=>`${n} من ${m} لاعبين جاهزين`,});
 Object.assign(TX.en,{lrTeamOk:'✅ Team ready',lrTeam:n=>`⏳ ${n}/2 ready`});Object.assign(TX.ar,{lrTeamOk:'✅ الفريق جاهز',lrTeam:n=>`⏳ ${n}/2 جاهزين`});
+Object.assign(TX.en,{koMe:"That's you!"});Object.assign(TX.ar,{koMe:'هذا أنت!'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',near:'Close to home',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -2924,9 +2927,9 @@ const KO={'':['stamp','#ef4444','Busted!','انكشف!'],qatar:['stamp','#8a1538
  sea:['sink','#1fa2c7','Sank!','غرق!','#1fa2c7'],farm:['drop','#5a9a35','Back to the barn','رجع الحظيرة'],fruits:['pow','#e11d48','Squeezed!','انعصر!'],space:['float','#8b5cf6','Lost in space','ضاع في الفضاء'],continents:['float','#1d5fa8','Off the map','طار برّا الخريطة'],heroes:['pow','#c92a2a','Defeated!','انهزم!'],gym:['drop','#e0b400','Out of breath!','طاح من التعب!'],body:['stamp','#e5486e','To the ER!','على الطوارئ!'],
  people:['stamp','#3b6ff6','Exposed!','انكشف!'],girls:['stamp','#e0569b','Secret out!','انكشف السر!'],phones:['hack','#7c7cff','Connection lost','انقطع الاتصال'],cars:['stamp','#d4a400','License revoked','انسحبت الرخصة'],
  souq:['stamp','#c06a2b','Sold!','انباع!'],port:['stamp','#ea580c','Shipped off!','انشحن!'],wedding:['stamp','#c9a227','No eidiya for you!','راحت عليه العيدية!'],detective:['stamp','#b3263b','Arrested','قُبض عليه'],hackers:['hack','#22c55e',"You've been hacked",'تم اختراقك'],pirates:['plank','#d4a017','Walked the plank!','مشى على اللوح!'],cyber:['hack','#e11d48','Access blocked','تم حظره'],office:['stamp','#dc2626','Your services are terminated','تم إنهاء خدماتك']};
-function koHTML(p){const [fx,c,en,ar,w]=KO[G?.theme||'']||KO[''],tx=esc(L()==='ar'?ar:en);
+function koHTML(p){const [fx,c,en,ar,w]=KO[G?.theme||'']||KO[''],tx=esc(L()==='ar'?ar:en),me=role==='phone'&&p&&p.pid===pid;if(me)try{navigator.vibrate?.([90,60,90,60,260])}catch(e){}
   const ex=fx==='plank'?'<i class="kplank"></i><i class="kwave"></i><i class="ksplash"></i>':fx==='sink'?'<i class="kwave"></i><i class="kbub"></i><i class="kbub b2"></i>':fx==='pow'?'<i class="kburst"></i>':'';
-  return `<div class="ko ko-${fx}" style="--kc:${c};--kw:${w||'#1fa2c7'}"><div class="kstage">${ex}<div class="kav">${avTag(p,'lg')}</div>${fx==='stamp'?`<b class="kstamp">${tx}</b>`:''}</div>${fx==='hack'?`<div class="kterm"><span>&gt; ./breach --target ${esc(p?.name||'')}</span><b>${tx}</b></div>`:fx==='stamp'?'':`<b class="klab">${tx}</b>`}</div>`}
+  return `<div class="ko ko-${fx}" style="--kc:${c};--kw:${w||'#1fa2c7'}">${me?`<b class="kme">${t('koMe')}</b>`:''}<div class="kstage">${ex}<div class="kav">${avTag(p,'lg')}</div>${fx==='stamp'?`<b class="kstamp">${tx}</b>`:''}</div>${fx==='hack'?`<div class="kterm"><span>&gt; ./breach --target ${esc(p?.name||'')}</span><b>${tx}</b></div>`:fx==='stamp'?'':`<b class="klab">${tx}</b>`}</div>`}
 function fxResult(Ls){
   const g=pOf(Ls.g),tp=pOf(Ls.t),tn=esc(tp?.name||''),gn=esc(g?.name||''),s=glab(Ls);clearTimeout(fxT);
   if(Ls.sv){
