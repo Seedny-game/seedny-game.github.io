@@ -979,7 +979,7 @@ main:has(.hrails){max-width:1560px}
 .slide{box-sizing:border-box;overflow:hidden}.slide .sin{display:flex;flex-direction:column;align-items:center;width:100%}
 /* host ⋮ menu: always pinned to the top-left corner of the player box */
 .trow,.trow2{position:relative}.trow:has(.pmw),.trow2:has(.pmw){padding-left:36px}
-.pmw{position:absolute!important;top:5px;left:5px;margin:0!important;z-index:20}.pmw:has(.pmm){z-index:45}.pmw .pmm{left:0;right:auto;inset-inline-start:auto}
+.pmw{position:absolute!important;top:5px;left:5px;margin:0!important;z-index:2}.pmw:has(.pmm){z-index:6}.pmw .pmm{left:0;right:auto;inset-inline-start:auto}
 /* hearts sit under the player's name, the middle is left for hints */
 .nmc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}.nmc .strikes{margin:0;justify-content:flex-start}
 /* hint boxes in each player row: colour + shape. Name+hearts on one side, boxes next, status tags stacked in their own column, so nothing moves */
@@ -1009,6 +1009,34 @@ main:has(.hrails){max-width:1560px}
 .cpic{font-size:46px;line-height:1}.cpic svg{width:52px;height:52px}
 .cpbox.them{border:3px solid #f59e0b}.cpbox.them .cpic{animation:ndShake .5s .2s 2}
 .cpres{display:inline-flex;align-items:center;gap:10px;margin:8px auto 2px;padding:10px 18px;border-radius:16px;background:var(--panel2);border:2px solid var(--line);font-size:20px}.cpres .hsc{width:30px;height:30px}.cpres .hss{width:34px;height:34px}.cpres small{font-size:12px;color:var(--mut)}
+/* play layout: slim turn bar + players fill the screen */
+.turnbar{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:0 0 14px;border-radius:18px;background:var(--panel);border:2px solid var(--line);box-shadow:0 6px 18px -12px rgba(20,10,60,.35)}
+.turnbar .note{margin:0;flex:0 1 auto;font-size:13px;padding:6px 10px}
+.tbmain{flex:1 1 auto;min-width:0}
+.turnbar .stepinfo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px}
+.turnbar .stepinfo p{margin:0}.turnbar .stepinfo .small-note{margin:0}
+.turnbar .fxrow{display:flex;align-items:center;gap:6px}
+.turnbar .av.lg,.turnbar .fxrow .av{width:44px!important;height:44px!important;font-size:26px}
+.turnbar .cdw,.turnbar .cdw.huge,.turnbar .cdw.huge.talk{width:58px;height:58px;margin:0}.turnbar .cdw .cdn,.turnbar .cdw.huge .cdn{font-size:22px}
+.turnbar .claim{margin:0}.turnbar .tbtns{display:flex;gap:6px;margin:0}.turnbar .tbtns button{min-height:34px;padding:4px 10px;font-size:13px}
+.tbl{font-weight:800;color:var(--mut)}.tbn{font:400 26px/1 'Lilita One',Lalezar,sans-serif;color:var(--blue2)}
+.logbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px!important;border-radius:12px!important;background:var(--panel2)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;box-shadow:none!important;font-size:14px}
+.logbtn i{font-style:normal;font-weight:900;min-width:22px;height:22px;display:grid;place-items:center;border-radius:11px;background:var(--blue);color:#fff;font-size:12px;padding:0 6px}
+[data-logm] .log{max-height:none}.logh{margin:16px 0 6px;font-size:15px;color:var(--mut)}
+/* host: players are the whole screen, bigger and clearer */
+.hplay>.card{padding:18px 20px}
+.hplay .table{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px}
+.hplay .trow{padding:14px 16px;border-radius:18px;min-height:96px}.hplay .trow:has(.pmw){padding-left:40px}
+.hplay .trow .nm{font-size:24px}.hplay .nmrow .av{width:60px;height:60px;font-size:36px}
+.hplay .strikes svg{width:22px;height:22px}.hplay .nmsub .tag{font-size:13px;padding:2px 9px}
+.hplay .hslot{min-width:84px;padding:6px 10px 8px;border-radius:14px}.hplay .hslot small{font-size:13px}
+.hplay .hsv{max-width:230px}.hplay .hsv b{font-size:16px}.hplay .hsc{width:26px;height:26px}.hplay .hss{width:28px;height:28px}
+.hplay .hxi s{font-size:14px}.hplay .hxi .hx{width:18px;height:18px}
+.hplay .trow.out{opacity:.7}
+.hplay .trow:not(.out)>.nots{flex:1 1 auto;justify-content:center}
+/* phone: bar on top; with nothing to do the table takes the whole width */
+@media (max-width:759px){.turnbar{flex-wrap:wrap;gap:8px;padding:8px 10px}.turnbar .note{flex:1 1 100%}.turnbar .logbtn b{display:none}}
+.pgrid.pplay.nomain{grid-template-columns:1fr}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1511,6 +1539,7 @@ Object.assign(TX.en,{cpUsed:k=>`You used ${k}`,cpScout:n=>`${n}'s shape is:`,cpP
  cpOnYou:(n,k)=>`${n} used ${k} on you!`,cpOnYou_scout:'They now know your shape.',cpOnYou_peek:'They now know your colour.',cpOnYou_spy:'They now know your secret card.',cpOnYou_redirect:'They passed their turn to you: you have to guess now!'});
 Object.assign(TX.ar,{cpUsed:k=>`استخدمت «${k}»`,cpScout:n=>`شكل رمز ${n}:`,cpPeek:n=>`لون رمز ${n}:`,cpSpy:n=>`كرت ${n} السري:`,cpLiar:x=>`أعلنت للكل: «رمزي ${x}»`,cpRedirect:n=>`${n} لازم يخمّن الحين بدالك.`,
  cpOnYou:(n,k)=>`${n} استخدم «${k}» عليك!`,cpOnYou_scout:'صار يعرف شكل رمزك.',cpOnYou_peek:'صار يعرف لون رمزك.',cpOnYou_spy:'صار يعرف كرتك السري.',cpOnYou_redirect:'حوّل دوره عليك: لازم تخمّن الحين!'});
+Object.assign(TX.en,{logNone:'No guesses yet.',logAll:'All guesses, newest first'});Object.assign(TX.ar,{logNone:'ما في تخمينات للحين.',logAll:'كل التخمينات، الأحدث فوق'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -2354,13 +2383,19 @@ const scoreTag=p=>G.phase==='over'&&G.score&&Object.keys(G.score).length?`<span 
 const peekTag=p=>{let o='';if(p.lie&&!p.out)o+=`<span class="tag lie">🎭 ${esc(lieTxt(p.lie))}؟</span>`;if(role!=='phone'||!myCard)return o;const k=myCard.pk;
   if(k?.t===p.pid){if(k.s&&okS(k.s))o+=`<span class="tag peek" title="${t('peekTitle')}">🔦 ${icon(k.s)} ${esc(shName(k.s))}</span>`;else if(k.c&&okC(k.c))o+=`<span class="tag peek" title="${t('peekTitle')}">🎨 <span class="sw" style="background:${hexOf(k.c)}"></span>${esc(cNm(k.c))}</span>`}
   const sp=myCard.sp;if(sp?.t===p.pid)o+=`<span class="tag peek">👁️ ${sp.k?`${cIc(sp.k)||''} ${t('card_'+sp.k)}${sp.u?' · '+t('cardUsed'):''}`:t('spyNone')}</span>`;return o};
+/* play screen: a slim turn bar on top, the players fill the screen, the guess history opens in its own window */
+const logItems=()=>`<ul class="log">${(G?.log||[]).slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),glab(l),l.ok||l.sv)}${l.sv?' 🛡️':l.ok?'':' '+hintHTML(l)}${l.mir?' '+MIRI:''}${l.ag?' 🎯':''}</li>`).join('')}</ul>`;
+const logModalHTML=()=>`${xBtn()}<div data-logm><h2 id="mt">📜 ${t('logHead')} (${G?.log?.length||0})</h2>${G?.last?lastBox():`<p class="small-note">${t('logNone')}</p>`}${G?.log?.length?`<h3 class="logh">${t('logAll')}</h3>${logItems()}`:''}</div>`;
+const logBtn=()=>`<button type="button" class="logbtn" data-a="logOpen" aria-label="${t('logHead')}"><span aria-hidden="true">📜</span><b>${t('logHead')}</b><i>${G?.log?.length||0}</i></button>`;
+function turnBarHTML(){if(!G||G.phase!=='play')return '';const c=players()[G.cur];
+  const body=G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<div class="stepinfo tbidle"><span class="tbl">${t('nowGuessing')}</span>${avTag(c,'lg')}<b class="tbn">${esc(c?.name||'')}</b><span class="small-note">${t('pickOnPhone',esc(c?.name||''))}</span></div>`;
+  return `<section class="turnbar">${noteHTML()}<div class="tbmain">${body}</div>${logBtn()}</section>`}
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
     <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''),p.out?'':`<span class="nmsub">${strikes(p)}${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`)}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
       :`<span class="nots">${G.phase==='play'?hintSlots(p.pid):''}${kickBtn(p)}</span>`}</div>`).join('')}</div>
-    ${G.log?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('logHead')} (${G.log.length})</summary><ul class="log">${G.log.slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),glab(l),l.ok||l.sv)}${l.sv?' 🛡️':l.ok?'':' '+hintHTML(l)}${l.mir?' '+MIRI:''}${l.ag?' 🎯':''}</li>`).join('')}</ul></details>`:''}
-    <p class="step">${t('tableNote')}</p></section>`;
+    ${G.phase==='play'?'':`<p class="step">${t('tableNote')}</p>`}</section>`;
 }
 /* final ranking: the last one standing first, then whoever was knocked out latest */
 const ranking=()=>players().slice().sort((a,b)=>((G?.pts?.[b.pid]||0)-(G?.pts?.[a.pid]||0))||((b.out?b.outAt||0:1e9)-(a.out?a.outAt||0:1e9)));
@@ -2712,7 +2747,7 @@ function hostView(){
   if(G.phase==='wheel'&&G.tug)return `${nc}${tugHostHTML()}`;
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
   if(G.phase==='play'){const c=players()[G.cur];
-    return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<p>${t('nowGuessing')}</p>${avTag(c,'lg')}<div class="who">${esc(c?.name)}</div><p>${t('pickOnPhone',esc(c?.name))}</p>`}${lastBox()}</section>${tableHTML()}</div>`}
+    return `${nc}<div class="hplay">${turnBarHTML()}${tableHTML()}</div>`}
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${rankCard()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section></div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${allSymHTML()}</div></div>`;
   return '';
 }
@@ -2798,18 +2833,18 @@ function phoneView(){
   if(G.phase==='wheel'&&G.tug)main=tugPhoneHTML();
   else if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('lookBigP')}</p></section>`;
   else if(G.phase==='play'){
-    if(mine.out&&mine.why!=='left')main=ghostUI(mine)+`<section class="card">${lastHTML()}</section>`;
-    else if(mine.out)main=`<section class="card hand"><h2>${t('youLeft')}</h2><p>${t('youLeftP')}</p>${lastHTML()}</section>`;
+    if(mine.out&&mine.why!=='left')main=ghostUI(mine);
+    else if(mine.out)main=`<section class="card hand"><h2>${t('youLeft')}</h2><p>${t('youLeftP')}</p></section>`;
     else if(G.cardP&&G.cardP.pid===pid)main=cardUI();
-    else if(G.cardP)main=`<section class="card hand">${cardWaitHTML()}</section>`;
-    else if(G.cur===mi)main=guessUI()+(G.last?`<section class="card">${lastHTML()}</section>`:'');
+    else if(G.cardP)main='';
+    else if(G.cur===mi)main=guessUI();
     else if(G.step&&G.step.t===pid)main=targetUI();
-    else if(G.step)main=`<section class="card hand">${stepInfoHTML()}</section>`;
-    else main=`<section class="card hand"><p>${t('nowGuessing')}</p>${avTag(players()[G.cur],'lg')}<div class="who">${esc(players()[G.cur]?.name)}</div>${lastHTML()}</section>`;
+    else main='';
   }
   else if(G.phase==='over'){const w=ranking()[0];return `${nc}<div class="overg"><div class="ovA"><section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div></section>${rankCard()}</div><div class="ovB">${scoreHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${allSymHTML()}</div></div>`+emoBar()}
   const sw=swapped&&!mine.out?`<section class="card swapc"><b>${t('swappedH')}</b><p>${t('swappedP')}</p><button class="ghost small" data-a="swapOk">${t('gotIt')}</button></section>`:'';
-  return nc+`<div class="pgrid"><div class="pgc">`+sw+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+emoBar()+(mine.out?'':'<div class="fabspace"></div>');
+  if(G.phase==='play')return nc+turnBarHTML()+`<div class="pgrid pplay${main?'':' nomain'}"><div class="pgc">`+sw+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+emoBar()+(mine.out?'':'<div class="fabspace"></div>');
+  return nc+`<div class="pgrid"><div class="pgc">`+sw+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+emoBar()+(mine.out?'':'<div class="fabspace"></div>');
 }
 
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>';
@@ -3751,6 +3786,7 @@ function render(){
   {const lb=document.getElementById('leaveBtn'),mine=players()[meIdx()];lb.textContent=t('leaveBtn');lb.hidden=!(role==='phone'&&G&&mine&&!mine.out&&G.phase!=='over')}
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
   const oldBrk=app.querySelector('.brkin');
+  if(!modal.hidden&&mbody.querySelector('[data-logm]')){const sc=mbody.scrollTop;mbody.innerHTML=logModalHTML();mbody.scrollTop=sc}
   app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView()+cardPopHTML():homeView());
   {const nb=app.querySelector('.brkin');if(nb&&!oldBrk)nb.classList.add('bfin');if(oldBrk&&!nb&&!document.getElementById('brk').classList.contains('on')){const c=oldBrk.cloneNode(true);c.classList.remove('bfin');c.classList.add('bfout');c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>c.remove(),1150)}}
   {const av=document.querySelector('.avs');if(av&&avsc)av.scrollTop=avsc}
@@ -3816,6 +3852,7 @@ app.addEventListener('click',e=>{
   else if(a==='unwait'){send({type:'leave'});return}
   else if(a==='tolobby'){if(role==='host'&&G?.phase==='over')toLobby()}
   else if(a==='cpClose'||(a==='cpBg'&&e.target===b)){cardPop=null;render()}
+  else if(a==='logOpen'){openModal(logModalHTML());mbody.classList.add('wide')}
   else if(a==='edOpen'){const me=players().find(p=>p.pid===pid)||G?.wait?.find(w=>w.pid===pid);if(me){draftName=me.name;draftAv=me.av}err='';editOpen=true;render();setTimeout(()=>document.getElementById('name')?.focus(),50)}
   else if(a==='edClose'||(a==='edBg'&&e.target===b)){editOpen=false;err='';render()}
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
