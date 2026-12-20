@@ -149,10 +149,24 @@ input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2p
 .ghostc .ghostic{font-size:54px;line-height:1;animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
 .swapc{background:#fff3d6;border-color:#f3c46b;color:#5a3d00}.swapc p{margin:4px 0 8px}
 .scores{display:grid;gap:8px}.srow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:14px;background:var(--panel2)}.srow .sv{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.srow b{font-size:18px;white-space:nowrap}
-.hint{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.hint{display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:5px 12px 5px 6px;border-radius:999px;font-size:14px;font-weight:800;white-space:nowrap;border:2px solid currentColor;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.hint .htx b{font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.hint .hsw{width:1.5em;height:1.5em;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px currentColor;flex:none}
+.hint .hic{width:1.6em;height:1.6em;display:inline-grid;place-items:center;background:#fff;border-radius:50%;padding:2px;flex:none}.hint .hic svg{width:100%;height:100%}
+.hint .hmk,.hint .hok{width:1.4em;height:1.4em;display:inline-grid;place-items:center;border-radius:50%;background:currentColor;flex:none}
+.hint .hmk{color:inherit}.hint .hmk,.hint .hok{font-size:.85em}
+.hint.h-c .hok,.hint.h-s .hok{background:#14a050;color:#fff}.hint.h-n .hmk{background:#d3314f;color:#fff}
+.lastbox{margin-top:14px;border-radius:20px;padding:10px 12px 12px;border:3px solid #d3314f;background:linear-gradient(180deg,rgba(211,49,79,.10),transparent)}
+.lastbox.ok{border-color:#14a050;background:linear-gradient(180deg,rgba(20,160,80,.12),transparent)}
+.lastbox .lbh{font-weight:900;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.75;text-align:start}
+.lastbox .result{margin-top:6px;background:transparent;padding:4px}
+.lastbox .result .mini{width:96px;height:96px}
+.lastbox .result>div>span{font-size:18px;font-weight:800}
+.lastbox .result strong{font-size:30px}
+.lastbox .hint{font-size:clamp(17px,2.2vw,24px);padding:6px 16px 6px 8px;margin-top:10px}
 .hint.h-c,.hint.h-s{background:#ddf7e6;color:#0d6b3a}.hint.h-n{background:#ffe0e7;color:#9b1e3a}
 .hint.hbig{font-size:clamp(18px,3vw,28px);padding:6px 18px;margin:6px 0}
-.notc{display:inline-flex;align-items:center;gap:2px}.notc i{font-style:normal;font-size:10px;font-weight:800;padding:1px 4px;border-radius:6px}
+.notc{display:inline-flex;align-items:center;gap:2px}.notc i{font-style:normal;font-size:11px;font-weight:900;padding:2px 6px;border-radius:7px;white-space:nowrap}
 .notc.h-c i,.notc.h-s i{background:#ddf7e6;color:#0d6b3a}.notc.h-n i{background:#ffe0e7;color:#9b1e3a}
 .nots{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;color:var(--mut);font-weight:700}
 .mini{width:26px;height:26px;background:var(--card);border-radius:7px;padding:2px;display:inline-block;vertical-align:middle;flex:none}
@@ -875,6 +889,7 @@ Object.assign(TX.ar,{discuss:'شتّت',youChosenP:'توافق ولا تشتّت
   claimTrue:(n,s)=>`${n} قال ${s}، وطلع صادق`,claimLie:(n,s)=>`${n} قال ${s}، وطلع يكذب`,claimSaid:(n,s)=>`${n} قال إن رمزه ${s}`});
 Object.assign(TX.en,{railS:'Shapes',railC:'Colours'});Object.assign(TX.ar,{railS:'الأشكال',railC:'الألوان'});
 Object.assign(TX.en,{toLobby:'Same players, change settings'});Object.assign(TX.ar,{toLobby:'نفس اللاعبين، غيّر الإعدادات'});
+Object.assign(TX.en,{lastG:'Last guess'});Object.assign(TX.ar,{lastG:'آخر تخمين'});
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
 const t=(k,...a)=>{if(k==='colors'&&TH()?.c){const C=TH().c,o={};for(const id in C)o[id]=C[id][L()];return o}const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
@@ -954,9 +969,11 @@ const HEART='<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.3 4.5 7 4.5c2.1 0 3.6 
 const strikes=p=>`<span class="strikes" aria-label="${t('strikesAria',p.strikes,maxL())}">${Array.from({length:maxL()},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<maxL()-p.strikes?'full':'lost'}">${HEART}</svg>`).join('')}</span>`;
 const notsFor=id=>{const from=players().find(p=>p.pid===id)?.swapAt||0;return (G?.log||[]).filter((l,i)=>i>=from&&l.t===id&&!l.ok)};
 // after a wrong guess everyone learns a hint: the colour was right, the shape was right, or neither
-const hintTxt=l=>l.h==='c'?t('hintC'):l.h==='s'?t('hintS'):l.h==='n'?t('hintN'):'';
-const hintHTML=(l,big)=>l.h?`<span class="hint h-${l.h}${big?' hbig':''}">${l.h==='n'?'✗':'✓'} ${hintTxt(l)}</span>`:'';
-const notChip=l=>`<span class="notc h-${l.h||'x'}" title="${t('not',lab(l.c,l.s))}${l.h?' · '+hintTxt(l):''}"><span class="mini">${sym(l.c,l.s)}</span>${l.h?`<i>${l.h==='c'?t('tagC'):l.h==='s'?t('tagS'):'✗'}</i>`:''}</span>`;
+const hintNm=l=>l.h==='c'&&l.c?t('colors')[l.c]:l.h==='s'&&l.s?shName(l.s):'';
+const hintTxt=l=>{const n=hintNm(l);return l.h==='c'?t('hintC')+(n?': '+n:''):l.h==='s'?t('hintS')+(n?': '+n:''):l.h==='n'?t('hintN'):''};
+const hintIc=l=>l.h==='c'&&l.c?`<span class="hsw" style="background:${hexOf(l.c)}"></span>`:l.h==='s'&&l.s?`<span class="hic">${icon(l.s)}</span>`:`<b class="hmk">${l.h==='n'?'✗':'✓'}</b>`;
+const hintHTML=(l,big)=>l.h?`<span class="hint h-${l.h}${big?' hbig':''}">${hintIc(l)}<span class="htx">${l.h==='n'?t('hintN'):`${l.h==='c'?t('hintC'):t('hintS')}${hintNm(l)?`: <b>${hintNm(l)}</b>`:''}`}</span>${l.h==='n'?'':'<b class="hok">✓</b>'}</span>`:'';
+const notChip=l=>`<span class="notc h-${l.h||'x'}" title="${t('not',lab(l.c,l.s))}${l.h?' · '+hintTxt(l):''}"><span class="mini">${sym(l.c,l.s)}</span>${l.h?`<i>${l.h==='n'?'✗':'✓ '+hintNm(l)}</i>`:''}</span>`;
 const joinUrl=()=>{const i=clis.findIndex(c=>c.connected);return location.origin+location.pathname+'?g='+code+(i>0?'&b='+i:'')};
 const online=id=>role!=='host'||Date.now()-(seen[id]||0)<30000;
 const te=new TextEncoder(),td=new TextDecoder();
@@ -1454,6 +1471,7 @@ function lastHTML(){
   const clL=Ls.cl?`<div class="small-note">${t(Ls.tr==null?'claimSaid':Ls.tr?'claimTrue':'claimLie',tn,lab(Ls.cl.c,Ls.cl.s))}</div>`:'';
   return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span><div><span>${t('guessed',gn,tn)}</span>${line}${clL}${Ls.ok?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
 }
+function lastBox(){const L=G?.last;if(!L)return '';return `<div class="lastbox ${L.ok?'ok':'no'}"><div class="lbh">${t('lastG')}</div>${lastHTML()}</div>`}
 const scoreTag=p=>G.phase==='over'&&G.score&&Object.keys(G.score).length?`<span class="tag star">⭐ ${G.score[p.pid]||0}</span>`:'';
 const peekTag=p=>role==='phone'&&myCard?.pk?.t===p.pid&&okC(myCard.pk.c)?`<span class="tag peek" title="${t('peekTitle')}"><span class="sw" style="background:${hexOf(myCard.pk.c)}"></span>${t('colors')[myCard.pk.c]}</span>`:'';
 function tableHTML(){
@@ -1658,7 +1676,7 @@ function tRevealHTML(){
 function tHostView(nc){
   if(G.phase==='plan')return `${nc}<div class="stage"><section class="card hand">${tPlanHTML(false)}<button class="ghost" data-a="planGo">${t('tPlanGo')}</button></section>${tTableHTML()}</div>`;
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('tWhoFirst')}</h2><p>${t('tWhoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tTableHTML()}</div>`;
-  if(G.phase==='play')return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${tTurnHTML()}${lastHTML()}</section>${tTableHTML()}</div>`;
+  if(G.phase==='play')return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${tTurnHTML()}${role==='host'?lastBox():lastHTML()}</section>${tTableHTML()}</div>`;
   if(G.phase==='over')return `${nc}${tOverHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tRevealHTML()}${tTableHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>`;
   return '';
 }
@@ -1735,7 +1753,7 @@ function hostView(){
   if(TEAMS()&&G.teams)return tHostView(nc);
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('whoFirst')}</h2><p>${t('whoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tableHTML()}</div>`;
   if(G.phase==='play'){const c=players()[G.cur];
-    return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<p>${t('nowGuessing')}</p>${avTag(c,'lg')}<div class="who">${esc(c?.name)}</div><p>${t('pickOnPhone',esc(c?.name))}</p>${lastHTML()}`}</section>${tableHTML()}</div>`}
+    return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<p>${t('nowGuessing')}</p>${avTag(c,'lg')}<div class="who">${esc(c?.name)}</div><p>${t('pickOnPhone',esc(c?.name))}</p>`}${lastBox()}</section>${tableHTML()}</div>`}
   if(G.phase==='over')return `${nc}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${revealHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>`;
   return '';
 }
