@@ -472,6 +472,14 @@ body[data-role=host] nav.top{display:grid;grid-template-columns:minmax(max-conte
 .cbst{font-weight:800;color:var(--mut);text-align:center;margin:8px 0}
 .cbteams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cbt{border:3px solid var(--tc);border-radius:14px;padding:10px;display:grid;gap:4px;text-align:center}.cbt b{color:var(--tc)}.cbt span{font-weight:800}
 .sigs button small.sigm{display:flex;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:800;line-height:1.1}.sigmean{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px}
+.cbar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:4px 0 10px}.cbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#f59e0b,#ef4444);animation:cbar linear forwards}
+@keyframes cbar{from{width:calc(var(--p)*100%)}to{width:0}}
+.cwhen{margin:10px 0 4px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#ffc53d 18%,var(--panel));font-size:14px;line-height:1.5}
+.cask{margin:12px 0 6px;font-size:20px;text-align:center}
+.stn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:13px;font-weight:900;margin-inline-end:6px;vertical-align:middle}
+.usebtn .stn{background:#fff;color:var(--blue)}
+.cbtns{display:grid;gap:8px;margin-top:10px}.cbtns .skipbtn{min-height:48px;font-weight:800}
+.cfoot{font-size:12.5px;color:var(--mut);text-align:center;margin:8px 0 0}
 .reptypes{flex-wrap:wrap;margin:10px 0}
 .replbl{display:block;margin-top:8px}#repTxt{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}#repTxt:focus{outline:3px solid var(--blue);outline-offset:1px}#repTxt::placeholder{color:var(--mut);opacity:.8}
 .shopcats{display:grid;gap:10px;margin:12px 0}
@@ -1109,6 +1117,19 @@ Object.assign(TX.en,{tPlanP:'Each team has 2 minutes to agree on their code secr
  cm_y:'✓ الشكل منهم',cm_n:'✗ الشكل مو منهم',cm_g:'🎯 خمّن الحين',cm_p:'⏭️ عدّي',cbReady:'✅ جاهزين',cbUnready:'↩️ مو جاهز',cbMateOk:n=>`${n} جاهز ✓`,cbMateWait:n=>`${n} للحين يتفق…`,
  cbTeamOk:'جاهزين ✓',cbTeamWait:n=>`يتفقون… (${n}/2 جاهز)`,cbMeans:'معناها عندكم:',});
 Object.assign(TX.en,{brkWaitHost:'Only the host can end the break'});Object.assign(TX.ar,{brkWaitHost:'بس المضيف يقدر ينهي الاستراحة'});
+Object.assign(TX.en,{cardAsk:'Use it now?',cardWhenH:'Good when:',cardKeep:'💾 No, keep it for a later turn',cardFoot:'One use only. If time runs out, the card stays with you for your next turn.',
+ cardWait2:n=>`🤫 ${n} is deciding: use their secret card or keep it?`,cardWaitSub:'Every player has one secret card. They can play it once, at the start of their turn.',
+ cardWhen_scout:'you want a sure hit: you will know an opponent\'s full symbol.',cardWhen_spy:'you are scared of an opponent\'s trick and want to see their card.',
+ cardWhen_again:'you are not sure of your guess: if you miss, you get one more try.',cardWhen_shield:'you feel the others are close to finding your symbol.',
+ cardWhen_mirror:'you think someone will guess on you and get it wrong: they lose 2 hearts.',cardWhen_life:'you are low on hearts.',
+ cardWhen_swap:'everyone is close to your symbol: swap it with someone else.',cardWhen_liar:'you want to throw everyone off with a fake clue.',
+ cardWhen_redirect:'you have no idea who to guess: pass your turn to someone else.',});Object.assign(TX.ar,{cardAsk:'تبي تستخدمه الحين؟',cardWhenH:'ينفعك لما:',cardKeep:'💾 لا، خلّه لدور ثاني',cardFoot:'تستخدمه مرة وحدة بس. إذا خلص الوقت، يبقى الكرت معك لدورك الجاي.',
+ cardWait2:n=>`🤫 ${n} يقرر: يستخدم كرته السري ولا يخليه؟`,cardWaitSub:'كل لاعب عنده كرت سري واحد، يقدر يستخدمه مرة وحدة في بداية دوره.',
+ cardWhen_scout:'تبي تخمين أكيد: بتعرف رمز خصم كامل.',cardWhen_spy:'خايف من حركة خصم وتبي تعرف كرته.',
+ cardWhen_again:'مو متأكد من تخمينك: لو غلطت تاخذ محاولة ثانية.',cardWhen_shield:'حاس إنهم قرّبوا يكشفون رمزك.',
+ cardWhen_mirror:'تتوقع أحد بيخمّن عليك ويغلط: تنحسب عليه غلطتين.',cardWhen_life:'قلوبك قليلة.',
+ cardWhen_swap:'الكل قرّب يعرف رمزك: بدّله مع غيرك.',cardWhen_liar:'تبي تلخبطهم بمعلومة غلط عنك.',
+ cardWhen_redirect:'ما تدري على منو تخمّن: ارمي الدور على غيرك.',});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',player:'Annoying player',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -1943,7 +1964,7 @@ function noteHTML(){
   return `<div class="note n-${n.k}">${CARDIC[n.k]?`<span class="nic">${CARDIC[n.k]}</span>`:''}<span>${txt}</span></div>`;
 }
 function cardWaitHTML(){const cp=G.cardP,pn=esc(nameOf(cp.pid));
-  return `<div class="stepinfo">${avTag(pOf(cp.pid),'lg')}<p><b>${t('cardWait',pn)}</b></p>${cardCdHTML(role==='host')}</div>`}
+  return `<div class="stepinfo">${avTag(pOf(cp.pid),'lg')}<p><b>${t('cardWait2',pn)}</b></p><p class="small-note">${t('cardWaitSub')}</p>${cardCdHTML(role==='host')}</div>`}
 function cardUI(){
   if(!myCard)return `<section class="card hand"><p>${t('gettingSym')}</p></section>`;
   const k=myCard.k,need=CARD_T.includes(k),liar=k==='liar',opps=players().filter(p=>!p.out&&p.pid!==pid);
@@ -1952,13 +1973,17 @@ function cardUI(){
   const lx=pick.lc?{c:pick.lc}:pick.ls?{s:pick.ls}:null;
   const ready=need?!!pick.pk:liar?!!lx:true;
   const label=need?(pick.pk?t('use_'+k,esc(nameOf(pick.pk))):t('pickPeekFirst')):liar?(lx?t('use_liar',esc(lieTxt(lx))):t('pickLieFirst')):t('use_'+k);
-  return `<section class="card pcard k-${k}"><div class="phead"><h2>${t('cardTurn')}</h2><span class="tpill" role="timer"><b data-ccd>${Math.ceil(cardLeft()/1000)}</b></span></div>
+  const left=cardLeft(),tot=G.cardP?.total||1,multi=need||liar,n1=multi?'<i class="stn">1</i>':'',n2=multi?'<i class="stn">2</i>':'';
+  return `<section class="card pcard k-${k}"><div class="phead"><h2>🃏 ${t('cardTurn')}</h2><span class="tpill" role="timer"><b data-ccd>${Math.ceil(left/1000)}</b></span></div>
+  <div class="cbar"><i style="--p:${(left/tot).toFixed(3)};animation-duration:${left}ms"></i></div>
   <div class="cardtile"><span class="cic">${CARDIC[k]||'🃏'}</span><span><em class="ccat">${t('cardCat')[CARDCAT[k]]||''}</em><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></span></div>
-  ${need?`<p class="step">${t('pickT_'+k)}</p><div class="pkgrid">${opps.map(p=>{const dis=!okT(p);return `<button type="button" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}" ${dis?'disabled':''}>${avTag(p,'lg')}<span>${esc(p.name)}</span></button>`}).join('')}</div>`:''}
-  ${liar?`<p class="step">${t('pickLie')}</p><div class="liegrid">${actC().map(c=>`<button type="button" data-a="lc" data-v="${c.id}" aria-pressed="${pick.lc===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${esc(cNm(c.id))}</button>`).join('')}${actS().map(s=>`<button type="button" data-a="ls" data-v="${s}" aria-pressed="${pick.ls===s}">${icon(s)}${esc(shName(s))}</button>`).join('')}</div>`:''}
-  <button class="big usebtn" data-a="cardUse" ${ready?'':'disabled'}>${label}</button>
-  <button class="ghost skipbtn" data-a="cardSkip">${t('cardSkip')}</button>
-  <p class="url">${t('cardOnce')}</p></section>`;
+  <p class="cwhen">💡 <b>${t('cardWhenH')}</b> ${t('cardWhen_'+k)}</p>
+  <h3 class="cask">${t('cardAsk')}</h3>
+  ${need?`<p class="step">${n1}${t('pickT_'+k)}</p><div class="pkgrid">${opps.map(p=>{const dis=!okT(p);return `<button type="button" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}" ${dis?'disabled':''}>${avTag(p,'lg')}<span>${esc(p.name)}</span></button>`}).join('')}</div>`:''}
+  ${liar?`<p class="step">${n1}${t('pickLie')}</p><div class="liegrid">${actC().map(c=>`<button type="button" data-a="lc" data-v="${c.id}" aria-pressed="${pick.lc===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${esc(cNm(c.id))}</button>`).join('')}${actS().map(s=>`<button type="button" data-a="ls" data-v="${s}" aria-pressed="${pick.ls===s}">${icon(s)}${esc(shName(s))}</button>`).join('')}</div>`:''}
+  <div class="cbtns"><button class="big usebtn" data-a="cardUse" ${ready?'':'disabled'}>${n2}${label}</button>
+  <button class="ghost skipbtn" data-a="cardSkip">${t('cardKeep')}</button></div>
+  <p class="cfoot">${t('cardFoot')}</p></section>`;
 }
 function ghostUI(mine){
   const vt=G.votes?.[pid]||store.get('seedny-vote')?.[G.deal];
