@@ -1072,6 +1072,9 @@ main:has(.hrails){max-width:1560px}
 .brk>button.big{color:#1e2a78!important;background:#fff!important}
 .brk .brkrules{margin-top:6px;width:auto;min-width:200px;padding:10px 28px;border-radius:999px;background:rgba(255,255,255,.14)!important;color:#fff!important;border:2px solid rgba(255,255,255,.55)!important;font-weight:800;font-size:clamp(16px,2vw,20px);box-shadow:none}
 .brk .brkrules:hover{background:rgba(255,255,255,.24)!important}
+.brk{isolation:isolate}.brkbg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3}.brkbg>svg{width:100%;height:100%}
+.brkbg .sh,.brkbg .clp{display:none}.brkbg .ic{opacity:var(--sho)}.brkbg #thscene,.brkbg svg>svg{position:absolute;inset:0;width:100%;height:100%}
+:root[data-mode=light] .brkbg .dk,:root:not([data-mode=light]) .brkbg .lt{display:none}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2287,12 +2290,13 @@ function brkSync(){
   const el=document.getElementById('brk'),on=!!G?.brk&&(role==='host'||(G.phase!=='lobby'&&players().some(p=>p.pid===pid)));if(on&&role!=='host'&&(el.hidden||el.dataset.bid!==String(G.brk.id))){el.dataset.bid=G.brk.id;closeModal();document.activeElement?.blur?.()}
   if(!on){if(!el.hidden&&!el.classList.contains('bfout')){el.classList.remove('bfin','on');el.classList.add('bfout');clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true;el.innerHTML='';el.classList.remove('bfout')},1130)}return}
   if(el.classList.contains('bfout')){clearTimeout(el._t);el.classList.remove('bfout')}
-  const k=G.brk.id+':'+L()+':'+role;if(el.dataset.k!==k||el.hidden){el.dataset.k=k;const host=role==='host';
-    el.innerHTML=`<h2>${host?'':'☕ '}${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${host?`<button class="big" data-brk="end">${t('brkEnd')}</button>${brkRulesBtn()}`:`<p class="brkwait">${t('brkWaitHost')}</p>${brkRulesBtn()}`}`;if(el.hidden)el.classList.add('bfin');el.classList.add('on');el.hidden=false}
+  const k=G.brk.id+':'+L()+':'+role+':'+(G.theme||'');if(el.dataset.k!==k||el.hidden){el.dataset.k=k;const host=role==='host';
+    el.innerHTML=`${brkBg()}<h2>${host?'':'☕ '}${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${host?`<button class="big" data-brk="end">${t('brkEnd')}</button>${brkRulesBtn()}`:`<p class="brkwait">${t('brkWaitHost')}</p>${brkRulesBtn()}`}`;if(el.hidden)el.classList.add('bfin');el.classList.add('on');el.hidden=false}
 }
 setInterval(()=>{const b=G?.brk;if(!b||!b.end)return;const ms=brkLeft();
   document.querySelectorAll('[data-btime]').forEach(e=>{const v=mmss(ms);if(e.textContent!==v)e.textContent=v;e.classList.toggle('done',!ms)});
   if(!ms){document.querySelectorAll('[data-bsub]').forEach(e=>e.textContent=t('brkDone'));if(role==='host'&&brkRang!==b.id){brkRang=b.id;sfx('bell');brkEnd()}}},250);
+function brkBg(){const d=document.getElementById('deco');if(!G?.theme||!d.classList.contains('themed'))return '';return `<div class="brkbg" aria-hidden="true">${d.innerHTML.replace(/ id="[^"]*"/g,'')}</div>`}
 function brkRulesBtn(){return `<button type="button" class="brkrules" data-brk="rules">📖 ${t('rulesBtn')}</button>`}
 document.getElementById('brk').addEventListener('click',e=>{if(e.target.closest('[data-brk=end]')&&role==='host')brkEnd()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-brk=rules]'))openRules()});
@@ -2868,7 +2872,7 @@ function phoneView(){
   const nc=netCard()+bellBar();
   if(!G)return nc||`<section class="card hand"><h2>${t('noGame')}</h2><p>${t('noGameP')}</p></section>`;
   const mi=meIdx(),mine=players()[mi];
-  const brkWrap=inner=>`<section class="brk brkin" role="status"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}<div class="card brkcard">${inner}</div><p class="brkwait">${t('brkWaitHost')}</p>${brkRulesBtn()}</section>`;
+  const brkWrap=inner=>`<section class="brk brkin" role="status">${brkBg()}<h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}<div class="card brkcard">${inner}</div><p class="brkwait">${t('brkWaitHost')}</p>${brkRulesBtn()}</section>`;
   const edUI=()=>`<button type="button" class="ghost edbtn" data-a="edOpen">✏️ ${t('changeName')}</button>${editOpen?`<div class="edov" data-a="edBg"><div class="edbox" role="dialog" aria-modal="true" aria-labelledby="edh"><div class="xbar"><button type="button" class="xbtn" data-a="edClose" aria-label="${t('xClose')}">✕</button></div><h2 id="edh">${t('changeName')}</h2>${err?`<p class="err" role="alert">${esc(err)}</p>`:''}${nmForm(t('edSave'))}</div></div>`:''}`;
   const nmForm=(btn,ph)=>`<form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}"${ph?` placeholder="${t('namePh')}"`:''}></label>${avPicker()}<button class="big" style="margin-top:14px">${btn}</button></form>`;
   if(G.brk&&!mine){
@@ -2879,7 +2883,7 @@ function phoneView(){
     return brkWrap(`<h2>${t('running')}</h2><p class="small-note">${t('lateP')}</p>${nmForm(t('wrJoin'),1)}`);
   }
   if(G.brk&&G.phase!=='lobby')return `${nc}<section class="card hand brkph"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}${mine?`${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div>`:''}</section>`;
-  if(G.brk&&G.phase==='lobby'&&mine)return `<section class="brk brkin" role="status"><h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}
+  if(G.brk&&G.phase==='lobby'&&mine)return `<section class="brk brkin" role="status">${brkBg()}<h2>☕ ${t('brkH')}</h2><p data-bsub>${G.brk.end&&!brkLeft()?t('brkDone'):t('brkP')}</p>${brkTimeHTML()}
     <div class="card brkcard">${avTag(mine,'lg')}<div class="who">${esc(mine.name)}</div><p class="small-note">${t('brkLobbyEdit')}</p>${edUI()}</div>
     <p class="brkwait">${t('brkWaitHost')}</p>${brkRulesBtn()}</section>`;
   if(G.phase==='lobby'){
