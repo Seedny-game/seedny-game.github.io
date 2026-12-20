@@ -1037,6 +1037,17 @@ main:has(.hrails){max-width:1560px}
 /* phone: bar on top; with nothing to do the table takes the whole width */
 @media (max-width:759px){.turnbar{flex-wrap:wrap;gap:8px;padding:8px 10px}.turnbar .note{flex:1 1 100%}.turnbar .logbtn b{display:none}}
 .pgrid.pplay.nomain{grid-template-columns:1fr}
+/* teams turn bar: compact team turn with both roles */
+.turnbar.tbt{border-color:var(--tc)}
+.turnbar .tturn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:0;margin:0;border:0;background:none;box-shadow:none}
+.turnbar .tthead{display:flex;align-items:center;gap:6px}.turnbar .tthead h2{margin:0;font-size:20px;color:var(--tc)}
+.turnbar .troles{display:flex;gap:12px;margin:0}.turnbar .troles>div{display:flex;align-items:center;gap:6px}.turnbar .troles b{font-size:12px;color:var(--mut)}.turnbar .troles span{font-weight:800}
+.turnbar .tstage,.turnbar .tprobe,.turnbar .tbpend{margin:0;font-size:14px}
+.turnbar .sigbig{font-size:44px!important;line-height:1;margin:0!important;width:auto!important;height:auto!important;padding:0 4px!important}
+.hteams .tcols{gap:16px}.hteams .tcol{padding:14px}
+.hteams .trow2{padding:12px 14px;border-radius:16px;min-height:84px}.hteams .trow2:has(.pmw){padding-left:40px}
+.hteams .trow2 .nm{font-size:22px}.hteams .nmrow .av{width:54px;height:54px}
+.hteams .trow2>.nots{flex:1 1 auto;justify-content:center}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2385,9 +2396,11 @@ const peekTag=p=>{let o='';if(p.lie&&!p.out)o+=`<span class="tag lie">🎭 ${esc
   const sp=myCard.sp;if(sp?.t===p.pid)o+=`<span class="tag peek">👁️ ${sp.k?`${cIc(sp.k)||''} ${t('card_'+sp.k)}${sp.u?' · '+t('cardUsed'):''}`:t('spyNone')}</span>`;return o};
 /* play screen: a slim turn bar on top, the players fill the screen, the guess history opens in its own window */
 const logItems=()=>`<ul class="log">${(G?.log||[]).slice().reverse().map(l=>`<li>${t('logLine',esc(nameOf(l.g)),esc(nameOf(l.t)),glab(l),l.ok||l.sv)}${l.sv?' 🛡️':l.ok?'':' '+hintHTML(l)}${l.mir?' '+MIRI:''}${l.ag?' 🎯':''}</li>`).join('')}</ul>`;
-const logModalHTML=()=>`${xBtn()}<div data-logm><h2 id="mt">📜 ${t('logHead')} (${G?.log?.length||0})</h2>${G?.last?lastBox():`<p class="small-note">${t('logNone')}</p>`}${G?.log?.length?`<h3 class="logh">${t('logAll')}</h3>${logItems()}`:''}</div>`;
-const logBtn=()=>`<button type="button" class="logbtn" data-a="logOpen" aria-label="${t('logHead')}"><span aria-hidden="true">📜</span><b>${t('logHead')}</b><i>${G?.log?.length||0}</i></button>`;
+const logN=()=>(TEAMS()&&G?.teams)?(G.tlog?.length||0):(G?.log?.length||0);
+const logModalHTML=()=>`${xBtn()}<div data-logm><h2 id="mt">📜 ${t('logHead')} (${logN()})</h2>${G?.last?lastBox():`<p class="small-note">${t('logNone')}</p>`}${logN()?`<h3 class="logh">${t('logAll')}</h3>${(TEAMS()&&G?.teams)?`<ul class="log tlog">${G.tlog.slice().reverse().map(tlogLine).join('')}</ul>`:logItems()}`:''}</div>`;
+const logBtn=()=>`<button type="button" class="logbtn" data-a="logOpen" aria-label="${t('logHead')}"><span aria-hidden="true">📜</span><b>${t('logHead')}</b><i>${logN()}</i></button>`;
 function turnBarHTML(){if(!G||G.phase!=='play')return '';const c=players()[G.cur];
+  if(TEAMS()&&G.teams){const pend=G.pending?`<p class="tbpend">${t('thinks',esc(nameOf(G.pending.g)),esc(nameOf(G.pending.t)))}</p>`:'';return `<section class="turnbar tbt" style="--tc:${tColor(G.tt?.team??0)}">${noteHTML()}<div class="tbmain">${tTurnHTML()}${pend}</div>${logBtn()}</section>`}
   const body=G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<div class="stepinfo tbidle"><span class="tbl">${t('nowGuessing')}</span>${avTag(c,'lg')}<b class="tbn">${esc(c?.name||'')}</b><span class="small-note">${t('pickOnPhone',esc(c?.name||''))}</span></div>`;
   return `<section class="turnbar">${noteHTML()}<div class="tbmain">${body}</div>${logBtn()}</section>`}
 function tableHTML(){
@@ -2629,8 +2642,7 @@ function tTableHTML(){
      return `<div class="trow2${p.found?' found':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'',`<span class="nmsub">${rl}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span>`)}</span><span class="nots">${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:hintSlots(id)}${kickBtn(p)}</span></div>`}).join('')}
    ${G.T?`<span class="tag jamt${G.T[i].jam?'':' used'}">${G.T[i].jam?t('tJamOk'):t('tJamDone')}</span>`:''}</div>`;
   return `<section class="card"><h2>${t('tTeamsH')}</h2><div class="tcols">${col(0)}${col(1)}</div>
-   ${G.tlog?.length?`<details class="logd"${role==='host'?' open':''}><summary>${t('tLogH')} (${G.tlog.length})</summary><ul class="log tlog">${G.tlog.slice().reverse().map(tlogLine).join('')}</ul></details>`:''}
-   ${G.phase==='play'?`<p class="step">${t('tNote')}</p>`:''}</section>`;
+   </section>`;
 }
 const myCode=()=>(symBox&&G&&symBox.deal===G.deal&&symBox.cb)||{};
 function mLab(v){if(!v)return '';if(v.startsWith('c:')){const c=v.slice(2);return `<span class="sw" style="background:${hexOf(c)}"></span>${esc(cNm(c))}`}return t('cm_'+v)}
@@ -2663,7 +2675,7 @@ function tHostView(nc){
   if(G.phase==='wheel'&&!G.fm)return `${nc}${fmChoiceHTML()}`;
   if(G.phase==='wheel'&&G.tug)return `${nc}${tugHostHTML()}`;
   if(G.phase==='wheel')return `${nc}<div class="stage"><section class="card center"><h2>${t('tWhoFirst')}</h2><p>${t('tWhoFirstP')}</p><div class="wheelwrap">${wheelSVG()}</div><button class="big" id="spinBtn" data-a="spin">${t('spin')}</button></section>${tTableHTML()}</div>`;
-  if(G.phase==='play')return `${nc}<div class="stage"><section class="card hand">${noteHTML()}${tTurnHTML()}${role==='host'?lastBox():lastHTML()}</section>${tTableHTML()}</div>`;
+  if(G.phase==='play')return `${nc}<div class="hplay hteams">${turnBarHTML()}${tTableHTML()}</div>`;
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>${tRevealHTML()}</div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tTableHTML()}</div></div>`;
   return '';
 }
@@ -2695,8 +2707,9 @@ function huntUI(){
    <p class="step">${t('step3')}</p><div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
    <button class="big gbtn" data-a="tguess" ${ready?'':'disabled'}>${pick.c&&pick.s?`<span class="mini">${sym(pick.c,pick.s)}</span>${t('makeGuess')}: ${lab(pick.c,pick.s)}`:t('makeGuess')}</button><button class="ghost skipbtn" data-a="tpass">${t('tPass')}</button></section>`;
 }
-function defendUI(){
+function defendUI(slim){
   const tt=G.tt,my=teamOf(pid),can=G.T[my]?.jam&&!tt.jam&&tt.stage!=='hunt';
+  if(slim)return can?`<section class="card hand"><p>${t('tDefendP')}</p><button class="big jambtn" data-a="jam">${t('tJamBtn')}</button><p class="url">${t('tJamP')}</p></section>`:'';
   return `<section class="card hand">${tTurnHTML()}<p>${t('tDefendP')}</p>${can?`<button class="big jambtn" data-a="jam">${t('tJamBtn')}</button><p class="url">${t('tJamP')}</p>`:G.T[my]?.jam?'':`<p class="url">${t('tJamUsed')}</p>`}</section>`;
 }
 function tPhoneView(nc,mine){
@@ -2707,15 +2720,16 @@ function tPhoneView(nc,mine){
   else if(G.phase==='wheel'&&G.tug)main=tugPhoneHTML();
   else if(G.phase==='wheel')main=`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('tWhoFirst')}</p></section>`;
   else if(G.phase==='play'&&tt){
-    if(G.pending)main=`<section class="card hand"><p>${t('thinks',esc(nameOf(G.pending.g)),esc(nameOf(G.pending.t)))}</p><div class="dots"><i></i><i></i><i></i></div></section>`;
+    if(G.pending)main='';
     else if(tt.team===my){
-      if(pid===tt.sc)main=tt.stage==='probe'?probeUI():tt.stage==='signal'?signalUI():`<section class="card hand">${tTurnHTML()}<p>${t('tWaitHunt',esc(nameOf(tt.hu)))}</p></section>`;
-      else main=tt.stage==='hunt'?huntUI():`<section class="card hand">${tTurnHTML()}<p>${t('tWaitScout',esc(nameOf(tt.sc)))}</p></section>`;
-    }else main=defendUI();
+      if(pid===tt.sc)main=tt.stage==='probe'?probeUI():tt.stage==='signal'?signalUI():'';
+      else main=tt.stage==='hunt'?huntUI():'';
+    }else main=defendUI(true);
   }
   const pr=myProbes();
   const info=G.phase==='play'&&pr.length?`<section class="card"><h2>${t('tMyInfo')}</h2><ul class="prlist">${pr.slice().reverse().map(r=>`<li class="presult small">${probeRes(r)}</li>`).join('')}</ul></section>`:'';
-  return nc+`<div class="pgrid"><div class="pgc">`+(G.phase==='play'?`<div class="pnote">${noteHTML()}</div>`:'')+main+info+(G.phase==='play'&&G.last?`<section class="card">${lastHTML()}</section>`:'')+`</div><div class="pgc">`+tTableHTML()+symCard()+'</div></div><div class="fabspace"></div>';
+  if(G.phase==='play')return nc+turnBarHTML()+`<div class="pgrid pplay${main||info?'':' nomain'}"><div class="pgc">`+main+info+`</div><div class="pgc">`+tTableHTML()+symCard()+'</div></div><div class="fabspace"></div>';
+  return nc+`<div class="pgrid"><div class="pgc">`+main+info+`</div><div class="pgc">`+tTableHTML()+symCard()+'</div></div><div class="fabspace"></div>';
 }
 function gmodeHTML(){
   const row=(k,ic,h,p)=>`<button class="throw gmrow" data-gm="${k}" aria-pressed="${(G.mode||'classic')===k}"><b>${h}</b><small>${p}</small></button>`;
