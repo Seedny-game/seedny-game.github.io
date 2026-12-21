@@ -1145,6 +1145,14 @@ button.memb,button.cup,button.vtb{all:unset;box-sizing:border-box}
 @keyframes awIn{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 body.actlock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.actov.aopen .actbox{animation:none}}
+.gboard{display:grid;gap:6px;margin:14px 0 4px;padding:10px;border-radius:16px;background:var(--panel2);border:1.5px solid var(--line)}
+.gboard h3{margin:0 0 2px;font-size:15px;text-align:start}
+.gbrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:6px 8px;border-radius:12px;background:var(--panel)}
+.gbrow.me{outline:2px solid var(--blue)}
+.gbn{display:flex;align-items:center;gap:8px;min-width:0}.gbn b{font-size:15px}.gbn .av,.gbn .avt{--avs:34px;width:34px;height:34px;font-size:20px}
+.gbh .hslot{min-width:48px}
+.gbx{display:flex;flex-wrap:wrap;align-items:center;gap:4px;width:100%}.gbx small{color:var(--mut);font-weight:800}
+.actov .actbox>.card .gbtn{position:sticky;bottom:0;z-index:2}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1657,6 +1665,7 @@ Object.assign(TX.en,{themeTop:'Change theme'});Object.assign(TX.ar,{themeTop:'غ
 Object.assign(TX.en,{fmPicking:'The host is choosing how to decide who starts…',vtEnd:'End the vote'});Object.assign(TX.ar,{fmPicking:'المضيف يختار الحين طريقة تحديد مين يبدأ…',vtEnd:'انهي التصويت'});
 Object.assign(TX.en,{vtGoBtn:'🗳️ Start the vote',vtWaitHost:'Waiting for the host to start the vote…'});Object.assign(TX.ar,{vtGoBtn:'🗳️ ابدأ التصويت',vtWaitHost:'استنوا المضيف يبدأ التصويت…'});
 Object.assign(TX.en,{cardYesBtn:'✅ Yes, use it',cardBack:'↩️ Back'});Object.assign(TX.ar,{cardYesBtn:'✅ ايه، بستخدمه',cardBack:'↩️ رجوع'});
+Object.assign(TX.en,{gbH:'👀 Players and the guesses on them'});Object.assign(TX.ar,{gbH:'👀 اللاعبين والتخمينات اللي عليهم'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -3121,12 +3130,15 @@ function targetUI(){
     return `<section class="card chosen"><div class="phead"><h2>${t('talkNow')}</h2><span class="tpill" role="timer"><b data-cd>${Math.ceil(stepLeft()/1000)}</b></span></div><p>${t('talkNowP',g)}</p>${st.paused?`<p><span class="tag">${t('pausedT')}</span></p>`:''}
     <p class="step">${t('step2')}</p><div class="pick">${actC().map(c=>`<button data-a="clc" data-v="${c.id}" aria-pressed="${cl.c===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
     <p class="step">${t('step3')}</p><div class="pick">${actS().map(s=>`<button data-a="cls" data-v="${s}" aria-pressed="${cl.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
-    <button class="big gbtn talkbtn" data-a="claim" ${ok?'':'disabled'}>${ok?`<span class="mini">${sym(cl.c,cl.s)}</span>${t('claimSend',lab(cl.c,cl.s))}`:t('claimPick')}</button></section>`}
+    ${guessBoardHTML()}<button class="big gbtn talkbtn" data-a="claim" ${ok?'':'disabled'}>${ok?`<span class="mini">${sym(cl.c,cl.s)}</span>${t('claimSend',lab(cl.c,cl.s))}`:t('claimPick')}</button></section>`}
   if(st.claim)return `<section class="card hand">${avTag(pOf(st.g),'lg')}<p>${t('beingGuessed',g)}</p>${claimHTML(st)}</section>`;
   return `<section class="card hand">${avTag(pOf(st.g),'lg')}<p>${t('beingGuessed',g)}</p></section>`;
 }
 const dblOn=()=>!!(G?.dbl&&G.dbl.pid===pid&&G.dbl.turn===G.turn);
 const tog2=(a,v)=>a.includes(v)?a.filter(x=>x!==v):a.concat(v).slice(-2);
+/* inside the talk and guess windows: every player still in, with what the table knows and the wrong guesses on them */
+function guessBoardHTML(){return `<div class="gboard"><h3>${t('gbH')}</h3>${players().filter(p=>!p.out).map(p=>{const n=notsFor(p.pid),me=p.pid===pid;
+  return `<div class="gbrow${me?' me':''}"><span class="gbn">${avTag(p)}<b>${esc(p.name)}${me?esc(t('you')):''}</b></span><span class="gbh">${hintSlots(p.pid)}</span>${n.length?`<span class="gbx"><small>${t('notLbl')}</small>${n.map(notChip).join('')}</span>`:''}</div>`}).join('')}</div>`}
 function guessUI(){
   if(pick.t&&protOf(pOf(pick.t)))pick.t=null;
   const opps=players().filter(p=>!p.out&&p.pid!==pid),tp=pick.t?players().find(p=>p.pid===pick.t):null;
@@ -3145,7 +3157,7 @@ function guessUI(){
   <div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${dbl&&pick.dm==='c'?cs.includes(c.id):pick.c===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
   <p class="step">${t('step3')}${dbl&&pick.dm==='s'?` · ${t('pick2')}`:''}</p>
   <div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${dbl&&pick.dm==='s'?ss.includes(s):pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
-  <button class="big gbtn" data-a="guess" ${ready?'':'disabled'}>${ready?`<span class="mini">${sym(gl.c,gl.s)}</span>${sym2(gl)?`<span class="mini">${sym2(gl)}</span>`:''}${t('makeGuess')}: ${glab(gl)}`:t('makeGuess')}</button></section>`;
+  ${guessBoardHTML()}<button class="big gbtn" data-a="guess" ${ready?'':'disabled'}>${ready?`<span class="mini">${sym(gl.c,gl.s)}</span>${sym2(gl)?`<span class="mini">${sym2(gl)}</span>`:''}${t('makeGuess')}: ${glab(gl)}`:t('makeGuess')}</button></section>`;
 }
 /* no 'turn on the bell' button: any tap on the phone (joining included) unlocks the sound, so a nudge or a turn always rings */
 function bellBar(){
