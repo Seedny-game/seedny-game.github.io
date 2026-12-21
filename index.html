@@ -4464,6 +4464,18 @@ let repT='bug';
 function repHTML(){return `${xBtn()}<h2 id="mt">${t('repH')}</h2><p>${t('repP')}</p><div class="seg reptypes" role="group">${Object.entries(t('repTypes')).map(([k,v])=>`<button type="button" data-rt="${k}" aria-pressed="${repT===k}">${v}</button>`).join('')}</div>
 <label class="replbl"><textarea id="repTxt" maxlength="800" rows="5" placeholder="${t('repPh')}"></textarea></label><p class="small-note" id="repNeed">${t('repNeed')}</p>
 <div class="btns"><button class="big" data-rep="send" disabled>${t('repSend')}</button><button class="ghost" data-m="close">${t('cancel')}</button></div>`}
+/* Report e-mail via Web3Forms: paste the owner's public access key here (it hides the e-mail address). Empty = reports stay on the host device only. */
+const REP_KEY='';
+function repMail(r){
+  if(!REP_KEY)return;
+  const now=Date.now(),log=(store.get('seedny-repmail')||[]).filter(x=>now-x<864e5);
+  if(log.length>=10||(log.length&&now-log[log.length-1]<20e3))return;
+  store.set('seedny-repmail',log.concat(now));
+  const kind=(TX.en.repTypes||{})[r.k]||r.k;
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify({access_key:REP_KEY,subject:`Seedny report: ${kind}`,from_name:'Seedny',botcheck:'',
+      'Type':kind,'From':role==='host'?'Host':(r.name||'?')+' (player)','Message':r.txt,'Game phase':r.ph||'-','Game code':code||'-','Language':L(),'Device':navigator.userAgent.slice(0,160),'Time':new Date(r.at).toISOString()})}).catch(()=>{});
+}
 function repSave(r){const a=store.get('seedny-reports')||[];a.push(r);store.set('seedny-reports',a.slice(-100))}
 const repN={};
 function openShop(view){openModal(shopHTML(view));mbody.classList.add('shopw')}
@@ -4492,7 +4504,7 @@ mbody.addEventListener('click',e=>{
   const rt=e.target.closest('[data-rt]');if(rt){repT=rt.dataset.rt;mbody.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',b===rt));return}
   const rs=e.target.closest('[data-rep=send]');if(rs){const txt=(document.getElementById('repTxt')?.value||'').trim().slice(0,800);if(!txt)return;
     const r={k:repT,txt,at:Date.now(),name:(role==='phone'?draftName:'host')||'',ph:G?.phase||''};
-    if(role==='phone')send({type:'report',k:r.k,txt:r.txt});else repSave(r);
+    if(role==='phone')send({type:'report',k:r.k,txt:r.txt});else repSave(r);repMail(r);
     mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('repOkH')}</h2><p>${t('repOkP')}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button></div>`;mbody.querySelector('.big')?.focus();return}
   const sc=e.target.closest('[data-shop]');if(sc){mbody.innerHTML=shopHTML(sc.dataset.shop);mbody.scrollTop=0;mbody.querySelector('button:not(.xbtn)')?.focus();return}
   const by=e.target.closest('[data-buy]');if(by){mbody.innerHTML=payHTML(by.dataset.buy);mbody.scrollTop=0;mbody.querySelector('[data-pay]')?.focus();return}
