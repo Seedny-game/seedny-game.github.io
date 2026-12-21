@@ -1331,6 +1331,7 @@ html[data-skin] #mbody .shopr .big,html #mbody .shopr .big{background:#fff!impor
 .race .log{max-height:180px;overflow:auto}
 /* ghost vote countdown */
 .gpbox .gvtm{display:flex;align-items:center;gap:10px;margin:6px 0 2px}.gpbox .gvtm .cbar{flex:1}
+.lwopts{display:grid;gap:8px;margin:10px 0}.lwopts .opp{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px}.lwopts .opp.tr{outline:2px dashed var(--good,#16a34a);outline-offset:2px}.tag.lie{background:#f3e8ff;color:#6b21a8}.lwg{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800}.hint.h-w{background:var(--panel2);color:var(--mut)}.liesc .log li{padding:6px 0}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2025,7 +2026,7 @@ const glab=l=>l.c2?`${lab(l.c,l.s)} ${t('or')} ${lab(l.c2,l.s)}`:l.s2?`${lab(l.c
 const sym2=l=>l.c2?sym(l.c2,l.s):l.s2?sym(l.c,l.s2):'';
 const hintTxt=l=>{const n=hintNm(l);return l.h==='c'?t('hintC')+(n?': '+n:''):l.h==='s'?t('hintS')+(n?': '+n:''):l.h==='n'?t('hintN'):''};
 const hintIc=l=>l.h==='c'&&l.c?`<span class="hsw" style="background:${hexOf(l.hc||l.c)}"></span>`:l.h==='s'&&l.s?`<span class="hic">${icon(l.hs||l.s)}</span>`:`<b class="hmk">${l.h==='n'?'✗':'✓'}</b>`;
-const hintHTML=(l,big)=>l.h?`<span class="hint h-${l.h}${big?' hbig':''}">${hintIc(l)}<span class="htx">${l.h==='n'?t('hintN'):`${l.h==='c'?t('hintC'):t('hintS')}${hintNm(l)?`: <b>${hintNm(l)}</b>`:''}`}</span>${l.h==='n'?'':'<b class="hok">✓</b>'}</span>`:'';
+const hintHTML=(l,big)=>l.lw?`<span class="hint h-w${big?' hbig':''}"><b class="hmk">⏳</b><span class="htx">${t('lwWaitH')}</span></span>`:l.h?`<span class="hint h-${l.h}${big?' hbig':''}">${hintIc(l)}<span class="htx">${l.h==='n'?t('hintN'):`${l.h==='c'?t('hintC'):t('hintS')}${hintNm(l)?`: <b>${hintNm(l)}</b>`:''}`}</span>${l.h==='n'?'':'<b class="hok">✓</b>'}</span>`:'';
 const notChip=l=>`<span class="notc h-${l.h||'x'}" title="${t('not',glab(l))}${l.h?' · '+hintTxt(l):''}"><span class="mini">${sym(l.c,l.s)}</span>${sym2(l)?`<span class="mini">${sym2(l)}</span>`:''}${l.h?`<i>${l.h==='n'?'✗':'✓ '+hintNm(l)}</i>`:''}</span>`;
 /* what the table knows about a player's symbol, from every wrong guess on them: one box for the colour, one for the shape */
 function hintKnow(id){const C=new Set(G?.colors||[]),S=new Set(G?.shapes||[]);let kc=null,ks=null;const xc=new Set(),xs=new Set();
@@ -2042,6 +2043,19 @@ const hintSlots=id=>{const k=hintKnow(id);
   return `<span class="hslots"><span class="hslot${k.kc?' ok':''}"><small>${t('hsCol')}</small>${cBox}</span><span class="hslot${k.ks?' ok':''}"><small>${t('hsShp')}</small>${sBox}</span></span>`};
 /* secret card popup on the phone: what you used and what you found out, or who used a card on you */
 /* knocked out: a window asking the new ghost to vote for the winner */
+let lwSeen=null,lwEndLocal=0;
+const lwLeft=()=>{const w=G?.lw;if(!w)return 0;if(role==='host')return w.frz!=null?w.frz:Math.max(0,w.end-Date.now());if(lwSeen!==w.id){lwSeen=w.id;lwEndLocal=Date.now()+Math.max(0,Math.min(w.total,w.end-Date.now()))}return G.brk?0:Math.max(0,lwEndLocal-Date.now())};
+function lwPopHTML(){const w=G?.lw;if(role!=='phone'||!w||w.pid!==pid||G.phase!=='play')return '';const e=(G.log||[]).find(x=>x.id===w.id),my=symBox?.sym;if(!e||!my)return '';
+  const cs=[e.c,e.c2].filter(Boolean),ss=[e.s,e.s2].filter(Boolean),o=[...cs.map(c=>({h:'c',v:c,tr:c===my.c})),...ss.map(s=>({h:'s',v:s,tr:s===my.s})),{h:'n',v:'',tr:!cs.includes(my.c)&&!ss.includes(my.s)}];
+  const ms=lwLeft();
+  return `<div class="edov lwov"><div class="edbox cpbox lwbox" role="dialog" aria-modal="true" aria-labelledby="lwh"><div class="ghostic" aria-hidden="true">🎭</div><h2 id="lwh">${t('lwH',esc(nameOf(e.g)))}</h2><p class="lwg"><span class="mini">${sym(e.c,e.s)}</span>${sym2(e)?`<span class="mini">${sym2(e)}</span>`:''} ${glab(e)}</p><p>${t('lwP')}</p>
+   <div class="gvtm"><span class="tpill" role="timer"><b data-lwcd>${Math.ceil(ms/1000)}</b></span><div class="cbar"><i style="--p:${(ms/(w.total||1)).toFixed(3)};animation-duration:${ms}ms"></i></div></div>
+   <div class="lwopts">${o.map(x=>`<button type="button" class="opp${x.tr?' tr':''}" data-a="lie" data-h="${x.h}" data-v="${x.v}">${hintHTML({h:x.h,c:x.h==='c'?x.v:e.c,s:x.h==='s'?x.v:e.s},true)}<span class="tag ${x.tr?'safe':'lie'}">${x.tr?t('lwTrue'):t('lwFake')}</span></button>`).join('')}</div><p class="url">${t('lwFoot')}</p></div></div>`}
+setInterval(()=>{if(!G?.lw)return;const sec=String(Math.ceil(lwLeft()/1000));document.querySelectorAll('[data-lwcd]').forEach(e=>{if(e.textContent!==sec)e.textContent=sec})},250);
+/* the end screen tells everyone which hints were fake */
+function liesHTML(){const L=G?.lies;if(!L?.length)return '';
+  return `<section class="card hand liesc"><h2>🎭 ${t('liesH')}</h2><ul class="log">${L.map(x=>{const e=(G.log||[]).find(y=>y.id===x.id);if(!e)return '';const f={h:x.fh,c:x.fh==='c'?x.fv:e.c,s:x.fh==='s'?x.fv:e.s},r={h:x.h,c:x.h==='c'?x.v:e.c,s:x.h==='s'?x.v:e.s};
+   return `<li>${t('lieLine',esc(nameOf(x.p)),esc(nameOf(e.g)),hintTxt(f),hintTxt(r))}</li>`}).join('')}</ul></section>`}
 function ghostPopHTML(){if(!ghostPop||!G||G.phase!=='play'){ghostPop=false;return ''}const me=players().find(p=>p.pid===pid);if(!me?.out){ghostPop=false;return ''}
   const vt=G.votes?.[pid]||store.get('seedny-vote')?.[G.deal],done=me.voted||vt;
   return `<div class="edov gpov" data-a="gpBg"><div class="edbox cpbox gpbox" role="dialog" aria-modal="true" aria-labelledby="gph"><div class="xbar"><button type="button" class="xbtn" data-a="gpClose" aria-label="${t('xClose')}">✕</button></div><div class="ghostic" aria-hidden="true">👻</div><h2 id="gph">${t('ghostH')}</h2><p>${t('youOutP',esc(whyText(me)))}</p>
@@ -2215,13 +2229,14 @@ function hostMsg(id,d){
   if(d.type==='mem'){const o=Array.isArray(d.o)?d.o.slice(0,4).map(x=>x|0):[];fmHit('mem',id,d,o.length===4&&o.every((v,i)=>v===i));return}
   if(d.type==='cup'){fmHit('cup',id,d,(d.c|0)===G?.cup?.ball);return}
   if(d.type==='fmv'){vtHit(id,d);return}
-  if((G?.box||G?.gv)&&['guess','target','agree','discuss','endtalk','claim','card','probe','sig','jam','pass','tguess'].includes(d.type))return;
+  if((G?.box||G?.gv||G?.lw)&&['guess','target','agree','discuss','endtalk','claim','card','probe','sig','jam','pass','tguess'].includes(d.type))return;
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='target')hostTarget(id,d);
   else if(['agree','discuss','endtalk','claim'].includes(d.type))hostStepMsg(id,d);
   else if(d.type==='card')hostCard(id,d);
   else if(d.type==='vote')hostVote(id,d);
   else if(d.type==='leave')hostLeave(id);
+  else if(d.type==='lie')hostLie(id,d);
   else if(d.type==='rguess'){if(TEAMS())raceGuess(id,d)}
   else if(['probe','sig','jam','pass','tguess'].includes(d.type)){if(TEAMS())hostTeams(id,d)}
 }
@@ -2261,8 +2276,8 @@ const CARD_MS=window.SEEDNY_CARD_MS||30000;let cardT=0;
 const rndI=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 function freeSyms(){const used=new Set(Object.values(SEC||{}).map(x=>x.c+'|'+x.s));return (G.colors||[]).flatMap(c=>(G.shapes||[]).map(s=>({c,s}))).filter(x=>!used.has(x.c+'|'+x.s))}
 const targetsFor=id=>alive().filter(p=>p.pid!==id&&!protOf(p));
-/* after a knockout the next turn goes to a random player still in, never the one who just guessed (unless nobody else is left) */
-const rndNext=gi=>{const c=G.players.map((p,i)=>i).filter(i=>i!==gi&&!G.players[i].out);return c.length?c[rndI(c.length)]:gi};
+/* after a knockout or when the player whose turn it is leaves, the next turn goes to a random player still in: never the one who just guessed, and not a protected one (safe this turn or a shield) unless all the others are */
+const rndNext=gi=>{const a=G.players.map((p,i)=>i).filter(i=>i!==gi&&!G.players[i].out),c=a.filter(i=>!protOf(G.players[i])&&!G.players[i].shield),L=c.length?c:a;return L.length?L[rndI(L.length)]:gi};
 /* a new ghost votes right away (15 s) before the game moves on; no vote in time means no vote at all */
 const GV_MS=window.SEEDNY_GV_MS||15000;let gvT=0,gvNext=null;
 const GV_ANIM=window.SEEDNY_GV_ANIM??4300;
@@ -2279,7 +2294,7 @@ function turnStart(n=0,nc=false){
   if(!targetsFor(p.pid).length&&n<G.players.length){
     G.nid=(G.nid||0)+1;G.turn++;G.note={k:'skip',p:p.pid,id:G.nid,at:G.turn};G.cur=nextAlive(G.cur);return turnStart(n+1)}
   const c=HID.cards?.[p.pid];
-  if(c&&!c.used&&!nc){G.cardP={pid:p.pid,end:Date.now()+CARD_MS,total:CARD_MS};cardArm()}
+  if(c&&!c.used&&c.k!=='liar'&&!nc){G.cardP={pid:p.pid,end:Date.now()+CARD_MS,total:CARD_MS};cardArm()}
 }
 function cardArm(){clearTimeout(cardT);const c=G?.cardP;if(!c)return;cardT=setTimeout(()=>{if(G?.cardP){G.cardP=null;push()}},Math.max(0,c.end-Date.now()))}
 const CARD_KINDS=['scout','peek','spy','again','shield','mirror','life','swap','liar','redirect'],CARD_T=['scout','peek','spy','redirect'];
@@ -2295,12 +2310,12 @@ function hostCard(id,d){
   if(c.k==='scout')c.pk={t,s:SEC[t].s};
   else if(c.k==='peek')c.pk={t,c:SEC[t].c};
   else if(c.k==='spy'){const tc=HID.cards?.[t];c.sp={t,k:tc?.k||null,u:tc?.used?1:0}}
-  else if(c.k==='again'){A.again=TEAMS()&&G.tt?G.tt.id:G.turn;nk='secret'}
-  else if(c.k==='shield'){A.sh=1;nk='secret'}
+  else if(c.k==='again'){G.dbl=TEAMS()&&G.tt?{pid:G.tt.hu,turn:G.tt.id,by:id}:{pid:id,turn:G.turn,by:id};nk='secret'}
+  else if(c.k==='shield'){A.sh=1;p.shield=true}
   else if(c.k==='mirror'){A.mir=1;nk='secret'}
   else if(c.k==='life'){if(TEAMS()&&G.teams){const tm=G.T[teamOf(id)];tm.h++;tm.x=(tm.x||0)+1}else p.xl=(p.xl||0)+1}
   else if(c.k==='swap'){const f=freeSyms();if(!f.length)return;SEC[id]=f[rndI(f.length)];p.swapAt=G.log.length;symChanged(id)}
-  else if(c.k==='liar'){if(d.lc&&actC().some(z=>z.id===d.lc))x={c:d.lc};else if(d.ls&&actS().includes(d.ls))x={s:d.ls};else return}
+  else if(c.k==='liar')return;
   else if(c.k!=='redirect')return;
   if(x)p.lie=x;
   c.used=true;if(nk!=='secret')p.cu=c.k;
@@ -2310,6 +2325,7 @@ function hostCard(id,d){
   sfx('card');push();
 }
 /* ---------- ghosts and points ---------- */
+function liesOut(){clearTimeout(lwT);G.lw=null;G.lies=(HID.lies||[]).slice();for(const x of G.lies){const p=pOf(x.p);if(p)p.cu='liar'}}
 function award(id,n){G.pts=G.pts||{};G.score=G.score||{};G.pts[id]=(G.pts[id]||0)+n;G.score[id]=(G.score[id]||0)+n}
 function hostVote(id,d){
   const p=pOf(id),tp=pOf(d.t);
@@ -2317,7 +2333,7 @@ function hostVote(id,d){
   HID.votes[id]=tp.pid;p.voted=1;gvDone(false);
 }
 function finish(){
-  G.phase='over';G.reveal=SEC;clearTimeout(cardT);G.cardP=null;stepClear();
+  G.phase='over';G.reveal=SEC;liesOut();clearTimeout(cardT);G.cardP=null;stepClear();
   const w=alive()[0];
   if(w){award(w.pid,3);for(const [gh,v] of Object.entries(HID.votes||{}))if(v===w.pid)award(gh,1)}
   G.votes={...(HID.votes||{})};
@@ -2371,22 +2387,43 @@ function resolvePending(){
   const m=P;
   const tp=G.players[ti],secret=SEC[tp.pid],combos=[{c:m.c,s:m.s}];if(m.c2)combos.push({c:m.c2,s:m.s});if(m.s2)combos.push({c:m.c,s:m.s2});
   const hit=combos.find(x=>x.c===secret.c&&x.s===secret.s),ok=!!hit,cm=combos.some(x=>x.c===secret.c),sm=combos.some(x=>x.s===secret.s);let gOut=false;
-  const TA=HID.arm?.[tp.pid]||{},fr=HID.arm?.[g.pid]?.free===G.turn,sv=!!(ok&&TA.sh),mi=!!(!ok&&!fr&&TA.mir),ok2=ok&&!sv;
-  if(sv){delete TA.sh;tp.cu='shield';const f=freeSyms();if(f.length)SEC[tp.pid]=f[rndI(f.length)];else{const o=SEC[tp.pid];SEC[tp.pid]=SEC[g.pid];SEC[g.pid]=o;g.swapAt=G.log.length;symChanged(g.pid)}tp.swapAt=G.log.length;symChanged(tp.pid)}
+  const TA=HID.arm?.[tp.pid]||{},sv=!!(ok&&TA.sh),mi=!!(!ok&&TA.mir),ok2=ok&&!sv;
+  if(sv){delete TA.sh;tp.cu='shield';tp.shield=false;const f=freeSyms();if(f.length)SEC[tp.pid]=f[rndI(f.length)];else{const o=SEC[tp.pid];SEC[tp.pid]=SEC[g.pid];SEC[g.pid]=o;g.swapAt=G.log.length;symChanged(g.pid)}tp.swapAt=G.log.length;symChanged(tp.pid)}
   else if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret;tp.outAt=G.outN=(G.outN||0)+1;award(g.pid,1)}
-  else if(!ok&&fr){}
   else{if(mi){delete TA.mir;tp.cu='mirror'}g.strikes=Math.min(mL(g),g.strikes+(mi?2:1));if(g.strikes>=mL(g)){g.out=true;gOut=true;g.why='strikes';g.rev=SEC[g.pid];g.outAt=G.outN=(G.outN||0)+1}}
   const h=ok?'':cm?'c':sm?'s':'n';
-  const entry={g:g.pid,t:tp.pid,c:hit?hit.c:m.c,s:hit?hit.s:m.s,ok:ok2,sv:sv?1:0,mir:mi?1:0,gOut,h,id:P.id,k:g.strikes,m:mL(g),fr:!ok&&fr?1:0,cl:P.cl||null,tr:P.cl&&ok?(P.cl.c===secret.c&&P.cl.s===secret.s?1:0):null};
+  const entry={g:g.pid,t:tp.pid,c:hit?hit.c:m.c,s:hit?hit.s:m.s,ok:ok2,sv:sv?1:0,mir:mi?1:0,gOut,h,id:P.id,k:g.strikes,m:mL(g),cl:P.cl||null,tr:P.cl&&ok?(P.cl.c===secret.c&&P.cl.s===secret.s?1:0):null};
   if(!ok&&(m.c2||m.s2)){if(m.c2)entry.c2=m.c2;if(m.s2)entry.s2=m.s2;if(cm)entry.hc=secret.c;if(sm)entry.hs=secret.s}
-  const ag=!ok&&!gOut&&HID.arm?.[g.pid]?.again===G.turn;if(ag){delete HID.arm[g.pid].again;entry.ag=1;g.cu='again'}
+  if((m.c2||m.s2)&&G.dbl?.pid===g.pid){entry.ag=1;const o=pOf(G.dbl.by);if(o)o.cu='again'}G.dbl=null;
   G.log.push(entry);G.last=entry;G.turn++;
   if(alive().length===1)finish();
-  else if(ag){G.sid=(G.sid||0)+1;G.step={id:G.sid,g:g.pid,t:tp.pid,stage:'guess',end:0,left:0,total:0,paused:false,how:'again'};armOf(g.pid).free=G.turn;G.nid=(G.nid||0)+1;G.note={k:'again',p:g.pid,t:tp.pid,id:G.nid,at:G.turn}}
-  else if(ok2||gOut){G.cur=ok2?rndNext(G.cur):ti;ghostThen(ok2?tp.pid:g.pid,()=>boxBegin('turn'))}
-  else{const tt=G.turn,gc=G.cur;clearTimeout(missT);G.hold=1;const go=()=>{if(!G||G.phase!=='play'||G.turn!==tt||G.cur!==gc||G.pending||G.step||G.cardP){if(G)delete G.hold;return}if(G.brk){missT=setTimeout(go,1000);return}G.cur=G.players[ti]&&!G.players[ti].out?ti:nextAlive(ti);turnStart();push()};missT=setTimeout(go,MISS_GAP)}
+  else if(ok2){G.cur=rndNext(G.cur);ghostThen(tp.pid,()=>boxBegin('turn'))}
+  else lieThen(entry,tp.pid);
   push();
 }
+/* after a wrong guess: the one who was guessed takes the turn (a short pause first so everyone sees the hint) */
+function missGo(ti){const tt=G.turn,gc=G.cur;clearTimeout(missT);G.hold=1;const go=()=>{if(!G||G.phase!=='play'||G.turn!==tt||G.cur!==gc||G.pending||G.step||G.cardP||G.lw){if(G)delete G.hold;return}if(G.brk){missT=setTimeout(go,1000);return}G.cur=G.players[ti]&&!G.players[ti].out?ti:rndNext(ti);turnStart();push()};missT=setTimeout(go,MISS_GAP)}
+/* the Liar: when someone guesses wrong on you, you pick the hint everyone sees (the real one keeps the card) */
+const LIE_MS=window.SEEDNY_LIE_MS||15000;let lwT=0;
+function lwCont(w){if(!G||G.phase!=='play')return;if(w.tm){tAfter();return}
+  const e=(G.log||[]).find(x=>x.id===w.id),ti=G.players.findIndex(p=>p.pid===w.pid);
+  if(e?.gOut){G.cur=ti>=0&&!G.players[ti].out?ti:rndNext(G.cur);ghostThen(e.g,()=>boxBegin('turn'));return}
+  missGo(ti)}
+function lieThen(e,tid){const c=HID.cards?.[tid],p=pOf(tid),w={id:e.id,pid:tid,tm:e.tm?1:0};
+  if(!c||c.k!=='liar'||c.used||!p||p.out||p.left||p.why==='left'||e.ok||e.sv){lwCont(w);return}
+  HID.lt={h:e.h,v:e.h==='c'?(e.hc||e.c):e.h==='s'?(e.hs||e.s):''};e.lw=1;if(!e.tm)G.hold=1;
+  G.lw={...w,end:Date.now()+LIE_MS,total:LIE_MS};lwArm()}
+function lwArm(){clearTimeout(lwT);const w=G?.lw;if(!w||w.frz!=null)return;lwT=setTimeout(()=>lwDone(null),Math.max(0,w.end-Date.now()))}
+function lwDone(o){clearTimeout(lwT);const w=G?.lw;if(!w)return;G.lw=null;const e=(G.log||[]).find(x=>x.id===w.id),T=HID.lt||{};HID.lt=null;
+  if(e){delete e.lw;if(o&&(o.h!==T.h||(o.h!=='n'&&o.v!==T.v))){const c=HID.cards?.[w.pid];if(c)c.used=true;
+      HID.lies=(HID.lies||[]).concat({id:e.id,p:w.pid,h:T.h,v:T.v,fh:o.h,fv:o.v||''});
+      e.h=o.h;delete e.hc;delete e.hs;if(e.c2||e.s2){if(o.h==='c')e.hc=o.v;if(o.h==='s')e.hs=o.v}
+      if(e.tm){const tl=G.tlog?.[G.tlog.length-1];if(tl&&tl.t===e.t)tl.h=o.h}}}
+  lwCont(w);push()}
+function hostLie(id,d){const w=G?.lw;if(G.phase!=='play'||!w||w.pid!==id||d.id!==w.id)return;const e=(G.log||[]).find(x=>x.id===w.id);if(!e)return;
+  const cs=[e.c,e.c2].filter(Boolean),ss=[e.s,e.s2].filter(Boolean),v=String(d.v||'');let o=null;
+  if(d.h==='n')o={h:'n',v:''};else if(d.h==='c'&&cs.includes(v))o={h:'c',v};else if(d.h==='s'&&ss.includes(v))o={h:'s',v};else return;
+  lwDone(o)}
 function hostLeave(id,kick){
   if(G.wait?.some(w=>w.pid===id)){G.wait=G.wait.filter(w=>w.pid!==id);push();return}
   const i=players().findIndex(p=>p.pid===id);if(i<0)return;
@@ -2396,7 +2433,8 @@ function hostLeave(id,kick){
   if(G.step&&(G.step.t===id||G.step.g===id))stepClear();
   p.out=true;p.why='left';if(kick)p.kick=1;p.rev=SEC?.[id]||null;p.outAt=G.outN=(G.outN||0)+1;
   if(alive().length===1){finish();G.last=null}
-  else if(G.phase==='play'&&G.cur===i){G.cur=nextAlive(i);G.turn++;turnStart()}
+  else if(G.phase==='play'&&G.cur===i&&!G.lw&&!G.hold){G.cur=rndNext(i);G.turn++;turnStart()}
+  if(G.lw?.pid===id)lwDone(null);
   push();
 }
 function mergeWait(){
@@ -2406,7 +2444,7 @@ function mergeWait(){
 function toLobby(){
   mergeWait();stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
   G.players=G.players.map(p=>({...p,strikes:0,out:false,kick:0,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0,lie:null}));
-  Object.assign(G,{lrdy:{},dbl:null,race:null,sd:0,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
+  Object.assign(G,{lrdy:{},dbl:null,lw:null,lies:null,race:null,sd:0,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
   push();
 }
 function deal(){
@@ -2416,7 +2454,7 @@ function deal(){
   const set=setFor(G.players.length);G.colors=set.colors;G.shapes=set.shapes;G.nsym=null;G.lives=CUS()?.lives||livesFor(G.players.length);
   const combos=shuffle(set.colors.flatMap(c=>set.shapes.map(s=>({c,s}))));
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
-  stepClear();clearTimeout(cardT);G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;
+  stepClear();clearTimeout(cardT);clearTimeout(lwT);G.dbl=null;G.lw=null;G.lies=null;G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;
   {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:Array.isArray(G.cardSet)?G.cardSet.filter(k=>CARD_KINDS.includes(k)):CARD_KINDS;HID={cards:{},votes:{},arm:{}};const KK=window.SEEDNY_CARD_KIND,kd=free?kinds:kinds.filter(k=>k!=='swap');if(kd.length)ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:kd[crypto.getRandomValues(new Uint32Array(1))[0]%kd.length],used:false})}
   Object.assign(G,{dbl:null,step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0,fm:null,tug:null,stp:null,mem:null,cup:null,vt:null});
   push();playIntro(true);
@@ -2718,8 +2756,8 @@ function teamsDeal(){
   const combos=shuffle(G.colors.flatMap(c=>G.shapes.map(s=>({c,s}))));SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   stepClear();clearTimeout(cardT);clearTimeout(planT);HID={cards:{},votes:{},tp:{},code:{0:{},1:{}},arm:{}};
   {const K=(Array.isArray(G.cardSet)?G.cardSet.filter(k=>CARD_KINDS.includes(k)):CARD_KINDS).filter(k=>k!=='redirect'),KK=window.SEEDNY_CARD_KIND;if(K.length)ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:K[rndI(K.length)],used:false})}
-  G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;G.pending=null;
-  Object.assign(G,{fm:null,tug:null,stp:null,mem:null,cup:null,vt:null,teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,race:null,final:null,win:null,winWhy:'',leftBy:null,first:0,
+  G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;G.pending=null;clearTimeout(lwT);
+  Object.assign(G,{dbl:null,lw:null,lies:null,fm:null,tug:null,stp:null,mem:null,cup:null,vt:null,teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,race:null,final:null,win:null,winWhy:'',leftBy:null,first:0,
     step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'plan',cur:0,ready:{},plan:{end:Date.now()+INTRO_MS+PLAN_MS,total:PLAN_MS}});
   push();playIntro(true);planArm();
 }
@@ -2739,7 +2777,7 @@ function tTurn(a){
   G.turn++;G.T[a].n++;
   G.tt={id:G.turn,team:a,sc,hu:m.find(x=>x!==sc),stage:'probe',probe:null,sig:null,jam:false,jamBy:null};
   for(const id of m)if(HID.arm?.[id]?.mir)delete HID.arm[id].mir;
-  clearTimeout(cardT);G.cardP=null;const off=[G.tt.sc,G.tt.hu].find(id=>{const c=HID.cards?.[id];return c&&!c.used});
+  clearTimeout(cardT);G.cardP=null;const off=[G.tt.sc,G.tt.hu].find(id=>{const c=HID.cards?.[id];return c&&!c.used&&c.k!=='liar'});
   if(off){G.cardP={pid:off,end:Date.now()+CARD_MS,total:CARD_MS};cardArm()}
 }
 function hostTeams(id,d){
@@ -2765,23 +2803,28 @@ function hostTeams(id,d){
     const before=G.nid||0;tAfter();if(G.phase==='play'&&(G.nid||0)===before){G.nid=before+1;G.note={k:'pass',p:id,id:G.nid,at:G.turn}}push();return}
   if(d.type==='tguess'){
     if(id!==tt.hu||tt.stage!=='hunt'||!live.includes(d.t)||!G.colors.includes(d.c)||!G.shapes.includes(d.s))return;
-    G.rid=(G.rid||0)+1;G.pending={g:id,t:d.t,c:d.c,s:d.s,id:G.rid,tm:1};push();setTimeout(resolvePending,SUSPENSE)}
+    let c2=null,s2=null;
+    if(d.c2||d.s2){if(!(G.dbl&&G.dbl.pid===id&&G.dbl.turn===tt.id)||(d.c2&&d.s2))return;
+      if(d.c2){if(d.c2===d.c||!G.colors.includes(d.c2))return;c2=d.c2}else{if(d.s2===d.s||!G.shapes.includes(d.s2))return;s2=d.s2}}
+    G.rid=(G.rid||0)+1;G.pending={g:id,t:d.t,c:d.c,s:d.s,id:G.rid,tm:1};if(c2)G.pending.c2=c2;if(s2)G.pending.s2=s2;push();setTimeout(resolvePending,SUSPENSE)}
 }
 const tMax=a=>T_HEARTS+(G.T?.[a]?.x||0);
 function tResolve(){
   const P=G.pending,tt=G.tt;G.pending=null;
   if(G.phase!=='play'||!tt||P.g!==tt.hu||!SEC[P.t]){push();return}
-  const tp=pOf(P.t),s=SEC[P.t],ok=s.c===P.c&&s.s===P.s,a=tt.team,TA=HID.arm?.[P.t]||{},fr=!!tt.free;
-  const agOwn=[tt.sc,tt.hu].find(id=>HID.arm?.[id]?.again===tt.id),sv=!!(ok&&TA.sh),mi=!!(!ok&&!fr&&TA.mir),ok2=ok&&!sv;
-  if(sv){delete TA.sh;tp.cu='shield';const f=freeSyms();if(f.length){SEC[P.t]=f[rndI(f.length)];tp.swapAt=G.log.length;symChanged(P.t)}}
+  const tp=pOf(P.t),s=SEC[P.t],a=tt.team,TA=HID.arm?.[P.t]||{},combos=[{c:P.c,s:P.s}];if(P.c2)combos.push({c:P.c2,s:P.s});if(P.s2)combos.push({c:P.c,s:P.s2});
+  const hit=combos.find(x=>x.c===s.c&&x.s===s.s),ok=!!hit,cm=combos.some(x=>x.c===s.c),sm=combos.some(x=>x.s===s.s);
+  const sv=!!(ok&&TA.sh),mi=!!(!ok&&TA.mir),ok2=ok&&!sv;
+  if(sv){delete TA.sh;tp.cu='shield';tp.shield=false;const f=freeSyms();if(f.length){SEC[P.t]=f[rndI(f.length)];tp.swapAt=G.log.length;symChanged(P.t)}}
   else if(ok){tp.found=true;tp.rev=s;tp.by=nameOf(P.g);award(P.g,1)}
-  else if(!fr){if(mi){delete TA.mir;tp.cu='mirror'}G.T[a].h=Math.max(0,G.T[a].h-(mi?2:1))}
-  const h=ok?'':s.c===P.c?'c':s.s===P.s?'s':'n';
-  const entry={g:P.g,t:P.t,c:P.c,s:P.s,ok:ok2,sv:sv?1:0,mir:mi?1:0,fr:!ok&&fr?1:0,h,id:P.id,tm:1,team:a,k:G.T[a].h,m:tMax(a)};
+  else{if(mi){delete TA.mir;tp.cu='mirror'}G.T[a].h=Math.max(0,G.T[a].h-(mi?2:1))}
+  const h=ok?'':cm?'c':sm?'s':'n';
+  const entry={g:P.g,t:P.t,c:hit?hit.c:P.c,s:hit?hit.s:P.s,ok:ok2,sv:sv?1:0,mir:mi?1:0,h,id:P.id,tm:1,team:a,k:G.T[a].h,m:tMax(a)};
+  if(!ok&&(P.c2||P.s2)){if(P.c2)entry.c2=P.c2;if(P.s2)entry.s2=P.s2;if(cm)entry.hc=s.c;if(sm)entry.hs=s.s}
+  if((P.c2||P.s2)&&G.dbl?.pid===P.g){entry.ag=1;const o=pOf(G.dbl.by);if(o)o.cu='again'}G.dbl=null;
   G.log.push(entry);G.last=entry;
-  G.tlog.push({team:a,sc:tt.sc,hu:tt.hu,pr:tt.probe,e:tt.jam?-1:tt.sig,res:ok2?'ok':sv?'sv':'no',t:P.t,c:P.c,s:P.s,h});
-  if(!ok&&!fr&&agOwn&&G.T[a].h>0){delete HID.arm[agOwn].again;entry.ag=1;HID.cards[agOwn]&&(pOf(agOwn).cu='again');G.turn++;tt.id=G.turn;tt.stage='hunt';tt.free=1;G.nid=(G.nid||0)+1;G.note={k:'again',p:P.g,t:P.t,id:G.nid,at:G.turn};push();return}
-  if(ok2)boxBegin('team');else tAfter();push();
+  G.tlog.push({team:a,sc:tt.sc,hu:tt.hu,pr:tt.probe,e:tt.jam?-1:tt.sig,res:ok2?'ok':sv?'sv':'no',t:P.t,c:entry.c,s:entry.s,h});
+  if(ok2)boxBegin('team');else lieThen(entry,P.t);push();
 }
 // after a team's turn: hearts gone, opponents all uncovered (with a last turn for the team that started second), or next team
 function tAfter(){
@@ -2815,7 +2858,7 @@ function raceGuess(id,d){
   HID.rh[my]=(HID.rh[my]||[]).concat({by:id,t:d.t,c:d.c,s:d.s,h}).slice(-40);sfx('ping');push();
 }
 function tFinish(w,why){
-  G.race=null;G.phase='over';G.win=w;G.winWhy=why;G.reveal=SEC;G.tt=null;G.final=null;G.plan=null;G.outN=(G.outN||0)+1;clearTimeout(planT);
+  liesOut();G.race=null;G.phase='over';G.win=w;G.winWhy=why;G.reveal=SEC;G.tt=null;G.final=null;G.plan=null;G.outN=(G.outN||0)+1;clearTimeout(planT);
   for(const id of G.teams[w])award(id,3);
 }
 function tLeave(id,kick){
@@ -2832,6 +2875,7 @@ function brkStart(ms){
   if(G.cardP){G.cardP.frz=Math.max(0,G.cardP.end-now);G.cardP.end=now+1e9;clearTimeout(cardT)}
   if(G.plan){G.plan.frz=Math.max(0,G.plan.end-now);G.plan.end=now+1e9;clearTimeout(planT)}
   if(G.gv){G.gv.frz=Math.max(0,G.gv.end-now);G.gv.end=now+1e9;clearTimeout(gvT)}
+  if(G.lw){G.lw.frz=Math.max(0,G.lw.end-now);G.lw.end=now+1e9;clearTimeout(lwT)}
   closeModal();push();
 }
 function brkEnd(){
@@ -2840,7 +2884,8 @@ function brkEnd(){
   if(G.cardP&&G.cardP.frz!=null){G.cardP.end=now+G.cardP.frz;delete G.cardP.frz}
   if(G.plan&&G.plan.frz!=null){G.plan.end=now+G.plan.frz;delete G.plan.frz}
   if(G.gv&&G.gv.frz!=null){G.gv.end=now+G.gv.frz;delete G.gv.frz}
-  push();if(G.step)stepArm();if(G.cardP)cardArm();if(G.plan)planArm();if(G.gv)gvArm();if(G.tug)tugArm();
+  if(G.lw&&G.lw.frz!=null){G.lw.end=now+G.lw.frz;delete G.lw.frz}
+  push();if(G.step)stepArm();if(G.cardP)cardArm();if(G.plan)planArm();if(G.gv)gvArm();if(G.lw)lwArm();if(G.tug)tugArm();
 }
 const brkLeft=()=>{const b=G?.brk;if(!b||!b.end)return 0;return Math.max(0,(role==='host'?b.end:brkEndLocal)-Date.now())};
 const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -3014,7 +3059,7 @@ function lastHTML(){
     :Ls.ok?`<strong class="good">${t('correct')}</strong>${t('correctLine',tn,s)}`
     :Ls.gOut?`<strong class="bad">${t('wrong2')}</strong>${t('wrong2Line',tn,s,gn)}`
     :`<strong class="bad">${t('wrong')}</strong>${t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}`;
-  const xL=(Ls.mir?`<div class="small-note cardfx">${t('mirLine',gn)}</div>`:'')+(Ls.ag?`<div class="small-note cardfx">${t('agLine',gn)}</div>`:'')+(Ls.fr?`<div class="small-note cardfx">${t('agFree',gn)}</div>`:'');const clL=xL+(Ls.cl?`<div class="small-note">${t(Ls.tr==null?'claimSaid':Ls.tr?'claimTrue':'claimLie',tn,lab(Ls.cl.c,Ls.cl.s))}</div>`:'');
+  const xL=(Ls.mir?`<div class="small-note cardfx">${t('mirLine',gn)}</div>`:'')+(Ls.ag?`<div class="small-note cardfx">${t('agLine',gn)}</div>`:'');const clL=xL+(Ls.cl?`<div class="small-note">${t(Ls.tr==null?'claimSaid':Ls.tr?'claimTrue':'claimLie',tn,lab(Ls.cl.c,Ls.cl.s))}</div>`:'');
   return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span>${sym2(Ls)?`<span class="mini">${sym2(Ls)}</span>`:''}<div><span>${t('guessed',gn,tn)}</span>${line}${clL}${Ls.ok||Ls.sv?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
 }
 function lastBox(){const L=G?.last;if(!L)return '';return `<div class="lastbox ${L.ok?'ok':'no'}"><div class="lbh">${t('lastG')}</div>${lastHTML()}</div>`}
@@ -3029,11 +3074,11 @@ const logModalHTML=()=>`${xBtn()}<div data-logm><h2 id="mt">📜 ${t('logHead')}
 const logBtn=()=>`<button type="button" class="logbtn" data-a="logOpen" aria-label="${t('logHead')}"><span aria-hidden="true">📜</span><b>${t('logHead')}</b><i>${logN()}</i></button>`;
 function turnBarHTML(){if(!G||G.phase!=='play')return '';const c=players()[G.cur];
   if(TEAMS()&&G.teams){const pend=G.pending?`<p class="tbpend">${t('thinks',esc(nameOf(G.pending.g)),esc(nameOf(G.pending.t)))}</p>`:'';return `<section class="turnbar tbt" style="--tc:${tColor(G.tt?.team??0)}">${noteHTML()}<div class="tbmain">${G.race?raceBar():G.cardP?cardWaitHTML():tTurnHTML()}${pend}</div>${logBtn()}</section>`}
-  const body=G.gv?`<div class="stepinfo">${avTag(pOf(G.gv.pid),'lg')}<p><b>${t('gvWait',esc(nameOf(G.gv.pid)))}</b> <span class="tpill"><b data-gvcd>${Math.ceil(gvLeft()/1000)}</b></span></p><div class="cbar"><i style="--p:${(gvLeft()/(G.gv.total||1)).toFixed(3)};animation-duration:${gvLeft()}ms"></i></div></div>`:G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<div class="stepinfo tbidle"><span class="tbl">${t('nowGuessing')}</span>${avTag(c,'lg')}<b class="tbn">${esc(c?.name||'')}</b><span class="small-note">${t('pickOnPhone',esc(c?.name||''))}</span></div>`;
+  const body=G.lw?`<div class="stepinfo tbidle"><p><b>⏳ ${t('lwWaitH')}</b></p></div>`:G.gv?`<div class="stepinfo">${avTag(pOf(G.gv.pid),'lg')}<p><b>${t('gvWait',esc(nameOf(G.gv.pid)))}</b> <span class="tpill"><b data-gvcd>${Math.ceil(gvLeft()/1000)}</b></span></p><div class="cbar"><i style="--p:${(gvLeft()/(G.gv.total||1)).toFixed(3)};animation-duration:${gvLeft()}ms"></i></div></div>`:G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<div class="stepinfo tbidle"><span class="tbl">${t('nowGuessing')}</span>${avTag(c,'lg')}<b class="tbn">${esc(c?.name||'')}</b><span class="small-note">${t('pickOnPhone',esc(c?.name||''))}</span></div>`;
   return `<section class="turnbar">${noteHTML()}<div class="tbmain">${body}</div>${logBtn()}</section>`}
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
-    <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''),p.out?'':`<span class="nmsub">${strikes(p)}${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${scoreTag(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`)}</span>
+    <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''),p.out?'':`<span class="nmsub">${strikes(p)}${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${scoreTag(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`)}</span>
     ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
       :`<span class="nots">${G.phase==='play'?hintSlots(p.pid):''}${kickBtn(p)}</span>`}</div>`).join('')}</div>
     ${G.phase==='play'?'':`<p class="step">${t('tableNote')}</p>`}</section>`;
@@ -3180,6 +3225,24 @@ Object.assign(TX.en,{card_peek:'The Glance',cardP_peek:"See one opponent's colou
  use_spy:n=>`👁️ Spy on ${n}`,use_mirror:`${MIRI} Set the mirror`,mirLine:gn=>`${MIRI} Mirror! ${gn} takes two strikes.`,});Object.assign(TX.ar,{card_peek:'النظرة',cardP_peek:'تعرف لون رمز خصمك (بدون الشكل)، والنتيجة على جوالك بس.',use_peek:n=>`🎨 شوف لون ${n}`,pickT_peek:'اختار خصم:',note_peek:(p,tn)=>`${p} لقط نظرة على لون ${tn}!`,cardWhen_peek:'تبي تعرف لون خصم عشان تضيّق تخمينك.',
  cardP_scout:'تعرف شكل رمز خصمك (بدون اللون)، والنتيجة على جوالك بس.',use_scout:n=>`🔦 اكشف شكل ${n}`,note_scout:(p,tn)=>`${p} سلّط الكشّاف على شكل ${tn}!`,cardWhen_scout:'تبي تعرف شكل خصم عشان تضيّق تخمينك.',
  use_spy:n=>`👁️ تجسس على ${n}`,use_mirror:`${MIRI} حط المراية`,mirLine:gn=>`${MIRI} مراية! انحسبت على ${gn} غلطتين.`,});
+Object.assign(TX.en,{cardP_shield:'If someone uncovers you, you stay in the game with a new symbol. Everyone knows you have a shield.',note_shield:p=>`🛡️ ${p} raised a shield!`,
+ cardP_again:'This turn you guess with two picks at once: two colours and a shape, or a colour and two shapes. If it\'s wrong you lose just one heart (two if they have a Mirror).',
+ cardWhen_again:'you are torn between two colours or two shapes.',use_again:'🎯 Load the second shot',agLine:gn=>`🎯 Second Shot: ${gn} guessed with two picks.`,
+ dblH:'Second Shot: two colours and a shape, or a colour and two shapes',dblC:'Two colours',dblS:'Two shapes',
+ cardP_mirror:'Until your next turn: the first player who guesses you wrong loses two hearts, even with the Second Shot.',
+ cardP_liar:'When someone guesses you wrong, you choose the hint everyone sees instead of the real one. At the end of the game everyone finds out which hint was fake.',
+ cardWhen_liar:'someone guesses you wrong: send them the wrong way.',
+ lwH:g=>`${g} guessed you wrong!`,lwP:'Pick the hint everyone sees. The real one keeps your card; any other hint uses it.',lwTrue:'Real',lwFake:'Fake',lwFoot:'If time runs out, the real hint shows.',lwWaitH:'Hint on its way…',
+ cardP_redirect:'Throw your turn to another player and force them to guess now. If they miss, the turn goes to the player they guessed.', liesH:'Fake hints',lieLine:(p,g,f,r)=>`${p} gave ${g} a fake hint: “${f}”. The truth was “${r}”.`});
+Object.assign(TX.ar,{cardP_shield:'إذا أحد كشفك، تبقى في اللعبة وتاخذ رمز جديد. الكل يدري إن عندك درع.',note_shield:p=>`🛡️ ${p} رفع الدرع!`,
+ cardP_again:'هالدور تخمّن باختيارين مرة وحدة: لونين ورمز، أو لون ورمزين. وإذا طلع غلط تخسر قلب واحد بس (وقلبين إذا عنده مراية).',
+ cardWhen_again:'محتار بين لونين أو بين رمزين.',use_again:'🎯 جهّز الطلقة الثانية',agLine:gn=>`🎯 الطلقة الثانية: ${gn} خمّن باختيارين.`,
+ dblH:'الطلقة الثانية: لونين ورمز، أو لون ورمزين',dblC:'لونين',dblS:'رمزين',
+ cardP_mirror:'لين يرجع دورك: أول واحد يخمّن عليك غلط يخسر قلبين، حتى لو معه الطلقة الثانية.',
+ cardP_liar:'إذا أحد خمّن عليك غلط، أنت تختار التلميح اللي يطلع للكل بدل الصحيح. وفي آخر اللعبة ينكشف للكل أي تلميح كان مزيّف.',
+ cardWhen_liar:'أحد يخمّن عليك غلط: ضيّعه بتلميح مزيّف.',
+ lwH:g=>`${g} خمّن عليك غلط!`,lwP:'اختار التلميح اللي يطلع للكل. الصحيح يخلي كرتك معك، وأي تلميح ثاني يستهلكه.',lwTrue:'الصحيح',lwFake:'مزيّف',lwFoot:'إذا خلص الوقت يطلع التلميح الصحيح.',lwWaitH:'التلميح جاي…',
+ cardP_redirect:'ترمي دورك على لاعب ثاني وتجبره يخمّن الحين. وإذا غلط، الدور يروح للي خمّن عليه.', liesH:'التلميحات المزيّفة',lieLine:(p,g,f,r)=>`${p} عطى ${g} تلميح مزيّف: «${f}». الصحيح كان «${r}».`});
 const CARDCAT={scout:'r',peek:'r',spy:'r',again:'r',shield:'d',mirror:'d',life:'d',swap:'x',liar:'x',redirect:'x'};
 const cNm=c=>TH()?.c?.[c]?.[L()]||t('colors')[c]||'';const lieTxt=x=>x?.c?cNm(x.c):x?.s?shName(x.s):'';
 function noteHTML(){
@@ -3277,7 +3340,7 @@ function tTableHTML(){
   const T=teamsOf();if(!T)return '';const tt=G.tt;
   const col=i=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b>${G.T?tHearts(i):''}</div>
    ${T[i].map(id=>{const p=pOf(id);if(!p)return '';
-     const rl=(tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?t('tScout'):t('tHunter')}</span>`:'')+(p.found?'':peekTag(p));
+     const rl=(tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?t('tScout'):t('tHunter')}</span>`:'')+(p.found?'':peekTag(p)+(p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''));
      return `<div class="trow2${p.found?' found':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'',`<span class="nmsub">${rl}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span>`)}</span><span class="nots">${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:hintSlots(id)}${kickBtn(p)}</span></div>`}).join('')}
    ${G.T?`<span class="tag jamt${G.T[i].jam?'':' used'}">${G.T[i].jam?t('tJamOk'):t('tJamDone')}</span>`:''}</div>`;
   return `<section class="card"><h2>${t('tTeamsH')}</h2><div class="tcols">${col(0)}${col(1)}</div>
@@ -3319,7 +3382,7 @@ function tHostView(nc){
   if(G.phase==='wheel'&&G.vt)return `${nc}${vtHostHTML()}`;
   if(G.phase==='wheel')return `${nc}${spinFS(true)}`;
   if(G.phase==='play')return `${nc}<div class="hplay hteams">${turnBarHTML()}${tTableHTML()}</div>`;
-  if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>${tRevealHTML()}</div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tTableHTML()}</div></div>`;
+  if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}${liesHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section>${tRevealHTML()}</div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tTableHTML()}</div></div>`;
   return '';
 }
 function probeUI(){
@@ -3342,13 +3405,16 @@ function huntUI(){
   const tt=G.tt,opps=oppsOf(pid).map(pOf).filter(p=>p&&!p.found);
   if(sentTurn===G.turn)return `<section class="card hand"><h2>${t('sent')}</h2><p>${t('sentP')}</p></section>`;
   if(pick.t&&!opps.some(p=>p.pid===pick.t))pick.t=null;if(opps.length===1)pick.t=opps[0].pid;
-  const tp=pOf(pick.t),ready=pick.t&&pick.c&&pick.s;
+  const tp=pOf(pick.t),dbl=dblOn();if(dbl&&!pick.dm)pick.dm='c';
+  const cs=pick.cs||[],ss=pick.ss||[],ready=pick.t&&(dbl?(pick.dm==='c'?cs.length===2&&pick.s:ss.length===2&&pick.c):pick.c&&pick.s);
+  const gl=dbl?(pick.dm==='c'?{c:cs[0],c2:cs[1],s:pick.s}:{c:pick.c,s:ss[0],s2:ss[1]}):{c:pick.c,s:pick.s};
   return `<section class="card"><h2>${t('tYouHunt')}</h2>
    <div class="sigbox"><span>${t('tMateSig',esc(nameOf(tt.sc)))}</span>${tt.jam?`<div class="sigbig jam" aria-hidden="true">🌫️</div><b>${t('tJammedShort')}</b>`:`<div class="sigbig">${SIGS[tt.sig]??'–'}</div>${myCode()[tt.sig]?`<b class="sigmean">${t('cbMeans')} ${mLab(myCode()[tt.sig])}</b>`:''}`}${tt.probe?`<small>${probePub(tt.probe,tt.sc)}</small>`:''}</div>
    <p class="step">${t('tStepT')}</p><div class="opps">${opps.map(p=>`<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}"><span class="nm">${nmRow(p)}</span>${notsFor(p.pid).length?`<span class="nots">${t('notLbl')} ${notsFor(p.pid).map(notChip).join('')}</span>`:''}</button>`).join('')}</div>
-   <p class="step">${t('step2')}</p><div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
-   <p class="step">${t('step3')}</p><div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
-   <button class="big gbtn" data-a="tguess" ${ready?'':'disabled'}>${pick.c&&pick.s?`<span class="mini">${sym(pick.c,pick.s)}</span>${t('makeGuess')}: ${lab(pick.c,pick.s)}`:t('makeGuess')}</button><button class="ghost skipbtn" data-a="tpass">${t('tPass')}</button></section>`;
+   ${dbl?`<p class="dblhint">🎯 ${t('dblH')}</p><div class="seg dblseg" role="group"><button data-a="dm" data-v="c" aria-pressed="${pick.dm==='c'}">${t('dblC')}</button><button data-a="dm" data-v="s" aria-pressed="${pick.dm==='s'}">${t('dblS')}</button></div>`:''}
+   <p class="step">${t('step2')}${dbl&&pick.dm==='c'?` · ${t('pick2')}`:''}</p><div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${dbl&&pick.dm==='c'?cs.includes(c.id):pick.c===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
+   <p class="step">${t('step3')}${dbl&&pick.dm==='s'?` · ${t('pick2')}`:''}</p><div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${dbl&&pick.dm==='s'?ss.includes(s):pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
+   <button class="big gbtn" data-a="tguess" ${ready?'':'disabled'}>${ready?`<span class="mini">${sym(gl.c,gl.s)}</span>${sym2(gl)?`<span class="mini">${sym2(gl)}</span>`:''}${t('makeGuess')}: ${glab(gl)}`:t('makeGuess')}</button><button class="ghost skipbtn" data-a="tpass">${t('tPass')}</button></section>`;
 }
 function defendUI(slim){
   const tt=G.tt,my=teamOf(pid),can=G.T[my]?.jam&&!tt.jam&&tt.stage!=='hunt';
@@ -3369,7 +3435,7 @@ function raceUI(){const R=G.race,opps=oppsOf(pid).map(pOf).filter(Boolean),rh=(s
    ${rh.length?`<h3 class="logh">${t('rcLog')}</h3><ul class="log">${rh.slice().reverse().map(r=>`<li>${t('logLine',esc(nameOf(r.by)),esc(nameOf(r.t)),lab(r.c,r.s),false)} ${hintHTML(r)}</li>`).join('')}</ul>`:''}</section>`}
 function tPhoneView(nc,mine){
   const my=teamOf(pid),tt=G.tt;let main='',win='';
-  if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}</div><div class="ovB">${scoreHTML()}${tRevealHTML()}</div></div>`;
+  if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}${liesHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}</div><div class="ovB">${scoreHTML()}${tRevealHTML()}</div></div>`;
   if(tt&&pick.tid!==tt.id)pick={t:null,c:null,s:null,tid:tt.id};
   if(G.phase==='plan')main=teamOf(pid)>=0?codeUI():`<section class="card hand">${tPlanHTML(true)}</section>`;
   else if(G.phase==='wheel'&&G.tug)main=tugPhoneHTML();
@@ -3427,7 +3493,7 @@ function hostView(){
   if(G.phase==='wheel')return `${nc}${spinFS(true)}`;
   if(G.phase==='play'){const c=players()[G.cur];
     return `${nc}<div class="hplay">${turnBarHTML()}${tableHTML()}</div>`}
-  if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${rankCard()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section></div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${allSymHTML()}</div></div>`;
+  if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${rankCard()}${liesHTML()}<section class="card"><div class="btns"><button class="big" data-a="again">${t('again')}</button><button class="ghost" data-a="tolobby">${t('toLobby')}</button><button class="ghost" data-a="new">${t('newPlayers')}</button></div></section></div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${allSymHTML()}</div></div>`;
   return '';
 }
 function symCard(){
@@ -3437,7 +3503,7 @@ function symCard(){
   <button type="button" class="symfab hold${showSym?' down':''}" data-hold="sym" aria-label="${t('show')}"><span class="fabic">${LOCK}</span><span class="fablbl">${t('yourSym')}<small>${t('holdShort')}</small></span></button>`;
 }
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5Zm0 11.2A4.2 4.2 0 1 1 12 7.8a4.2 4.2 0 0 1 0 8.4Zm0-6.4a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z" fill="currentColor"/></svg>';
-const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${protOf(p)?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">${t('shieldTag')}</span>`:''}${peekTag(p)}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(notChip).join('')}</span>`:''}</button>`}).join('')}`;
+const oppsHTML=opps=>`${opps.map(p=>{const nots=notsFor(p.pid);return `<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}" ${protOf(p)?'disabled':''}><span class="nm">${nmRow(p)}</span>${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${peekTag(p)}${strikes(p)}${nots.length?`<span class="nots">${t('notLbl')} ${nots.map(notChip).join('')}</span>`:''}</button>`}).join('')}`;
 function targetUI(){
   const st=G.step,g=esc(nameOf(st.g));
   if(st.stage==='ask')return `<section class="card hand chosen">${avTag(pOf(st.g),'lg')}<h2>${t('youChosen',g)}</h2><p>${t('youChosenP')}</p>${cdHTML(false)}
@@ -3469,7 +3535,7 @@ function guessUI(){
   const cs=pick.cs||[],ss=pick.ss||[],ready=dbl?(pick.dm==='c'?cs.length===2&&pick.s:ss.length===2&&pick.c):pick.c&&pick.s;
   const gl=dbl?(pick.dm==='c'?{c:cs[0],c2:cs[1],s:pick.s}:{c:pick.c,s:ss[0],s2:ss[1]}):{c:pick.c,s:pick.s};
   return `<section class="card"><h2>${t('guessOn',esc(tp2?.name||''))}</h2>${guessBoardHTML()}
-  ${claimHTML(st)}${dbl?`<p class="dblhint">✌️ ${t('dblH')}</p><div class="seg dblseg" role="group"><button data-a="dm" data-v="c" aria-pressed="${pick.dm==='c'}">${t('dblC')}</button><button data-a="dm" data-v="s" aria-pressed="${pick.dm==='s'}">${t('dblS')}</button></div>`:''}<p class="step">${t('step2')}${dbl&&pick.dm==='c'?` · ${t('pick2')}`:''}</p>
+  ${claimHTML(st)}${dbl?`<p class="dblhint">🎯 ${t('dblH')}</p><div class="seg dblseg" role="group"><button data-a="dm" data-v="c" aria-pressed="${pick.dm==='c'}">${t('dblC')}</button><button data-a="dm" data-v="s" aria-pressed="${pick.dm==='s'}">${t('dblS')}</button></div>`:''}<p class="step">${t('step2')}${dbl&&pick.dm==='c'?` · ${t('pick2')}`:''}</p>
   <div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${dbl&&pick.dm==='c'?cs.includes(c.id):pick.c===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
   <p class="step">${t('step3')}${dbl&&pick.dm==='s'?` · ${t('pick2')}`:''}</p>
   <div class="pick">${actS().map(s=>`<button data-a="s" data-v="${s}" aria-pressed="${dbl&&pick.dm==='s'?ss.includes(s):pick.s===s}">${icon(s)}${shName(s)}</button>`).join('')}</div>
@@ -3533,7 +3599,7 @@ function phoneView(){
     else if(G.step&&G.step.t===pid){const st=G.step;if(st.stage==='ask'||st.stage==='talk')win=actWin(targetUI(),0,'t'+st.stage)}
     else main='';
   }
-  else if(G.phase==='over'){const w=ranking()[0];return `${nc}<div class="overg"><div class="ovA"><section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div></section>${rankCard()}</div><div class="ovB">${scoreHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${allSymHTML()}</div></div>`+emoBar()}
+  else if(G.phase==='over'){const w=ranking()[0];return `${nc}<div class="overg"><div class="ovA"><section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div></section>${rankCard()}${liesHTML()}</div><div class="ovB">${scoreHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${allSymHTML()}</div></div>`+emoBar()}
   const sw=swapped&&!mine.out?`<section class="card swapc"><b>${t('swappedH')}</b><p>${t('swappedP')}</p><button class="ghost small" data-a="swapOk">${t('gotIt')}</button></section>`:'';
   if(G.phase==='play')return nc+turnBarHTML()+`<div class="pgrid pplay${main||sw?'':' nomain'}"><div class="pgc">`+sw+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+emoBar()+(mine.out?'':'<div class="fabspace"></div>')+win;
   return nc+`<div class="pgrid"><div class="pgc">`+sw+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+emoBar()+(mine.out?'':'<div class="fabspace"></div>');
@@ -4381,7 +4447,7 @@ function fxResult(Ls){
     sfx('win');if(!reduceMotion())confetti();
   }else{
     fxEl.innerHTML=`<div class="fxbox shake"><div class="xmark"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ff3b3b" opacity=".14"/><path d="M29 29 L71 71 M71 29 L29 71" stroke="#ff3b3b" stroke-width="14" stroke-linecap="round"/></svg></div>
-      <div class="boo">${Ls.gOut?t('wrong2'):t('wrong')}</div>${Ls.gOut?koHTML(g):''}${hintHTML(Ls,true)}<p>${Ls.tm?t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k):Ls.gOut?t('wrong2Line',tn,s,gn):Ls.ag?t('agWrong',tn,s,gn):t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}</p>${Ls.mir?`<p class="cardfx"><b>${t('mirLine',gn)}</b></p>`:''}${Ls.ag?`<p class="cardfx"><b>${t('agLine',gn)}</b></p>`:''}<p class="small-note">${t('tapClose')}</p></div>`;
+      <div class="boo">${Ls.gOut?t('wrong2'):t('wrong')}</div>${Ls.gOut?koHTML(g):''}${hintHTML(Ls,true)}<p>${Ls.tm?t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k):Ls.gOut?t('wrong2Line',tn,s,gn):t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}</p>${Ls.mir?`<p class="cardfx"><b>${t('mirLine',gn)}</b></p>`:''}${Ls.ag?`<p class="cardfx"><b>${t('agLine',gn)}</b></p>`:''}<p class="small-note">${t('tapClose')}</p></div>`;
     sfx('buzz');
   }
   fxEl.hidden=false;fxT=setTimeout(fxHide,3800);
@@ -4535,7 +4601,7 @@ function render(){
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
   const oldBrk=app.querySelector('.brkin');
   if(!modal.hidden&&mbody.querySelector('[data-logm]')){const sc=mbody.scrollTop;mbody.innerHTML=logModalHTML();mbody.scrollTop=sc}
-  app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView()+(ghostPop?ghostPopHTML():cardPopHTML()):homeView());
+  app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView()+(lwPopHTML()||(ghostPop?ghostPopHTML():cardPopHTML())):homeView());
   {const fs=app.querySelectorAll('.tugfs');if(fs.length){const bg=fmBg();fs.forEach(f=>{if(!f.querySelector(':scope>.fmbg'))f.insertAdjacentHTML('afterbegin',bg)})}}
   {const nb=app.querySelector('.brkin');if(nb&&!oldBrk)nb.classList.add('bfin');if(oldBrk&&!nb&&!document.getElementById('brk').classList.contains('on')){const c=oldBrk.cloneNode(true);c.classList.remove('bfin');c.classList.add('bfout');c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>c.remove(),1150)}}
   {const av=document.querySelector('.avs');if(av&&avsc)av.scrollTop=avsc}
@@ -4608,7 +4674,11 @@ app.addEventListener('click',e=>{
   else if(a==='sg'){pick.sg=+b.dataset.v;render()}
   else if(a==='sig'){if(!G?.tt||pick.sg==null)return;send({type:'sig',seq:G.tt.id,e:pick.sg});b.disabled=true}
   else if(a==='jam'){if(!G?.tt)return;send({type:'jam',seq:G.tt.id});b.disabled=true}
-  else if(a==='tguess'){if(!G?.tt||!pick.t||!pick.c||!pick.s)return;send({type:'tguess',seq:G.tt.id,t:pick.t,c:pick.c,s:pick.s});sentTurn=G.turn;render()}
+  else if(a==='tguess'){if(!G?.tt||!pick.t)return;let m;
+    if(dblOn()){const cs=pick.cs||[],ss=pick.ss||[];if(pick.dm==='c'){if(cs.length!==2||!pick.s)return;m={c:cs[0],c2:cs[1],s:pick.s}}else{if(ss.length!==2||!pick.c)return;m={c:pick.c,s:ss[0],s2:ss[1]}}}
+    else{if(!pick.c||!pick.s)return;m={c:pick.c,s:pick.s}}
+    send({type:'tguess',seq:G.tt.id,t:pick.t,...m});sentTurn=G.turn;pick.cs=[];pick.ss=[];render()}
+  else if(a==='lie'){const w=G?.lw;if(!w||w.pid!==pid)return;send({type:'lie',id:w.id,h:b.dataset.h,v:b.dataset.v||''});b.closest('.lwopts')?.querySelectorAll('button').forEach(x=>x.disabled=true)}
   else if(a==='rguess'){if(!G?.race||!pick.t||!pick.c||!pick.s||Date.now()-raceAt<RACE_CD)return;send({type:'rguess',r:G.race.id,t:pick.t,c:pick.c,s:pick.s});raceAt=Date.now();pick.c=null;pick.s=null;render();[1000,2000,RACE_CD+60].forEach(ms=>setTimeout(render,ms))}
   else if(a==='tpass'){if(!G?.tt)return;send({type:'pass',seq:G.tt.id});sentTurn=G.turn;render()}
   else if(a==='again')useGame();
@@ -4826,9 +4896,11 @@ const DECK={
   {ic:'🧠',h:'More ways to pick who starts',p:['Memory: 4 symbols show for 2 seconds, then hide. Tap them in the same order; the fastest player who gets it right starts.','Where is it? A symbol hides under one of 4 cups and the cups swap around. The fastest player to pick the right cup starts.','In Memory and Where is it?: if nobody gets it right, everyone plays again; if two or more tie on exactly the same time, only they play again.'],v:'first2'},
   {ic:'🗳️',h:'The vote',p:['The host starts the vote, and everyone secretly votes for who should go first. You can\'t vote for yourself.','At the end only the number of votes shows above each name; nobody sees who voted for whom. The most votes starts.','A tie is re-voted between the tied players, at most twice, then a draw picks. The host can also end the vote early.']},
   {ic:'🔁',h:'Your turn',p:['If you have a secret card, it is offered first at the start of your turn.','Choose an opponent. They agree, or press "Distract": they get 30 seconds to talk and throw you off, and they can announce a colour and shape for their symbol on the big screen, true or a bluff. Announcing ends the time straight away.','30 seconds with no answer counts as agree.','Then guess their colour and shape. If you guess right, everyone sees whether their announcement was true or a bluff.'],v:'flow'},
-  {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point. Then the turn goes to a random player still in, never you (unless they are the only one left).','Wrong: you lose a heart, "Wrong" stays on screen for a few seconds, then the turn passes to the player you guessed.','If your hearts run out you are out, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
+  {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point. Then the turn goes to a random player still in: never you, and not a player who is safe or has a shield (unless nobody else is left).','Wrong: you lose a heart, "Wrong" stays on screen for a few seconds, then the turn passes to the player you guessed.','If your hearts run out you are out, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess (a player with the Liar card can pick a fake one):'],v:'hints'},
   {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them or use a card on them straight back.','When only two players are left, there is no protection: they guess each other turn by turn.']},
-  {ic:'🃏',h:'Secret cards',p:['Everyone gets one random secret card from the cards the host picked, to use once only.','It is offered at the start of each of your turns until you use it, with 30 seconds to decide each time.'],v:'cards'},
+  {ic:'🃏',h:'Secret cards',p:['Everyone gets one random secret card from the cards the host picked, to use once only.','It is offered at the start of each of your turns until you use it, with 30 seconds to decide each time. Except the Liar: it pops up by itself when someone guesses you wrong.'],v:'cards'},
+  {ic:'🎯',h:'Card details',p:['Second Shot: one guess with two picks, either two colours and a shape, or a colour and two shapes. If one of them is right you uncover them; if all are wrong you lose just one heart.','The Mirror beats the Second Shot: anyone who guesses the Mirror\'s owner wrong loses two hearts, even with the Second Shot.','Shield: if someone uncovers you, you stay in with a new symbol. As soon as you raise it, everyone knows you have a shield.']},
+  {ic:'🎭',h:'The Liar and the Redirect',p:['Liar: when someone guesses you wrong, it pops up on your phone and you have 15 seconds to pick the hint everyone sees. Pick the real one and you keep the card; any other hint uses it. If time runs out, the real hint shows.','At the end of the game everyone sees which hints were fake, and what the truth was.','Redirect: throw your turn to a player and they guess now. If they guess wrong, the turn goes to the player they guessed, as usual; if they guess right, it goes to a random player.']},
   {ic:'⭐',h:'Points',p:['Uncover a player\'s symbol and knock them out: 1 point.','Win the game (be the last one standing): 3 points.','Win the lucky box: 1 bonus point.','As a ghost, vote for the right winner: 1 point.','Teams mode: uncover an opponent: 1 point. Your team wins: 3 points each.','Points add up while you keep playing with the same players.']},
   {ic:'👻',h:'Ghosts',p:['You become a ghost when your hearts run out, or when someone uncovers your symbol.','A ghost doesn\'t guess and nobody can guess them, but they stay in the game.','As soon as you become a ghost, the game waits 15 seconds for you to vote for who you think will win. If they win, you get 1 point. No vote in time, no vote point.','Ghosts still play the lucky box rounds and can win a point.','Teams mode has no ghosts: a player who is uncovered becomes their team\'s scout.']},
   {ic:'🎁',h:'Lucky box',p:['After every knockout (and the ghost\'s vote) comes a lucky box round, except the last knockout that ends the game. The big screen counts down 10 seconds, then the boxes appear on everyone\'s phone.','Every player, still in or a ghost, picks one box within 20 seconds. Each box can be taken only once: first come, first served. No pick in time, no chance.','One box hides +1 point. When everyone has picked or time runs out, the boxes lock for 5 seconds and then open together.','The game waits until the round is over. The host can switch lucky boxes off in Customize.'],v:'boxes'},
@@ -4837,8 +4909,8 @@ const DECK={
   {ic:'📡',h:'A team turn',p:['The scout secretly checks one opponent who isn\'t uncovered: their colour, or whether their shape is one of 3 they pick. Only the scout sees the result.','The scout sends one signal on the big screen, like 🌊 🔥 🌙. Everyone sees it. No talking.','The hunter guesses an opponent who isn\'t uncovered, or passes. A wrong guess costs a team heart and gives a hint.','Once per game the other team can jam before the signal is sent: there is no signal that turn.']},
   {ic:'🏆',h:'Winning as a team',p:['The first team to uncover both opponents wins, or when the other team runs out of hearts.','An uncovered player stays in: they scout for good and their partner hunts.','Equal turns: if the team that started uncovers both opponents, the other team gets a last turn. If they uncover both too, a decider starts.']},
   {ic:'⚡',h:'The decider',p:['New symbols for everyone, and both teams guess at the same time on their phones. No roles and no hearts.','Each player can guess any opponent, with a 3-second wait between guesses.','Hints show only to the guesser and their partner; the big screen shows how many guesses each team made.','The first right guess wins it for their team.']},
-  {ic:'🃏',h:'Cards and boxes in teams',p:['Secret cards, lucky boxes and reactions all work in teams mode.','A card is offered at the start of your team\'s turn: to the scout first, or to the hunter if the scout\'s card is used. Each time there are 30 seconds to decide.','The Redirect card isn\'t used in teams. An extra life adds a heart to the team, the Second Shot gives the hunter another guess, and the Mirror lasts until your team\'s next turn.','There are no cards in the decider.']},
-  {ic:'🚪',h:'Leaving the game',p:['Tap "Leave game" to quit. Your symbol is shown to everyone; if it was your turn, it passes on.','A player who leaves doesn\'t vote or play the lucky boxes.','In teams mode, if a player leaves, the other team wins.']},
+  {ic:'🃏',h:'Cards and boxes in teams',p:['Secret cards, lucky boxes and reactions all work in teams mode.','A card is offered at the start of your team\'s turn: to the scout first, or to the hunter if the scout\'s card is used. Each time there are 30 seconds to decide.','The Redirect card isn\'t used in teams. An extra life adds a heart to the team, the Second Shot lets the hunter guess with two picks, and the Mirror lasts until your team\'s next turn. The Liar picks the hint when the other team guesses them wrong.','There are no cards in the decider.']},
+  {ic:'🚪',h:'Leaving the game',p:['Tap "Leave game" to quit. Your symbol is shown to everyone. If it was your turn, it goes to a random player who isn\'t safe and has no shield (if everyone left is, to any of them).','A player who leaves doesn\'t vote or play the lucky boxes.','In teams mode, if a player leaves, the other team wins.']},
   {ic:'🎨',h:'Extras for the host',p:['Choose the game mode: classic or teams 2 v 2.','Pick a theme from many groups, like Gulf, heritage, nature & world, mystery and electronics. A theme only changes the pictures and names of the symbols; the rules stay the same.','Customize players, colours, shapes, hearts, secret cards and lucky boxes.','Control the distract time (pause, restart or end it), and take a break that stops every timer.']}],
  ar:[
   {ic:'🎯',h:'الفكرة',p:['كل لاعب عنده رمز سري: لون وشكل.','اكشف رموز الباقين وطلّعهم من اللعبة.','آخر واحد يبقى هو الفايز.'],v:'syms'},
@@ -4849,9 +4921,11 @@ const DECK={
   {ic:'🧠',h:'طرق ثانية لمين يبدأ',p:['الذاكرة: تطلع 4 رموز ثانيتين وتختفي. اضغطها بنفس الترتيب، وأسرع واحد يرتبها صح يبدأ.','وين الرمز؟ رمز يختفي تحت واحد من 4 فناجين، والفناجين تتحرك. أسرع واحد يختار الفنجان الصح يبدأ.','في الذاكرة والفناجين: إذا محد جاوب صح يعيد الكل، وإذا تعادل أكثر من واحد بنفس الوقت بالضبط يعيدون هم بس.'],v:'first2'},
   {ic:'🗳️',h:'التصويت',p:['المضيف يبدأ التصويت، والكل يصوّت سرّاً على اللي يبغاه يبدأ أول. ما تقدر تصوّت لنفسك.','في الآخر يطلع بس عدد الأصوات فوق كل اسم، محد يعرف مين صوّت لمين. واللي ياخذ أكثر أصوات يبدأ.','إذا تعادلوا، يعاد التصويت بينهم مرتين بالكثير، وبعدها القرعة تختار. والمضيف يقدر ينهي التصويت قبل لا يخلص.']},
   {ic:'🔁',h:'دورك',p:['إذا عندك كرت سري، ينعرض عليك أول شي في بداية دورك.','اختر خصم. الخصم يوافق، أو يضغط «شتّت»: عنده 30 ثانية يكلّمك ويلخبطك، ويقدر يعلن على الشاشة لون وشكل لرمزه، صج ولا كذب. الإعلان ينهي الوقت على طول.','إذا ما رد الخصم خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله. وإذا خمّنت صح، ينكشف إذا كان إعلانه صدق ولا كذب.'],v:'flow'},
-  {ic:'💡',h:'صح أو غلط',p:['صح: الخصم يطلع من اللعبة وتاخذ نقطة. بعدها الدور يروح للاعب عشوائي من الباقين، غيرك أنت (إلا إذا ما بقى غيره).','غلط: تخسر قلب، وكلمة «غلط» تبقى ظاهرة كم ثانية، وبعدها الدور يروح للي خمّنت عليه.','إذا خلصت قلوبك تطلع من اللعبة، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
+  {ic:'💡',h:'صح أو غلط',p:['صح: الخصم يطلع من اللعبة وتاخذ نقطة. بعدها الدور يروح للاعب عشوائي من الباقين: مو أنت، ومو لاعب محمي أو عنده درع (إلا إذا ما بقى غيرهم).','غلط: تخسر قلب، وكلمة «غلط» تبقى ظاهرة كم ثانية، وبعدها الدور يروح للي خمّنت عليه.','إذا خلصت قلوبك تطلع من اللعبة، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل (وصاحب كرت الكذّاب يقدر يختار تلميح مزيّف):'],v:'hints'},
   {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يخمّن عليه أو يستخدم ضده كرت على طول.','إذا بقى لاعبين بس، تروح الحماية ويخمّنون على بعض دور بدور.']},
-  {ic:'🃏',h:'الكروت السرية',p:['كل لاعب ياخذ كرت سري عشوائي من الكروت اللي اختارها المضيف، ويستخدمه مرة وحدة بس.','الكرت ينعرض عليك في بداية كل دور لك لين تستخدمه، وكل مرة عندك 30 ثانية تقرر.'],v:'cards'},
+  {ic:'🃏',h:'الكروت السرية',p:['كل لاعب ياخذ كرت سري عشوائي من الكروت اللي اختارها المضيف، ويستخدمه مرة وحدة بس.','الكرت ينعرض عليك في بداية كل دور لك لين تستخدمه، وكل مرة عندك 30 ثانية تقرر. إلا الكذّاب: يطلع لك بنفسه لما أحد يخمّن عليك غلط.'],v:'cards'},
+  {ic:'🎯',h:'تفاصيل الكروت',p:['الطلقة الثانية: تخمّن باختيارين في نفس التخمين، يا لونين ورمز، يا لون ورمزين. إذا واحد منهم صح تكشف الخصم، وإذا كله غلط تخسر قلب واحد بس.','المراية أقوى من الطلقة الثانية: أي أحد يخمّن غلط على صاحب المراية يخسر قلبين، حتى لو معه الطلقة الثانية.','الدرع: إذا أحد كشفك تبقى في اللعبة وتاخذ رمز جديد. وأول ما تفعّله يطلع للكل إن عندك درع.']},
+  {ic:'🎭',h:'الكذّاب والتحويل',p:['الكذّاب: إذا أحد خمّن عليك غلط، يطلع لك على جوالك وعندك 15 ثانية تختار التلميح اللي يشوفه الكل. إذا اخترت الصحيح يبقى الكرت معك، وأي تلميح ثاني يستهلكه. وإذا خلص الوقت يطلع الصحيح.','في آخر اللعبة ينكشف للكل أي تلميح كان مزيّف، والصحيح وش كان.','التحويل: ترمي دورك على لاعب ويخمّن هو الحين. إذا خمّن غلط، الدور يروح للي خمّن عليه مثل العادة، وإذا خمّن صح يروح لواحد عشوائي.']},
   {ic:'⭐',h:'النقاط',p:['تكشف رمز لاعب وتطلّعه: نقطة.','تفوز باللعبة (آخر واحد يبقى): 3 نقاط.','تفوز بالصندوق المحظوظ: نقطة إضافية.','إذا كنت شبح وصوّتت صح على الفايز: نقطة.','في وضع الفرق: تكشف خصم نقطة، وإذا فاز فريقك كل واحد ياخذ 3 نقاط.','النقاط تتجمع إذا كملتوا تلعبون بنفس اللاعبين.']},
   {ic:'👻',h:'الأشباح',p:['تصير شبح إذا خلصت قلوبك، أو إذا أحد كشف رمزك.','الشبح ما يخمّن ومحد يخمّن عليه، بس يبقى معانا في اللعبة.','أول ما تصير شبح، اللعبة تنتظرك 15 ثانية تصوّت على اللي تتوقع بيفوز. إذا فاز تاخذ نقطة. وإذا ما صوّت في الوقت، تروح عليك نقطة التصويت.','تقدر تلعب جولات الصندوق المحظوظ وتكسب نقطة.','في وضع الفرق ما في أشباح: اللي ينكشف رمزه يصير كشّاف لفريقه.']},
   {ic:'🎁',h:'الصندوق المحظوظ',p:['بعد كل إقصاء (وبعد تصويت الشبح) تبدأ جولة صناديق، إلا الإقصاء الأخير اللي ينهي اللعبة. الشاشة الكبيرة تعد 10 ثواني، وبعدها تطلع الصناديق على جوال كل لاعب.','كل لاعب، سواء باقي في اللعبة أو شبح، يختار صندوق واحد خلال 20 ثانية. كل صندوق ياخذه لاعب واحد بس: الأسرع ياخذه. واللي ما يختار في الوقت تروح عليه.','واحد من الصناديق فيه نقطة إضافية. إذا الكل اختار أو خلص الوقت، تتقفل الصناديق 5 ثواني وبعدين تنفتح كلها مع بعض.','اللعبة توقف لين تخلص الجولة. والمضيف يقدر يطفي الصناديق من التخصيص.'],v:'boxes'},
@@ -4860,8 +4934,8 @@ const DECK={
   {ic:'📡',h:'دور الفريق',p:['الكشّاف يفحص بالسر خصم ما انكشف: يا يعرف لونه، يا يختار 3 أشكال ويعرف إذا شكله واحد منها. النتيجة تطلع على جواله بس.','يرسل إشارة وحدة على الشاشة الكبيرة، مثل 🌊 أو 🔥 أو 🌙. الكل يشوفها، والكلام ممنوع.','الصيّاد يخمّن على خصم ما انكشف، أو يعدّي. الغلط ينقص قلب من قلوب الفريق ويطلع تلميح.','الفريق الثاني يقدر يشوّش مرة وحدة في اللعبة قبل لا تنرسل الإشارة، فتنلغي الإشارة ذاك الدور.']},
   {ic:'🏆',h:'الفوز في الفرق',p:['يفوز أول فريق يكشف الخصمين، أو إذا خلصت قلوب الفريق الثاني.','اللي ينكشف ما يطلع: يصير كشّاف دائم، وشريكه صيّاد دائم.','أدوار متساوية: إذا الفريق اللي بدأ كشف الخصمين، ياخذ الفريق الثاني دور أخير. وإذا كشف هو بعد الخصمين، تصير جولة حاسمة.']},
   {ic:'⚡',h:'الجولة الحاسمة',p:['رموز جديدة للكل، والفريقين يخمّنون في نفس الوقت من جوالاتهم. ما فيه أدوار ولا قلوب.','كل لاعب يخمّن على أي خصم، وبين كل تخمين والثاني لازم ينتظر 3 ثواني.','التلميحات تطلع للاعب وشريكه بس، والشاشة الكبيرة تعرض عدد تخمينات كل فريق.','أول تخمين صح يفوز لفريقه.']},
-  {ic:'🃏',h:'الكروت والصناديق في الفرق',p:['الكروت السرية والصناديق والإيحاءات شغالة في وضع الفرق.','الكرت ينعرض في بداية دور فريقك: على الكشّاف أول، وإذا كرته مستخدم ينعرض على الصيّاد. وكل مرة عنده 30 ثانية يقرر.','كرت التحويل ما ينلعب في الفرق. الحياة الإضافية تزيد قلب لقلوب الفريق، والطلقة الثانية تعطي الصيّاد تخمين ثاني، والمراية تبقى لين يرجع دور فريقك.','في الجولة الحاسمة ما فيه كروت.']},
-  {ic:'🚪',h:'الطلوع من اللعبة',p:['اضغط «اطلع من اللعبة» إذا تبي تطلع. رمزك ينكشف للكل، وإذا كان دورك ينتقل للي بعدك.','اللي يطلع بنفسه ما يصوّت وما يلعب الصناديق.','في وضع الفرق، إذا طلع لاعب يفوز الفريق الثاني.']},
+  {ic:'🃏',h:'الكروت والصناديق في الفرق',p:['الكروت السرية والصناديق والإيحاءات شغالة في وضع الفرق.','الكرت ينعرض في بداية دور فريقك: على الكشّاف أول، وإذا كرته مستخدم ينعرض على الصيّاد. وكل مرة عنده 30 ثانية يقرر.','كرت التحويل ما ينلعب في الفرق. الحياة الإضافية تزيد قلب لقلوب الفريق، والطلقة الثانية تخلي الصيّاد يخمّن باختيارين، والمراية تبقى لين يرجع دور فريقك. والكذّاب يختار التلميح لما الفريق الثاني يخمّن عليه غلط.','في الجولة الحاسمة ما فيه كروت.']},
+  {ic:'🚪',h:'الطلوع من اللعبة',p:['اضغط «اطلع من اللعبة» إذا تبي تطلع. رمزك ينكشف للكل. وإذا كان دورك، ينتقل للاعب عشوائي ما هو محمي وما عنده درع (وإذا الباقين كلهم كذا، لأي واحد منهم).','اللي يطلع بنفسه ما يصوّت وما يلعب الصناديق.','في وضع الفرق، إذا طلع لاعب يفوز الفريق الثاني.']},
   {ic:'🎨',h:'إضافات للمضيف',p:['اختر طريقة اللعب: كلاسيك أو فرق 2 ضد 2.','اختر ثيم من أقسام كثيرة، مثل الخليج وتراثنا والطبيعة والعالم ومغامرة وغموض وإلكترونيات. الثيم يغيّر صور الرموز وأسمائها بس، والقواعد نفسها.','خصّص عدد اللاعبين والألوان والأشكال والقلوب والكروت السرية والصناديق.','تحكّم في وقت التشتيت (وقّفه أو أعده أو انهِه)، وخذ استراحة توقف كل المؤقتات.']}]};
 function deckVis(v){
   if(v==='syms')return `<div class="dv syms">${[['red','square'],['blue','circle'],['green','triangle']].map(([c,sh])=>`<span class="dsym">${sym(c,sh)}</span>`).join('')}</div>`;
@@ -4991,7 +5065,7 @@ document.getElementById('langBtn').addEventListener('click',()=>{const nl=L()===
     if(qs.has('admin'))history.replaceState(null,'',location.pathname);
     role='host';
     const s=store.get('seedny-host');
-    if(s?.code){code=s.code;G=s.KEYS?s.G||null:null;SEC=s.SEC||null;HID=s.HID||{cards:{},votes:{}};KEYS=s.KEYS||{};LASTN=s.LASTN||{};if(G?.pending)setTimeout(resolvePending,1000);if(G?.step)setTimeout(stepArm,500);if(G?.cardP)setTimeout(cardArm,500);if(G?.gv)setTimeout(gvArm,500);if(G?.phase==='plan')setTimeout(planArm,500)}else code=newCode();
+    if(s?.code){code=s.code;G=s.KEYS?s.G||null:null;SEC=s.SEC||null;HID=s.HID||{cards:{},votes:{}};KEYS=s.KEYS||{};LASTN=s.LASTN||{};if(G?.pending)setTimeout(resolvePending,1000);if(G?.step)setTimeout(stepArm,500);if(G?.cardP)setTimeout(cardArm,500);if(G?.gv)setTimeout(gvArm,500);if(G?.lw)setTimeout(lwArm,500);if(G?.phase==='plan')setTimeout(planArm,500)}else code=newCode();
     hostSave();render();hostStart();return;
   }
   role='home';render();
