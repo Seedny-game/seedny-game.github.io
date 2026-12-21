@@ -1176,6 +1176,20 @@ body.actlock{overflow:hidden}
 :root[data-skin=build] :is(.card,.dlg)::before{content:'';position:absolute;left:0;right:0;top:0;height:10px;border-radius:10px 10px 0 0;background:repeating-linear-gradient(-45deg,#efb300 0 12px,#2b2b2b 12px 24px)}
 :root[data-skin=build] .big{color:#fff}
 @media (min-width:1100px){body[data-role=host]:not(.splash) header{margin-top:-24px;padding-top:14px;pointer-events:none;position:relative}body[data-role=host][data-phase=lobby] header{margin-top:-56px}html.fit body[data-role=host][data-phase] main{padding-bottom:72px}}
+.shopl{display:grid;gap:10px;margin:12px 0 8px}
+.shopr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:14px;padding:12px 14px;border-radius:18px;color:#fff;border:0;box-shadow:0 4px 14px rgba(60,20,120,.18)}
+.shopr .sq{font:400 34px/1 'Lilita One',Nunito,sans-serif;min-width:56px;height:56px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.2)}
+.shopr .sn{font-weight:900;font-size:19px;line-height:1.2}.shopr .sn small{display:block;font-weight:700;font-size:13px;opacity:.85}
+.shopr .sp{display:grid;justify-items:end;gap:2px;text-align:end}.shopr .sp b{font-size:24px;font-weight:900;line-height:1}.shopr .sp .pr{display:flex;align-items:baseline;gap:8px}.shopr .sp s{font-size:15px;font-weight:700;opacity:.75}
+.shopr .sv{display:inline-block;font-size:12px;font-weight:900;padding:2px 8px;border-radius:99px;background:#ffd84d;color:#5a3a00;white-space:nowrap}
+.shopr .big{margin:0;width:auto;padding:10px 18px;background:#fff;color:#3b1785;border:0;box-shadow:none}
+.shopr.g10{background:linear-gradient(135deg,#4c1d95,#6d28d9)}.shopr.g10 .sv{background:#ff4d8d;color:#fff}
+.shopr.g5{background:linear-gradient(135deg,#6d28d9,#8b5cf6)}
+.shopr.g2{background:linear-gradient(135deg,#8b5cf6,#a78bfa)}
+.shopr.g1{background:linear-gradient(135deg,#c4b5fd,#ddd6fe);color:#3b1785}.shopr.g1 .sq{background:rgba(255,255,255,.55)}
+.shopr.gth{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6);margin-top:6px}.shopr.gth .sq{font-size:30px}
+.shopr .tag{display:inline-block;margin-inline-start:6px;font-size:11px;font-weight:900;padding:2px 7px;border-radius:99px;background:#fff;color:#4c1d95;vertical-align:middle}
+@media (max-width:520px){.shopr{grid-template-columns:auto minmax(0,1fr) auto;row-gap:8px}.shopr .big{grid-column:1/-1;width:100%;padding:8px 14px;min-height:0;font-size:17px}.shopr .sn small{font-size:12px}.shopr .sq{min-width:46px;height:46px;font-size:28px}}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1689,6 +1703,8 @@ Object.assign(TX.en,{fmPicking:'The host is choosing how to decide who starts…
 Object.assign(TX.en,{vtGoBtn:'🗳️ Start the vote',vtWaitHost:'Waiting for the host to start the vote…'});Object.assign(TX.ar,{vtGoBtn:'🗳️ ابدأ التصويت',vtWaitHost:'استنوا المضيف يبدأ التصويت…'});
 Object.assign(TX.en,{cardYesBtn:'✅ Yes, use it',cardBack:'↩️ Back'});Object.assign(TX.ar,{cardYesBtn:'✅ ايه، بستخدمه',cardBack:'↩️ رجوع'});
 Object.assign(TX.en,{gbH:'👀 Players and the guesses on them'});Object.assign(TX.ar,{gbH:'👀 اللاعبين والتخمينات اللي عليهم'});
+Object.assign(TX.en,{shopGames:n=>n===1?'1 game':`${n} games`,shopGamesS:'Full games with all the fun',shopAllTh:'All themes',shopAllThS:'Unlock every theme, now and future ones',shopSave:p=>`Save ${p}%`,shopWas:'was',shopBest:'Best value'});
+Object.assign(TX.ar,{shopGames:n=>n===1?'لعبة وحدة':n===2?'لعبتين':`${n} ألعاب`,shopGamesS:'ألعاب كاملة بكل المتعة',shopAllTh:'جميع الثيمات',shopAllThS:'كل الثيمات مفتوحة، الحالية واللي بتنزل',shopSave:p=>`وفّر <bdi dir="ltr">${p}%</bdi>`,shopWas:'كان',shopBest:'الأوفر'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -4442,8 +4458,11 @@ function openShop(view){openModal(shopHTML(view));mbody.classList.add('shopw')}
 const SHOP={themes:[['🕌','pkRam',5],['⚽','pkSport',5],['🏫','pkSchool',5],['🎁','pkAllT',12]],emo:[['➕','em10',3],['🔥','em25',6],['♾️','emInf',10]],avs:[['🐾','avAll',8],['✨','avEx',5],['👑','avBoth',11]]};
 const SHOPN={en:{pkRam:'Ramadan pack',pkSport:'Sports pack',pkSchool:'School pack',pkAllT:'All theme packs',em10:'+10 reactions per game',em25:'+25 reactions per game',emInf:'Unlimited reactions',avAll:'Unlock all animals',avEx:'Exclusive animals pack',avBoth:'All animals + exclusive'},
  ar:{pkRam:'باقة رمضان',pkSport:'باقة الرياضة',pkSchool:'باقة المدرسة',pkAllT:'كل باقات الثيمات',em10:'+١٠ إيحاءات كل قيم',em25:'+٢٥ إيحاء كل قيم',emInf:'إيحاءات بلا حدود',avAll:'فتح جميع الحيوانات',avEx:'باقة حيوانات حصرية',avBoth:'كل الحيوانات + الحصرية'}};
+const SHOPG=[['g10',10,59,69],['g5',5,30,35],['g2',2,13,15],['g1',1,6.99,7.99],['gth',0,89,0]];
+const usd=v=>'$'+(Number.isInteger(v)?v:v.toFixed(2));
+function shopNm(k){const r=SHOPG.find(x=>x[0]===k);return r?(r[1]?t('shopGames',r[1]):t('shopAllTh')):SHOPN[L()][k]}
 function shopHTML(view){
-  if(!view)return `${xBtn()}<h2 id="mt">${t('shopH')}</h2><p>${t('shopP')}</p><div class="shopcats">${Object.entries(t('shopCat')).map(([k,[ic,nm,ds]])=>`<button type="button" class="shopcat" data-shop="${k}"><i aria-hidden="true">${ic}</i><b>${nm}</b><small>${ds}</small></button>`).join('')}</div><p class="small-note">${t('shopTry')}</p>`;
+  if(!view)return `${xBtn()}<h2 id="mt">${t('shopH')}</h2><p>${t('shopP')}</p><div class="shopl">${SHOPG.map(([k,n,p,o])=>{const off=o?Math.round((1-p/o)*100):0;return `<div class="shopr ${k}"><span class="sq" aria-hidden="true">${n||'🎨'}</span><span class="sn">${n?t('shopGames',n):t('shopAllTh')}${k==='g10'?`<span class="tag">${t('shopBest')}</span>`:''}<small>${n?t('shopGamesS'):t('shopAllThS')}</small></span><span class="sp"><span class="pr" dir="ltr">${o?`<s aria-label="${t('shopWas')} ${usd(o)}">${usd(o)}</s>`:''}<b>${usd(p)}</b></span>${off?`<span class="sv">${t('shopSave',off)}</span>`:''}</span><button type="button" class="big" data-buy="${k}">${t('shopBuy')}</button></div>`}).join('')}</div><p class="small-note">${t('shopTry')}</p>`;
   const [ic,nm]=t('shopCat')[view];
   return `${xBtn()}<h2 id="mt">${ic} ${nm}</h2><p class="small-note">${t('shopTry')}</p><div class="shopitems">${SHOP[view].map(([e,k,p])=>`<div class="shopit"><i aria-hidden="true">${e}</i><b>${SHOPN[L()][k]}</b><span class="price">${p} ${t('cur')}</span><button type="button" class="big" data-buy="${k}">${t('shopBuy')}</button></div>`).join('')}</div><div class="btns"><button type="button" class="ghost" data-shop="">${t('shopBack')}</button></div>`;
 }
@@ -4457,7 +4476,7 @@ mbody.addEventListener('click',e=>{
     if(role==='phone')send({type:'report',k:r.k,txt:r.txt});else repSave(r);
     mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('repOkH')}</h2><p>${t('repOkP')}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button></div>`;mbody.querySelector('.big')?.focus();return}
   const sc=e.target.closest('[data-shop]');if(sc){mbody.innerHTML=shopHTML(sc.dataset.shop);mbody.scrollTop=0;mbody.querySelector('button:not(.xbtn)')?.focus();return}
-  const by=e.target.closest('[data-buy]');if(by){mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('shopOkH')}</h2><p>${t('shopOkP',SHOPN[L()][by.dataset.buy])}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button><button class="ghost" data-shop="">${t('shopBack')}</button></div>`;return}
+  const by=e.target.closest('[data-buy]');if(by){mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('shopOkH')}</h2><p>${t('shopOkP',shopNm(by.dataset.buy))}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button><button class="ghost" data-shop="">${t('shopBack')}</button></div>`;return}
 });
 function openRules(){deckI=0;openModal(deckHTML());modal.classList.toggle('ontop',!!G?.brk);mbody.classList.add('wide');deckFit();requestAnimationFrame(deckFit)}
 document.getElementById('rulesBtn').addEventListener('click',openRules);
