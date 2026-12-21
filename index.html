@@ -1240,6 +1240,30 @@ body[data-role=host] nav.top>.profb{grid-column:1;grid-row:1;justify-self:start;
 .inew .ncode{font:400 clamp(20px,3.4vmin,34px)/1.2 'Lilita One',sans-serif;font-style:normal;letter-spacing:.08em;margin-top:12px;padding:6px 18px;border-radius:99px;background:rgba(255,255,255,.16);min-height:1.2em}.inew .ncode:empty{visibility:hidden}
 @keyframes nTitle{0%,30%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.1)}48%,82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.inew .np,.inew .nbit,.inew .nflash{animation-duration:.01s}}
+.profb,#hrow>.profb,nav.top>.profb{overflow:hidden;padding:0!important;grid-template-columns:100%!important}.profb svg.pfsil,#hrow>.profb svg.pfsil{width:100%!important;height:100%!important;fill:currentColor!important;stroke:none!important}.profb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.dlg.profw{width:min(880px,100%)}
+.pfx{display:grid;grid-template-columns:250px 1fr;gap:28px;align-items:start;margin-top:4px}
+.pfside{display:grid;justify-items:center;gap:4px;text-align:center;padding-top:20px}.pfside h2{margin:8px 0 0;padding:0!important;font-size:22px}
+.pfavw{position:relative;width:128px;height:128px}
+.pfavw .profav{width:128px;height:128px;overflow:hidden;background:linear-gradient(160deg,#e9ecf8,#cfd6ee);color:#1e2a5a;box-shadow:0 10px 26px -10px rgba(20,30,80,.45),inset 0 0 0 4px #fff}
+.pfavw .profav svg.pfsil{width:100%;height:100%;fill:currentColor;stroke:none}.pfavw .profav img{width:100%;height:100%;object-fit:cover;display:block}
+.pfcam{position:absolute;bottom:2px;inset-inline-end:2px;width:40px;height:40px;min-height:0!important;min-width:0;padding:0;border-radius:50%!important;display:grid;place-items:center;background:#fff!important;color:#1e2a5a!important;border:2px solid var(--line)!important;box-shadow:0 3px 8px -2px rgba(0,0,0,.3)!important;cursor:pointer}
+.pfcam svg{width:22px!important;height:22px!important;margin:0!important;position:static!important;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}.pfcam:hover{transform:scale(1.07)}
+.pfrm{font-size:13px;margin:2px 0 0;min-height:0!important;padding:2px 6px}
+.pfuser{margin:0;font-weight:800;color:var(--blue2,#3f63f2)}.pfside .profem{font-size:14px;word-break:break-all}
+.pfout{margin-top:14px;display:inline-flex!important;align-items:center;gap:8px;padding:10px 26px!important;min-height:0!important;border-radius:999px!important;background:transparent!important;color:#c0263f!important;border:2px solid #c0263f!important;box-shadow:none!important;font-weight:800;font-size:16px;cursor:pointer}
+.pfout svg{width:20px!important;height:20px!important;margin:0!important;position:static!important;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.pfout:hover{background:#c0263f!important;color:#fff!important}
+.pfmain{min-width:0}.pfh{margin:0 0 10px;font-size:26px;color:var(--ink)}
+.pftabs{display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--panel2);border:2px solid var(--line);gap:2px;margin-bottom:6px}
+.pftabs button{min-height:0!important;padding:9px 20px!important;border-radius:999px!important;border:0!important;background:transparent!important;color:var(--mut)!important;box-shadow:none!important;font-weight:800;font-size:15px;white-space:nowrap}
+.pftabs button[aria-selected=true]{background:#1c1f2e!important;color:#fff!important}
+.pff{display:grid;gap:6px;margin-top:8px}.pff .small-note{margin:0;text-align:start}
+.pfg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pfg2>div{display:grid;gap:6px;min-width:0}
+.pfph{display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:12px}.pfph select{font-size:15px;padding-inline:10px;cursor:pointer}
+.pff input[type=date]{min-height:0}
+.pfsave{margin-top:12px;background:linear-gradient(90deg,#e0452c,#e9a23b)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 5px 0 #a8321f!important}
+@media (max-width:720px){.pfx{grid-template-columns:1fr;gap:4px;justify-items:center}.pfx>*{width:100%}.pfside{display:contents}.pfside>*{justify-self:center;text-align:center;width:auto}.pfavw{margin-top:4px}.pfmain{margin-top:8px}.pfout{order:9;margin:14px 0 4px}.pfside .profem,.pfside .small-note{margin:0}.pfavw,.pfavw .profav{width:104px;height:104px}.pftabs{display:grid}.pftabs button{padding:9px 10px!important;font-size:14px}.pfh{display:none}}
+@media (max-width:420px){.pfg2{grid-template-columns:1fr}.pfph{grid-template-columns:minmax(0,140px) 1fr;gap:8px}}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1307,7 +1331,7 @@ input{transition:border-color .2s,box-shadow .2s}input:focus{outline:none;border
 <rect class="gr" x="720" y="420" width="70" height="70" rx="12" transform="rotate(20 755 455)"/>
 <polygon class="rd" points="190,560 250,665 130,665" stroke-linejoin="round"/>
 </g><g id="thdeco"></g></svg><svg id="thscene" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div>
-<nav class="top" aria-label="Game menu"><div class="tl" id="tlA"><button class="ghost icon" id="fsBtn" hidden></button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="musBtn" aria-haspopup="true" aria-expanded="false"></button><button class="ghost" id="langBtn" hidden>العربية</button><span class="tl" id="xtraB"><button class="ghost" id="thTop" aria-haspopup="dialog" hidden></button><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost tbi" id="shopBtn" aria-haspopup="dialog"><i aria-hidden="true"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></i><span></span></button><button class="ghost tbi" id="repBtn" aria-haspopup="dialog"><i aria-hidden="true"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4.5c4-2 7 2 11 0v8.5c-4 2-7-2-11 0"/></svg></i><span></span></button></span></div><div class="tmid" id="tmid" hidden><button class="ghost" id="brkBtn"></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><button type="button" class="profb" id="profBtn" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c.8-4 4.2-6.2 8-6.2s7.2 2.2 8 6.2"/></svg></button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><div id="hcol"><div id="hrow"><button class="leave" id="homeBtn"></button></div><button class="leave" id="endBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a></div></div></nav>
+<nav class="top" aria-label="Game menu"><div class="tl" id="tlA"><button class="ghost icon" id="fsBtn" hidden></button><button class="ghost icon" id="modeBtn"></button><button class="ghost icon" id="sndBtn"></button><button class="ghost icon" id="musBtn" aria-haspopup="true" aria-expanded="false"></button><button class="ghost" id="langBtn" hidden>العربية</button><span class="tl" id="xtraB"><button class="ghost" id="thTop" aria-haspopup="dialog" hidden></button><button class="ghost" id="rulesBtn" aria-haspopup="dialog">Rules</button><button class="ghost tbi" id="shopBtn" aria-haspopup="dialog"><i aria-hidden="true"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></i><span></span></button><button class="ghost tbi" id="repBtn" aria-haspopup="dialog"><i aria-hidden="true"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4.5c4-2 7 2 11 0v8.5c-4 2-7-2-11 0"/></svg></i><span></span></button></span></div><div class="tmid" id="tmid" hidden><button class="ghost" id="brkBtn"></button></div><button class="leave" id="leaveBtn" aria-haspopup="dialog" hidden>Leave game</button><button type="button" class="profb" id="profBtn" hidden aria-haspopup="dialog"><svg class="pfsil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.6"/><path d="M2.6 25c0-6 4.3-10 9.4-10s9.4 4 9.4 10z"/></svg></button><div class="tl" id="hostTools" hidden><button class="ghost" id="qrBtn" aria-haspopup="dialog"></button><button class="ghost" id="rstBtn" aria-haspopup="dialog" hidden></button><div id="hcol"><div id="hrow"><button class="leave" id="homeBtn"></button></div><button class="leave" id="endBtn"></button><a class="ghost btnlink" id="playToo" target="_blank" rel="noopener"></a></div></div></nav>
 <header><h1>Seedny</h1><p id="sub">Connecting…</p></header>
 <main id="app"><section class="card center"><p>Connecting to the game…</p></section></main>
 <div class="intro" id="intro" hidden aria-hidden="true"></div>
@@ -1763,6 +1787,7 @@ Object.assign(TX.en,{cfHomeQ:'Go back to the home page?',cfHomeP:'The current ga
 Object.assign(TX.ar,{cfHomeQ:'متأكد تبي تطلع للرئيسية؟',cfHomeP:'اللعبة الحالية بتتسكّر وكل اللاعبين بيطلعون منها.',cfHomeYes:'إيه، اطلع',cfNewQ:'تبي تبدأ لعبة جديدة؟',cfNewP:'اللعبة الحالية بتنتهي وتبدأ لعبة جديدة.',cfNewYes:'إيه، لعبة جديدة',cfNo:'لا'});
 Object.assign(TX.en,{newFxT:'New game!',newFxS:'Symbols shuffled… here we go again!',newFxCode:c=>`New code: ${c}`});
 Object.assign(TX.ar,{newFxT:'لعبة جديدة!',newFxS:'خلطنا الرموز… يلا من جديد!',newFxCode:c=>`الكود الجديد: ${c}`});
+Object.assign(TX.en,{pfTabInfo:'Profile info',pfTabPw:'Change password',pfFn:'First name',pfLn:'Last name',pfPh:'Mobile number',pfCc:'Country code',pfDob:'Date of birth',pfSave:'Save changes',pfSaved:'Changes saved ✓',pfPic:'Change photo',pfPicRm:'Remove photo',pfPicBig:'That photo is too big to save on this device.',pfPicBad:"Couldn't read that image. Try another one.",pfBadName:'Names can only use letters (up to 30).',pfBadPh:'Enter a valid mobile number (digits only).',pfBadDob:'Enter a valid date of birth.',pfPwCur:'Current password',pfPwNew:'New password',pfPwRep:'Confirm new password',pfPwBtn:'Change password',pfPwWrong:'Current password is wrong.',pfPwMis:"The new passwords don't match.",pfPwSame:'The new password is the same as the current one.',pfPwDone:'Password changed ✓'});Object.assign(TX.ar,{pfTabInfo:'الملف الشخصي',pfTabPw:'تغيير كلمة المرور',pfFn:'الاسم الأول',pfLn:'الاسم الأخير',pfPh:'رقم الموبايل',pfCc:'رمز الدولة',pfDob:'تاريخ الميلاد',pfSave:'حفظ التغييرات',pfSaved:'تم حفظ التغييرات ✓',pfPic:'تغيير الصورة',pfPicRm:'حذف الصورة',pfPicBig:'الصورة كبيرة وما تنحفظ على هالجهاز.',pfPicBad:'ما قدرنا نقرا الصورة، جرّب وحدة ثانية.',pfBadName:'الاسم لازم يكون حروف بس (لين 30).',pfBadPh:'اكتب رقم موبايل صحيح (أرقام بس).',pfBadDob:'اكتب تاريخ ميلاد صحيح.',pfPwCur:'كلمة المرور الحالية',pfPwNew:'كلمة المرور الجديدة',pfPwRep:'أكّد كلمة المرور الجديدة',pfPwBtn:'غيّر كلمة المرور',pfPwWrong:'كلمة المرور الحالية غلط.',pfPwMis:'كلمتين المرور الجديدة مو متطابقة.',pfPwSame:'كلمة المرور الجديدة نفس الحالية.',pfPwDone:'تم تغيير كلمة المرور ✓'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -4314,7 +4339,7 @@ function render(){
   applyMode();applySnd();applyFs();applyThemeBg();brkSync();
   const f=document.activeElement?.id,pos=document.activeElement?.selectionStart,avsc=document.querySelector('.avs')?.scrollTop||0,aw0=app.querySelector('.actov'),awk=aw0?.dataset.ak,aws=aw0?.querySelector('.actbox')?.scrollTop||0;
   app.className=role==='host'?'':'phone';document.body.classList.toggle('splash',role==='host'&&!G);
-  {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);{const pb=document.getElementById('profBtn'),on=role==='host'&&authOk()&&!!AU;pb.hidden=!on;if(on){pb.setAttribute('aria-label',t('profH')+': '+AU.u);pb.title=AU.u;const box=ht.hidden?document.querySelector('nav.top'):document.getElementById('hrow');if(box.id==='hrow'){if(box.firstElementChild!==pb)box.prepend(pb)}else if(pb.parentElement!==box||pb.nextElementSibling)box.appendChild(pb)}document.body.classList.toggle('pbsolo',on&&ht.hidden)}document.getElementById('tmid').hidden=ht.hidden;
+  {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);{const pb=document.getElementById('profBtn'),on=role==='host'&&authOk()&&!!AU;pb.hidden=!on;if(on){pb.setAttribute('aria-label',t('profH')+': '+AU.u);pb.title=AU.u;pfPaint(pb);const box=ht.hidden?document.querySelector('nav.top'):document.getElementById('hrow');if(box.id==='hrow'){if(box.firstElementChild!==pb)box.prepend(pb)}else if(pb.parentElement!==box||pb.nextElementSibling)box.appendChild(pb)}document.body.classList.toggle('pbsolo',on&&ht.hidden)}document.getElementById('tmid').hidden=ht.hidden;
    {const xb=document.getElementById('xtraB'),eb0=document.getElementById('hcol');xb.hidden=false;document.getElementById('shopBtn').hidden=document.getElementById('repBtn').hidden=!G;{const tb=document.getElementById('thTop'),on=role==='host'&&!!G&&G.phase==='lobby'&&!ht.hidden;tb.hidden=!on;xb.classList.toggle('thon',on);if(on){const v='🎨 '+t('themeTop');if(tb.textContent!==v)tb.textContent=v}}if(!ht.hidden){if(xb.nextElementSibling!==eb0)ht.insertBefore(xb,eb0)}else if(xb.parentElement!==document.getElementById('tlA'))document.getElementById('tlA').appendChild(xb)}
    const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;document.body.dataset.phase=G?.phase||'';fitSoon();
    {const rb=document.getElementById('rstBtn');rb.hidden=!G||G.phase==='lobby';rb.innerHTML=UIC.rst+'<span>'+esc(t('rstBtn'))+'</span>'}
@@ -4478,16 +4503,68 @@ mbody.addEventListener('submit',async e=>{const f=e.target.closest('[data-auf]')
     if(Object.values(A).some(a=>a.u.toLowerCase()===u.toLowerCase())){v.err=t('auUserTaken');auRender();return}
     const s=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
     A[em]={u,s,h:await auHash(em,pw,s),at:Date.now()};store.set('seedny-accts',A);AU={em,u};store.set('seedny-auth',AU);auDone();return}
-  const a=A[em];if(!a||await auHash(em,pw,a.s)!==a.h){v.err=t('auWrong');auRender();return}
+  const a=A[em];if(!a||await auHash(a.he||em,pw,a.s)!==a.h){v.err=t('auWrong');auRender();return}
   AU={em,u:a.u};store.set('seedny-auth',AU);auDone()});
 mbody.addEventListener('click',e=>{const b=e.target.closest('[data-au]');if(!b||!auV)return;const a=b.dataset.au;
   if(a==='eye'){const i=b.previousElementSibling;const sh=i.type==='password';i.type=sh?'text':'password';b.classList.toggle('on',sh);b.setAttribute('aria-label',t(sh?'auHide':'auShow'));i.focus();return}
   const em=document.getElementById('auEm')?.value;if(em!=null)auV.em=em.trim();const u=document.getElementById('auUser')?.value;if(u!=null)auV.u=u;
   if(a==='in'||a==='up'||a==='forgot'){auV.st=a;auV.err='';auV.sent=false;auRender()}});
 mbody.addEventListener('input',e=>{if(auV&&e.target.classList.contains('auin')){auV.err='';mbody.querySelector('.auerr')?.remove()}});
-function profHTML(){const A=(store.get('seedny-accts')||{})[AU.em],since=A?.at?new Date(A.at).toLocaleDateString(L()==='ar'?'ar':'en',{year:'numeric',month:'long',day:'numeric'}):'';
-  return `${xBtn()}<div class="prof"><div class="profav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c.8-4 4.2-6.2 8-6.2s7.2 2.2 8 6.2"/></svg></div><h2 id="mt" dir="auto">${esc(AU.u)}</h2><p class="profem" dir="ltr">${esc(AU.em)}</p>${since?`<p class="small-note">${t('profSince',since)}</p>`:''}</div><div class="btns"><button type="button" class="big danger" data-au2="logout">${t('auOut')}</button></div>`}
-document.getElementById('profBtn').addEventListener('click',()=>{if(!AU)return;openModal(profHTML());mbody.classList.add('profw')});
+const PFCC=[['974','qa','قطر','Qatar'],['966','sa','السعودية','Saudi Arabia'],['971','ae','الإمارات','UAE'],['965','kw','الكويت','Kuwait'],['973','bh','البحرين','Bahrain'],['968','om','عُمان','Oman'],['20','eg','مصر','Egypt'],['962','jo','الأردن','Jordan'],['964','iq','العراق','Iraq'],['961','lb','لبنان','Lebanon'],['1','us','أمريكا','USA'],['44','gb','بريطانيا','UK']];
+const PFSIL='<svg class="pfsil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.6"/><path d="M2.6 25c0-6 4.3-10 9.4-10s9.4 4 9.4 10z"/></svg>';
+let pfV={tab:'info',msg:'',err:''};
+function pfAcc(){return (store.get('seedny-accts')||{})[AU?.em]||null}
+function pfSet(fn){const A=store.get('seedny-accts')||{},a=A[AU.em];if(!a)return false;fn(a,A);store.set('seedny-accts',A);return true}
+function pfName(a){const n=[a?.fn,a?.ln].filter(Boolean).join(' ');return n||AU.u}
+function pfAv(a){return a?.pic?`<img src="${a.pic}" alt="">`:PFSIL}
+function pfPaint(pb){const a=pfAcc(),k=a?.pic?a.pic.length+a.pic.slice(-24):'-';if(pb.dataset.pk===k)return;pb.dataset.pk=k;pb.innerHTML=pfAv(a);pb.classList.toggle('haspic',!!a?.pic)}
+function profHTML(){const a=pfAcc()||{},since=a.at?new Date(a.at).toLocaleDateString(L()==='ar'?'ar':'en',{year:'numeric',month:'long',day:'numeric'}):'',ar=L()==='ar',v=pfV;
+  const msg=v.err?`<p class="auerr" role="alert">${v.err}</p>`:v.msg?`<p class="auok" role="status">${v.msg}</p>`:'';
+  const tabs=`<div class="pftabs" role="tablist"><button type="button" role="tab" data-pf="info" aria-selected="${v.tab==='info'}">${t('pfTabInfo')}</button><button type="button" role="tab" data-pf="pw" aria-selected="${v.tab==='pw'}">${t('pfTabPw')}</button></div>`;
+  const cc=a.cc||'974',today=new Date().toISOString().slice(0,10);
+  const info=`<form class="pff" data-pff="info" novalidate><div class="pfg2"><div><label class="aulbl" for="pfFn">${t('pfFn')}</label><input id="pfFn" class="auin" maxlength="30" autocomplete="given-name" dir="auto" value="${esc(a.fn||'')}" placeholder="${t('pfFn')}"></div><div><label class="aulbl" for="pfLn">${t('pfLn')}</label><input id="pfLn" class="auin" maxlength="30" autocomplete="family-name" dir="auto" value="${esc(a.ln||'')}" placeholder="${t('pfLn')}"></div></div>
+<label class="aulbl" for="pfPh">${t('pfPh')}</label><div class="pfph" dir="ltr"><select id="pfCc" class="auin" aria-label="${t('pfCc')}">${PFCC.map(c=>`<option value="${c[0]}"${c[0]===cc?' selected':''}>${ar?c[2]:c[3]} (+${c[0]})</option>`).join('')}</select><input id="pfPh" class="auin" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" value="${esc(a.ph||'')}" placeholder="12345678"></div>
+<label class="aulbl" for="pfEm">${t('auEmL')}</label><input id="pfEm" class="auin" type="email" autocomplete="email" maxlength="120" dir="ltr" value="${esc(AU.em)}">
+<label class="aulbl" for="pfDob">${t('pfDob')}</label><input id="pfDob" class="auin" type="date" min="1900-01-01" max="${today}" dir="ltr" value="${esc(a.dob||'')}">
+${msg}<button class="big pfsave" type="submit">${t('pfSave')}</button></form>`;
+  const pw=`<form class="pff" data-pff="pw" novalidate><label class="aulbl" for="pfP0">${t('pfPwCur')}</label>${auPw('pfP0','current-password')}<label class="aulbl" for="pfP1">${t('pfPwNew')}</label>${auPw('pfP1','new-password')}<p class="small-note">${t('auPwRule')}</p><label class="aulbl" for="pfP2">${t('pfPwRep')}</label>${auPw('pfP2','new-password')}${msg}<button class="big pfsave" type="submit">${t('pfPwBtn')}</button></form>`;
+  return `${xBtn()}<div class="pfx"><aside class="pfside"><div class="pfavw"><div class="profav${a.pic?' haspic':''}" id="pfAv">${pfAv(a)}</div><button type="button" class="pfcam" data-pf="pic" aria-label="${t('pfPic')}" title="${t('pfPic')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></button><input type="file" id="pfFile" accept="image/*" hidden></div>${a.pic?`<button type="button" class="aulnk pfrm" data-pf="rmpic">${t('pfPicRm')}</button>`:''}<h2 id="mt" dir="auto">${esc(pfName(a))}</h2><p class="pfuser" dir="auto">@${esc(AU.u)}</p><p class="profem" dir="ltr">${esc(AU.em)}</p>${since?`<p class="small-note">${t('profSince',since)}</p>`:''}<button type="button" class="pfout" data-au2="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>${t('auOut')}</button></aside><section class="pfmain"><h3 class="pfh">${t('profH')}</h3>${tabs}${v.tab==='pw'?pw:info}</section></div>`}
+function pfOpen(){pfV={tab:'info',msg:'',err:''};openModal(profHTML());mbody.classList.add('profw')}
+function pfRender(){mbody.innerHTML=profHTML()}
+document.getElementById('profBtn').addEventListener('click',()=>{if(!AU)return;pfOpen()});
+function pfPic(file){if(!file||!/^image\//.test(file.type))return;const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const S=240,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(img.naturalWidth,img.naturalHeight);x.drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(u);
+    const d=c.toDataURL('image/jpeg',.85);try{pfSet(a=>{a.pic=d})}catch(e){pfV.err=t('pfPicBig');pfV.msg='';pfRender();return}
+    const av=document.getElementById('pfAv');if(av){av.innerHTML=pfAv({pic:d});av.classList.add('haspic')}
+    if(!mbody.querySelector('.pfrm'))document.querySelector('.pfavw')?.insertAdjacentHTML('afterend',`<button type="button" class="aulnk pfrm" data-pf="rmpic">${t('pfPicRm')}</button>`);
+    pfPaint(document.getElementById('profBtn'))};
+  img.onerror=()=>{URL.revokeObjectURL(u);pfV.err=t('pfPicBad');pfV.msg='';pfRender()};img.src=u}
+mbody.addEventListener('change',e=>{if(e.target.id==='pfFile'){pfPic(e.target.files[0]);e.target.value=''}});
+mbody.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b||!mbody.classList.contains('profw'))return;const k=b.dataset.pf;
+  if(k==='pic'){document.getElementById('pfFile')?.click();return}
+  if(k==='rmpic'){pfSet(a=>{delete a.pic});const av=document.getElementById('pfAv');if(av){av.innerHTML=PFSIL;av.classList.remove('haspic')}b.remove();pfPaint(document.getElementById('profBtn'));return}
+  if(k==='info'||k==='pw'){pfV={tab:k,msg:'',err:''};pfRender()}});
+mbody.addEventListener('click',e=>{const b=e.target.closest('.pff [data-au=eye]');if(!b||auV)return;const i=b.previousElementSibling;const sh=i.type==='password';i.type=sh?'text':'password';b.classList.toggle('on',sh);b.setAttribute('aria-label',t(sh?'auHide':'auShow'));i.focus()});
+mbody.addEventListener('input',e=>{if(e.target.closest?.('.pff')){pfV.err='';pfV.msg='';mbody.querySelector('.pff .auerr,.pff .auok')?.remove()}});
+mbody.addEventListener('submit',async e=>{const f=e.target.closest('[data-pff]');if(!f)return;e.preventDefault();const g=id=>(document.getElementById(id)?.value||'').trim();pfV.err='';pfV.msg='';
+  const fail=m=>{pfV.err=m;const old=f.querySelector('.auerr,.auok');old?.remove();f.querySelector('.pfsave').insertAdjacentHTML('beforebegin',`<p class="auerr" role="alert">${m}</p>`)};
+  if(f.dataset.pff==='info'){const fn=g('pfFn').replace(/\s+/g,' '),ln=g('pfLn').replace(/\s+/g,' '),ph=g('pfPh').replace(/[\s-]/g,''),cc=g('pfCc'),em=g('pfEm').toLowerCase(),dob=g('pfDob');
+    const nm=/^[\p{L}][\p{L}' -]{0,29}$/u;
+    if(fn&&!nm.test(fn)||ln&&!nm.test(ln))return fail(t('pfBadName'));
+    if(ph&&!/^\d{6,14}$/.test(ph))return fail(t('pfBadPh'));
+    if(!auEmOk(em))return fail(t('auBadEm'));
+    if(dob){const d=new Date(dob+'T00:00:00');if(isNaN(d)||dob<'1900-01-01'||d>new Date())return fail(t('pfBadDob'))}
+    const A=store.get('seedny-accts')||{},old=AU.em;if(!A[old])return fail(t('auWrong'));
+    if(em!==old&&A[em])return fail(t('auEmTaken'));
+    const a=A[old];Object.assign(a,{fn,ln,ph,cc,dob});if(em!==old){a.he=a.he||old;delete A[old];A[em]=a;AU={em,u:AU.u};store.set('seedny-auth',AU)}
+    store.set('seedny-accts',A);pfV.msg=t('pfSaved');pfRender();render();return}
+  const p0=document.getElementById('pfP0').value,p1=document.getElementById('pfP1').value,p2=document.getElementById('pfP2').value,a=pfAcc();
+  if(!a||await auHash(a.he||AU.em,p0,a.s)!==a.h)return fail(t('pfPwWrong'));
+  if(p1.length<8||/\s/.test(p1)||!/\p{L}/u.test(p1)||!/\d/.test(p1)||!/[^\p{L}\p{N}\s]/u.test(p1))return fail(t('auBadPw'));
+  if(p1!==p2)return fail(t('pfPwMis'));
+  if(p1===p0)return fail(t('pfPwSame'));
+  const s=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join(''),hh=await auHash(AU.em,p1,s);
+  pfSet(x=>{x.s=s;x.h=hh;delete x.he});pfV.msg=t('pfPwDone');pfRender()});
 mbody.addEventListener('click',e=>{if(e.target.closest('[data-au2=logout]')){closeModal();authOut()}});
 function auDone(){const fn=auV&&auV.then;auV=null;closeModal();render();fn&&fn()}
 function openModal(html){lastFocus=document.activeElement;mbody.classList.remove('wide','thw');mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
