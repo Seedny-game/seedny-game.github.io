@@ -4465,7 +4465,7 @@ function repHTML(){return `${xBtn()}<h2 id="mt">${t('repH')}</h2><p>${t('repP')}
 <label class="replbl"><textarea id="repTxt" maxlength="800" rows="5" placeholder="${t('repPh')}"></textarea></label><p class="small-note" id="repNeed">${t('repNeed')}</p>
 <div class="btns"><button class="big" data-rep="send" disabled>${t('repSend')}</button><button class="ghost" data-m="close">${t('cancel')}</button></div>`}
 /* Report e-mail via Web3Forms: paste the owner's public access key here (it hides the e-mail address). Empty = reports stay on the host device only. */
-const REP_KEY='';
+const REP_KEY='c1b82a1f-6632-42b6-b9c4-28bb599eacb0';
 function repMail(r){
   if(!REP_KEY)return;
   const now=Date.now(),log=(store.get('seedny-repmail')||[]).filter(x=>now-x<864e5);
