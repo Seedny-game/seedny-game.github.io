@@ -1325,6 +1325,7 @@ body[data-role=host] nav.top>#gamesBtn{grid-column:1;grid-row:1;justify-self:sta
 .rstw{margin:4px 0 14px;padding:10px 14px;border-radius:12px;background:#fff4e5;border:1.5px solid #f5c26b;color:#8a4b00;font-weight:800;font-size:15px;line-height:1.6}
 .shopr.gcat{background:linear-gradient(135deg,#0ea5e9,#6366f1);margin-top:6px}.shopr.gcat .sq{font-size:30px}.catpk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}@media (max-width:520px){.catpk{grid-template-columns:1fr}}.catb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;padding:12px 14px;border-radius:16px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 4px 12px rgba(40,40,140,.18);font:inherit;transition:transform .15s}.catb:hover{transform:translateY(-2px)}.catb b{font-size:18px;font-weight:900}.catb small{font-size:12.5px;font-weight:700;opacity:.9;line-height:1.5}.catb .catn{font-size:12px;font-weight:900;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.25)}.shopr .sv.splt{justify-self:end;margin:0;background:#fff;color:#b4235f;font-size:12px;line-height:1.3;padding:3px 10px;height:auto;min-height:0;box-shadow:0 2px 8px rgba(120,20,80,.25)}
 html[data-skin] #mbody .shopr .big,html #mbody .shopr .big{background:#fff!important;background-image:none!important;color:#3b1785!important;-webkit-text-fill-color:#3b1785!important;border:0!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+.repat{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 4px}.repatb{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;border:2px dashed var(--line,#d7cdf0);font-weight:800;font-size:15px;cursor:pointer;color:inherit}.repatb:hover{background:rgba(124,58,237,.07)}.repatb:focus-within{outline:3px solid #8b5cf6;outline-offset:2px}.repth{position:relative}.repth img{display:block;max-width:150px;max-height:96px;border-radius:10px;border:2px solid var(--line,#d7cdf0);object-fit:cover}.repx{position:absolute;top:-9px;inset-inline-end:-9px;width:26px;height:26px;min-height:0!important;padding:0!important;border-radius:50%!important;border:0;background:#ef4444!important;color:#fff!important;font-size:13px;font-weight:900;line-height:26px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1859,6 +1860,7 @@ Object.assign(TX.en,{castH:'Show on your TV',castP:'Put the game on the big scre
 Object.assign(TX.ar,{castH:'اعرض على التلفزيون',castP:'حط اللعبة على الشاشة الكبيرة عشان الكل يشوفها.',castTip:'بعدها اضغط زر ملء الشاشة ⛶ عشان اللعبة تعبي التلفزيون.',castW:[['🌐','كروم أو إيدج (كمبيوتر)','افتح قائمة المتصفح ⋮ ← «حفظ ومشاركة» (Cast, save and share) ← «إرسال…» (Cast)، واختار التلفزيون.'],['🍎','آيفون أو آيباد أو ماك','افتح مركز التحكم ← «انعكاس الشاشة» (Screen Mirroring)، واختار Apple TV أو تلفزيون يدعم AirPlay.'],['🪟','ويندوز','اضغط Windows + K، واختار التلفزيون.'],['🔌','كيبل HDMI','وصّل اللابتوب بالتلفزيون بكيبل HDMI. هذي الطريقة تشتغل دايماً.']]});
 Object.assign(TX.en,{rstW:'⚠️ The game you already used won\'t come back, and starting again uses another game from your balance.'});Object.assign(TX.ar,{rstW:'⚠️ اللعبة اللي استخدمتها ما بترجع لرصيدك، ولما تبدأ من جديد بتنحسب عليك لعبة ثانية.'});
 Object.assign(TX.en,{catPickH:'Pick a category',catPickP:'Which theme category do you want to unlock?',catN:n=>`${n} themes`});Object.assign(TX.ar,{catPickH:'اختار الفئة',catPickP:'أي فئة ثيمات تبي تفتحها؟',catN:n=>n===2?'ثيمين':`${n} ثيمات`});
+Object.assign(TX.en,{repAtt:'Attach a screenshot (optional)',repAttC:'Change the picture',repAttA:'Attached screenshot',repAttX:'Remove the picture'});Object.assign(TX.ar,{repAtt:'أرفق صورة أو سكرين شوت (اختياري)',repAttC:'غيّر الصورة',repAttA:'الصورة المرفقة',repAttX:'شيل الصورة'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',elec:'Electronics',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -4772,18 +4774,24 @@ const xBtn=()=>`<div class="xbar"><button type="button" class="xbtn" data-m="clo
 let repT='bug';
 function repHTML(){return `${xBtn()}<h2 id="mt">${t('repH')}</h2><p>${t('repP')}</p><div class="seg reptypes" role="group">${Object.entries(t('repTypes')).map(([k,v])=>`<button type="button" data-rt="${k}" aria-pressed="${repT===k}">${v}</button>`).join('')}</div>
 <label class="replbl"><textarea id="repTxt" maxlength="800" rows="5" placeholder="${t('repPh')}"></textarea></label><p class="small-note" id="repNeed">${t('repNeed')}</p>
+<div class="repat"><label class="repatb"><input type="file" id="repFile" accept="image/*" hidden>📎 <span>${t('repAtt')}</span></label><div class="repth" id="repTh" hidden><img alt="${t('repAttA')}"><button type="button" class="repx" data-repx="1" aria-label="${t('repAttX')}">✕</button></div></div>
 <div class="btns"><button class="big" data-rep="send" disabled>${t('repSend')}</button><button class="ghost" data-m="close">${t('cancel')}</button></div>`}
 /* Report e-mail via Web3Forms: paste the owner's public access key here (it hides the e-mail address). Empty = reports stay on the host device only. */
 const REP_KEY='c1b82a1f-6632-42b6-b9c4-28bb599eacb0';
-function repMail(r){
+let repImg=null;
+function repShrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=1400,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.82)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+function repMail(r,img){
   if(!REP_KEY)return;
   const now=Date.now(),log=(store.get('seedny-repmail')||[]).filter(x=>now-x<864e5);
   if(log.length>=10||(log.length&&now-log[log.length-1]<20e3))return;
   store.set('seedny-repmail',log.concat(now));
   const kind=(TX.en.repTypes||{})[r.k]||r.k;
-  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-    body:JSON.stringify({access_key:REP_KEY,subject:`Seedny report: ${kind}`,from_name:'Seedny',botcheck:'',
-      'Type':kind,'From':role==='host'?'Host':(r.name||'?')+' (player)','Message':r.txt,'Game phase':r.ph||'-','Game code':code||'-','Language':L(),'Device':navigator.userAgent.slice(0,160),'Time':new Date(r.at).toISOString()})}).catch(()=>{});
+  const F={access_key:REP_KEY,subject:`Seedny report: ${kind}`,from_name:'Seedny',botcheck:'',
+      'Type':kind,'From':role==='host'?'Host':(r.name||'?')+' (player)','Message':r.txt,'Game phase':r.ph||'-','Game code':code||'-','Language':L(),'Device':navigator.userAgent.slice(0,160),'Time':new Date(r.at).toISOString()};
+  const plain=x=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(x)}).catch(()=>{});
+  if(!img){plain(F);return}
+  const fd=new FormData();for(const [k,v] of Object.entries(F))fd.append(k,v);fd.append('Screenshot','attached');fd.append('attachment',img,'screenshot.jpg');
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(x=>x.json()).then(j=>{if(!j||!j.success)throw 0}).catch(()=>plain({...F,'Screenshot':'The player attached a screenshot, but it could not be uploaded'}));
 }
 function repSave(r){const a=store.get('seedny-reports')||[];a.push(r);store.set('seedny-reports',a.slice(-100))}
 const repN={};
@@ -4809,13 +4817,15 @@ function shopHTML(view){
 }
 document.getElementById('shopBtn').addEventListener('click',()=>openShop(''));
 document.getElementById('castBtn').addEventListener('click',()=>{openModal(`${xBtn()}<div class="abh"><div class="gfbig" aria-hidden="true">📺</div><h2 id="mt">${t('castH')}</h2><p class="abtag">${t('castP')}</p></div><div class="abs">${t('castW').map(([ic,hh,pp])=>`<section class="abc"><i aria-hidden="true">${ic}</i><div><h3>${hh}</h3><p>${pp}</p></div></section>`).join('')}</div><p class="small-note">💡 ${t('castTip')}</p><div class="btns"><button type="button" class="big" data-m="close">${t('repDone')}</button></div>`);mbody.classList.add('aboutw')});document.getElementById('gamesBtn').addEventListener('click',()=>openShop(''));
-document.getElementById('repBtn').addEventListener('click',()=>{repT='bug';openModal(repHTML());mbody.classList.add('repw');document.getElementById('repTxt')?.focus()});
+document.getElementById('repBtn').addEventListener('click',()=>{repT='bug';repImg=null;openModal(repHTML());mbody.classList.add('repw');document.getElementById('repTxt')?.focus()});
+mbody.addEventListener('change',async e=>{if(e.target.id!=='repFile')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!/^image\//.test(f.type))return;try{repImg=await repShrink(f)}catch(_){repImg=null;return}const th=document.getElementById('repTh');if(!th)return;const im=th.querySelector('img');if(im.src.startsWith('blob:'))URL.revokeObjectURL(im.src);im.src=URL.createObjectURL(repImg);th.hidden=false;mbody.querySelector('.repatb span').textContent=t('repAttC')});
+mbody.addEventListener('click',e=>{if(!e.target.closest('[data-repx]'))return;repImg=null;const th=document.getElementById('repTh');if(th)th.hidden=true;const s=mbody.querySelector('.repatb span');if(s)s.textContent=t('repAtt')});
 mbody.addEventListener('input',e=>{if(e.target.id!=='repTxt')return;const ok=e.target.value.trim().length>0;mbody.querySelector('[data-rep=send]').disabled=!ok;const n=document.getElementById('repNeed');if(n)n.hidden=ok});
 mbody.addEventListener('click',e=>{
   const rt=e.target.closest('[data-rt]');if(rt){repT=rt.dataset.rt;mbody.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',b===rt));return}
   const rs=e.target.closest('[data-rep=send]');if(rs){const txt=(document.getElementById('repTxt')?.value||'').trim().slice(0,800);if(!txt)return;
     const r={k:repT,txt,at:Date.now(),name:(role==='phone'?draftName:'host')||'',ph:G?.phase||''};
-    if(role==='phone')send({type:'report',k:r.k,txt:r.txt});else repSave(r);repMail(r);
+    if(role==='phone')send({type:'report',k:r.k,txt:r.txt});else repSave(r);repMail(r,repImg);repImg=null;
     mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('repOkH')}</h2><p>${t('repOkP')}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button></div>`;mbody.querySelector('.big')?.focus();return}
   const sc=e.target.closest('[data-shop]');if(sc){mbody.innerHTML=shopHTML(sc.dataset.shop);mbody.scrollTop=0;mbody.querySelector('button:not(.xbtn)')?.focus();return}
   const pc=e.target.closest('[data-pcat]');if(pc){shopCatSel=pc.dataset.pcat;mbody.innerHTML=payHTML('gcat',!!pc.dataset.gift);mbody.scrollTop=0;mbody.querySelector('[data-pay]')?.focus();return}
