@@ -1105,8 +1105,8 @@ button.memb,button.cup,button.vtb{all:unset;box-sizing:border-box}
 .memc svg{position:absolute;inset:14%;width:72%;height:72%}
 .memc i{position:absolute;top:-10px;inset-inline-start:-8px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;font-size:16px;z-index:1}
 .cups{position:relative;width:min(92vw,780px);height:clamp(150px,30vw,270px);margin:clamp(56px,9vw,110px) auto 8px}
-.cups .cball{position:absolute;bottom:4%;width:33.333%;height:42%;display:grid;place-items:center;z-index:1}.cups .cball svg{height:100%;width:auto}
-.cups .cup{position:absolute;bottom:2%;width:33.333%;height:80%;display:grid;place-items:center;z-index:2;cursor:default;touch-action:manipulation}
+.cups .cball{position:absolute;bottom:4%;width:25%;height:42%;display:grid;place-items:center;z-index:1}.cups .cball svg{height:100%;width:auto}
+.cups .cup{position:absolute;bottom:2%;width:25%;height:80%;display:grid;place-items:center;z-index:2;cursor:default;touch-action:manipulation}
 .cups .cup svg{height:100%;width:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
 .cups.pick .cup{cursor:pointer}.cups.pick .cup:active svg{transform:scale(.96)}
 .cups .cup.mine svg{filter:drop-shadow(0 0 0 #3b6ff6) drop-shadow(0 0 10px #3b6ff6)}
@@ -1125,9 +1125,14 @@ button.memb,button.cup,button.vtb{all:unset;box-sizing:border-box}
 :root[dir=rtl] #hostTools #xtraB.thon{direction:ltr}:root[dir=ltr] #hostTools #xtraB.thon{direction:rtl}
 #hostTools #xtraB.thon>#rulesBtn{grid-column:1;grid-row:1}#hostTools #xtraB.thon>#shopBtn{grid-column:2;grid-row:1}#hostTools #xtraB.thon>#repBtn{grid-column:3;grid-row:1}
 #hostTools #xtraB.thon>button{direction:inherit}:root[dir=rtl] #hostTools #xtraB.thon>button{direction:rtl}:root[dir=ltr] #hostTools #xtraB.thon>button{direction:ltr}
-.top #thTop{grid-column:1/-1;grid-row:2;min-height:32px;padding:4px 14px;font-size:14px;font-weight:900;border-radius:10px;background:linear-gradient(90deg,#fde2e4,#e0e7ff,#dcfce7,#fef3c7);color:#5b21b6;border:1.5px solid #c4b5fd}
+.top #thTop{grid-column:1/-1;grid-row:2;min-height:50px;padding:8px 18px;font-size:19px;border-width:2px!important;box-shadow:0 3px 0 rgba(91,33,182,.25);font-weight:900;border-radius:14px;background:linear-gradient(90deg,#fde2e4,#e0e7ff,#dcfce7,#fef3c7);color:#5b21b6;border:1.5px solid #c4b5fd}
 .top #thTop:hover{filter:brightness(.97)}
 :root:not([data-mode=light]) .top #thTop{background:linear-gradient(90deg,rgba(244,63,94,.22),rgba(99,102,241,.25),rgba(34,197,94,.22),rgba(245,158,11,.22));color:#ede9fe;border-color:rgba(196,181,253,.5)}
+.fmwait .fmwg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:14px}
+.fmwait .fmwg span{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:16px;background:var(--panel2);border:2px solid var(--line);animation:fmPulse 1.8s ease-in-out infinite alternate}
+.fmwait .fmwg span:nth-child(2n){animation-delay:.6s}.fmwait .fmwg span:nth-child(3n){animation-delay:1.2s}
+.fmwait .fmwg i{display:grid;place-items:center;height:44px}.fmwait .fmwg i .fmsvg{height:100%;width:auto}.fmwait .fmwg b{font-size:13px}
+@keyframes fmPulse{from{opacity:.55}to{opacity:1}}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1635,8 +1640,9 @@ Object.assign(TX.en,{gpVote:'Vote now for who you think will win. If you\'re rig
 Object.assign(TX.en,{spinWait:'The host is about to spin the wheel…',spinGo:'Spinning…',tugOT:n=>`It's a tie! First to ${n} taps wins!`});Object.assign(TX.ar,{spinWait:'المضيف بيدوّر العجلة الحين…',spinGo:'العجلة تدور…',tugOT:n=>`تعادل! أول واحد يوصل ${n} ضغطة يفوز!`});
 Object.assign(TX.en,{tugGoBtn:'Start ▶',tugWaitHost:'Waiting for the host to start…'});Object.assign(TX.ar,{tugGoBtn:'ابدأ ▶',tugWaitHost:'استنوا المضيف يبدأ…'});
 Object.assign(TX.en,{fmStp:'Stop the clock',fmStpP:'Closest to the time wins',stpTgP:'Stop your clock at exactly:',stpRun:'The clock is running… STOP it on time!',stpStop:'STOP!',stpDone:'✓ Stopped! Waiting for the others…',stpOk:'✓ Stopped',stpNo:'No stop',stpTie:n=>`Tie! ${n} go again`,stpRound:n=>`round ${n}`,stpHide:'The clock hides after 3 seconds. Keep counting in your head!',stpWatch:'Watch this round on the big screen'});Object.assign(TX.ar,{fmStp:'وقّف الوقت',fmStpP:'أقرب واحد للوقت يفوز',stpTgP:'وقّفوا الوقت على هالرقم بالضبط:',stpRun:'الوقت يمشي… وقّفوه على الوقت!',stpStop:'وقّف!',stpDone:'✓ وقّفت! استنى الباقين…',stpOk:'✓ وقّف',stpNo:'ما وقّف',stpTie:n=>`تعادل! ${n} يعيدون`,stpRound:n=>`جولة ${n}`,stpHide:'الوقت يختفي بعد ٣ ثواني. كمّل العد براسك!',stpWatch:'تابع هالجولة على الشاشة الكبيرة'});
-Object.assign(TX.en,{fmMem:'Memory',fmMemP:'Put the symbols in order',fmCup:'Where is it?',fmCupP:'Follow the right cup',fmVt:'The vote',fmVtP:'Who do you suspect most?',memRun:'Remember the order… then tap them in order!',memShow:'Remember the order!',memPick:'Tap the symbols in the same order',memOk:'✓ Done! Waiting for the others…',memBad:'✗ Wrong order. Waiting for the others…',cupRun:'Follow the cup with the symbol!',cupPick:'Where is it? Pick a cup!',fmNone:'Nobody got it right! Again…',fmNoAns:'No answer',stpOk2:'✓ Answered',vtQ:'Who do you suspect most?',vtSecret:'Secret vote: nobody sees who voted for whom.',vtDone:n=>`✓ You voted for ${n}`,vtVoted:'✓ Voted',vtReveal:'Reveal the votes',vtTie:n=>`Tie! Vote again between ${n}`,vtRnd:'Tied three times, so a draw picked.',fmEndBtn:n=>`End challenge: ${n} starts ▶`,fmEndWait:'Waiting for the host to end the challenge…'});Object.assign(TX.ar,{fmMem:'الذاكرة',fmMemP:'رتّب الرموز بالترتيب',fmCup:'وين الرمز؟',fmCupP:'تابع الفنجان الصح',fmVt:'التصويت',fmVtP:'مين أكثر واحد تشك فيه؟',memRun:'احفظوا الترتيب… وبعدين رتبوها!',memShow:'احفظ الترتيب!',memPick:'اضغط الرموز بنفس الترتيب',memOk:'✓ خلصت! استنى الباقين…',memBad:'✗ الترتيب غلط. استنى الباقين…',cupRun:'تابعوا الفنجان اللي تحته الرمز!',cupPick:'وين الرمز؟ اختار فنجان!',fmNone:'محد جابها صح! نعيد…',fmNoAns:'ما جاوب',stpOk2:'✓ جاوب',vtQ:'مين أكثر واحد تشك فيه؟',vtSecret:'التصويت سري، محد يشوف مين صوّت لمين.',vtDone:n=>`✓ صوّتت لـ${n}`,vtVoted:'✓ صوّت',vtReveal:'اكشف الأصوات',vtTie:n=>`تعادل! نعيد التصويت بين ${n}`,vtRnd:'تعادلوا ٣ مرات، فالقرعة اختارت.',fmEndBtn:n=>`انتهى التحدي، ${n} يبدأ ▶`,fmEndWait:'استنوا المضيف ينهي التحدي…'});
+Object.assign(TX.en,{fmMem:'Memory',fmMemP:'Put the symbols in order',fmCup:'Where is it?',fmCupP:'Follow the right cup',fmVt:'The vote',fmVtP:'Who do you suspect most?',memRun:'Remember the order… then tap them in order!',memShow:'Remember the order!',memPick:'Tap the symbols in the same order',memOk:'✓ Done! Waiting for the others…',memBad:'✗ Wrong order. Waiting for the others…',cupRun:'Follow the cup with the symbol!',cupPick:'Where is it? Pick a cup!',fmNone:'Nobody got it right! Again…',fmNoAns:'No answer',stpOk2:'✓ Answered',vtQ:'Who do you suspect most?',vtSecret:'Secret vote: nobody sees who voted for whom.',vtDone:n=>`✓ You voted for ${n}`,vtVoted:'✓ Voted',vtReveal:'Reveal the votes',vtTie:n=>`Tie! Vote again between ${n}`,vtRnd:'It was a tie, so a draw picked.',fmEndBtn:n=>`Start the game: ${n} goes first ▶`,fmEndWait:'Waiting for the host to start the game…'});Object.assign(TX.ar,{fmMem:'الذاكرة',fmMemP:'رتّب الرموز بالترتيب',fmCup:'وين الرمز؟',fmCupP:'تابع الفنجان الصح',fmVt:'التصويت',fmVtP:'مين أكثر واحد تشك فيه؟',memRun:'احفظوا الترتيب… وبعدين رتبوها!',memShow:'احفظ الترتيب!',memPick:'اضغط الرموز بنفس الترتيب',memOk:'✓ خلصت! استنى الباقين…',memBad:'✗ الترتيب غلط. استنى الباقين…',cupRun:'تابعوا الفنجان اللي تحته الرمز!',cupPick:'وين الرمز؟ اختار فنجان!',fmNone:'محد جابها صح! نعيد…',fmNoAns:'ما جاوب',stpOk2:'✓ جاوب',vtQ:'مين أكثر واحد تشك فيه؟',vtSecret:'التصويت سري، محد يشوف مين صوّت لمين.',vtDone:n=>`✓ صوّتت لـ${n}`,vtVoted:'✓ صوّت',vtReveal:'اكشف الأصوات',vtTie:n=>`تعادل! نعيد التصويت بين ${n}`,vtRnd:'تعادلوا، فالقرعة اختارت.',fmEndBtn:n=>`ابدأ اللعبة: ${n} يبدأ أول ▶`,fmEndWait:'استنوا المضيف يبدأ اللعبة…'});
 Object.assign(TX.en,{themeTop:'Change theme'});Object.assign(TX.ar,{themeTop:'غيّر الثيم'});
+Object.assign(TX.en,{fmPicking:'The host is choosing how to decide who starts…',vtEnd:'End the vote'});Object.assign(TX.ar,{fmPicking:'المضيف يختار الحين طريقة تحديد مين يبدأ…',vtEnd:'انهي التصويت'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -2343,27 +2349,27 @@ app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-memk]');i
   sfx('tick');render()});
 
 /* ---- CUPS: a symbol hides under one of 3 cups, the cups swap, pick the right one ---- */
-const CUP_UP=1500,CUP_DOWN=2100,CUP_D=window.SEEDNY_CUP_D||430,CUP_K=8,CUP_MAX=window.SEEDNY_CUP_MAX||25000;
+const CUP_UP=1500,CUP_DOWN=2100,CUP_D=window.SEEDNY_CUP_D||240,CUP_K=14,CUP_N=4,CUP_MAX=window.SEEDNY_CUP_MAX||25000;
 let cupSeen=0,cupT0=0,cupMine=null;
 const cupEnd=S=>CUP_DOWN+S.swaps.length*CUP_D;
-function cupFresh(){const r=()=>crypto.getRandomValues(new Uint32Array(1))[0],sw=[];for(let i=0;i<CUP_K;i++){const a=r()%3;let b=r()%2;if(b>=a)b++;sw.push([a,b])}
-  return {ball:r()%3,swaps:sw,sym:{c:COLORS[r()%COLORS.length].id,s:SHAPES[r()%SHAPES.length]}}}
+function cupFresh(){const r=()=>crypto.getRandomValues(new Uint32Array(1))[0],sw=[];for(let i=0;i<CUP_K;i++){const a=r()%CUP_N;let b=r()%(CUP_N-1);if(b>=a)b++;sw.push([a,b])}
+  return {ball:r()%CUP_N,swaps:sw,sym:{c:COLORS[r()%COLORS.length].id,s:SHAPES[r()%SHAPES.length]}}}
 function cupStart(){G.fm='cup';G.cup=Object.assign({ids:stpPool(),round:1,st:'ready',res:{},win:null,tie:null,id:0},cupFresh());sfx('drum');push()}
 function cupGo(){const S=G?.cup;if(!S||S.st!=='ready')return;S.ids=S.ids.filter(tugAlive);S.st='run';S.res={};S.tie=null;S.id=fmNewId();sfx('bell');push();
   clearTimeout(memT);memT=setTimeout(()=>fmEval('cup',cupFresh),cupEnd(S)+CUP_MAX)}
 function cupClock(S){if(S.st==='run'&&cupSeen!==S.id){cupSeen=S.id;cupT0=performance.now();cupMine=null;setTimeout(render,cupEnd(S)+40)}return S.st==='run'?performance.now()-cupT0:(S.st==='ready'?0:1e9)}
-function cupPos(S,el){const slot=[0,1,2];
+function cupPos(S,el){const slot=[0,1,2,3];
   for(let k=0;k<S.swaps.length;k++){const t0=CUP_DOWN+k*CUP_D,[a,b]=S.swaps[k];if(el<t0)break;const ca=slot.indexOf(a),cb=slot.indexOf(b);
     if(el<t0+CUP_D){const p=(el-t0)/CUP_D,e=p<.5?2*p*p:1-2*(1-p)*(1-p),pos=slot.map(s=>({x:s,y:0}));pos[ca]={x:a+(b-a)*e,y:-Math.sin(Math.PI*e)*.22};pos[cb]={x:b+(a-b)*e,y:Math.sin(Math.PI*e)*.1};return pos}
     slot[ca]=b;slot[cb]=a}
   return slot.map(s=>({x:s,y:0}))}
 function cupLift(S,el){if(S.st==='ready')return 0;if(S.st!=='run')return 1;if(el<250)return el/250;if(el<CUP_UP)return 1;if(el<CUP_DOWN)return 1-(el-CUP_UP)/(CUP_DOWN-CUP_UP);return 0}
-function cupStyles(S,el){const pos=cupPos(S,el),lf=cupLift(S,el);return pos.map((q,i)=>`left:${(q.x*33.333).toFixed(3)}%;transform:translateY(${((q.y-(i===S.ball?lf*.5:0))*100).toFixed(1)}%)`)}
+function cupStyles(S,el){const pos=cupPos(S,el),lf=cupLift(S,el);return pos.map((q,i)=>`left:${(q.x*25).toFixed(3)}%;transform:translateY(${((q.y-(i===S.ball?lf*.5:0))*100).toFixed(1)}%)`)}
 const CUPSVG='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 94 L27 12 Q50 2 73 12 L86 94 Z" fill="#ef4444" stroke="#1b0e48" stroke-width="4" stroke-linejoin="round"/><rect x="7" y="86" width="86" height="11" rx="5.5" fill="#b91c1c" stroke="#1b0e48" stroke-width="4"/><ellipse cx="38" cy="34" rx="5" ry="16" fill="#fff" opacity=".35"/></svg>';
 function cupsHTML(S,pick){const el=cupClock(S),st=cupStyles(S,el),bx=cupPos(S,el)[S.ball].x;
-  return `<div class="cups${pick?' pick':''}" data-cups dir="ltr"><div class="cball" style="left:${(bx*33.333).toFixed(3)}%">${sym(S.sym.c,S.sym.s)}</div>${[0,1,2].map(i=>`<button type="button" class="cup${cupMine===i&&role!=='host'?' mine':''}" data-cupi="${i}" style="${st[i]}" aria-label="${i+1}">${CUPSVG}</button>`).join('')}</div>`}
+  return `<div class="cups${pick?' pick':''}" data-cups dir="ltr"><div class="cball" style="left:${(bx*25).toFixed(3)}%">${sym(S.sym.c,S.sym.s)}</div>${[0,1,2,3].map(i=>`<button type="button" class="cup${cupMine===i&&role!=='host'?' mine':''}" data-cupi="${i}" style="${st[i]}" aria-label="${i+1}">${CUPSVG}</button>`).join('')}</div>`}
 (function cupLoop(){requestAnimationFrame(cupLoop);const box=document.querySelector('[data-cups]'),S=G?.cup;if(!box||!S||S.st!=='run')return;const el=performance.now()-cupT0;if(el>cupEnd(S)+80)return;
-  const st=cupStyles(S,el),bx=cupPos(S,el)[S.ball].x;box.querySelectorAll('[data-cupi]').forEach(c=>c.setAttribute('style',st[+c.dataset.cupi]));const bl=box.querySelector('.cball');if(bl)bl.style.left=(bx*33.333).toFixed(3)+'%'})();
+  const st=cupStyles(S,el),bx=cupPos(S,el)[S.ball].x;box.querySelectorAll('[data-cupi]').forEach(c=>c.setAttribute('style',st[+c.dataset.cupi]));const bl=box.querySelector('.cball');if(bl)bl.style.left=(bx*25).toFixed(3)+'%'})();
 function cupHostHTML(){const S=G.cup,el=cupClock(S),pk=S.st==='run'&&el>=cupEnd(S);
   return `<div class="tugfs hfs stpfs fmfs" role="dialog" aria-modal="true" aria-label="${t('fmCup')}"><section class="tugc">${fmHead(FMCUP,t('fmCup'),S)}${cupsHTML(S)}${fmStatus(S,true,pk?t('cupPick'):t('cupRun'))}${fmRows(S)}</section></div>`}
 function cupPhoneHTML(){const S=G.cup,inn=S.ids.includes(pid),el=cupClock(S),pk=S.st==='run'&&inn&&el>=cupEnd(S)&&cupMine==null&&!S.res[pid];
@@ -2378,9 +2384,9 @@ let vtT=0,vtMine={};
 function vtStart(){G.fm='vt';G.vt={ids:stpPool(),cands:stpPool(),round:1,st:'run',voted:[],counts:null,win:null,tie:null,id:fmNewId(),tries:0,rnd:0};HID.fmv={};sfx('drum');push()}
 function vtHit(id,d){const S=G?.vt;if(!S||S.st!=='run'||d.r!==S.id||!S.ids.includes(id)||S.voted.includes(id)||!S.cands.includes(d.v)||d.v===id)return;
   HID.fmv[id]=d.v;S.voted.push(id);sfx('tick');push();if(S.ids.filter(tugAlive).every(x=>S.voted.includes(x)))vtEval()}
-function vtEval(){const S=G?.vt;if(!S||S.st!=='run')return;const c={};S.ids.forEach(x=>c[x]=0);Object.values(HID.fmv||{}).forEach(v=>{if(c[v]!=null)c[v]++});S.counts=c;
+function vtEval(force){const S=G?.vt;if(!S||S.st!=='run')return;const c={};S.ids.forEach(x=>c[x]=0);Object.values(HID.fmv||{}).forEach(v=>{if(c[v]!=null)c[v]++});S.counts=c;
   const al=S.cands.filter(tugAlive),mx=Math.max(...al.map(x=>c[x])),top=al.filter(x=>c[x]===mx);
-  if(top.length===1||S.tries>=2||top.length===0){S.win=top.length?top[crypto.getRandomValues(new Uint32Array(1))[0]%top.length]:stpPool()[0];S.rnd=top.length>1?1:0;S.st='done';sfx('fanfare');push();fmAuto();return}
+  if(top.length===1||S.tries>=2||top.length===0||force){S.win=top.length?top[crypto.getRandomValues(new Uint32Array(1))[0]%top.length]:stpPool()[0];S.rnd=top.length>1?1:0;S.st='done';sfx('fanfare');push();fmAuto();return}
   S.st='tie';S.tie=top;sfx('boxwin');push();clearTimeout(vtT);
   vtT=setTimeout(()=>{const S=G?.vt;if(!S||S.st!=='tie')return;HID.fmv={};Object.assign(S,{st:'run',cands:S.tie,round:S.round+1,voted:[],counts:null,tie:null,tries:S.tries+1,id:fmNewId(),ids:S.ids.filter(tugAlive)});push()},STP_TIE)}
 function vtTiles(S,btn){const show=S.counts&&S.st!=='run';
@@ -2389,7 +2395,7 @@ function vtTiles(S,btn){const show=S.counts&&S.st!=='run';
     const top=show?`<b class="vtc">${S.counts[id]||0}</b>`:`<span class="vts">${S.voted.includes(id)?t('vtVoted'):'⏳'}</span>`;
     return `<div class="vtt${S.win===id?' win':''}${S.tie?.includes(id)?' tie':''}${!cand&&!show?' dim':''}${id===pid?' me':''}">${top}${avTag(p,'lg')}<b>${esc(p.name)}</b></div>`}).join('')}</div>`}
 function vtStatus(S,host){
-  if(S.st==='run')return `<p class="stptp">${t('vtSecret')}</p>${host&&S.voted.length?`<button class="ghost vtrev" data-a="vtReveal">${t('vtReveal')} (${S.voted.length}/${S.ids.length})</button>`:''}`;
+  if(S.st==='run')return `<p class="stptp">${t('vtSecret')}</p>${host?`<button class="ghost vtrev" data-a="vtReveal">${t('vtEnd')} (${S.voted.length}/${S.ids.length})</button>`:''}`;
   if(S.st==='tie')return `<p class="tgs win">${t('vtTie',S.tie.map(id=>esc(nameOf(id))).join(' و '))}</p>`;
   return `${S.rnd?`<p class="stptp">${t('vtRnd')}</p>`:''}<p class="tgs win">🏆 ${t('tugStarts',esc(nameOf(S.win)))}</p>${fmEndBtn(host)}`}
 function vtHostHTML(){const S=G.vt;return `<div class="tugfs hfs stpfs fmfs" role="dialog" aria-modal="true" aria-label="${t('fmVt')}"><section class="tugc">${fmHead(FMVOTE,t('fmVt'),S)}<p class="vtq">${t('vtQ')}</p>${vtStatus(S,true)}${vtTiles(S)}</section></div>`}
@@ -3123,6 +3129,11 @@ function bellBar(){
   return '';
   return `<button type="button" class="bellbar" data-a="bellon"><span><b>${t('bellOn')}</b><small>${t('bellOnP')}</small></span></button>`;
 }
+function fmPhoneFS(){
+  if(G.tug)return tugPhoneHTML();if(G.stp)return stpPhoneHTML();if(G.mem)return memPhoneHTML();if(G.cup)return cupPhoneHTML();if(G.vt)return vtPhoneHTML();
+  if(G.fm==='wheel')return spinFS(false);
+  const o=[[FMWHL,'fmWheel'],[FMTUG,'fmTug'],[FMSTP,'fmStp'],[FMMEM,'fmMem'],[FMCUP,'fmCup'],[FMVOTE,'fmVt']];
+  return `<div class="tugfs stpfs fmfs fmwait" role="dialog" aria-modal="true" aria-label="${t('fmH')}"><section class="tugc ph"><h2>${t('fmH')}</h2><p class="tgwait">${t('fmPicking')}</p><div class="fmwg">${o.map(([ic,k])=>`<span><i>${ic}</i><b>${t(k)}</b></span>`).join('')}</div></section></div>`}
 function phoneView(){
   const nc=netCard()+bellBar();
   if(!G)return nc||`<section class="card hand"><h2>${t('noGame')}</h2><p>${t('noGameP')}</p></section>`;
@@ -3153,6 +3164,7 @@ function phoneView(){
     if(players().length+(G.wait?.length||0)>=maxPlayers())return `${nc}<section class="card hand"><h2>${t('running')}</h2><p>${t('runningP')}</p></section>${tb}`;
     return `${nc}<section class="card"><h2>${t('running')}</h2><p>${t('lateP')}</p><form id="joinf"><label for="name">${t('yourName')}<input id="name" maxlength="14" autocomplete="off" value="${esc(draftName)}" placeholder="${t('namePh')}"></label>
       ${avPicker()}<button class="big" style="margin-top:16px">${t('wrJoin')}</button></form></section>${tb}`}
+  if(G.phase==='wheel')return nc+fmPhoneFS();
   if(TEAMS()&&G.teams)return tPhoneView(nc,mine)+emoBar();
   let main='';
   if(G.phase==='wheel'&&G.tug)main=tugPhoneHTML();
@@ -4158,7 +4170,7 @@ app.addEventListener('click',e=>{
   else if(a==='fmEnd')fmEnd();
   else if(a==='memGo'){if(role==='host')memGo()}
   else if(a==='cupGo'){if(role==='host')cupGo()}
-  else if(a==='vtReveal'){if(role==='host')vtEval()}
+  else if(a==='vtReveal'){if(role==='host')vtEval(true)}
   else if(a==='fmMem'){if(role==='host'&&G?.phase==='wheel'&&!G.fm)memStart()}
   else if(a==='fmCup'){if(role==='host'&&G?.phase==='wheel'&&!G.fm)cupStart()}
   else if(a==='fmVt'){if(role==='host'&&G?.phase==='wheel'&&!G.fm)vtStart()}
@@ -4242,7 +4254,7 @@ const DECK={
   {ic:'📱',h:'Join in',p:['Scan the QR code on the big screen.','Type your name and pick an animal. 2 to 12 players.','Hold "Your secret symbol" to peek. Let go and it hides.']},
   {ic:'🧩',h:'Symbols and lives',p:['No two players ever share a symbol.','All 6 colours and all 6 shapes are always in play, whatever the number of players. From 7 players you get an extra life. The host can change this in Customize.'],v:'tiers'},
   {ic:'🎡',h:'Who goes first?',p:['After the symbols are dealt, the host picks how to decide who starts.','Spin the wheel: luck picks the first player.','Stop the clock: the big screen shows a random time between 10 and 25 seconds, to the thousandth of a second. After the host presses Start, a clock runs on your phone; it shows for 3 seconds then hides. Press Stop when you think the time is reached. Closest to the time starts. If two or more are exactly as close (for 15.000: 14.500 and 15.500), only they play again; everyone else is out, until one winner is left.','Tug of war: players split into left and right. The host presses Start, then a 5-second countdown. Tap the big button with one finger as fast as you can; the faster side pulls the rope and wins. On a tie, the first to 250 taps wins.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.'],v:'first'},
-  {ic:'🧠',h:'More ways to pick who starts',p:['Memory: 4 symbols show for 2 seconds, then hide. Tap them in the same order; the fastest player who gets it right starts.','Where is it? A symbol hides under one of 3 cups and the cups swap around. The fastest player to pick the right cup starts.','The vote: everyone secretly votes for the player they suspect most. At the end only the number of votes shows above each name; the most votes starts.','In every challenge each player\'s time shows by their name, and the host ends the challenge before the game begins.'],v:'first2'},
+  {ic:'🧠',h:'More ways to pick who starts',p:['Memory: 4 symbols show for 2 seconds, then hide. Tap them in the same order; the fastest player who gets it right starts.','Where is it? A symbol hides under one of 4 cups and the cups swap around. The fastest player to pick the right cup starts.','The vote: everyone secretly votes for the player they suspect most. At the end only the number of votes shows above each name; the most votes starts.','In every challenge each player\'s time shows by their name, and the host ends the challenge before the game begins.'],v:'first2'},
   {ic:'🔁',h:'Your turn',p:['Choose an opponent.','They agree, or distract you: they tell you a symbol, the truth or a bluff. 30 seconds with no answer counts as agree.','Then guess their colour and shape.'],v:'flow'},
   {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point.','Wrong: you lose a heart, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
   {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them straight back.','When only two players are left, they guess each other turn by turn.']},
@@ -4259,7 +4271,7 @@ const DECK={
   {ic:'📱',h:'الدخول',p:['امسح كود QR اللي على الشاشة الكبيرة.','اكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.','اضغط مطوّل على «رمزك السري» عشان تشوفه، وشيل إصبعك يختفي.']},
   {ic:'🧩',h:'الرموز والغلطات',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل الألوان الـ6 وكل الأشكال الـ6 موجودة دايماً، مهما كان عدد اللاعبين. ومن 7 لاعبين تزيد غلطة. والمضيف يقدر يغيّرها من التخصيص.'],v:'tiers'},
   {ic:'🎡',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار طريقة تحدد مين يبدأ.','عجلة الحظ: العجلة تختار أول لاعب.','وقّف الوقت: الشاشة الكبيرة تعرض وقت عشوائي بين ١٠ و٢٥ ثانية، لين جزء من ألف من الثانية. بعد ما يضغط المضيف ابدأ، يمشي الوقت في جوالك ويبين أول ٣ ثواني وبعدين يختفي. اضغط وقّف لما تحس إنك وصلت الوقت. أقرب واحد للوقت يبدأ. وإذا تعادل اثنين أو أكثر بنفس القرب بالضبط (مثلاً الوقت 15.000 وواحد جاب 14.500 والثاني 15.500) يعيدون هم بس، والباقين يطلعون، لين يبقى فايز واحد.','شد الحبل: اللعيبة يتوزعون يسار ويمين. المضيف يضغط ابدأ وبعدها عد تنازلي ٥ ثواني. اضغطوا الزر الكبير بإصبع واحد بأسرع ما تقدرون، والجهة الأسرع تسحب الحبل وتفوز. وإذا تعادلوا، أول واحد يوصل ٢٥٠ ضغطة يفوز.','الفايزين يتوزعون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق تكون جولة وحدة، فريق ضد فريق.'],v:'first'},
-  {ic:'🧠',h:'طرق ثانية لمين يبدأ',p:['الذاكرة: تطلع ٤ رموز ثانيتين وتختفي. اضغطها بنفس الترتيب، وأسرع واحد يرتبها صح يبدأ.','وين الرمز؟ رمز يختفي تحت واحد من ٣ فناجين، والفناجين تتحرك. أسرع واحد يختار الفنجان الصح يبدأ.','التصويت: الكل يصوّت سرّاً على أكثر واحد يشك فيه، وآخر شي يطلع بس عدد الأصوات فوق كل اسم. اللي ياخذ أكثر أصوات يبدأ.','في كل تحدي يطلع وقت كل لاعب عند اسمه، والمضيف هو اللي ينهي التحدي عشان تبدأ اللعبة.'],v:'first2'},
+  {ic:'🧠',h:'طرق ثانية لمين يبدأ',p:['الذاكرة: تطلع ٤ رموز ثانيتين وتختفي. اضغطها بنفس الترتيب، وأسرع واحد يرتبها صح يبدأ.','وين الرمز؟ رمز يختفي تحت واحد من ٤ فناجين، والفناجين تتحرك. أسرع واحد يختار الفنجان الصح يبدأ.','التصويت: الكل يصوّت سرّاً على أكثر واحد يشك فيه، وآخر شي يطلع بس عدد الأصوات فوق كل اسم. اللي ياخذ أكثر أصوات يبدأ.','في كل تحدي يطلع وقت كل لاعب عند اسمه، والمضيف هو اللي ينهي التحدي عشان تبدأ اللعبة.'],v:'first2'},
   {ic:'🔁',h:'دورك',p:['اختر خصم.','هو يوافق، أو يشتّتك: يقول لك رمز، صج ولا كذب. إذا ما رد خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله.'],v:'flow'},
   {ic:'💡',h:'صح أو غلط',p:['صح: يطلع من اللعبة وتاخذ نقطة.','غلط: تخسر قلب، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
   {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يرد عليه على طول.','إذا بقى لاعبين بس، يخمّنون على بعض دور بدور.']},
