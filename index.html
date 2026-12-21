@@ -1059,7 +1059,7 @@ main:has(.hrails){max-width:1560px}
 /* ghost vote window */
 .gpbox .ghostic{font-size:60px}.gpbox .opps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gpbox .gpq{font-size:17px}
 /* who-goes-first pictures */
-.fmo .fmi{display:grid;place-items:center;height:110px}.fmo .fmi .fmsvg{height:100%;width:auto;max-width:100%}
+.fmo .fmi{display:flex;justify-content:center;align-items:center;width:100%;height:110px}.fmo .fmi .fmsvg{display:block;height:100%;width:100%;max-width:100%;margin:0 auto}
 :root:not([data-mode=light]) .fmsvg circle[fill="#fff"]{fill:#f5f3ff}
 .tgic{display:inline-block;vertical-align:middle;height:1.3em}.tgic .fmsvg{height:100%;width:auto}
 .dfirst i .fmsvg{height:44px;width:auto}
@@ -1128,10 +1128,10 @@ button.memb,button.cup,button.vtb{all:unset;box-sizing:border-box}
 .top #thTop{grid-column:1/-1;grid-row:2;min-height:50px;padding:8px 18px;font-size:19px;border-width:2px!important;box-shadow:0 3px 0 rgba(91,33,182,.25);font-weight:900;border-radius:14px;background:linear-gradient(90deg,#fde2e4,#e0e7ff,#dcfce7,#fef3c7);color:#5b21b6;border:1.5px solid #c4b5fd}
 .top #thTop:hover{filter:brightness(.97)}
 :root:not([data-mode=light]) .top #thTop{background:linear-gradient(90deg,rgba(244,63,94,.22),rgba(99,102,241,.25),rgba(34,197,94,.22),rgba(245,158,11,.22));color:#ede9fe;border-color:rgba(196,181,253,.5)}
-.fmwait .fmwg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:14px}
-.fmwait .fmwg span{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:16px;background:var(--panel2);border:2px solid var(--line);animation:fmPulse 1.8s ease-in-out infinite alternate}
+.fmwait .fmwg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:14px}
+.fmwait .fmwg span{display:grid;justify-items:center;min-width:0;gap:6px;padding:12px 6px;border-radius:16px;background:var(--panel2);border:2px solid var(--line);animation:fmPulse 1.8s ease-in-out infinite alternate}
 .fmwait .fmwg span:nth-child(2n){animation-delay:.6s}.fmwait .fmwg span:nth-child(3n){animation-delay:1.2s}
-.fmwait .fmwg i{display:grid;place-items:center;height:44px}.fmwait .fmwg i .fmsvg{height:100%;width:auto}.fmwait .fmwg b{font-size:13px}
+.fmwait .fmwg i{display:flex;justify-content:center;align-items:center;width:100%;height:44px}.fmwait .fmwg i .fmsvg{display:block;height:44px;width:100%;max-width:100%;margin:0 auto}.fmwait .fmwg b{font-size:13px}
 @keyframes fmPulse{from{opacity:.55}to{opacity:1}}
 .tugfs{isolation:isolate}.tugfs>.fmbg{position:fixed;inset:0;z-index:-1;pointer-events:none}.tugfs>.fmbg>svg{width:100%;height:100%}
 .fmbg #thscene,.fmbg svg>svg{position:absolute;inset:0;width:100%;height:100%}.fmbg .ic{opacity:var(--sho)}
