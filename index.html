@@ -1295,7 +1295,7 @@ body[data-role=host] nav.top>.profb{grid-column:1;grid-row:1;justify-self:start;
 .spact{display:flex;align-items:stretch;justify-content:center;gap:16px;flex-wrap:nowrap;width:min(980px,92vw);margin-top:6px}.spact .spgo{width:auto!important;flex:0 1 400px;min-width:0;margin:0!important;font-size:clamp(22px,2.2vw,30px)!important;padding:16px 36px!important}.spact .spx{flex:none}
 .spx{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:170px;padding:14px 24px!important;border-radius:22px!important;font-weight:900;font-size:21px;cursor:pointer;min-height:0!important;transition:transform .15s}
 .spx i{font-style:normal;font-size:40px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}.spx:hover{transform:translateY(-2px)}
-.spgift{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6)!important;color:#fff!important;border:0!important;box-shadow:0 6px 0 #6d28d9!important}
+.spjoin{background:linear-gradient(135deg,#fde047,#facc15 55%,#eab308)!important;color:#3b2500!important;border:0!important;box-shadow:0 6px 0 #a16207!important}.spjoin span{text-shadow:none!important}.spgift{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6)!important;color:#fff!important;border:0!important;box-shadow:0 6px 0 #6d28d9!important}
 .spabout{background:linear-gradient(135deg,#34d26a,#16a34a 55%,#15803d)!important;color:#fff!important;border:0!important;box-shadow:0 6px 0 #14532d!important}.spx span{text-shadow:0 1px 2px rgba(0,0,0,.22)}
 
 @media (max-width:640px){.spact{gap:10px;flex-wrap:wrap}.spact .spgo{flex-basis:100%!important}.spact .spx{flex:1}.spact .spgo{order:-1;flex-basis:100%}.spx{flex:1;flex-direction:row;gap:8px;padding:12px!important;min-width:0;font-size:18px}.spx i{font-size:26px}}
@@ -1348,7 +1348,7 @@ html[data-skin] #mbody .shopr .big,html #mbody .shopr .big{background:#fff!impor
 #musHint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(90deg,#ec4899,#3b82f6,#8b5cf6);box-shadow:0 6px 18px rgba(60,40,160,.35);cursor:pointer;animation:musP 1.8s ease-in-out infinite}@keyframes musP{0%,100%{box-shadow:0 6px 18px rgba(60,40,160,.35),0 0 0 0 rgba(236,72,153,.5)}50%{box-shadow:0 6px 18px rgba(60,40,160,.35),0 0 0 12px rgba(236,72,153,0)}}
 .catb .catft{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.catb .catpr{font-weight:900;font-size:16px;padding:3px 12px;border-radius:99px;background:#16a34a;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .lxrow{display:flex;gap:10px;justify-content:center;margin-top:10px}.lxb{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;min-height:0;line-height:1.2;transition:transform .15s}.lxb i{font-style:normal;font-size:17px}.lxb span{text-shadow:0 1px 2px rgba(0,0,0,.22)}.lxb:hover{transform:translateY(-1px)}.lxb.spgift,.lxb.spabout{box-shadow:0 3px 0 #6d28d9!important}.lxb.spabout{box-shadow:0 3px 0 #14532d!important}
-.spjoin{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 22px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 4px 0 var(--line)}.spjoin i{font-style:normal;font-size:20px}.spjoin:hover{transform:translateY(-1px)}.hjr1{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6)!important}.hjr2{background:linear-gradient(135deg,#22b8cf,#3b82f6 60%,#4f46e5)!important}
+.hjr1{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6)!important}.hjr2{background:linear-gradient(135deg,#22b8cf,#3b82f6 60%,#4f46e5)!important}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -3495,7 +3495,7 @@ function railsWrap(html){
 function hostView(){
   if(!G){const lg=L(),SC=['red','blue','green','purple','pink','orange'];
     const sy=SHAPES.map((s,i)=>`<svg class="spsy" style="--i:${i};color:${hexOf(SC[i])}" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" stroke="rgba(0,0,0,.18)" stroke-width="3">${SHAPE_EL[s]}</g></svg>`).join('');
-    return `<section class="splash"><div class="sprow">${sy}</div><h2 class="spt" lang="${lg}">${lg==='ar'?'صيدني':'Seedny'}</h2><div class="spsub" lang="${lg==='ar'?'en':'ar'}">${lg==='ar'?'SEEDNY':'صيدني'}</div><p class="sptag">${t('spTag')}</p><div class="spact"><button type="button" class="spx spgift" data-spx="gift" aria-haspopup="dialog"><i aria-hidden="true">🎁</i><span>${t('gfBtn')}</span></button><button class="big spgo" data-a="new" data-l="${lg}">${t('startGame')}</button><button type="button" class="spx spabout" data-spx="about" aria-haspopup="dialog"><i aria-hidden="true">💡</i><span>${t('abBtn')}</span></button></div><button type="button" class="spjoin" data-hj="ask" aria-haspopup="dialog"><i aria-hidden="true">📱</i><span>${t('hjBtn')}</span></button></section>`}
+    return `<section class="splash"><div class="sprow">${sy}</div><h2 class="spt" lang="${lg}">${lg==='ar'?'صيدني':'Seedny'}</h2><div class="spsub" lang="${lg==='ar'?'en':'ar'}">${lg==='ar'?'SEEDNY':'صيدني'}</div><p class="sptag">${t('spTag')}</p><div class="spact"><button type="button" class="spx spjoin" data-hj="ask" aria-haspopup="dialog" aria-label="${t('hjBtn')}" title="${t('hjBtn')}"><i aria-hidden="true">📱</i><span>${t('hjJoin')}</span></button><button type="button" class="spx spgift" data-spx="gift" aria-haspopup="dialog"><i aria-hidden="true">🎁</i><span>${t('gfBtn')}</span></button><button class="big spgo" data-a="new" data-l="${lg}">${t('startGame')}</button><button type="button" class="spx spabout" data-spx="about" aria-haspopup="dialog"><i aria-hidden="true">💡</i><span>${t('abBtn')}</span></button></div></section>`}
   const nc=netCard();
   if(G.phase==='lobby'){
     const ps=players(),slots=Array.from({length:Math.min(maxPlayers(),Math.max(2,ps.length+1))},(_,i)=>ps[i]),tmL=TEAMS(),okN=tmL?ps.length===4:ps.length>=2,TP=tmL?tPairs():null;
@@ -4830,7 +4830,7 @@ const FREE_GAMES=1; /* every new account starts with one free game */
 let AU=store.get('seedny-auth')||null,auV=null;
 if(AU&&!AU.em)AU=null;
 function authOk(){return !!(AU&&AU.em&&AU.u)||!!window.SEEDNY_SKIPAUTH}
-function authOut(){AU=null;store.set('seedny-auth',null);render()}
+function authOut(){AU=null;store.set('seedny-auth',null);if(role==='host'&&G?.phase==='lobby'){playHome();setTimeout(()=>freshGame('home'),250);return}render()}
 function needAuth(fn){if(authOk())return fn();auV={st:(store.get('seedny-accts')&&Object.keys(store.get('seedny-accts')).length)?'in':'up',em:'',u:'',err:'',busy:false,then:fn};auOpen()}
 function auOpen(){openModal(authHTML());mbody.classList.add('authw');auFocus()}
 function auFocus(){setTimeout(()=>{const f=[...mbody.querySelectorAll('.auin')].find(x=>!x.value)||mbody.querySelector('.auin');f?.focus()},30)}
