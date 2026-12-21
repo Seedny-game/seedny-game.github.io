@@ -1372,6 +1372,63 @@ input{transition:border-color .2s,box-shadow .2s}input:focus{outline:none;border
 :root:not([data-mode=light]) .cusbtn.gmbtn{--cbg:rgba(20,184,166,.14);--cbh:rgba(20,184,166,.22);--cfg:#7fe3d6;--cbd:rgba(20,184,166,.4)}
 :root:not([data-mode=light]) .cusbtn[data-a=custom]{--cbg:rgba(99,125,255,.16);--cbh:rgba(99,125,255,.24);--cfg:#b4c2ff;--cbd:rgba(99,125,255,.42)}
 :root:not([data-mode=light]) .cusbtn.thbtn{--cbg:rgba(192,38,211,.15);--cbh:rgba(192,38,211,.23);--cfg:#ecb6f7;--cbd:rgba(192,38,211,.42)}
+
+/* ---- phone-size host screen ---- */
+html.hmob body[data-role=host] nav.top{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:auto;gap:7px!important;width:100%!important;max-width:none!important;padding:10px 12px 4px!important;margin:0!important;box-sizing:border-box;align-items:center;justify-items:stretch}
+html.hmob[dir=rtl] body[data-role=host] nav.top,html.hmob[dir=rtl] body[data-role=host] nav.top *{direction:rtl}
+html.hmob[dir=ltr] body[data-role=host] nav.top,html.hmob[dir=ltr] body[data-role=host] nav.top *{direction:ltr}
+html.hmob body[data-role=host] nav.top #tlA,html.hmob body[data-role=host] nav.top #tlB:not([hidden]),html.hmob body[data-role=host] nav.top #xtraB,html.hmob body[data-role=host] nav.top #hostTools:not([hidden]),html.hmob body[data-role=host] nav.top #hcol,html.hmob body[data-role=host] nav.top #hrow{display:contents!important}
+html.hmob body[data-role=host] nav.top button:not([hidden]),html.hmob body[data-role=host] nav.top a.btnlink:not([hidden]){width:100%!important;min-width:0!important;height:44px!important;min-height:0!important;margin:0!important;padding:0 8px!important;font-size:14px!important;border-radius:13px!important;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center;align-self:center;grid-column:auto!important;flex:none!important;transform:none}
+html.hmob body[data-role=host] nav.top .tmid:not([hidden]){display:block!important;grid-row:5!important;grid-column:1/-1!important;margin:2px 0 0!important;width:auto!important;justify-self:stretch}
+html.hmob body[data-role=host] nav.top #brkBtn{height:46px!important;font-size:17px!important;width:100%!important}
+html.hmob body[data-role=host] nav.top #profBtn{grid-row:1!important;width:44px!important;height:44px!important;padding:0!important;border-radius:50%!important;justify-self:center}
+html.hmob body[data-role=host] nav.top #homeBtn{grid-row:1!important}
+html.hmob body[data-role=host] nav.top #endBtn{grid-row:1!important;grid-column:span 4!important}
+html.hmob body[data-role=host][data-phase=lobby] nav.top #endBtn{grid-column:span 2!important}
+html.hmob body[data-role=host] nav.top #playToo{grid-row:1!important;grid-column:span 2!important;display:flex;align-items:center;font-size:13px!important}
+html.hmob body[data-role=host] nav.top #gamesBtn{grid-row:2!important;grid-column:span 3!important;order:-1!important;gap:6px}
+html.hmob body[data-role=host] nav.top #shopBtn,html.hmob body[data-role=host] nav.top #repBtn,html.hmob body[data-role=host] nav.top #rulesBtn{grid-row:2!important}
+html.hmob body[data-role=host] nav.top #shopBtn span,html.hmob body[data-role=host] nav.top #repBtn span{display:none}
+html.hmob body[data-role=host] nav.top #rulesBtn{font-size:13px!important;padding:0 4px!important}
+html.hmob body[data-role=host] nav.top #fsBtn,html.hmob body[data-role=host] nav.top #modeBtn,html.hmob body[data-role=host] nav.top #sndBtn,html.hmob body[data-role=host] nav.top #musBtn,html.hmob body[data-role=host] nav.top #castBtn,html.hmob body[data-role=host] nav.top #langBtn{grid-row:3!important;padding:0!important}
+html.hmob body[data-role=host] nav.top #rstBtn,html.hmob body[data-role=host] nav.top #qrBtn{grid-row:4!important;grid-column:span 3!important}
+html.hmob body[data-role=host] nav.top #thTop{grid-row:4!important;grid-column:1/-1!important;contain:none}
+html.hmob body.splash[data-role=host] nav.top #profBtn{grid-row:1!important}
+html.hmob body.splash[data-role=host] nav.top #gamesBtn{grid-row:1!important;grid-column:span 5!important}
+html.hmob body.splash[data-role=host] nav.top #fsBtn,html.hmob body.splash[data-role=host] nav.top #modeBtn,html.hmob body.splash[data-role=host] nav.top #sndBtn,html.hmob body.splash[data-role=host] nav.top #musBtn,html.hmob body.splash[data-role=host] nav.top #castBtn,html.hmob body.splash[data-role=host] nav.top #langBtn{grid-row:2!important}
+html.hmob body.splash[data-role=host] nav.top #shopBtn,html.hmob body.splash[data-role=host] nav.top #repBtn,html.hmob body.splash[data-role=host] nav.top #rulesBtn{grid-row:3!important;grid-column:span 2!important}
+html.hmob body.splash[data-role=host] nav.top #shopBtn span,html.hmob body.splash[data-role=host] nav.top #repBtn span{display:inline}
+html.hmob .lobst>*,html.hmob .lobst .lside>*{width:auto!important;max-width:none!important;margin-inline:0!important;align-self:stretch!important;box-sizing:border-box}
+html.hmob .stage{width:auto!important;max-width:none!important}
+html.hmob .fmc .fmopts{grid-template-columns:1fr 1fr!important;gap:10px!important}
+html.hmob .fmc .fmo{padding:12px 8px!important}
+html.hmob .fmc .fmo .fmi{height:56px!important}
+html.hmob .fmc .fmo b{font-size:17px!important}
+html.hmob .fmc .fmo small,html.hmob .fmc .fmo span{font-size:12px!important}
+html.hmob .fmc{padding-block:18px!important}
+html.hmob .fmc h2{font-size:26px!important}
+html.hmob body[data-role=host][data-phase=lobby] nav.top #endBtn{grid-column:span 4!important}
+html.hmob body[data-role=host] nav.top #playToo{grid-row:4!important;grid-column:span 3!important}
+html.hmob body[data-role=host] nav.top #thTop{grid-column:span 3!important}
+html.hmob body[data-role=host] nav.top #playToo[hidden]~#thTop,html.hmob body[data-role=host]:not([data-phase=lobby]) nav.top #thTop{grid-column:1/-1!important}
+html.hmob .thban.thcl{background-size:auto 46%,16px 16px,auto,auto!important;background-position:right 10px top 8px,0 0,0 0,0 0!important}
+html.hmob[dir=rtl] .thban.thcl{background-position:left 10px top 8px,0 0,0 0,0 0!important}
+html.hmob .thban.thcl{padding-top:14px}
+html.hmob .hplay>.card{padding:14px 12px!important}
+html.hmob .hplay .table{grid-template-columns:1fr!important;gap:9px!important}
+html.hmob .hplay .trow{padding:10px 10px!important;min-height:0!important;gap:8px!important;border-radius:16px!important}
+html.hmob .hplay .trow:has(.pmw){padding-left:32px!important}
+html.hmob .hplay .trow .nm{font-size:18px!important;min-width:0!important}
+html.hmob .hplay .nmrow .av{width:44px!important;height:44px!important;font-size:26px!important}
+html.hmob .hplay .strikes svg{width:16px!important;height:16px!important}
+html.hmob .hplay .hslot{min-width:56px!important;padding:4px 6px 5px!important;border-radius:11px!important}
+html.hmob .hplay .hslot small{font-size:11px!important}
+html.hmob .hplay .hsv{max-width:120px!important}
+html.hmob .hplay .hsv b{font-size:13px!important}
+html.hmob .hplay .hsc{width:20px!important;height:20px!important}
+html.hmob .hplay .hss{width:22px!important;height:22px!important}
+html.hmob .hplay .trow:not(.out)>.nots{flex:0 0 auto!important}
+html.hmob .hplay .nmrow{min-width:0}
 </style>
 </head>
 <body>
@@ -1417,6 +1474,7 @@ function fitZ(){
   const small=innerWidth<700,ph=small||document.body.dataset.role==='phone',ae=document.activeElement;
   if(ph&&ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return;
   const zmin=small?.62:ph?.8:.35;
+  if(small&&document.body.dataset.role==='host'){R.classList.add('hmob');R.classList.remove('fitz');set(UZ);return}R.classList.remove('hmob');
   if(bot()>H+1){let lo=zmin,hi=b;set(lo);if(bot()<=H+1){for(let i=0;i<8;i++){const m=(lo+hi)/2;set(m);if(bot()<=H+1)lo=m;else hi=m}}z=lo;set(z)}
   R.classList.toggle('fitz',UZ>1.01||(ph&&bot()>H+1));
   set(z*UZ);
