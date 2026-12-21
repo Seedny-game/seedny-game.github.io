@@ -1370,6 +1370,23 @@ html[data-skin] #mbody .shopr .big,html #mbody .shopr .big{background:#fff!impor
 .trow.aimed{background:color-mix(in srgb,#f43f5e 16%,var(--panel))!important;border-color:#f43f5e!important;box-shadow:0 0 0 3px rgba(244,63,94,.35),0 8px 20px -8px rgba(244,63,94,.6)!important;animation:aimP 1.2s ease-in-out infinite}
 @keyframes aimP{50%{box-shadow:0 0 0 6px rgba(244,63,94,.18),0 8px 20px -8px rgba(244,63,94,.6)}}
 .tag.aim{background:#f43f5e;color:#fff}
+.prails{display:grid;gap:6px;padding:8px;margin-bottom:10px;background:var(--panel);border:2px solid var(--line);border-radius:18px;box-shadow:0 8px 0 -4px var(--shadow)}
+.prow{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:5px}
+.pri{display:grid;justify-items:center;align-content:center;gap:2px;padding:5px 2px;border-radius:12px;background:var(--panel2);font-weight:800;font-size:11px;line-height:1.15;color:var(--ink);min-width:0}
+.pri>span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pri svg{width:28px;height:28px}.pri .sw{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+@media(min-width:600px){.pri{font-size:13px;padding:7px 3px}.pri svg{width:38px;height:38px}.pri .sw{width:32px;height:32px}}
+.pdock{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:44;display:flex;justify-content:center;align-items:center;gap:14px;pointer-events:none;zoom:var(--z,1)}
+.pdock>*{pointer-events:auto}
+.pdock .symfab,.pdock .emfab{position:static;inset:auto;zoom:1}
+.pdock .symfab{min-height:66px;font-size:18px;padding:8px 22px 8px 8px;box-shadow:0 6px 0 var(--bigsh,#2b47b8),0 0 0 4px rgba(255,255,255,.85),0 14px 28px rgba(20,10,60,.4)}
+[dir=rtl] .pdock .symfab{padding:8px 8px 8px 22px}
+.pdock .symfab .fabic{width:50px;height:50px}.pdock .symfab .fabic svg{width:30px;height:30px}.pdock .symfab small{font-size:13px}
+.pdock .emfab{width:70px;height:70px;font-size:34px;box-shadow:0 6px 0 #6d28d9,0 0 0 4px rgba(255,255,255,.85),0 14px 28px rgba(60,20,120,.5);animation:emG 2.4s ease-in-out infinite}
+.pdock .emfab.wait,.pdock .emfab.lock{animation:none}
+@keyframes emG{50%{transform:scale(1.06)}}
+.fabspace{height:100px}
+main.phone:has(.prails){padding-bottom:110px}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -3517,6 +3534,13 @@ function gmodeHTML(){
   const row=(k,ic,h,p)=>`<button class="throw gmrow" data-gm="${k}" aria-pressed="${(G.mode||'classic')===k}"><b>${h}</b><small>${p}</small></button>`;
   return `${xBtn()}<h2 id="mt">${t('gmH')}</h2><div class="thlist gml">${row('classic','👤',t('gmClassic'),t('gmClassicP'))}${row('teams','🤝',t('gmTeams'),t('gmTeamsP'))}</div>`;
 }
+function pRails(){
+  if(!G||outLeft||!['lobby','wheel','plan','play'].includes(G.phase)||!pOf(pid)||G.brk)return '';
+  const lt=G.phase==='lobby'&&G.mode==='teams',S=lt?SHAPES.slice():actS(),Cs=lt?COLORS.slice(0,3):actC();
+  const shp=S.map(s=>`<div class="pri"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" stroke="rgba(0,0,0,.2)" stroke-width="3">${shapeEl(s)}</g></svg><span>${esc(shName(s))}</span></div>`).join('');
+  const col=Cs.map(c=>`<div class="pri"><span class="sw" style="background:${hexOf(c.id)}"></span><span>${esc(t('colors')[c.id])}</span></div>`).join('');
+  return `<section class="prails" aria-label="${t('railC')} · ${t('railS')}"><div class="prow" style="--n:${Cs.length}" aria-label="${t('railC')}">${col}</div><div class="prow" style="--n:${S.length}" aria-label="${t('railS')}">${shp}</div></section>`;
+}
 function railsWrap(html){
   if(!G||!['lobby','wheel','plan','play'].includes(G.phase))return html;
   const lt=G.phase==='lobby'&&G.mode==='teams',S=lt?SHAPES.slice():actS(),Cs=lt?COLORS.slice(0,3):actC();
@@ -4681,7 +4705,8 @@ function render(){
   sub.textContent=role==='home'?'':(role==='phone'?t('subPhone'):t('subBig'))+(G?t('subs')[G.phase]:t('subNone'));
   const oldBrk=app.querySelector('.brkin');
   if(!modal.hidden&&mbody.querySelector('[data-logm]')){const sc=mbody.scrollTop;mbody.innerHTML=logModalHTML();mbody.scrollTop=sc}
-  app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView()+(lwPopHTML()||(ghostPop?ghostPopHTML():cardPopHTML())):homeView());
+  app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?pRails()+phoneView()+(lwPopHTML()||(ghostPop?ghostPopHTML():cardPopHTML())):homeView());
+  if(role==='phone'){const f=app.querySelector('.symfab'),e=app.querySelector('.emfab');if(f||e){const d=document.createElement('div');d.className='pdock';if(f)d.append(f);if(e)d.append(e);app.append(d)}}
   {const fs=app.querySelectorAll('.tugfs');if(fs.length){const bg=fmBg();fs.forEach(f=>{if(!f.querySelector(':scope>.fmbg'))f.insertAdjacentHTML('afterbegin',bg)})}}
   {const nb=app.querySelector('.brkin');if(nb&&!oldBrk)nb.classList.add('bfin');if(oldBrk&&!nb&&!document.getElementById('brk').classList.contains('on')){const c=oldBrk.cloneNode(true);c.classList.remove('bfin');c.classList.add('bfout');c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>c.remove(),1150)}}
   {const av=document.querySelector('.avs');if(av&&avsc)av.scrollTop=avsc}
