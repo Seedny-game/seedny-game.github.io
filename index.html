@@ -1190,6 +1190,13 @@ body.actlock{overflow:hidden}
 .shopr.gth{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6);margin-top:6px}.shopr.gth .sq{font-size:30px}
 .shopr .tag{display:inline-block;margin-inline-start:6px;font-size:11px;font-weight:900;padding:2px 7px;border-radius:99px;background:#fff;color:#4c1d95;vertical-align:middle}
 @media (max-width:520px){.shopr{grid-template-columns:auto minmax(0,1fr) auto;row-gap:8px}.shopr .big{grid-column:1/-1;width:100%;padding:8px 14px;min-height:0;font-size:17px}.shopr .sn small{font-size:12px}.shopr .sp .pr{gap:6px}.shopr .sp b{font-size:21px}.shopr .sq{min-width:46px;height:46px;font-size:28px}}
+.paysum{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;color:#fff;font-weight:900;font-size:19px;margin:10px 0 14px;background:linear-gradient(135deg,#4c1d95,#8b5cf6)}.paysum b{font-size:24px}.paysum.gth{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6)}
+.payl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.paym{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:10px 14px;border-radius:14px;font:800 18px/1.15 Nunito,system-ui,sans-serif;border:2px solid transparent;cursor:pointer}
+.paym small{display:block;font-size:12px;font-weight:700;opacity:.75}.paym i{font-style:normal;font-size:26px}.paym>span{text-align:start}
+.paym.pmA{background:#000;color:#fff}.paym.pmG{background:#fff;color:#202124;border-color:#dadce0}.paym.pmP{background:#ffc439;color:#003087}.paym.pmC{grid-column:1/-1;background:var(--panel2);color:var(--ink);border-color:var(--line)}.paym.pmS{background:#1428a0;color:#fff}
+.paym:hover{filter:brightness(1.06);transform:translateY(-1px)}.paym:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (max-width:520px){.payl{grid-template-columns:1fr}}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1705,6 +1712,8 @@ Object.assign(TX.en,{cardYesBtn:'✅ Yes, use it',cardBack:'↩️ Back'});Objec
 Object.assign(TX.en,{gbH:'👀 Players and the guesses on them'});Object.assign(TX.ar,{gbH:'👀 اللاعبين والتخمينات اللي عليهم'});
 Object.assign(TX.en,{shopGames:n=>n===1?'1 game':`${n} games`,shopGamesS:'Full games with all the fun',shopAllTh:'All themes',shopAllThS:'Unlock every theme, now and future ones',shopSave:p=>`Save ${p}%`,shopWas:'was',shopBest:'Best value',shopSpecial:'⏳ Special price · limited time'});
 Object.assign(TX.ar,{shopGames:n=>n===1?'لعبة وحدة':n===2?'لعبتين':`${n} ألعاب`,shopGamesS:'ألعاب كاملة بكل المتعة',shopAllTh:'جميع الثيمات',shopAllThS:'كل الثيمات مفتوحة، الحالية واللي بتنزل',shopSave:p=>`وفّر <bdi dir="ltr">${p}%</bdi>`,shopWas:'كان',shopBest:'الأوفر',shopSpecial:'⏳ سعر خاص · لفترة محدودة'});
+Object.assign(TX.en,{payH:'Choose how to pay',payCard:'Debit / credit card',payVia:'Payment method',payTry:'Trial version: choosing a method charges nothing for now.'});
+Object.assign(TX.ar,{payH:'اختار طريقة الدفع',payCard:'بطاقة بنكية / ائتمانية',payVia:'طريقة الدفع',payTry:'نسخة تجريبية: اختيار طريقة الدفع ما يخصم شي للحين.'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -4461,6 +4470,9 @@ const SHOPN={en:{pkRam:'Ramadan pack',pkSport:'Sports pack',pkSchool:'School pac
 const SHOPG=[['g10',10,59,74,20],['g5',5,30,35.5,15],['g2',2,13,15.3,15],['g1',1,6.99,0,0],['gth',0,89,99,0]];
 const usd=v=>'$'+(Number.isInteger(v)?v:v.toFixed(2));
 function shopNm(k){const r=SHOPG.find(x=>x[0]===k);return r?(r[1]?t('shopGames',r[1]):t('shopAllTh')):SHOPN[L()][k]}
+const PAYM=[['apple','Apple Pay','pmA'],['google','Google Pay','pmG'],['paypal','PayPal','pmP'],['samsung','Samsung Pay','pmS'],['card','','pmC']];
+function payHTML(k){const r=SHOPG.find(x=>x[0]===k)||[];const pr=r[2]!=null?usd(r[2]):'';
+  return `${xBtn()}<h2 id="mt">${t('payH')}</h2><div class="paysum ${k}"><span>${shopNm(k)}</span><b dir="ltr">${pr}</b></div><div class="payl">${PAYM.map(([m,nm,c])=>`<button type="button" class="paym ${c}" data-pay="${m}" data-k="${k}">${m==='card'?`<i aria-hidden="true">💳</i><span>${t('payCard')}<small>Visa · Mastercard</small></span>`:`<span dir="ltr">${nm}</span>`}</button>`).join('')}</div><p class="small-note">🔒 ${t('payTry')}</p><div class="btns"><button type="button" class="ghost" data-shop="">${t('shopBack')}</button></div>`}
 function shopHTML(view){
   if(!view)return `${xBtn()}<h2 id="mt">${t('shopH')}</h2><p>${t('shopP')}</p><div class="shopl">${SHOPG.map(([k,n,p,o,off])=>{return `<div class="shopr ${k}"><span class="sq" aria-hidden="true">${n||'🎨'}</span><span class="sn">${n?t('shopGames',n):t('shopAllTh')}${k==='g10'?`<span class="tag">${t('shopBest')}</span>`:''}<small>${n?t('shopGamesS'):t('shopAllThS')}</small>${k==='gth'?`<span class="sv sp2">${t('shopSpecial')}</span>`:''}</span><span class="sp"><span class="pr" dir="ltr">${o?`<s aria-label="${t('shopWas')} ${usd(o)}">${usd(o)}</s>`:''}<b>${usd(p)}</b></span>${off?`<span class="sv">${t('shopSave',off)}</span>`:''}</span><button type="button" class="big" data-buy="${k}">${t('shopBuy')}</button></div>`}).join('')}</div><p class="small-note">${t('shopTry')}</p>`;
   const [ic,nm]=t('shopCat')[view];
@@ -4476,7 +4488,8 @@ mbody.addEventListener('click',e=>{
     if(role==='phone')send({type:'report',k:r.k,txt:r.txt});else repSave(r);
     mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('repOkH')}</h2><p>${t('repOkP')}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button></div>`;mbody.querySelector('.big')?.focus();return}
   const sc=e.target.closest('[data-shop]');if(sc){mbody.innerHTML=shopHTML(sc.dataset.shop);mbody.scrollTop=0;mbody.querySelector('button:not(.xbtn)')?.focus();return}
-  const by=e.target.closest('[data-buy]');if(by){mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('shopOkH')}</h2><p>${t('shopOkP',shopNm(by.dataset.buy))}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button><button class="ghost" data-shop="">${t('shopBack')}</button></div>`;return}
+  const by=e.target.closest('[data-buy]');if(by){mbody.innerHTML=payHTML(by.dataset.buy);mbody.scrollTop=0;mbody.querySelector('[data-pay]')?.focus();return}
+  const py=e.target.closest('[data-pay]');if(py){const m=PAYM.find(x=>x[0]===py.dataset.pay);mbody.innerHTML=`${xBtn()}<h2 id="mt">${t('shopOkH')}</h2><p>${t('shopOkP',shopNm(py.dataset.k))}</p><p class="small-note">${t('payVia')}: ${m?m[1]:''}</p><div class="btns"><button class="big" data-m="close">${t('repDone')}</button><button class="ghost" data-shop="">${t('shopBack')}</button></div>`;return}
 });
 function openRules(){deckI=0;openModal(deckHTML());modal.classList.toggle('ontop',!!G?.brk);mbody.classList.add('wide');deckFit();requestAnimationFrame(deckFit)}
 document.getElementById('rulesBtn').addEventListener('click',openRules);
