@@ -1322,6 +1322,7 @@ body[data-role=host] nav.top>#tlA.thl{display:grid;gap:10px 8px}@media (max-widt
 @media (prefers-reduced-motion:reduce){#tlA>#thTop{animation:none}}
 body[data-role=host] nav.top>#gamesBtn{grid-column:1;grid-row:1;justify-self:start;align-self:start;margin-inline-start:64px;margin-top:2px;min-height:48px}
 @media (max-width:1099px){body[data-role=host] nav.top>#gamesBtn{order:-1;margin-inline-start:0;margin-inline-end:auto;align-self:center}}
+.rstw{margin:4px 0 14px;padding:10px 14px;border-radius:12px;background:#fff4e5;border:1.5px solid #f5c26b;color:#8a4b00;font-weight:800;font-size:15px;line-height:1.6}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1687,7 +1688,7 @@ Object.assign(TX.ar,{
 });
 /* plain, short wording: overrides the longer first drafts above */
 Object.assign(TX.en,{
-  leaveBtn:'Leave',end:'New game',endArm:'Tap again to confirm',playToo:'Open player page',tapClose:'',qrNone:'Open the link below on your phone.',
+  leaveBtn:'Leave',end:'New game · new code',endArm:'Tap again to confirm',playToo:'Open player page',tapClose:'',qrNone:'Open the link below on your phone.',
   symSet:n=>`${n} colours × ${n} shapes`,livesN:n=>`· ${n} ${n===1?'heart':'hearts'}`,symSetC:(c,s)=>`Custom: ${c} colours × ${s} shapes`,remove:'×',
   whoFirstP:'',pickOnPhone:()=>'',again:'Play again',newPlayers:'New players',gettingSym:'One moment…',yourSym:'Your symbol',cover:'Hides when you let go',
   sent:'Sent',sentP:'Watch the big screen.',yourTurn:'Your turn',step1:'Pick an opponent',step2:'Colour',step3:'Shape',guessOn:n=>`Guess ${n}'s symbol`,
@@ -1709,7 +1710,7 @@ Object.assign(TX.en,{
   tResSY:(n,l)=>`Yes, ${n} is one of: ${l}`,tStep1:'Pick an opponent',tStepT:'Pick an opponent',tPick3:n=>`Pick 3 (${n}/3)`,tResSN:(n,l)=>`No, ${n} is not: ${l}`
 });
 Object.assign(TX.ar,{
-  leaveBtn:'اطلع',end:'لعبة جديدة',endArm:'اضغط مرة ثانية للتأكيد',playToo:'افتح صفحة لاعب',tapClose:'',qrNone:'افتح الرابط اللي تحت من جوالك.',
+  leaveBtn:'اطلع',end:'لعبة جديدة · كود جديد',endArm:'اضغط مرة ثانية للتأكيد',playToo:'افتح صفحة لاعب',tapClose:'',qrNone:'افتح الرابط اللي تحت من جوالك.',
   symSet:n=>n===2?'لونين × شكلين':`${n} ألوان × ${n} أشكال`,livesN:n=>`· ${n===1?'قلب واحد':n===2?'قلبين':n<11?n+' قلوب':n+' قلب'}`,symSetC:(c,s)=>`مخصصة: ${c} ألوان × ${s} أشكال`,remove:'×',
   whoFirstP:'',pickOnPhone:()=>'',again:'العب مرة ثانية',newPlayers:'لاعبين جدد',gettingSym:'لحظة…',yourSym:'رمزك',cover:'يختفي أول ما تشيل إصبعك',
   sent:'وصل',sentP:'شوف الشاشة الكبيرة.',yourTurn:'دورك',step1:'اختر خصم',step2:'اللون',step3:'الشكل',guessOn:n=>`خمّن رمز ${n}`,
@@ -1854,6 +1855,7 @@ Object.assign(TX.ar,{auFree:'كل حساب جديد ياخذ لعبة مجاني
 abSecs:[['🎯','وش هي صيدني؟','لعبة تخمين جماعية من 2 لين 12 لاعب. كل لاعب عنده رمز سري (لون وشكل). اكشف رموز الباقين قبل لا يكشفون رمزك، وآخر واحد يصمد هو الفايز!'],['🎁','أول لعبة علينا!','سوّ حساب جديد وتاخذ لعبة وحدة مجانية على طول، تجرب فيها صيدني قبل لا تشتري.'],['📺','وش تحتاج؟','شاشة كبيرة للمضيف (تلفزيون أو لابتوب)، وجوال لكل لاعب. وما يحتاج تحمّل أي تطبيق.'],['📱','كيف تدخل؟','المضيف يبدأ لعبة، والكل يمسح كود QR أو يكتب كود اللعبة من جواله.'],['🔁','كيف تلعب؟','في دورك اختار خصم. يوافق أو يحاول يشتّتك، وبعدها خمّن لونه وشكله. صح؟ يطلع وتاخذ نقطة. غلط؟ تخسر قلب.'],['🎉','وش يميزها؟','تحديات مين يبدأ (عجلة الحظ، وقّف الوقت، شد الحبل، الذاكرة، الفناجين، التصويت)، كروت سرية، الصندوق المحظوظ، الأشباح، وضع الفرق 2 ضد 2، وثيمات خليجية.']]});
 Object.assign(TX.en,{castH:'Show on your TV',castP:'Put the game on the big screen so everyone can see it.',castTip:'Then press the full-screen button ⛶ so the game fills the TV.',castW:[['🌐','Chrome or Edge (computer)','Open the browser menu ⋮ → Save and share (Cast, save and share) → Cast…, then pick your TV.'],['🍎','iPhone, iPad or Mac','Open Control Center → Screen Mirroring, then pick your Apple TV or AirPlay TV.'],['🪟','Windows','Press Windows + K, then pick your TV.'],['🔌','HDMI cable','Plug your laptop into the TV with an HDMI cable. It always works.']]});
 Object.assign(TX.ar,{castH:'اعرض على التلفزيون',castP:'حط اللعبة على الشاشة الكبيرة عشان الكل يشوفها.',castTip:'بعدها اضغط زر ملء الشاشة ⛶ عشان اللعبة تعبي التلفزيون.',castW:[['🌐','كروم أو إيدج (كمبيوتر)','افتح قائمة المتصفح ⋮ ← «حفظ ومشاركة» (Cast, save and share) ← «إرسال…» (Cast)، واختار التلفزيون.'],['🍎','آيفون أو آيباد أو ماك','افتح مركز التحكم ← «انعكاس الشاشة» (Screen Mirroring)، واختار Apple TV أو تلفزيون يدعم AirPlay.'],['🪟','ويندوز','اضغط Windows + K، واختار التلفزيون.'],['🔌','كيبل HDMI','وصّل اللابتوب بالتلفزيون بكيبل HDMI. هذي الطريقة تشتغل دايماً.']]});
+Object.assign(TX.en,{rstW:'⚠️ The game you already used won\'t come back, and starting again uses another game from your balance.'});Object.assign(TX.ar,{rstW:'⚠️ اللعبة اللي استخدمتها ما بترجع لرصيدك، ولما تبدأ من جديد بتنحسب عليك لعبة ثانية.'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -2768,9 +2770,9 @@ function brkHTML(){
 }
 document.getElementById('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b||role!=='host')return;brkStart((+b.dataset.bm)*(window.SEEDNY_MIN_MS||60000))});
 function waitList(){const W=G?.wait||[];return W.length?`<p class="step">${t('waitingN',W.length)}</p><div class="wavs">${W.map(w=>`<span class="wav">${avTag(w)}<b>${esc(w.name)}</b></span>`).join('')}</div>`:`<p class="small-note">${t('waitNone')}</p>`}
-function qrModal(){const q=qrSrc();return `<h2>${t('qrH')}</h2><p>${t('qrP')}</p><div class="qr qrm">${q?`<img src="${q}" alt="${t('qrAlt')}">`:`<p style="color:#1b0e48">${t('qrNone')}</p>`}</div><div class="codebig qrcode" dir="ltr">${esc(code)}</div><div id="waitL">${waitList()}</div><button class="ghost" data-m="close">${t('close')}</button>`}
+function qrModal(){const q=qrSrc();return `${xBtn()}<h2 id="mt">${t('qrH')}</h2><p>${t('qrP')}</p><div class="qr qrm">${q?`<img src="${q}" alt="${t('qrAlt')}">`:`<p style="color:#1b0e48">${t('qrNone')}</p>`}</div><div class="codebig qrcode" dir="ltr">${esc(code)}</div><div id="waitL">${waitList()}</div>`}
 document.getElementById('qrBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;openModal(qrModal())});
-function rstHTML(){return `<h2 id="mt">${t('rstH')}</h2><p>${t('rstP')}</p><div class="btns"><button class="big" data-rst="yes">${t('rstYes')}</button><button class="ghost" data-m="close">${t('rstNo')}</button></div>`}
+function rstHTML(){return `<h2 id="mt">${t('rstH')}</h2><p>${t('rstP')}</p><p class="rstw">${t('rstW')}</p><div class="btns"><button class="big" data-rst="yes">${t('rstYes')}</button><button class="ghost" data-m="close">${t('rstNo')}</button></div>`}
 document.getElementById('rstBtn').addEventListener('click',()=>{if(role!=='host'||!G||G.phase==='lobby'||spinning)return;openModal(rstHTML())});
 const canKick=p=>role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.out&&!p.left&&!G.pending&&!G.box&&!G.tug&&!G.stp&&!G.mem&&!G.cup&&!G.vt;
 const kickBtn=p=>{const k=canKick(p),nd=canNudge(p);if(!k&&!nd)return '';const id=esc(p.pid);
