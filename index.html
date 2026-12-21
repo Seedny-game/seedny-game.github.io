@@ -6,8 +6,9 @@
 <title>Seedny · صيدني</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seedny · صيدني">
-<meta property="og:title" content="صيدني · Seedny 🎲">
-<meta property="og:description" content="تعال العب معاي! اضغط الرابط وادخل اللعبة من جوالك. · Tap to join my game.">
+<meta property="og:title" content="صيدني | يا تصيد يا تنصاد 😏">
+<meta property="og:description" content="حق اللمّات والدواوين
+📱 امسح الكود والعب على طول">
 <meta property="og:image" content="https://seedny-game.github.io/og-w.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -4497,7 +4498,7 @@ let qHide=!!store.get('seedny-qhide');
 const QEYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',QEYEOFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.5-.6 4.9-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',QCOPY='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>',QOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 async function qCopyTxt(s){try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();return ok}}
 app.addEventListener('click',async e=>{const hb=e.target.closest('[data-qh]');if(hb){qHide=!qHide;store.set('seedny-qhide',qHide);const s=hb.closest('.qrwrap');s.classList.toggle('qhid',qHide);hb.innerHTML=qHide?QEYEOFF:QEYE;hb.setAttribute('aria-pressed',qHide);const l=t(qHide?'qShow':'qHide');hb.setAttribute('aria-label',l);hb.title=l;s.querySelectorAll('.qsec').forEach(x=>x.setAttribute('aria-hidden',qHide));return}
-  const cb=e.target.closest('[data-qcopy]');if(!cb||!code)return;const ok=await qCopyTxt(joinUrl());
+  const cb=e.target.closest('[data-qcopy]');if(!cb||!code)return;const ok=await qCopyTxt(L()==='en'?joinUrl().replace(/\/(index\.html)?\?/,'/en/?'):joinUrl());
   cb.innerHTML=ok?QOK:QCOPY;cb.classList.toggle('done',ok);const l=t(ok?'qCopied':'qCopyFail');cb.title=l;cb.setAttribute('aria-label',l);clearTimeout(cb._t);cb._t=setTimeout(()=>{cb.innerHTML=QCOPY;cb.classList.remove('done');cb.title=t('qCopy');cb.setAttribute('aria-label',t('qCopy'))},1800)});
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');let lastFocus=null;
 /* ---- host login (e-mail + username + password). LOCAL TEST MODE: accounts live only on this device until Firebase Auth is connected ---- */
