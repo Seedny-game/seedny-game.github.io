@@ -1175,6 +1175,7 @@ body.actlock{overflow:hidden}
 :root[data-skin=build] :is(.card,.dlg){border-radius:12px;padding-top:calc(clamp(18px,3vw,32px) + 10px);border:2px solid var(--line)}
 :root[data-skin=build] :is(.card,.dlg)::before{content:'';position:absolute;left:0;right:0;top:0;height:10px;border-radius:10px 10px 0 0;background:repeating-linear-gradient(-45deg,#efb300 0 12px,#2b2b2b 12px 24px)}
 :root[data-skin=build] .big{color:#fff}
+@media (min-width:1100px){body[data-role=host]:not(.splash) header{margin-top:-56px;padding-top:14px;pointer-events:none;position:relative}html.fit body[data-role=host][data-phase=lobby] main{padding-bottom:72px}}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -4229,7 +4230,7 @@ function render(){
   app.className=role==='host'?'':'phone';document.body.classList.toggle('splash',role==='host'&&!G);
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);document.getElementById('tmid').hidden=ht.hidden;
    {const xb=document.getElementById('xtraB'),eb0=document.getElementById('hcol');xb.hidden=false;document.getElementById('shopBtn').hidden=document.getElementById('repBtn').hidden=!G;{const tb=document.getElementById('thTop'),on=role==='host'&&!!G&&G.phase==='lobby'&&!ht.hidden;tb.hidden=!on;xb.classList.toggle('thon',on);if(on){const v='🎨 '+t('themeTop');if(tb.textContent!==v)tb.textContent=v}}if(!ht.hidden){if(xb.nextElementSibling!==eb0)ht.insertBefore(xb,eb0)}else if(xb.parentElement!==document.getElementById('tlA'))document.getElementById('tlA').appendChild(xb)}
-   const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;fitSoon();
+   const pt=document.getElementById('playToo');pt.textContent=t('playToo');pt.href=joinUrl();pt.hidden=G?.phase!=='lobby';document.body.dataset.role=role;document.body.dataset.phase=G?.phase||'';fitSoon();
    {const rb=document.getElementById('rstBtn');rb.hidden=!G||G.phase==='lobby';rb.innerHTML=UIC.rst+'<span>'+esc(t('rstBtn'))+'</span>'}
    const qb=document.getElementById('qrBtn');qb.hidden=!G||G.phase==='lobby';qb.innerHTML=`${UIC.qr}${t('qrBtn')}${G?.wait?.length?` <b class="qcnt">${G.wait.length}</b>`:''}`;
    {const wl=document.getElementById('waitL');if(wl&&!modal.hidden)wl.innerHTML=waitList()}
