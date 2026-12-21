@@ -1951,7 +1951,7 @@ function freshGame(lang){
   newGame(lang);hostStart();
 }
 function newGame(lang){lang=lang||L();setLang(lang);clearTimeout(cardT);HID={cards:{},votes:{}};const keepC=G?.custom||store.get('seedny-custom')||null,keepK=G?G.cardSet??null:store.get('seedny-cards')??null,keepP=G?G.plMax??null:store.get('seedny-plmax')??null,keepT=G?G.theme||null:store.get('seedny-theme')||null,keepM=G?G.mode||null:store.get('seedny-gmode')||null,keepB=G?!!G.noBox:!!store.get('seedny-nobox');clearTimeout(planT);G={custom:keepC,cardSet:keepK,plMax:keepP,theme:keepT,mode:keepM,noBox:keepB,tpair:G?.tpair||0,lang,phase:'lobby',players:[],cur:0,turn:0,rot:0,log:[],last:null,reveal:null,rid:G?.rid||0};SEC=null;err='';push()}
-const EMO=[['laugh','😂','Haha','ضحك'],['cry','😭','Crying','صياح'],['mad','😡','Angry','معصّب'],['sad','😞','Upset','زعلان'],['nerv','😰','Nervous','متوتر'],['cool','😎','Confident','واثق'],['heart','❤️','Love','قلب'],['rose','🌹','Rose','وردة'],['shake','🤝','Handshake','سلام'],['no','🚫','No way','ممنوع'],['skull','💀','Dead','جمجمة'],['dance','💃','Dance','رقص']],EMO_MAX=10,EMO_GAP=4000;
+const EMO=[['laugh','😂','Haha','ضحك'],['cry','😭','Crying','صياح'],['mad','😡','Angry','معصّب'],['sad','😞','Upset','زعلان'],['nerv','😰','Nervous','متوتر'],['cool','😎','Confident','واثق'],['heart','❤️','Love','قلب'],['rose','🌹','Rose','وردة'],['shake','🤝','Handshake','سلام'],['no','🚫','No way','ممنوع'],['skull','💀','Dead','جمجمة'],['dance','💃','Dance','رقص']],EMO_MAX=25,EMO_GAP=4000;
 const emoOn=()=>!!G&&['wheel','plan','play'].includes(G.phase)&&!G.brk;
 const emoLeft=id=>!emoOn()?EMO_MAX:Math.max(0,EMO_MAX-((G?.emo&&G.emo.d===G.deal&&G.emo.n[id])||0));
 let emoAt={},emoRT=0;
