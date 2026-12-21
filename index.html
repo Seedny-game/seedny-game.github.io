@@ -3599,7 +3599,7 @@ function targetUI(){
 const dblOn=()=>!!(G?.dbl&&G.dbl.pid===pid&&G.dbl.turn===G.turn);
 const tog2=(a,v)=>a.includes(v)?a.filter(x=>x!==v):a.concat(v).slice(-2);
 /* inside the talk and guess windows: every player still in, with what the table knows and the wrong guesses on them */
-function guessBoardHTML(){return `<div class="gboard"><h3>${t('gbH')}</h3>${players().filter(p=>!p.out).map(p=>{const n=notsFor(p.pid),me=p.pid===pid;
+function guessBoardHTML(){if(role==='phone')return '';return `<div class="gboard"><h3>${t('gbH')}</h3>${players().filter(p=>!p.out).map(p=>{const n=notsFor(p.pid),me=p.pid===pid;
   return `<div class="gbrow${me?' me':''}"><span class="gbn">${avTag(p)}<b>${esc(p.name)}${me?esc(t('you')):''}</b></span><span class="gbh">${hintSlots(p.pid)}</span>${n.length?`<span class="gbx"><small>${t('notLbl')}</small>${n.map(notChip).join('')}</span>`:''}</div>`}).join('')}</div>`}
 function guessUI(){
   if(pick.t&&protOf(pOf(pick.t)))pick.t=null;
