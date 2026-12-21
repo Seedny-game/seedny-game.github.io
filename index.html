@@ -1137,6 +1137,14 @@ button.memb,button.cup,button.vtb{all:unset;box-sizing:border-box}
 .fmbg #thscene,.fmbg svg>svg{position:absolute;inset:0;width:100%;height:100%}.fmbg .ic{opacity:var(--sho)}
 .tugfs.sL>.fmbg::after,.tugfs.sR>.fmbg::after{content:'';position:absolute;inset:0}.tugfs.sL>.fmbg::after{background:rgba(239,68,68,.14)}.tugfs.sR>.fmbg::after{background:rgba(59,111,246,.14)}
 .fmwait .tgwait{font-size:clamp(22px,6.4vw,30px);font-weight:900;opacity:1;color:var(--ink);line-height:1.4;margin:10px 0 4px}
+/* ---- turn windows: the page stays put, each step opens above it ---- */
+.actov{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(15,10,40,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.actov .actbox{width:min(100%,520px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:24px}
+.actov .actbox>.card{margin:0;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.actov.aopen .actbox{animation:awIn .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes awIn{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+body.actlock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.actov.aopen .actbox{animation:none}}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1648,6 +1656,7 @@ Object.assign(TX.en,{fmMem:'Memory',fmMemP:'Put the symbols in order',fmCup:'Whe
 Object.assign(TX.en,{themeTop:'Change theme'});Object.assign(TX.ar,{themeTop:'غيّر الثيم'});
 Object.assign(TX.en,{fmPicking:'The host is choosing how to decide who starts…',vtEnd:'End the vote'});Object.assign(TX.ar,{fmPicking:'المضيف يختار الحين طريقة تحديد مين يبدأ…',vtEnd:'انهي التصويت'});
 Object.assign(TX.en,{vtGoBtn:'🗳️ Start the vote',vtWaitHost:'Waiting for the host to start the vote…'});Object.assign(TX.ar,{vtGoBtn:'🗳️ ابدأ التصويت',vtWaitHost:'استنوا المضيف يبدأ التصويت…'});
+Object.assign(TX.en,{cardYesBtn:'✅ Yes, use it',cardBack:'↩️ Back'});Object.assign(TX.ar,{cardYesBtn:'✅ ايه، بستخدمه',cardBack:'↩️ رجوع'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -2871,6 +2880,9 @@ function noteHTML(){
 }
 function cardWaitHTML(){const cp=G.cardP,pn=esc(nameOf(cp.pid));
   return `<div class="stepinfo">${avTag(pOf(cp.pid),'lg')}<p><b>${t('cardWait2',pn)}</b></p><p class="small-note">${t('cardWaitSub')}</p>${cardCdHTML(role==='host')}</div>`}
+let cardYesK='';const cardKey=()=>G?.cardP?G.turn+':'+G.cardP.end:'';
+/* the turn's actions open as windows above the page, so the page itself never moves */
+function actWin(html,_,key){if(!html)return '';return `<div class="actov" data-ak="${esc(key||'')}"><div class="actbox" role="dialog" aria-modal="true">${html}</div></div>`}
 function cardUI(){
   if(!myCard)return `<section class="card hand"><p>${t('gettingSym')}</p></section>`;
   const k=myCard.k,need=CARD_T.includes(k),liar=k==='liar',opps=players().filter(p=>!p.out&&p.pid!==pid);
@@ -2879,17 +2891,19 @@ function cardUI(){
   const lx=pick.lc?{c:pick.lc}:pick.ls?{s:pick.ls}:null;
   const ready=need?!!pick.pk:liar?!!lx:true;
   const label=need?(pick.pk?t('use_'+k,esc(nameOf(pick.pk))):t('pickPeekFirst')):liar?(lx?t('use_liar',esc(lieTxt(lx))):t('pickLieFirst')):t('use_'+k);
-  const left=cardLeft(),tot=G.cardP?.total||1,multi=need||liar,n1=multi?'<i class="stn">1</i>':'',n2=multi?'<i class="stn">2</i>':'';
+  const left=cardLeft(),tot=G.cardP?.total||1,multi=need||liar,yes=multi&&cardYesK===cardKey(),n1=multi?'<i class="stn">1</i>':'',n2=multi?'<i class="stn">2</i>':'';
   return `<section class="card pcard k-${k}"><div class="phead"><h2>🃏 ${t('cardTurn')}</h2><span class="tpill" role="timer"><b data-ccd>${Math.ceil(left/1000)}</b></span></div>
   <div class="cbar"><i style="--p:${(left/tot).toFixed(3)};animation-duration:${left}ms"></i></div>
   <div class="cardtile"><span class="cic">${cIc(k)||'🃏'}</span><span><em class="ccat">${t('cardCat')[CARDCAT[k]]||''}</em><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></span></div>
-  <p class="cwhen">💡 <b>${t('cardWhenH')}</b> ${t('cardWhen_'+k)}</p>
+  ${!yes?`<p class="cwhen">💡 <b>${t('cardWhenH')}</b> ${t('cardWhen_'+k)}</p>
   <h3 class="cask">${t('cardAsk')}</h3>
+  <div class="cbtns"><button class="big usebtn" data-a="${multi?'cardYes':'cardUse'}">${multi?t('cardYesBtn'):label}</button>
+  <button class="ghost skipbtn" data-a="cardSkip">${t('cardKeep')}</button></div>
+  <p class="cfoot">${t('cardFoot')}</p></section>`:`
   ${need?`<p class="step">${n1}${t('pickT_'+k)}</p><div class="pkgrid">${opps.map(p=>{const dis=!okT(p);return `<button type="button" data-a="pk" data-u="${esc(p.pid)}" aria-pressed="${pick.pk===p.pid}" ${dis?'disabled':''}>${avTag(p,'lg')}<span>${esc(p.name)}</span></button>`}).join('')}</div>`:''}
   ${liar?`<p class="step">${n1}${t('pickLie')}</p><div class="liegrid">${actC().map(c=>`<button type="button" data-a="lc" data-v="${c.id}" aria-pressed="${pick.lc===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${esc(cNm(c.id))}</button>`).join('')}${actS().map(s=>`<button type="button" data-a="ls" data-v="${s}" aria-pressed="${pick.ls===s}">${icon(s)}${esc(shName(s))}</button>`).join('')}</div>`:''}
   <div class="cbtns"><button class="big usebtn" data-a="cardUse" ${ready?'':'disabled'}>${n2}${label}</button>
-  <button class="ghost skipbtn" data-a="cardSkip">${t('cardKeep')}</button></div>
-  <p class="cfoot">${t('cardFoot')}</p></section>`;
+  <button class="ghost skipbtn" data-a="cardNo">${t('cardBack')}</button></div></section>`}`;
 }
 function ghostUI(mine){
   const vt=G.votes?.[pid]||store.get('seedny-vote')?.[G.deal];
@@ -3031,7 +3045,7 @@ function defendUI(slim){
   return `<section class="card hand">${tTurnHTML()}<p>${t('tDefendP')}</p>${can?`<button class="big jambtn" data-a="jam">${t('tJamBtn')}</button><p class="url">${t('tJamP')}</p>`:G.T[my]?.jam?'':`<p class="url">${t('tJamUsed')}</p>`}</section>`;
 }
 function tPhoneView(nc,mine){
-  const my=teamOf(pid),tt=G.tt;let main='';
+  const my=teamOf(pid),tt=G.tt;let main='',win='';
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}</div><div class="ovB">${scoreHTML()}${tRevealHTML()}</div></div>`;
   if(tt&&pick.tid!==tt.id)pick={t:null,c:null,s:null,tid:tt.id};
   if(G.phase==='plan')main=teamOf(pid)>=0?codeUI():`<section class="card hand">${tPlanHTML(true)}</section>`;
@@ -3044,13 +3058,13 @@ function tPhoneView(nc,mine){
   else if(G.phase==='play'&&tt){
     if(G.pending)main='';
     else if(tt.team===my){
-      if(pid===tt.sc)main=tt.stage==='probe'?probeUI():tt.stage==='signal'?signalUI():'';
-      else main=tt.stage==='hunt'?huntUI():'';
+      if(pid===tt.sc)win=tt.stage==='probe'?actWin(probeUI(),0,'probe'):tt.stage==='signal'?actWin(signalUI(),0,'signal'):'';
+      else win=tt.stage==='hunt'?actWin(huntUI(),0,'hunt'):'';
     }else main=defendUI(true);
   }
   const pr=myProbes();
   const info=G.phase==='play'&&pr.length?`<section class="card"><h2>${t('tMyInfo')}</h2><ul class="prlist">${pr.slice().reverse().map(r=>`<li class="presult small">${probeRes(r)}</li>`).join('')}</ul></section>`:'';
-  if(G.phase==='play')return nc+turnBarHTML()+`<div class="pgrid pplay${main||info?'':' nomain'}"><div class="pgc">`+main+info+`</div><div class="pgc">`+tTableHTML()+symCard()+'</div></div><div class="fabspace"></div>';
+  if(G.phase==='play')return nc+turnBarHTML()+`<div class="pgrid pplay${main||info?'':' nomain'}"><div class="pgc">`+main+info+`</div><div class="pgc">`+tTableHTML()+symCard()+'</div></div><div class="fabspace"></div>'+win;
   return nc+`<div class="pgrid"><div class="pgc">`+main+info+`</div><div class="pgc">`+tTableHTML()+symCard()+'</div></div><div class="fabspace"></div>';
 }
 function gmodeHTML(){
@@ -3175,7 +3189,7 @@ function phoneView(){
       ${avPicker()}<button class="big" style="margin-top:16px">${t('wrJoin')}</button></form></section>${tb}`}
   if(G.phase==='wheel')return nc+fmPhoneFS();
   if(TEAMS()&&G.teams)return tPhoneView(nc,mine)+emoBar();
-  let main='';
+  let main='',win='';
   if(G.phase==='wheel'&&G.tug)main=tugPhoneHTML();
   else if(G.phase==='wheel'&&G.stp)main=stpPhoneHTML();
   else if(G.phase==='wheel'&&G.mem)main=memPhoneHTML();
@@ -3185,15 +3199,15 @@ function phoneView(){
   else if(G.phase==='play'){
     if(mine.out&&mine.why!=='left')main=ghostUI(mine);
     else if(mine.out)main=`<section class="card hand"><h2>${t('youLeft')}</h2><p>${t('youLeftP')}</p></section>`;
-    else if(G.cardP&&G.cardP.pid===pid)main=cardUI();
+    else if(G.cardP&&G.cardP.pid===pid)win=actWin(cardUI(),0,'card'+(cardYesK===cardKey()?'2':'1'));
     else if(G.cardP)main='';
-    else if(G.cur===mi)main=guessUI();
-    else if(G.step&&G.step.t===pid)main=targetUI();
+    else if(G.cur===mi){const st=G.step;if(sentTurn!==G.turn&&(!st||st.stage==='guess'))win=actWin(guessUI(),0,st?'guess':'pick')}
+    else if(G.step&&G.step.t===pid){const st=G.step;if(st.stage==='ask'||st.stage==='talk')win=actWin(targetUI(),0,'t'+st.stage)}
     else main='';
   }
   else if(G.phase==='over'){const w=ranking()[0];return `${nc}<div class="overg"><div class="ovA"><section class="card hand"><div class="who">${w?.pid===pid?t('youWin'):t('wins',esc(w?.name))}</div></section>${rankCard()}</div><div class="ovB">${scoreHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${allSymHTML()}</div></div>`+emoBar()}
   const sw=swapped&&!mine.out?`<section class="card swapc"><b>${t('swappedH')}</b><p>${t('swappedP')}</p><button class="ghost small" data-a="swapOk">${t('gotIt')}</button></section>`:'';
-  if(G.phase==='play')return nc+turnBarHTML()+`<div class="pgrid pplay${main?'':' nomain'}"><div class="pgc">`+sw+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+emoBar()+(mine.out?'':'<div class="fabspace"></div>');
+  if(G.phase==='play')return nc+turnBarHTML()+`<div class="pgrid pplay${main||sw?'':' nomain'}"><div class="pgc">`+sw+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+emoBar()+(mine.out?'':'<div class="fabspace"></div>')+win;
   return nc+`<div class="pgrid"><div class="pgc">`+sw+main+`</div><div class="pgc">`+tableHTML()+(mine.out?'':symCard())+'</div></div>'+emoBar()+(mine.out?'':'<div class="fabspace"></div>');
 }
 
@@ -4123,7 +4137,7 @@ function render(){
   document.getElementById('sndBtn').hidden=role!=='host';{const mb=document.getElementById('musBtn');mb.hidden=role!=='host';if(!mb.innerHTML)mb.innerHTML=MUS_IC;mb.setAttribute('aria-label',t('musH'));mb.title=t('musH');mb.classList.toggle('off',bgmStyle==='off')}
   {const lg=document.getElementById('langBtn');lg.hidden=role==='phone';lg.textContent=t('otherLang');lg.lang=L()==='ar'?'en':'ar';lg.setAttribute('aria-label',t('otherLangAria'))}
   applyMode();applySnd();applyFs();applyThemeBg();brkSync();
-  const f=document.activeElement?.id,pos=document.activeElement?.selectionStart,avsc=document.querySelector('.avs')?.scrollTop||0;
+  const f=document.activeElement?.id,pos=document.activeElement?.selectionStart,avsc=document.querySelector('.avs')?.scrollTop||0,aw0=app.querySelector('.actov'),awk=aw0?.dataset.ak,aws=aw0?.querySelector('.actbox')?.scrollTop||0;
   app.className=role==='host'?'':'phone';document.body.classList.toggle('splash',role==='host'&&!G);
   {const ht=document.getElementById('hostTools');ht.hidden=!(role==='host'&&G);document.getElementById('tmid').hidden=ht.hidden;
    {const xb=document.getElementById('xtraB'),eb0=document.getElementById('hcol');xb.hidden=false;document.getElementById('shopBtn').hidden=document.getElementById('repBtn').hidden=!G;{const tb=document.getElementById('thTop'),on=role==='host'&&!!G&&G.phase==='lobby'&&!ht.hidden;tb.hidden=!on;xb.classList.toggle('thon',on);if(on){const v='🎨 '+t('themeTop');if(tb.textContent!==v)tb.textContent=v}}if(!ht.hidden){if(xb.nextElementSibling!==eb0)ht.insertBefore(xb,eb0)}else if(xb.parentElement!==document.getElementById('tlA'))document.getElementById('tlA').appendChild(xb)}
@@ -4141,6 +4155,7 @@ function render(){
   {const fs=app.querySelectorAll('.tugfs');if(fs.length){const bg=fmBg();fs.forEach(f=>{if(!f.querySelector(':scope>.fmbg'))f.insertAdjacentHTML('afterbegin',bg)})}}
   {const nb=app.querySelector('.brkin');if(nb&&!oldBrk)nb.classList.add('bfin');if(oldBrk&&!nb&&!document.getElementById('brk').classList.contains('on')){const c=oldBrk.cloneNode(true);c.classList.remove('bfin');c.classList.add('bfout');c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>c.remove(),1150)}}
   {const av=document.querySelector('.avs');if(av&&avsc)av.scrollTop=avsc}
+  {const aw=app.querySelector('.actov');if(aw){if(aw0&&awk===aw.dataset.ak){const b=aw.querySelector('.actbox');if(b)b.scrollTop=aws}else aw.classList.add('aopen')}document.body.classList.toggle('actlock',!!aw)}
   if(f==='name'||f==='code'){const n=document.getElementById(f);if(n){n.value=f==='name'?draftName:homeCode;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
   const q=document.getElementById('qr');
   if(q){qrSrc();
@@ -4229,6 +4244,8 @@ app.addEventListener('click',e=>{
   else if(a==='lc'){pick.lc=b.dataset.v;pick.ls=null;render()}
   else if(a==='ls'){pick.ls=b.dataset.v;pick.lc=null;render()}
   else if(a==='cardUse'){if(CARD_T.includes(myCard?.k)&&!pick.pk)return;if(myCard?.k==='liar'&&!pick.lc&&!pick.ls)return;send({type:'card',seq:G.turn,t:pick.pk||null,lc:pick.lc||null,ls:pick.ls||null});b.disabled=true}
+  else if(a==='cardYes'){cardYesK=cardKey();render()}
+  else if(a==='cardNo'){cardYesK='';pick.pk=pick.lc=pick.ls=null;render()}
   else if(a==='cardSkip'){send({type:'card',seq:G.turn,skip:1});b.disabled=true}
   else if(a==='vote'){const v=b.dataset.u;send({type:'vote',t:v});const m=store.get('seedny-vote')||{};m[G.deal]=v;store.set('seedny-vote',m);render()}
   else if(a==='swapOk'){swapped=false;render()}
