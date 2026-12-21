@@ -1200,6 +1200,15 @@ body.actlock{overflow:hidden}
 .paym:hover{filter:brightness(1.06);transform:translateY(-1px)}.paym:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (max-width:560px){.payl{grid-template-columns:1fr 1fr}.paym.pmC{grid-column:1/-1}}
 .backb{position:absolute;top:-10px;right:-8px;z-index:6;display:grid;place-items:center;width:42px;height:42px;min-height:0;min-width:0;padding:0;margin:0;box-shadow:0 3px 10px -2px rgba(0,0,0,.35);border-radius:50%!important;border:2px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}.backb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}:root[dir=rtl] .backb svg{transform:scaleX(-1)}.xbar.hb+h2{padding-inline:50px!important}.xbtn{min-height:0!important;min-width:0!important;aspect-ratio:1}.backb svg{width:22px;height:22px}.backb:hover{border-color:var(--blue)}
+.auf{display:grid;gap:10px;margin-top:10px}.aulbl{font-weight:800;color:var(--mut);font-size:14px}
+.auph{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.auph select,.auin{font:inherit;font-size:20px;font-weight:800;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);min-width:0;box-sizing:border-box;width:100%}
+.auph select{width:auto;padding-inline:10px}.auin:focus,.auph select:focus{outline:3px solid var(--blue);outline-offset:1px}
+.aucode{text-align:center;letter-spacing:.5em;font-size:28px;padding-inline-start:calc(14px + .5em)}
+.auerr{color:var(--bad);font-weight:800;margin:0}.aurs{margin-top:8px;width:100%}.aurs:disabled{opacity:.6;cursor:default}
+.autest{margin-top:10px;background:#fff7d6;color:#6b4b00;border-radius:10px;padding:8px 10px}:root:not([data-mode=light]) .autest{background:#3b2a0e;color:#ffe2a8}
+.auchip{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-weight:800;color:var(--mut)}.auchip b{color:var(--ink)}
+.aulo{background:none;border:0;color:var(--blue);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:4px;min-height:0}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1717,6 +1726,8 @@ Object.assign(TX.en,{shopGames:n=>n===1?'1 game':`${n} games`,shopGamesS:'Full g
 Object.assign(TX.ar,{shopGames:n=>n===1?'لعبة وحدة':n===2?'لعبتين':`${n} ألعاب`,shopGamesS:'ألعاب كاملة بكل المتعة',shopAllTh:'جميع الثيمات',shopAllThS:'كل الثيمات مفتوحة، الحالية واللي بتنزل',shopSave:p=>`وفّر <bdi dir="ltr">${p}%</bdi>`,shopWas:'كان',shopBest:'الأوفر',shopSpecial:'⏳ سعر خاص · لفترة محدودة'});
 Object.assign(TX.en,{payH:'Choose how to pay',payCardS:'Card',payBackP:'↩️ Back to packs',payBackM:'↩️ Change payment method',payCard:'Debit / credit card',payVia:'Payment method',payTry:'Trial version: choosing a method charges nothing for now.'});
 Object.assign(TX.ar,{payH:'اختار طريقة الدفع',payCardS:'بطاقة',payBackP:'↩️ رجوع وغيّر الباقة',payBackM:'↩️ رجوع وغيّر طريقة الدفع',payCard:'بطاقة بنكية / ائتمانية',payVia:'طريقة الدفع',payTry:'نسخة تجريبية: اختيار طريقة الدفع ما يخصم شي للحين.'});
+Object.assign(TX.en,{auH:'Log in to host',auP:'To start a game, log in with your mobile number. We\'ll send you a code.',auNumL:'Mobile number',auCcL:'Country code',auSend:'Send code',auBadNum:'Check the mobile number.',auCodeH:'Enter the code',auCodeP:'We sent a 6-digit code to',auCodeL:'Verification code',auVerify:'Confirm',auBadCode:'The code is 6 digits.',auWrongCode:'Wrong code, try again.',auResend:'Resend code',auResendIn:s=>`Resend code in ${s}s`,auBack:'Change number',auUserH:'Choose a username',auUserP:'This is how you\'ll appear as the host.',auUserPh:'e.g. Adel_99',auUserRule:'3–16 characters: letters, numbers or _',auBadUser:'Use 3–16 letters, numbers or _ (no spaces).',auGo:'Let\'s go',auOut:'Log out',auTest:'Test mode: no SMS is sent. The code is 123456.'});
+Object.assign(TX.ar,{auH:'سجّل دخولك',auP:'عشان تبدأ لعبة، سجّل برقم جوالك ويوصلك كود تأكيد.',auNumL:'رقم الجوال',auCcL:'مفتاح الدولة',auSend:'أرسل الكود',auBadNum:'تأكد من رقم الجوال.',auCodeH:'اكتب الكود',auCodeP:'أرسلنا كود من 6 أرقام على',auCodeL:'كود التأكيد',auVerify:'تأكيد',auBadCode:'الكود 6 أرقام.',auWrongCode:'الكود غلط، جرب مرة ثانية.',auResend:'أرسل الكود مرة ثانية',auResendIn:s=>`تقدر تعيد الإرسال بعد ${s} ثانية`,auBack:'غيّر الرقم',auUserH:'اختار اسم المستخدم',auUserP:'بهالاسم بتطلع للاعبين كمضيف.',auUserPh:'مثلاً: عادل_99',auUserRule:'من 3 لين 16: حروف أو أرقام أو _',auBadUser:'استخدم من 3 لين 16 حرف أو رقم أو _ (بدون مسافات).',auGo:'يلا نبدأ',auOut:'تسجيل خروج',auTest:'وضع تجريبي: ما ينرسل SMS. الكود هو 123456.'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -3152,7 +3163,7 @@ function railsWrap(html){
 function hostView(){
   if(!G){const lg=L(),SC=['red','blue','green','purple','pink','orange'];
     const sy=SHAPES.map((s,i)=>`<svg class="spsy" style="--i:${i};color:${hexOf(SC[i])}" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" stroke="rgba(0,0,0,.18)" stroke-width="3">${SHAPE_EL[s]}</g></svg>`).join('');
-    return `<section class="splash"><div class="sprow">${sy}</div><h2 class="spt" lang="${lg}">${lg==='ar'?'صيدني':'Seedny'}</h2><div class="spsub" lang="${lg==='ar'?'en':'ar'}">${lg==='ar'?'SEEDNY':'صيدني'}</div><p class="sptag">${t('spTag')}</p><button class="big spgo" data-a="new" data-l="${lg}">${t('startGame')}</button></section>`}
+    return `<section class="splash"><div class="sprow">${sy}</div><h2 class="spt" lang="${lg}">${lg==='ar'?'صيدني':'Seedny'}</h2><div class="spsub" lang="${lg==='ar'?'en':'ar'}">${lg==='ar'?'SEEDNY':'صيدني'}</div><p class="sptag">${t('spTag')}</p><button class="big spgo" data-a="new" data-l="${lg}">${t('startGame')}</button>${authChip()}</section>`}
   const nc=netCard();
   if(G.phase==='lobby'){
     const ps=players(),slots=Array.from({length:Math.min(maxPlayers(),Math.max(2,ps.length+1))},(_,i)=>ps[i]),tmL=TEAMS(),okN=tmL?ps.length===4:ps.length>=2,TP=tmL?tPairs():null;
@@ -4299,7 +4310,8 @@ app.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a!=='end')endArm=false;
   err='';
-  if(a==='new'){if(G)freshGame(b.dataset.l);else if(b.classList.contains('spgo')){store.set('seedny-theme',null);setLang(b.dataset.l);playIntro(true);newGame(b.dataset.l)}else newGame(b.dataset.l)}
+  if(a==='new'){if(G)freshGame(b.dataset.l);else if(b.classList.contains('spgo')){const l=b.dataset.l;needAuth(()=>{store.set('seedny-theme',null);setLang(l);playIntro(true);newGame(l)})}else{const l=b.dataset.l;needAuth(()=>newGame(l))}}
+  else if(a==='logout'){authOut();return}
   else if(a==='retry')hostStart();
   else if(a==='gkick'){pmOpen=null;const p=pOf(b.dataset.u);if(!canKick(p))return;openModal(`${xBtn()}<h2 id="mt">${t('kickQ',esc(p.name))}</h2><p>${TEAMS()&&G.teams?t('kickPT'):t('kickP')}</p><div class="btns"><button class="big kickgo" data-gk="${esc(p.pid)}"><svg class="uic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>${t('kickBtn')}</button><button class="ghost" data-m="close">${t('cancel')}</button></div>`)}
   else if(a==='kick'){const id=b.dataset.u;G.players=G.players.filter(p=>p.pid!==id);push()}
@@ -4388,8 +4400,40 @@ app.addEventListener('keyup',e=>{if(e.target.closest?.('[data-hold]')&&(e.key===
 for(const ev of ['blur','pagehide'])addEventListener(ev,()=>{if(showSym)setPeek(false)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&showSym)setPeek(false)});
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');let lastFocus=null;
+/* ---- host login (phone + OTP + username). TEST MODE until a real SMS provider (Firebase) is connected ---- */
+const AUTH_TEST=true,AUTH_TEST_CODE='123456',AU_RESEND=30;
+const AU_CC=[['+974','🇶🇦',8],['+966','🇸🇦',9],['+971','🇦🇪',9],['+965','🇰🇼',8],['+973','🇧🇭',8],['+968','🇴🇲',8],['+20','🇪🇬',10],['+962','🇯🇴',9],['+1','🇺🇸',10],['+44','🇬🇧',10]];
+let AU=store.get('seedny-auth')||null,auV=null,auTick=0;
+function authOk(){return !!(AU&&AU.ph&&AU.u)||!!window.SEEDNY_SKIPAUTH}
+function authChip(){return AU&&AU.u?`<p class="auchip">👤 <b dir="auto">${esc(AU.u)}</b><button type="button" class="aulo" data-a="logout">${t('auOut')}</button></p>`:''}
+function authOut(){AU=null;store.set('seedny-auth',null);render()}
+function needAuth(fn){if(authOk())return fn();auV={st:AU&&AU.ph&&!AU.u?'user':'phone',cc:store.get('seedny-cc')||'+974',num:'',err:'',sentAt:0,then:fn};auOpen()}
+function auOpen(){openModal(authHTML());mbody.classList.add('authw');auFocus();clearInterval(auTick);auTick=setInterval(auTimer,500)}
+function auFocus(){setTimeout(()=>mbody.querySelector('.auin')?.focus(),30)}
+function auPhone(){const n=auV.num.replace(/\D/g,'').replace(/^0+/,'');return auV.cc+' '+n}
+function auTimer(){if(modal.hidden||!auV){clearInterval(auTick);return}const b=document.getElementById('auRs');if(!b)return;const s=Math.max(0,AU_RESEND-Math.floor((Date.now()-auV.sentAt)/1000));b.disabled=s>0;b.textContent=s>0?t('auResendIn',s):t('auResend')}
+function authHTML(){const v=auV,err=v.err?`<p class="auerr" role="alert">${v.err}</p>`:'',tst=AUTH_TEST?`<p class="small-note autest">🧪 ${t('auTest')}</p>`:'';
+  const head=(back)=>back?`<div class="xbar hb"><button type="button" class="xbtn" data-m="close" aria-label="${t('xClose')}">✕</button><button type="button" class="backb" data-au="back" aria-label="${t('auBack')}" title="${t('auBack')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>`:xBtn();
+  if(v.st==='phone')return `${head(false)}<h2 id="mt">${t('auH')}</h2><p>${t('auP')}</p><form class="auf" data-auf="phone" novalidate><label class="aulbl" for="auNum">${t('auNumL')}</label><div class="auph" dir="ltr"><select id="auCc" aria-label="${t('auCcL')}">${AU_CC.map(([c,f])=>`<option value="${c}"${c===v.cc?' selected':''}>${f} ${c}</option>`).join('')}</select><input id="auNum" class="auin" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="${(AU_CC.find(x=>x[0]===v.cc)||[0,0,8])[2]===8?'5555 1234':'5xx xxx xxxx'}" value="${esc(v.num)}"></div>${err}<button class="big" type="submit">${t('auSend')}</button></form>${tst}`;
+  if(v.st==='code')return `${head(true)}<h2 id="mt">${t('auCodeH')}</h2><p>${t('auCodeP')} <b dir="ltr">${esc(auPhone())}</b></p><form class="auf" data-auf="code" novalidate><input id="auCode" class="auin aucode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="${t('auCodeL')}" dir="ltr">${err}<button class="big" type="submit">${t('auVerify')}</button></form><button type="button" class="ghost aurs" id="auRs" data-au="resend" disabled>${t('auResendIn',AU_RESEND)}</button>${tst}`;
+  return `${xBtn()}<h2 id="mt">${t('auUserH')}</h2><p>${t('auUserP')}</p><form class="auf" data-auf="user" novalidate><input id="auUser" class="auin" type="text" maxlength="16" autocomplete="username" placeholder="${t('auUserPh')}" aria-label="${t('auUserH')}" dir="auto" value="${esc(v.u||'')}"><p class="small-note">${t('auUserRule')}</p>${err}<button class="big" type="submit">${t('auGo')}</button></form>`}
+function auRender(){mbody.innerHTML=authHTML();auFocus();auTimer()}
+function auSendCode(){/* TEST MODE: no SMS is sent. Later: Firebase signInWithPhoneNumber */auV.sentAt=Date.now();auV.st='code';auV.err='';auRender()}
+mbody.addEventListener('submit',e=>{const f=e.target.closest('[data-auf]');if(!f||!auV)return;e.preventDefault();const k=f.dataset.auf;
+  if(k==='phone'){auV.cc=document.getElementById('auCc').value;auV.num=document.getElementById('auNum').value;const d=auV.num.replace(/\D/g,'').replace(/^0+/,''),need=(AU_CC.find(x=>x[0]===auV.cc)||[0,0,0])[2];
+    if(d.length<6||d.length>14||(need&&d.length!==need)){auV.err=t('auBadNum');auRender();return}store.set('seedny-cc',auV.cc);auSendCode();return}
+  if(k==='code'){const c=(document.getElementById('auCode').value||'').replace(/\D/g,'');if(c.length!==6){auV.err=t('auBadCode');auRender();return}
+    if(AUTH_TEST&&c!==AUTH_TEST_CODE){auV.err=t('auWrongCode');auRender();return}
+    const ph=auPhone().replace(' ',''),known=(store.get('seedny-users')||{})[ph];AU={ph,u:known||'',at:Date.now()};store.set('seedny-auth',AU);
+    if(known){auDone();return}auV.st='user';auV.err='';auRender();return}
+  if(k==='user'){const u=(document.getElementById('auUser').value||'').trim();auV.u=u;if(!/^[\p{L}\p{N}_]{3,16}$/u.test(u)){auV.err=t('auBadUser');auRender();return}
+    AU.u=u;store.set('seedny-auth',AU);const m=store.get('seedny-users')||{};m[AU.ph]=u;store.set('seedny-users',m);auDone()}
+});
+mbody.addEventListener('change',e=>{if(e.target.id==='auCc'&&auV){auV.cc=e.target.value;auV.num=document.getElementById('auNum').value;auRender()}});
+mbody.addEventListener('click',e=>{const b=e.target.closest('[data-au]');if(!b||!auV)return;if(b.dataset.au==='back'){auV.st='phone';auV.err='';auRender()}else if(b.dataset.au==='resend'&&!b.disabled)auSendCode()});
+function auDone(){const fn=auV&&auV.then;auV=null;clearInterval(auTick);closeModal();render();fn&&fn()}
 function openModal(html){lastFocus=document.activeElement;mbody.classList.remove('wide','thw');mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
-function closeModal(){modal.hidden=true;modal.classList.remove('ontop');mbody.classList.remove('shopw','repw','cusw');lastFocus?.focus?.()}
+function closeModal(){modal.hidden=true;modal.classList.remove('ontop');mbody.classList.remove('shopw','repw','cusw','authw');lastFocus?.focus?.()}
 modal.addEventListener('click',e=>{if(e.target===modal)return closeModal();const b=e.target.closest('[data-m]');if(!b)return;closeModal();if(b.dataset.m==='leave'){leaving=true;send({type:'leave'})}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();else if(e.key==='Escape'&&editOpen){editOpen=false;err='';render()}});
 /* ---------- rules as a short slide deck ---------- */
