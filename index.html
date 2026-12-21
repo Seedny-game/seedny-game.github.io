@@ -1326,6 +1326,11 @@ body[data-role=host] nav.top>#gamesBtn{grid-column:1;grid-row:1;justify-self:sta
 .shopr.gcat{background:linear-gradient(135deg,#0ea5e9,#6366f1);margin-top:6px}.shopr.gcat .sq{font-size:30px}.catpk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}@media (max-width:520px){.catpk{grid-template-columns:1fr}}.catb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;padding:12px 14px;border-radius:16px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 4px 12px rgba(40,40,140,.18);font:inherit;transition:transform .15s}.catb:hover{transform:translateY(-2px)}.catb b{font-size:18px;font-weight:900}.catb small{font-size:12.5px;font-weight:700;opacity:.9;line-height:1.5}.catb .catn{font-size:12px;font-weight:900;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.25)}.shopr .sv.splt{justify-self:end;margin:0;background:#fff;color:#b4235f;font-size:12px;line-height:1.3;padding:3px 10px;height:auto;min-height:0;box-shadow:0 2px 8px rgba(120,20,80,.25)}
 html[data-skin] #mbody .shopr .big,html #mbody .shopr .big{background:#fff!important;background-image:none!important;color:#3b1785!important;-webkit-text-fill-color:#3b1785!important;border:0!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
 .repat{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 4px}.repatb{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;border:2px dashed var(--line,#d7cdf0);font-weight:800;font-size:15px;cursor:pointer;color:inherit}.repatb:hover{background:rgba(124,58,237,.07)}.repatb:focus-within{outline:3px solid #8b5cf6;outline-offset:2px}.repth{position:relative}.repth img{display:block;max-width:150px;max-height:96px;border-radius:10px;border:2px solid var(--line,#d7cdf0);object-fit:cover}.repx{position:absolute;top:-9px;inset-inline-end:-9px;width:26px;height:26px;min-height:0!important;padding:0!important;border-radius:50%!important;border:0;background:#ef4444!important;color:#fff!important;font-size:13px;font-weight:900;line-height:26px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* teams decider race */
+.rcn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}.rcn span{border:2px solid var(--tc);border-radius:99px;padding:4px 14px;font-weight:700}
+.race .log{max-height:180px;overflow:auto}
+/* ghost vote countdown */
+.gpbox .gvtm{display:flex;align-items:center;gap:10px;margin:6px 0 2px}.gpbox .gvtm .cbar{flex:1}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1505,8 +1510,8 @@ const tierFor=k=>TIERS.find(x=>k<=x.max)||TIERS[TIERS.length-1];
 /* a used Shield protects its owner from guesses and secret cards until the owner's next turn */
 const shieldOn=p=>!!(p&&p.shield&&p.shieldTurn);
 const protOf=p=>!!p&&(p.pid===safeId()||shieldOn(p));
-const safeId=()=>{const g=G?.last?.g;if(!g||G.phase!=='play'||alive().length<=2)return null;const p=players().find(x=>x.pid===g);return p&&!p.out?g:null};
-const livesFor=k=>k<=6?3:4;
+const safeId=()=>{if(G?.mode==='teams'&&G.teams)return null;const g=G?.last?.g;if(!g||G.phase!=='play'||alive().length<=2)return null;const p=players().find(x=>x.pid===g);return p&&!p.out?g:null};
+const livesFor=k=>k<=3?5:4;
 const maxL=()=>G?.lives||3;const mL=p=>maxL()+(p?.xl||0);
 const gameN=()=>G?.nsym||tierFor(Math.max(2,G?.players?.length||2)).n;
 /* custom settings (host's Customize button): G.custom={maxP,colors:[ids],shapes:[ids]}; without it the automatic tiers apply */
@@ -1782,7 +1787,7 @@ Object.assign(TX.ar,{rstBtn:'عيد اللعبة',rstH:'متأكد تبي تعي
 Object.assign(TX.en,{cardCat:{r:'Reveal card',d:'Defence card',x:'Chaos card'},
  card_scout:'The Torch',card_spy:'The Spy',card_again:'Second Shot',card_shield:'The Shield',card_mirror:'The Mirror',card_life:'Extra life',card_swap:'The Swap',card_liar:'The Liar',card_redirect:'The Redirect',
  cardP_scout:"See one opponent's full symbol — only on your phone.",cardP_spy:"Find out an opponent's secret card, or that they already used it.",cardP_again:'If you guess wrong this turn, you guess again straight away.',
- cardP_shield:'If someone finds you, you stay in the game and get a new symbol. Nobody knows you played it.',cardP_mirror:'Until your next turn: whoever guesses you wrong takes two strikes. Nobody knows you played it.',cardP_life:'You get one extra heart.',
+ cardP_shield:'If someone finds you, you stay in the game and get a new symbol. Nobody knows you played it.',cardP_mirror:'Until your next turn: the first player who guesses you wrong loses 2 hearts, even with a Second Shot. Nobody knows you played it.',cardP_life:'You get one extra heart.',
  cardP_swap:'Swap your symbol with an opponent. Each of you sees your new symbol.',cardP_liar:'Announce a colour or a shape of your symbol on the big screen — true or a lie. Let them wonder!',cardP_redirect:'Throw your turn to another player and force them to guess now.',
  use_scout:n=>`🔦 See ${n}'s symbol`,use_spy:n=>`👂 Spy on ${n}`,use_again:'🎯 Load the second shot',use_shield:'🛡️ Raise the shield',use_mirror:'🪞 Set the mirror',use_life:'❤️ Take the extra life',use_swap:n=>`🔄 Swap my symbol with ${n}`,use_liar:x=>`🎭 Announce: ${x}`,use_redirect:n=>`⏭️ Pass my turn to ${n}`,
  pickT_scout:'Pick an opponent:',pickT_spy:'Pick an opponent:',pickT_swap:'Swap with:',pickT_redirect:'Who has to guess now?',pickLie:'Pick a colour or a shape to announce:',pickLieFirst:'Pick what to announce',spyNone:'no card',
@@ -1792,7 +1797,7 @@ Object.assign(TX.en,{cardCat:{r:'Reveal card',d:'Defence card',x:'Chaos card'},
 });Object.assign(TX.ar,{cardCat:{r:'كرت كشف',d:'كرت دفاع',x:'كرت فوضى'},
  card_scout:'الكشّاف',card_spy:'الجاسوس',card_again:'الطلقة الثانية',card_shield:'الدرع',card_mirror:'المراية',card_life:'حياة إضافية',card_swap:'التبديل',card_liar:'الكذّاب',card_redirect:'التحويل',
  cardP_scout:'تعرف رمز خصمك كامل، والنتيجة على جوالك بس.',cardP_spy:'تعرف وش الكرت السري للخصم، أو إنه استخدمه.',cardP_again:'إذا خمّنت غلط هالدور، تخمّن مرة ثانية على طول.',
- cardP_shield:'إذا أحد كشفك، تبقى في اللعبة وتاخذ رمز جديد. محد يدري إنك لعبته.',cardP_mirror:'لين يرجع دورك: اللي يخمّن عليك غلط تنحسب عليه غلطتين. محد يدري إنك لعبتها.',cardP_life:'تاخذ قلب زيادة.',
+ cardP_shield:'إذا أحد كشفك، تبقى في اللعبة وتاخذ رمز جديد. محد يدري إنك لعبته.',cardP_mirror:'لين يرجع دورك: أول واحد يخمّن عليك غلط يخسر قلبين، حتى لو معه الطلقة الثانية. محد يدري إنك لعبتها.',cardP_life:'تاخذ قلب زيادة.',
  cardP_swap:'تتبادل رمزك مع خصم، وكل واحد منكم يشوف رمزه الجديد.',cardP_liar:'تعلن على الشاشة الكبيرة لون أو شكل رمزك — صدق أو كذب، والكل يحتار!',cardP_redirect:'ترمي دورك على لاعب ثاني وتجبره يخمّن الحين.',
  use_scout:n=>`🔦 اكشف رمز ${n}`,use_spy:n=>`👂 تجسس على ${n}`,use_again:'🎯 جهّز الطلقة الثانية',use_shield:'🛡️ فعّل الدرع',use_mirror:'🪞 حط المراية',use_life:'❤️ خذ الحياة الإضافية',use_swap:n=>`🔄 بدّل رمزي مع ${n}`,use_liar:x=>`🎭 أعلن: ${x}`,use_redirect:n=>`⏭️ حوّل الدور لـ ${n}`,
  pickT_scout:'اختار خصم:',pickT_spy:'اختار خصم:',pickT_swap:'تبدّل مع منو؟',pickT_redirect:'منو لازم يخمّن الحين؟',pickLie:'اختار لون أو شكل تعلنه:',pickLieFirst:'اختار شنو تعلن',spyNone:'ما عنده كرت',
@@ -1843,9 +1848,9 @@ Object.assign(TX.ar,{fmH:'مين يبدأ أول؟',fmP:'اختار طريقة',
 Object.assign(TX.en,{pmAria:n=>`Options for ${n}`,nudgeBtn:'Nudge',nudgeSent:n=>`Nudged ${n} 🔔`,nudgeMe:'The host is nudging you: your move!'});
 Object.assign(TX.ar,{pmAria:n=>`خيارات ${n}`,nudgeBtn:'تنبيه',nudgeSent:n=>`تم تنبيه ${n} 🔔`,nudgeMe:'المضيف ينبّهك: يلا العب!'});
 Object.assign(TX.en,{cardP_swap:'Swap your symbol for a new one from the draw pile. Old hints about you stop counting.',use_swap:'🔄 Draw a new symbol',note_swap:p=>`${p} swapped their symbol from the draw pile! Old hints about them no longer count.`,cardWhen_swap:'everyone is close to your symbol: draw a new one.',
- cardP_again:'If you guess wrong this turn, you lose no heart and guess again straight away. Two shots, one life.',agLine:gn=>`🎯 Second Shot: no heart lost, ${gn} guesses again now.`,agWrong:(tn,s,gn)=>`${tn} is not ${s}.`,cardWhen_again:'you are not sure of your guess: if you miss, you lose no heart and get one more try.'});
+ cardP_again:'If you guess wrong this turn, you lose a heart as usual but guess the same opponent again straight away, and a second miss costs nothing. Two shots, one heart.',agLine:gn=>`🎯 Second Shot: ${gn} guesses again now, and a second miss costs nothing.`,agWrong:(tn,s,gn)=>`${tn} is not ${s}.`,cardWhen_again:'you are not sure of your guess: if you miss, you get one more try, and the second miss costs nothing.'});
 Object.assign(TX.ar,{cardP_swap:'تبدّل رمزك برمز جديد من السحبة، والتلميحات القديمة عليك تروح.',use_swap:'🔄 اسحب رمز جديد',note_swap:p=>`${p} بدّل رمزه من السحبة! التلميحات القديمة عليه ما عادت تنفع.`,cardWhen_swap:'الكل قرّب يعرف رمزك: اسحب رمز جديد.',
- cardP_again:'إذا خمّنت غلط هالدور، ما تخسر قلب وتخمّن مرة ثانية على طول. طلقتين على نفس الحياة.',agLine:gn=>`🎯 الطلقة الثانية: ${gn} ما خسر قلب، ويخمّن مرة ثانية الحين.`,agWrong:(tn,s,gn)=>`رمز ${tn} مو ${s}.`,cardWhen_again:'مو متأكد من تخمينك: لو غلطت ما تخسر قلب وتاخذ محاولة ثانية.'});
+ cardP_again:'إذا خمّنت غلط هالدور، تخسر قلب عادي بس تخمّن على نفس الخصم مرة ثانية على طول، والغلطة الثانية ما تنحسب. طلقتين بقلب واحد.',agLine:gn=>`🎯 الطلقة الثانية: ${gn} يخمّن مرة ثانية الحين، والغلطة الثانية ما تنحسب عليه.`,agWrong:(tn,s,gn)=>`رمز ${tn} مو ${s}.`,cardWhen_again:'مو متأكد من تخمينك: لو غلطت تاخذ محاولة ثانية، والغلطة الثانية ما تنحسب عليك.'});
 Object.assign(TX.en,{hsCol:'Colour',hsShp:'Shape',hsNot:x=>`Not ${x}`});Object.assign(TX.ar,{hsCol:'اللون',hsShp:'الشكل',hsNot:x=>`مو ${x}`});
 Object.assign(TX.en,{edSave:'Save'});Object.assign(TX.ar,{edSave:'احفظ'});
 Object.assign(TX.en,{cpUsed:k=>`You used ${k}`,cpScout:n=>`${n}'s shape is:`,cpPeek:n=>`${n}'s colour is:`,cpSpy:n=>`${n}'s secret card:`,cpLiar:x=>`You told everyone: “${x}”`,cpRedirect:n=>`${n} has to guess now instead of you.`,
@@ -1853,7 +1858,7 @@ Object.assign(TX.en,{cpUsed:k=>`You used ${k}`,cpScout:n=>`${n}'s shape is:`,cpP
 Object.assign(TX.ar,{cpUsed:k=>`استخدمت «${k}»`,cpScout:n=>`شكل رمز ${n}:`,cpPeek:n=>`لون رمز ${n}:`,cpSpy:n=>`كرت ${n} السري:`,cpLiar:x=>`أعلنت للكل: «${x}»`,cpRedirect:n=>`${n} لازم يخمّن الحين بدالك.`,
  cpOnYou:(n,k)=>`${n} استخدم «${k}» عليك!`,cpOnYou_scout:'صار يعرف شكل رمزك.',cpOnYou_peek:'صار يعرف لون رمزك.',cpOnYou_spy:'صار يعرف كرتك السري.',cpOnYou_redirect:'حوّل دوره عليك: لازم تخمّن الحين!'});
 Object.assign(TX.en,{logNone:'No guesses yet.',logAll:'All guesses, newest first'});Object.assign(TX.ar,{logNone:'ما في تخمينات للحين.',logAll:'كل التخمينات، الأحدث فوق'});
-Object.assign(TX.en,{gpVote:'Vote now for who you think will win. If you\'re right, you get 1 point!'});Object.assign(TX.ar,{gpVote:'صوّت الحين للي تتوقع بيفوز. إذا طلع صح تاخذ نقطة!'});
+Object.assign(TX.en,{gpVote:'You have 15 seconds: vote for who you think will win. If you\'re right, you get 1 point!'});Object.assign(TX.ar,{gpVote:'عندك 15 ثانية: صوّت للي تتوقع بيفوز. إذا طلع صح تاخذ نقطة!'});
 Object.assign(TX.en,{spinWait:'The host is about to spin the wheel…',spinGo:'Spinning…',tugOT:n=>`It's a tie! First to ${n} taps wins!`});Object.assign(TX.ar,{spinWait:'المضيف بيدوّر العجلة الحين…',spinGo:'العجلة تدور…',tugOT:n=>`تعادل! أول واحد يوصل ${n} ضغطة يفوز!`});
 Object.assign(TX.en,{tugGoBtn:'Start ▶',tugWaitHost:'Waiting for the host to start…'});Object.assign(TX.ar,{tugGoBtn:'ابدأ ▶',tugWaitHost:'استنوا المضيف يبدأ…'});
 Object.assign(TX.en,{fmStp:'Stop the clock',fmStpP:'Closest to the time wins',stpTgP:'Stop your clock at exactly:',stpRun:'The clock is running… STOP it on time!',stpStop:'STOP!',stpDone:'✓ Stopped! Waiting for the others…',stpOk:'✓ Stopped',stpNo:'No stop',stpTie:n=>`Tie! ${n} go again`,stpRound:n=>`round ${n}`,stpHide:'The clock hides after 3 seconds. Keep counting in your head!',stpWatch:'Watch this round on the big screen'});Object.assign(TX.ar,{fmStp:'وقّف الوقت',fmStpP:'أقرب واحد للوقت يفوز',stpTgP:'وقّفوا الوقت على هالرقم بالضبط:',stpRun:'الوقت يمشي… وقّفوه على الوقت!',stpStop:'وقّف!',stpDone:'✓ وقّفت! استنى الباقين…',stpOk:'✓ وقّف',stpNo:'ما وقّف',stpTie:n=>`تعادل! ${n} يعيدون`,stpRound:n=>`جولة ${n}`,stpHide:'الوقت يختفي بعد ٣ ثواني. كمّل العد براسك!',stpWatch:'تابع هالجولة على الشاشة الكبيرة'});
@@ -1885,6 +1890,9 @@ Object.assign(TX.ar,{castH:'اعرض على التلفزيون',castP:'حط ال
 Object.assign(TX.en,{rstW:'⚠️ The game you already used won\'t come back, and starting again uses another game from your balance.'});Object.assign(TX.ar,{rstW:'⚠️ اللعبة اللي استخدمتها ما بترجع لرصيدك، ولما تبدأ من جديد بتنحسب عليك لعبة ثانية.'});
 Object.assign(TX.en,{catPickH:'Pick a category',catPickP:'Which theme category do you want to unlock?',catN:n=>`${n} themes`});Object.assign(TX.ar,{catPickH:'اختار الفئة',catPickP:'أي فئة ثيمات تبي تفتحها؟',catN:n=>n===2?'ثيمين':`${n} ثيمات`});
 Object.assign(TX.en,{repAtt:'Attach a screenshot (optional)',repAttC:'Change the picture',repAttA:'Attached screenshot',repAttX:'Remove the picture'});Object.assign(TX.ar,{repAtt:'أرفق صورة أو سكرين شوت (اختياري)',repAttC:'غيّر الصورة',repAttA:'الصورة المرفقة',repAttX:'شيل الصورة'});
+Object.assign(TX.en,{agFree:g=>`🎯 Second Shot: this miss doesn't cost ${g} a heart.`});Object.assign(TX.ar,{agFree:g=>`🎯 الطلقة الثانية: هالغلطة ما تنحسب على ${g}.`});
+Object.assign(TX.en,{gvH:'Vote now!',gvP:'You have 15 seconds: who do you think will win? If they win, you get a point.',gvWait:n=>`👻 ${n} is voting for who will win…`,gvLate:"You didn't vote in time, so no vote point this game."});Object.assign(TX.ar,{gvH:'صوّت الحين!',gvP:'عندك 15 ثانية: مين تتوقع يفوز؟ إذا فاز تاخذ نقطة.',gvWait:n=>`👻 ${n} يصوّت على اللي يتوقع يفوز…`,gvLate:'ما لحقت تصوّت في الوقت، فما في نقطة تصويت لك هالقيم.'});
+Object.assign(TX.en,{rcH:'Decider: guess fast!',rcP:'Both teams guess at the same time. The first right guess on any opponent wins it for your team. You wait 3 seconds between guesses, and the hints show only to you and your partner.',rcWait:n=>`Wait ${n}…`,rcLog:"Your team's guesses",rcBigH:'The decider!',rcBigP:'Both teams guess at the same time on their phones. The first right guess wins!',rcN:n=>`${n} ${n===1?'guess':'guesses'}`});Object.assign(TX.ar,{rcH:'جولة حاسمة: خمّن بسرعة!',rcP:'الفريقين يخمّنون في نفس الوقت. أول تخمين صح على أي خصم يفوز لفريقك. بين كل تخمين والثاني تنتظر 3 ثواني، والتلميحات تطلع لك ولشريكك بس.',rcWait:n=>`استنّى ${n}…`,rcLog:'تخمينات فريقك',rcBigH:'الجولة الحاسمة!',rcBigP:'الفريقين يخمّنون في نفس الوقت من جوالاتهم. أول تخمين صح يفوز!',rcN:n=>n===1?'تخمين واحد':n===2?'تخمينين':`${n} تخمينات`});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',elec:'Electronics',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -2017,7 +2025,8 @@ function ghostPopHTML(){if(!ghostPop||!G||G.phase!=='play'){ghostPop=false;retur
   const vt=G.votes?.[pid]||store.get('seedny-vote')?.[G.deal],done=me.voted||vt;
   return `<div class="edov gpov" data-a="gpBg"><div class="edbox cpbox gpbox" role="dialog" aria-modal="true" aria-labelledby="gph"><div class="xbar"><button type="button" class="xbtn" data-a="gpClose" aria-label="${t('xClose')}">✕</button></div><div class="ghostic" aria-hidden="true">👻</div><h2 id="gph">${t('ghostH')}</h2><p>${t('youOutP',esc(whyText(me)))}</p>
    ${done?`<p><b>${t('voted',esc(nameOf(vt)))}</b></p><p class="url">${t('votedP')}</p><button type="button" class="big" data-a="gpClose">${t('gotIt')}</button>`
-   :`<p class="gpq"><b>${t('gpVote')}</b></p><div class="opps">${alive().map(p=>`<button class="opp" data-a="vote" data-u="${esc(p.pid)}"><span class="nm">${nmRow(p)}</span></button>`).join('')}</div>`}</div></div>`}
+   :me.nov||G.gv?.pid!==pid?`<p class="url">${t('gvLate')}</p><button type="button" class="big" data-a="gpClose">${t('gotIt')}</button>`
+   :`<div class="gvtm"><span class="tpill" role="timer"><b data-gvcd>${Math.ceil(gvLeft()/1000)}</b></span><div class="cbar"><i style="--p:${(gvLeft()/(G.gv.total||1)).toFixed(3)};animation-duration:${gvLeft()}ms"></i></div></div><p class="gpq"><b>${t('gpVote')}</b></p><div class="opps">${alive().map(p=>`<button class="opp" data-a="vote" data-u="${esc(p.pid)}"><span class="nm">${nmRow(p)}</span></button>`).join('')}</div>`}</div></div>`}
 function cardPopHTML(){const P=cardPop;if(!P||!G||G.phase!=='play')return '';
   let ic,h,body='';
   if(P.me){const k=myCard?.k;if(!k)return '';ic=cIc(k);h=t('cpUsed',t('card_'+k));const tn=P.t?esc(nameOf(P.t)):'';
@@ -2044,6 +2053,7 @@ function pubAll(topic,msg,opt){for(const c of clis)if(c.connected)try{c.publish(
 function push(){
   if(G?.step){const st=G.step;if(!st.paused&&st.end)st.left=Math.max(0,st.end-Date.now())}
   if(G?.cardP)G.cardP.left=Math.max(0,G.cardP.end-Date.now());
+  if(G?.gv)G.gv.left=Math.max(0,G.gv.end-Date.now());
   if(G?.plan)G.plan.left=Math.max(0,G.plan.end-Date.now());
   if(G?.brk?.end)G.brk.left=Math.max(0,G.brk.end-Date.now());
   hostSave();
@@ -2054,11 +2064,13 @@ async function pubSyms(only){
   if(!G||!SEC||G.phase==='lobby')return;
   for(const p of G.players){
     const id=p.pid,sym=SEC[id],k=KEYS[id];if(!sym||!k)continue;
-    const cd=HID.cards?.[id],body=G.mode==='teams'&&G.teams?{deal:G.deal,sym,m:SEC[mateOf(id)]||null,r:HID.tp?.[id]||null,sd:G.sd||0,cb:HID.code?.[teamOf(id)]||{}}:{deal:G.deal,sym,card:cd?.k||null,u:cd?.used?1:0,pk:cd?.pk||null,sp:cd?.sp||null};
+    const cd=HID.cards?.[id],body=G.mode==='teams'&&G.teams?{deal:G.deal,sym,m:SEC[mateOf(id)]||null,card:cd?.k||null,u:cd?.used?1:0,pk:cd?.pk||null,sp:cd?.sp||null,r:HID.tp?.[id]||null,sd:G.sd||0,cb:HID.code?.[teamOf(id)]||{},rh:G.race?(HID.rh?.[teamOf(id)]||[]):null}:{deal:G.deal,sym,card:cd?.k||null,u:cd?.used?1:0,pk:cd?.pk||null,sp:cd?.sp||null};
     const sig=JSON.stringify(body)+'|'+k.n;
     if(ENC[id]?.sig!==sig){
       try{const key=await crypto.subtle.importKey('jwk',{kty:'RSA',n:k.n,e:k.e,alg:'RSA-OAEP-256',ext:true},RSA,false,['encrypt']);
-        ENC[id]={sig,msg:JSON.stringify({type:'you',enc:b64(await crypto.subtle.encrypt(RSA,key,te.encode(JSON.stringify(body))))}),sent:new Set()};
+        /* RSA alone only fits ~190 bytes, so the private data is sealed with a fresh AES key and only that key goes through RSA */
+        const ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),raw=await crypto.subtle.exportKey('raw',ak);
+        ENC[id]={sig,msg:JSON.stringify({type:'you',ek:b64(await crypto.subtle.encrypt(RSA,key,raw)),iv:b64(iv),enc:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,te.encode(JSON.stringify(body))))}),sent:new Set()};
       }catch(e){continue}
     }
     for(const c of clis)if(c.connected&&(only===c||!ENC[id].sent.has(c))){ENC[id].sent.add(c);try{c.publish(TOP()+'p/'+id,ENC[id].msg,{retain:true,qos:1})}catch(e){}}
@@ -2182,13 +2194,14 @@ function hostMsg(id,d){
   if(d.type==='mem'){const o=Array.isArray(d.o)?d.o.slice(0,4).map(x=>x|0):[];fmHit('mem',id,d,o.length===4&&o.every((v,i)=>v===i));return}
   if(d.type==='cup'){fmHit('cup',id,d,(d.c|0)===G?.cup?.ball);return}
   if(d.type==='fmv'){vtHit(id,d);return}
-  if(G?.box&&['guess','target','agree','discuss','endtalk','claim','card','probe','sig','jam','pass','tguess'].includes(d.type))return;
+  if((G?.box||G?.gv)&&['guess','target','agree','discuss','endtalk','claim','card','probe','sig','jam','pass','tguess'].includes(d.type))return;
   if(d.type==='guess')hostGuess(id,d);
   else if(d.type==='target')hostTarget(id,d);
   else if(['agree','discuss','endtalk','claim'].includes(d.type))hostStepMsg(id,d);
   else if(d.type==='card')hostCard(id,d);
   else if(d.type==='vote')hostVote(id,d);
   else if(d.type==='leave')hostLeave(id);
+  else if(d.type==='rguess'){if(TEAMS())raceGuess(id,d)}
   else if(['probe','sig','jam','pass','tguess'].includes(d.type)){if(TEAMS())hostTeams(id,d)}
 }
 /* ---------- turn steps: pick a target -> target agrees or discusses (30 s) -> optional 60 s talk -> guess ---------- */
@@ -2202,7 +2215,7 @@ function stepTo(stage,how){
 }
 function stepClear(){clearTimeout(stepT);if(G)G.step=null}
 function hostTarget(id,m){
-  if(G.phase!=='play'||!SEC||G.pending||G.step||G.cardP||G.box||G.hold)return;
+  if(G.phase!=='play'||!SEC||G.pending||G.step||G.cardP||G.box||G.hold||G.gv)return;
   const g=G.players[G.cur];if(!g||g.pid!==id||m.seq!==G.turn)return;
   const tp=G.players.find(p=>p.pid===m.t);if(!tp||tp.pid===id||tp.out||protOf(tp))return;
   G.sid=(G.sid||0)+1;G.step={id:G.sid,g:id,t:tp.pid,stage:'ask',end:Date.now()+ASK_MS,total:ASK_MS,paused:false};
@@ -2227,6 +2240,14 @@ const CARD_MS=window.SEEDNY_CARD_MS||30000;let cardT=0;
 const rndI=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 function freeSyms(){const used=new Set(Object.values(SEC||{}).map(x=>x.c+'|'+x.s));return (G.colors||[]).flatMap(c=>(G.shapes||[]).map(s=>({c,s}))).filter(x=>!used.has(x.c+'|'+x.s))}
 const targetsFor=id=>alive().filter(p=>p.pid!==id&&!protOf(p));
+/* after a knockout the next turn goes to a random player still in, never the one who just guessed (unless nobody else is left) */
+const rndNext=gi=>{const c=G.players.map((p,i)=>i).filter(i=>i!==gi&&!G.players[i].out);return c.length?c[rndI(c.length)]:gi};
+/* a new ghost votes right away (15 s) before the game moves on; no vote in time means no vote at all */
+const GV_MS=window.SEEDNY_GV_MS||15000;let gvT=0,gvNext=null;
+const GV_ANIM=window.SEEDNY_GV_ANIM??4300;
+function ghostThen(id,next){const p=pOf(id);if(!p||p.why==='left'||HID.votes?.[id]){next();return}gvNext=next;G.gv={pid:id,end:Date.now()+GV_ANIM+GV_MS,total:GV_MS,open:0};gvArm()}
+function gvArm(){clearTimeout(gvT);const v=G?.gv;if(!v)return;const ms=v.end-Date.now();if(!v.open&&ms>v.total){gvT=setTimeout(()=>{if(!G?.gv)return;G.gv.open=1;push();gvArm()},ms-v.total);return}v.open=1;gvT=setTimeout(()=>gvDone(true),Math.max(0,ms))}
+function gvDone(late){clearTimeout(gvT);const v=G?.gv;if(!v)return;G.gv=null;if(late){const p=pOf(v.pid);if(p)p.nov=1}const n=gvNext||(()=>boxBegin('turn'));gvNext=null;if(G.phase==='play')n();push()}
 let missT=0;const MISS_GAP=window.SEEDNY_MISS_GAP??4000;
 function turnStart(n=0,nc=false){
   clearTimeout(cardT);G.cardP=null;delete G.hold;clearTimeout(missT);
@@ -2249,14 +2270,14 @@ function hostCard(id,d){
   const c=HID.cards?.[id],p=pOf(id);
   if(d.skip||!c||c.used||!p){G.cardP=null;clearTimeout(cardT);push();return}
   let t=null,x=null,nk=c.k;const A=armOf(id);
-  if(CARD_T.includes(c.k)){const tp=pOf(d.t);if(!tp||tp.out||tp.pid===id||protOf(tp))return;if(c.k==='redirect'&&!targetsFor(tp.pid).length)return;t=tp.pid}
+  if(CARD_T.includes(c.k)){const tp=pOf(d.t);if(!tp||tp.out||tp.pid===id||protOf(tp))return;if(TEAMS()&&G.teams&&(teamOf(tp.pid)===teamOf(id)||tp.found||c.k==='redirect'))return;if(c.k==='redirect'&&!targetsFor(tp.pid).length)return;t=tp.pid}
   if(c.k==='scout')c.pk={t,s:SEC[t].s};
   else if(c.k==='peek')c.pk={t,c:SEC[t].c};
   else if(c.k==='spy'){const tc=HID.cards?.[t];c.sp={t,k:tc?.k||null,u:tc?.used?1:0}}
-  else if(c.k==='again'){A.again=G.turn;nk='secret'}
+  else if(c.k==='again'){A.again=TEAMS()&&G.tt?G.tt.id:G.turn;nk='secret'}
   else if(c.k==='shield'){A.sh=1;nk='secret'}
   else if(c.k==='mirror'){A.mir=1;nk='secret'}
-  else if(c.k==='life'){p.xl=(p.xl||0)+1}
+  else if(c.k==='life'){if(TEAMS()&&G.teams){const tm=G.T[teamOf(id)];tm.h++;tm.x=(tm.x||0)+1}else p.xl=(p.xl||0)+1}
   else if(c.k==='swap'){const f=freeSyms();if(!f.length)return;SEC[id]=f[rndI(f.length)];p.swapAt=G.log.length;symChanged(id)}
   else if(c.k==='liar'){if(d.lc&&actC().some(z=>z.id===d.lc))x={c:d.lc};else if(d.ls&&actS().includes(d.ls))x={s:d.ls};else return}
   else if(c.k!=='redirect')return;
@@ -2271,8 +2292,8 @@ function hostCard(id,d){
 function award(id,n){G.pts=G.pts||{};G.score=G.score||{};G.pts[id]=(G.pts[id]||0)+n;G.score[id]=(G.score[id]||0)+n}
 function hostVote(id,d){
   const p=pOf(id),tp=pOf(d.t);
-  if(G.phase!=='play'||!p||!p.out||p.why==='left'||HID.votes[id]||!tp||tp.out)return;
-  HID.votes[id]=tp.pid;p.voted=1;push();
+  if(G.phase!=='play'||!p||!p.out||p.why==='left'||HID.votes[id]||!tp||tp.out||G.gv?.pid!==id)return;
+  HID.votes[id]=tp.pid;p.voted=1;gvDone(false);
 }
 function finish(){
   G.phase='over';G.reveal=SEC;clearTimeout(cardT);G.cardP=null;stepClear();
@@ -2329,19 +2350,19 @@ function resolvePending(){
   const m=P;
   const tp=G.players[ti],secret=SEC[tp.pid],combos=[{c:m.c,s:m.s}];if(m.c2)combos.push({c:m.c2,s:m.s});if(m.s2)combos.push({c:m.c,s:m.s2});
   const hit=combos.find(x=>x.c===secret.c&&x.s===secret.s),ok=!!hit,cm=combos.some(x=>x.c===secret.c),sm=combos.some(x=>x.s===secret.s);let gOut=false;
-  const TA=HID.arm?.[tp.pid]||{},sv=!!(ok&&TA.sh),mi=!!(!ok&&TA.mir&&HID.arm?.[g.pid]?.again!==G.turn),ok2=ok&&!sv;
+  const TA=HID.arm?.[tp.pid]||{},fr=HID.arm?.[g.pid]?.free===G.turn,sv=!!(ok&&TA.sh),mi=!!(!ok&&!fr&&TA.mir),ok2=ok&&!sv;
   if(sv){delete TA.sh;tp.cu='shield';const f=freeSyms();if(f.length)SEC[tp.pid]=f[rndI(f.length)];else{const o=SEC[tp.pid];SEC[tp.pid]=SEC[g.pid];SEC[g.pid]=o;g.swapAt=G.log.length;symChanged(g.pid)}tp.swapAt=G.log.length;symChanged(tp.pid)}
   else if(ok){tp.out=true;tp.why='found';tp.by=g.name;tp.rev=secret;tp.outAt=G.outN=(G.outN||0)+1;award(g.pid,1)}
-  else if(!ok&&HID.arm?.[g.pid]?.again===G.turn){}
+  else if(!ok&&fr){}
   else{if(mi){delete TA.mir;tp.cu='mirror'}g.strikes=Math.min(mL(g),g.strikes+(mi?2:1));if(g.strikes>=mL(g)){g.out=true;gOut=true;g.why='strikes';g.rev=SEC[g.pid];g.outAt=G.outN=(G.outN||0)+1}}
   const h=ok?'':cm?'c':sm?'s':'n';
-  const entry={g:g.pid,t:tp.pid,c:hit?hit.c:m.c,s:hit?hit.s:m.s,ok:ok2,sv:sv?1:0,mir:mi?1:0,gOut,h,id:P.id,k:g.strikes,m:mL(g),cl:P.cl||null,tr:P.cl&&ok?(P.cl.c===secret.c&&P.cl.s===secret.s?1:0):null};
+  const entry={g:g.pid,t:tp.pid,c:hit?hit.c:m.c,s:hit?hit.s:m.s,ok:ok2,sv:sv?1:0,mir:mi?1:0,gOut,h,id:P.id,k:g.strikes,m:mL(g),fr:!ok&&fr?1:0,cl:P.cl||null,tr:P.cl&&ok?(P.cl.c===secret.c&&P.cl.s===secret.s?1:0):null};
   if(!ok&&(m.c2||m.s2)){if(m.c2)entry.c2=m.c2;if(m.s2)entry.s2=m.s2;if(cm)entry.hc=secret.c;if(sm)entry.hs=secret.s}
   const ag=!ok&&!gOut&&HID.arm?.[g.pid]?.again===G.turn;if(ag){delete HID.arm[g.pid].again;entry.ag=1;g.cu='again'}
   G.log.push(entry);G.last=entry;G.turn++;
   if(alive().length===1)finish();
-  else if(ag){G.sid=(G.sid||0)+1;G.step={id:G.sid,g:g.pid,t:tp.pid,stage:'guess',end:0,left:0,total:0,paused:false,how:'again'};G.nid=(G.nid||0)+1;G.note={k:'again',p:g.pid,t:tp.pid,id:G.nid,at:G.turn}}
-  else if(ok2||gOut){G.cur=ok2?nextAlive(ti):ti;boxBegin('turn')}
+  else if(ag){G.sid=(G.sid||0)+1;G.step={id:G.sid,g:g.pid,t:tp.pid,stage:'guess',end:0,left:0,total:0,paused:false,how:'again'};armOf(g.pid).free=G.turn;G.nid=(G.nid||0)+1;G.note={k:'again',p:g.pid,t:tp.pid,id:G.nid,at:G.turn}}
+  else if(ok2||gOut){G.cur=ok2?rndNext(G.cur):ti;ghostThen(ok2?tp.pid:g.pid,()=>boxBegin('turn'))}
   else{const tt=G.turn,gc=G.cur;clearTimeout(missT);G.hold=1;const go=()=>{if(!G||G.phase!=='play'||G.turn!==tt||G.cur!==gc||G.pending||G.step||G.cardP){if(G)delete G.hold;return}if(G.brk){missT=setTimeout(go,1000);return}G.cur=G.players[ti]&&!G.players[ti].out?ti:nextAlive(ti);turnStart();push()};missT=setTimeout(go,MISS_GAP)}
   push();
 }
@@ -2364,7 +2385,7 @@ function mergeWait(){
 function toLobby(){
   mergeWait();stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
   G.players=G.players.map(p=>({...p,strikes:0,out:false,kick:0,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,swapAt:0,cu:'',voted:0,xl:0,lie:null}));
-  Object.assign(G,{lrdy:{},dbl:null,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
+  Object.assign(G,{lrdy:{},dbl:null,race:null,sd:0,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
   push();
 }
 function deal(){
@@ -2405,7 +2426,7 @@ function spinFS(host){const S=G.spin,tm=TEAMS()&&G.teams;
 /* ================= TUG OF WAR: who starts =================
    live players split into two sides; phones mash a button; the side with the higher taps-per-player pulls the knot over.
    the winning side splits again until it is 1 v 1; that winner starts. In teams mode it is one round, team vs team. */
-const TUG_SPLIT=window.SEEDNY_TUG_SPLIT||3500,TUG_PULL=window.SEEDNY_TUG_PULL||15000,TUG_WIN=window.SEEDNY_TUG_WIN||3200,TUG_K=7,TUG_DONE=window.SEEDNY_TUG_DONE||4500,TUG_OT=window.SEEDNY_TUG_OT||250;
+const TUG_SPLIT=window.SEEDNY_TUG_SPLIT||3500,TUG_PULL=window.SEEDNY_TUG_PULL||30000,TUG_WIN=window.SEEDNY_TUG_WIN||3200,TUG_K=7,TUG_DONE=window.SEEDNY_TUG_DONE||4500,TUG_OT=window.SEEDNY_TUG_OT||250;
 let tugT=0,tugIv=0,tugTaps={};
 function tugAlive(id){const p=pOf(id);return !!p&&!p.out&&!p.left&&players().some(x=>x.pid===id)}
 function tugSplit(pool){const s=shuffle(pool.slice()),h=Math.ceil(s.length/2);return [s.slice(0,h),s.slice(h)]}
@@ -2674,9 +2695,10 @@ function teamsDeal(){
   const ps=G.players.map(p=>({...p,strikes:0,out:false,kick:0,why:'',by:'',rev:null,outAt:0,found:false,left:false,swapAt:0,shield:false,shieldTurn:0,cu:'',voted:0,xl:0,lie:null}));
   G.colors=COLORS.slice(0,3).map(x=>x.id);G.shapes=SHAPES.slice();G.nsym=null;G.lives=T_HEARTS;
   const combos=shuffle(G.colors.flatMap(c=>G.shapes.map(s=>({c,s}))));SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
-  stepClear();clearTimeout(cardT);clearTimeout(planT);HID={cards:{},votes:{},tp:{},code:{0:{},1:{}}};
+  stepClear();clearTimeout(cardT);clearTimeout(planT);HID={cards:{},votes:{},tp:{},code:{0:{},1:{}},arm:{}};
+  {const K=(Array.isArray(G.cardSet)?G.cardSet.filter(k=>CARD_KINDS.includes(k)):CARD_KINDS).filter(k=>k!=='redirect'),KK=window.SEEDNY_CARD_KIND;if(K.length)ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:K[rndI(K.length)],used:false})}
   G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;G.pending=null;
-  Object.assign(G,{fm:null,tug:null,stp:null,mem:null,cup:null,vt:null,teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,final:null,win:null,winWhy:'',leftBy:null,first:0,
+  Object.assign(G,{fm:null,tug:null,stp:null,mem:null,cup:null,vt:null,teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,race:null,final:null,win:null,winWhy:'',leftBy:null,first:0,
     step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'plan',cur:0,ready:{},plan:{end:Date.now()+INTRO_MS+PLAN_MS,total:PLAN_MS}});
   push();playIntro(true);planArm();
 }
@@ -2695,9 +2717,12 @@ function tTurn(a){
   let sc;if(f.length===1)sc=f[0];else{sc=m[G.T[a].r%2];G.T[a].r++}
   G.turn++;G.T[a].n++;
   G.tt={id:G.turn,team:a,sc,hu:m.find(x=>x!==sc),stage:'probe',probe:null,sig:null,jam:false,jamBy:null};
+  for(const id of m)if(HID.arm?.[id]?.mir)delete HID.arm[id].mir;
+  clearTimeout(cardT);G.cardP=null;const off=[G.tt.sc,G.tt.hu].find(id=>{const c=HID.cards?.[id];return c&&!c.used});
+  if(off){G.cardP={pid:off,end:Date.now()+CARD_MS,total:CARD_MS};cardArm()}
 }
 function hostTeams(id,d){
-  const tt=G.tt;if(G.phase!=='play'||!tt||G.pending||d.seq!==tt.id)return;
+  const tt=G.tt;if(G.phase!=='play'||!tt||G.pending||G.cardP||d.seq!==tt.id)return;
   const live=G.teams[1-tt.team].filter(x=>!pOf(x)?.found);
   if(d.type==='probe'){
     if(id!==tt.sc||tt.stage!=='probe'||!live.includes(d.t))return;
@@ -2721,16 +2746,21 @@ function hostTeams(id,d){
     if(id!==tt.hu||tt.stage!=='hunt'||!live.includes(d.t)||!G.colors.includes(d.c)||!G.shapes.includes(d.s))return;
     G.rid=(G.rid||0)+1;G.pending={g:id,t:d.t,c:d.c,s:d.s,id:G.rid,tm:1};push();setTimeout(resolvePending,SUSPENSE)}
 }
+const tMax=a=>T_HEARTS+(G.T?.[a]?.x||0);
 function tResolve(){
   const P=G.pending,tt=G.tt;G.pending=null;
   if(G.phase!=='play'||!tt||P.g!==tt.hu||!SEC[P.t]){push();return}
-  const tp=pOf(P.t),s=SEC[P.t],ok=s.c===P.c&&s.s===P.s,a=tt.team;
-  if(ok){tp.found=true;tp.rev=s;tp.by=nameOf(P.g);award(P.g,1)}else G.T[a].h=Math.max(0,G.T[a].h-1);
+  const tp=pOf(P.t),s=SEC[P.t],ok=s.c===P.c&&s.s===P.s,a=tt.team,TA=HID.arm?.[P.t]||{},fr=!!tt.free;
+  const agOwn=[tt.sc,tt.hu].find(id=>HID.arm?.[id]?.again===tt.id),sv=!!(ok&&TA.sh),mi=!!(!ok&&!fr&&TA.mir),ok2=ok&&!sv;
+  if(sv){delete TA.sh;tp.cu='shield';const f=freeSyms();if(f.length){SEC[P.t]=f[rndI(f.length)];tp.swapAt=G.log.length;symChanged(P.t)}}
+  else if(ok){tp.found=true;tp.rev=s;tp.by=nameOf(P.g);award(P.g,1)}
+  else if(!fr){if(mi){delete TA.mir;tp.cu='mirror'}G.T[a].h=Math.max(0,G.T[a].h-(mi?2:1))}
   const h=ok?'':s.c===P.c?'c':s.s===P.s?'s':'n';
-  const entry={g:P.g,t:P.t,c:P.c,s:P.s,ok,h,id:P.id,tm:1,team:a,k:G.T[a].h,m:T_HEARTS};
+  const entry={g:P.g,t:P.t,c:P.c,s:P.s,ok:ok2,sv:sv?1:0,mir:mi?1:0,fr:!ok&&fr?1:0,h,id:P.id,tm:1,team:a,k:G.T[a].h,m:tMax(a)};
   G.log.push(entry);G.last=entry;
-  G.tlog.push({team:a,sc:tt.sc,hu:tt.hu,pr:tt.probe,e:tt.jam?-1:tt.sig,res:ok?'ok':'no',t:P.t,c:P.c,s:P.s,h});
-  if(ok)boxBegin('team');else tAfter();push();
+  G.tlog.push({team:a,sc:tt.sc,hu:tt.hu,pr:tt.probe,e:tt.jam?-1:tt.sig,res:ok2?'ok':sv?'sv':'no',t:P.t,c:P.c,s:P.s,h});
+  if(!ok&&!fr&&agOwn&&G.T[a].h>0){delete HID.arm[agOwn].again;entry.ag=1;HID.cards[agOwn]&&(pOf(agOwn).cu='again');G.turn++;tt.id=G.turn;tt.stage='hunt';tt.free=1;G.nid=(G.nid||0)+1;G.note={k:'again',p:P.g,t:P.t,id:G.nid,at:G.turn};push();return}
+  if(ok2)boxBegin('team');else tAfter();push();
 }
 // after a team's turn: hearts gone, opponents all uncovered (with a last turn for the team that started second), or next team
 function tAfter(){
@@ -2744,14 +2774,27 @@ function tAfter(){
     return tFinish(a,G.sd?'sd':'both')}
   tTurn(b);
 }
+/* decider: new symbols, then both teams guess at the same time on their phones; the first right guess wins */
+const RACE_CD=window.SEEDNY_RACE_CD||3000;
 function tSudden(){
   G.sd=(G.sd||0)+1;const combos=shuffle(G.colors.flatMap(c=>G.shapes.map(s=>({c,s}))));
-  G.players.forEach((p,i)=>{SEC[p.pid]=combos[i];p.found=false;p.rev=null;p.by='';p.swapAt=G.log.length});
-  HID.tp={};G.T.forEach(x=>{x.n=0});G.first=1-(G.first||0);G.final=null;
-  tTurn(G.first);G.nid=(G.nid||0)+1;G.note={k:'sd',id:G.nid,at:G.turn};sfx('bell');
+  G.players.forEach((p,i)=>{SEC[p.pid]=combos[i];p.found=false;p.rev=null;p.by='';p.swapAt=G.log.length;symChanged(p.pid)});
+  HID.tp={};HID.rh={0:[],1:[]};HID.rcd={};G.T.forEach(x=>{x.n=0});G.final=null;G.tt=null;G.cardP=null;clearTimeout(cardT);
+  G.race={id:G.sd,n:[0,0]};G.turn++;G.nid=(G.nid||0)+1;G.note={k:'sd',id:G.nid,at:G.turn};sfx('bell');
+}
+function raceGuess(id,d){
+  const R=G.race,my=teamOf(id),p=pOf(id);if(G.phase!=='play'||!R||my<0||!p||d.r!==R.id)return;
+  if(!oppsOf(id).includes(d.t)||!G.colors.includes(d.c)||!G.shapes.includes(d.s))return;
+  const now=Date.now();if(now-(HID.rcd[id]||0)<RACE_CD-200)return;HID.rcd[id]=now;
+  const s=SEC[d.t],ok=s.c===d.c&&s.s===d.s,h=ok?'':s.c===d.c?'c':s.s===d.s?'s':'n';
+  R.n[my]++;
+  if(ok){const tp=pOf(d.t);tp.found=true;tp.rev=s;tp.by=p.name;award(id,1);
+    G.rid=(G.rid||0)+1;const entry={g:id,t:d.t,c:d.c,s:d.s,ok:true,h,id:G.rid,tm:1,team:my,k:G.T[my].h,m:T_HEARTS,race:1};G.log.push(entry);G.last=entry;
+    G.race=null;tFinish(my,'sd');push();return}
+  HID.rh[my]=(HID.rh[my]||[]).concat({by:id,t:d.t,c:d.c,s:d.s,h}).slice(-40);sfx('ping');push();
 }
 function tFinish(w,why){
-  G.phase='over';G.win=w;G.winWhy=why;G.reveal=SEC;G.tt=null;G.final=null;G.plan=null;G.outN=(G.outN||0)+1;clearTimeout(planT);
+  G.race=null;G.phase='over';G.win=w;G.winWhy=why;G.reveal=SEC;G.tt=null;G.final=null;G.plan=null;G.outN=(G.outN||0)+1;clearTimeout(planT);
   for(const id of G.teams[w])award(id,3);
 }
 function tLeave(id,kick){
@@ -2767,6 +2810,7 @@ function brkStart(ms){
   const st=G.step;if(st&&!st.paused&&st.end){st.left=Math.max(0,st.end-now);st.paused=true;st.brkP=1;clearTimeout(stepT)}
   if(G.cardP){G.cardP.frz=Math.max(0,G.cardP.end-now);G.cardP.end=now+1e9;clearTimeout(cardT)}
   if(G.plan){G.plan.frz=Math.max(0,G.plan.end-now);G.plan.end=now+1e9;clearTimeout(planT)}
+  if(G.gv){G.gv.frz=Math.max(0,G.gv.end-now);G.gv.end=now+1e9;clearTimeout(gvT)}
   closeModal();push();
 }
 function brkEnd(){
@@ -2774,7 +2818,8 @@ function brkEnd(){
   const st=G.step;if(st&&st.brkP){st.end=now+(st.left||0);st.paused=false;delete st.brkP}
   if(G.cardP&&G.cardP.frz!=null){G.cardP.end=now+G.cardP.frz;delete G.cardP.frz}
   if(G.plan&&G.plan.frz!=null){G.plan.end=now+G.plan.frz;delete G.plan.frz}
-  push();if(G.step)stepArm();if(G.cardP)cardArm();if(G.plan)planArm();if(G.tug)tugArm();
+  if(G.gv&&G.gv.frz!=null){G.gv.end=now+G.gv.frz;delete G.gv.frz}
+  push();if(G.step)stepArm();if(G.cardP)cardArm();if(G.plan)planArm();if(G.gv)gvArm();if(G.tug)tugArm();
 }
 const brkLeft=()=>{const b=G?.brk;if(!b||!b.end)return 0;return Math.max(0,(role==='host'?b.end:brkEndLocal)-Date.now())};
 const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -2833,7 +2878,7 @@ async function loadIdent(){
   }
   pid=await idOf(ident.k);
 }
-let rungTurn='';let cl={c:null,s:null},rungKey='',myCard=null,swapped=false,cardEndLocal=0,rungId=0,stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
+let rungTurn='',gvEndLocal=0;let cl={c:null,s:null},rungKey='',myCard=null,swapped=false,cardEndLocal=0,rungId=0,stepEndLocal=0,gameClosed=false,bi=0,tries=0,gotState=false,hostOn=null,symBox=null,pingT=0,lostAt=0;
 function applySym(){const ok=symBox&&G&&G.phase!=='lobby'&&symBox.deal===G.deal&&players().some(p=>p.pid===pid);mySym=ok?symBox.sym:null;myMate=ok&&symBox.m&&okC(symBox.m.c)&&okS(symBox.m.s)?symBox.m:null;myCard=ok&&symBox.card?{k:symBox.card,u:!!symBox.u,pk:symBox.pk||null,sp:symBox.sp||null}:null}
 function phoneNet(){
   const was=net;
@@ -2883,6 +2928,7 @@ async function phoneMsg(k,raw){
       const prev=G;G=d.G;
       if(G.step&&!G.step.paused)stepEndLocal=Date.now()+(G.step.left||0);
       if(G.cardP)cardEndLocal=Date.now()+(G.cardP.left||0);
+      if(G.gv)gvEndLocal=Date.now()+(G.gv.left||0);
       if(G.plan)planEndLocal=Date.now()+(G.plan.left||0);
       if(G.brk?.end)brkEndLocal=Date.now()+(G.brk.left||0);
       if(G.tt){const tt=G.tt,rk=tt.id+':'+tt.stage;if(rk!==rungKey&&((tt.sc===pid&&tt.stage==='probe')||(tt.hu===pid&&tt.stage==='hunt'))){rungKey=rk;chosenBell()}}
@@ -2890,7 +2936,8 @@ async function phoneMsg(k,raw){
       if(prev&&G.phase==='play'&&!(TEAMS()&&G.teams)&&players()[G.cur]?.pid===pid&&!players()[G.cur].out){const tk=G.deal+':'+G.turn;if(tk!==rungTurn){rungTurn=tk;chosenBell()}}
       if(prev&&G.deal!==prev.deal&&['wheel','plan'].includes(G.phase))playIntro(true);
       {const N=G.note;if(N&&N.id!==cpSeen){const fresh=!!prev&&prev.note?.id!==N.id&&cpSeen!==-1;cpSeen=N.id;const ck=['scout','peek','spy','life','swap','liar','redirect','secret'];if(fresh&&role==='phone'&&ck.includes(N.k)){if(N.p===pid)cardPop={me:1,t:N.t,x:N.x,id:N.id};else if(N.t===pid&&N.k!=='secret')cardPop={me:0,k:N.k,p:N.p,id:N.id};if(cardPop?.id===N.id&&!cardPop.me)chosenBell()}}else if(!N&&cpSeen===-1)cpSeen=0}
-      if(role==='phone'&&prev&&G.phase==='play'&&prev.deal===G.deal){const was=prev.players?.find(x=>x.pid===pid),now=G.players?.find(x=>x.pid===pid);if(was&&now&&!was.out&&now.out&&now.why!=='left'&&now.why!=='kick'){clearTimeout(ghostT);ghostT=setTimeout(()=>{const me=G?.players?.find(x=>x.pid===pid);if(G?.phase==='play'&&me?.out&&!me.voted){ghostPop=true;chosenBell();render()}},4200)}}
+      if(role==='phone'&&prev&&G.phase==='play'&&prev.deal===G.deal){const was=prev.players?.find(x=>x.pid===pid),now=G.players?.find(x=>x.pid===pid);if(was&&now&&!was.out&&now.out&&now.why!=='left'&&now.why!=='kick'){clearTimeout(ghostT);ghostT=setTimeout(()=>{const me=G?.players?.find(x=>x.pid===pid);if(G?.phase==='play'&&me?.out&&!me.voted&&!ghostPop){ghostPop=true;chosenBell();render()}},4200)}}
+      if(role==='phone'&&G.gv?.open&&G.gv.pid===pid&&!ghostPop&&!G.players?.find(x=>x.pid===pid)?.voted){ghostPop=true;chosenBell()}
       if(role==='phone'&&G.spin&&!G.spin.res&&!spinSeen[G.spin.id]){spinT0(G.spin);if(prev)sfx('spin',{from:G.spin.from,to:G.spin.to,n:G.spin.n,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches})}
       if(G.nudge&&G.nudge.pid===pid&&G.nudge.id!==nudgeSeen){const fresh=!!prev&&prev.nudge?.id!==G.nudge.id;nudgeSeen=G.nudge.id;if(fresh&&role==='phone'){chosenBell();nudgeShow()}}
       if(G.lang&&G.lang!==savedLang)setLang(G.lang);
@@ -2902,7 +2949,8 @@ async function phoneMsg(k,raw){
     phoneNet();render();
   }
   else if(k==='p/'+pid&&d.type==='you'&&typeof d.enc==='string'){
-    try{const o=JSON.parse(td.decode(await crypto.subtle.decrypt(RSA,ident.dk,unb64(d.enc))));
+    try{let plain;if(typeof d.ek==='string'&&typeof d.iv==='string'){const ak=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt(RSA,ident.dk,unb64(d.ek)),{name:'AES-GCM'},false,['decrypt']);plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(d.iv)},ak,unb64(d.enc))}else plain=await crypto.subtle.decrypt(RSA,ident.dk,unb64(d.enc));
+      const o=JSON.parse(td.decode(plain));
       if(o?.r&&typeof o.r.t==='string'&&o.r.n){const key=o.deal+':'+(o.sd||0);let st=store.get('seedny-probes');if(!st||st.key!==key)st={key,list:[]};if(!st.list.some(x=>x.n===o.r.n)){st.list.push(o.r);store.set('seedny-probes',st)}}
       if(o?.sym&&okC(o.sym.c)&&okS(o.sym.s)){if(symBox&&symBox.deal===o.deal&&(symBox.sym.c!==o.sym.c||symBox.sym.s!==o.sym.s))swapped=true;if(symBox?.deal!==o.deal)swapped=false;symBox=o;applySym();render()}}catch(e){}
   }
@@ -2940,12 +2988,12 @@ function wheelSVG(){
 function lastHTML(){
   const Ls=G?.last;if(!Ls)return '';
   const tn=esc(nameOf(Ls.t)),gn=esc(nameOf(Ls.g)),s=glab(Ls);
-  const line=Ls.tm?(Ls.ok?`<strong class="good">${t('tFound')}</strong>${t('tFoundLine',tn,s,gn)}`:`<strong class="bad">${t('wrong')}</strong>${t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k)}`)
+  const line=Ls.sv?`<strong class="good">${t('svH')}</strong>${t('svLine',tn,s,gn)}`:Ls.tm?(Ls.ok?`<strong class="good">${t('tFound')}</strong>${t('tFoundLine',tn,s,gn)}`:`<strong class="bad">${t('wrong')}</strong>${t('tWrongLine',tn,s,esc(tName(Ls.team)),Ls.k)}`)
     :Ls.sv?`<strong class="good">${t('svH')}</strong>${t('svLine',tn,s,gn)}`
     :Ls.ok?`<strong class="good">${t('correct')}</strong>${t('correctLine',tn,s)}`
     :Ls.gOut?`<strong class="bad">${t('wrong2')}</strong>${t('wrong2Line',tn,s,gn)}`
     :`<strong class="bad">${t('wrong')}</strong>${t('wrongLine',tn,s,gn,Ls.k??1,Ls.m??2)}`;
-  const xL=(Ls.mir?`<div class="small-note cardfx">${t('mirLine',gn)}</div>`:'')+(Ls.ag?`<div class="small-note cardfx">${t('agLine',gn)}</div>`:'');const clL=xL+(Ls.cl?`<div class="small-note">${t(Ls.tr==null?'claimSaid':Ls.tr?'claimTrue':'claimLie',tn,lab(Ls.cl.c,Ls.cl.s))}</div>`:'');
+  const xL=(Ls.mir?`<div class="small-note cardfx">${t('mirLine',gn)}</div>`:'')+(Ls.ag?`<div class="small-note cardfx">${t('agLine',gn)}</div>`:'')+(Ls.fr?`<div class="small-note cardfx">${t('agFree',gn)}</div>`:'');const clL=xL+(Ls.cl?`<div class="small-note">${t(Ls.tr==null?'claimSaid':Ls.tr?'claimTrue':'claimLie',tn,lab(Ls.cl.c,Ls.cl.s))}</div>`:'');
   return `<div class="result"><span class="mini">${sym(Ls.c,Ls.s)}</span>${sym2(Ls)?`<span class="mini">${sym2(Ls)}</span>`:''}<div><span>${t('guessed',gn,tn)}</span>${line}${clL}${Ls.ok||Ls.sv?'':`<div>${hintHTML(Ls)}</div>`}</div></div>`;
 }
 function lastBox(){const L=G?.last;if(!L)return '';return `<div class="lastbox ${L.ok?'ok':'no'}"><div class="lbh">${t('lastG')}</div>${lastHTML()}</div>`}
@@ -2959,8 +3007,8 @@ const logN=()=>(TEAMS()&&G?.teams)?(G.tlog?.length||0):(G?.log?.length||0);
 const logModalHTML=()=>`${xBtn()}<div data-logm><h2 id="mt">📜 ${t('logHead')} (${logN()})</h2>${G?.last?lastBox():`<p class="small-note">${t('logNone')}</p>`}${logN()?`<h3 class="logh">${t('logAll')}</h3>${(TEAMS()&&G?.teams)?`<ul class="log tlog">${G.tlog.slice().reverse().map(tlogLine).join('')}</ul>`:logItems()}`:''}</div>`;
 const logBtn=()=>`<button type="button" class="logbtn" data-a="logOpen" aria-label="${t('logHead')}"><span aria-hidden="true">📜</span><b>${t('logHead')}</b><i>${logN()}</i></button>`;
 function turnBarHTML(){if(!G||G.phase!=='play')return '';const c=players()[G.cur];
-  if(TEAMS()&&G.teams){const pend=G.pending?`<p class="tbpend">${t('thinks',esc(nameOf(G.pending.g)),esc(nameOf(G.pending.t)))}</p>`:'';return `<section class="turnbar tbt" style="--tc:${tColor(G.tt?.team??0)}">${noteHTML()}<div class="tbmain">${tTurnHTML()}${pend}</div>${logBtn()}</section>`}
-  const body=G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<div class="stepinfo tbidle"><span class="tbl">${t('nowGuessing')}</span>${avTag(c,'lg')}<b class="tbn">${esc(c?.name||'')}</b><span class="small-note">${t('pickOnPhone',esc(c?.name||''))}</span></div>`;
+  if(TEAMS()&&G.teams){const pend=G.pending?`<p class="tbpend">${t('thinks',esc(nameOf(G.pending.g)),esc(nameOf(G.pending.t)))}</p>`:'';return `<section class="turnbar tbt" style="--tc:${tColor(G.tt?.team??0)}">${noteHTML()}<div class="tbmain">${G.race?raceBar():G.cardP?cardWaitHTML():tTurnHTML()}${pend}</div>${logBtn()}</section>`}
+  const body=G.gv?`<div class="stepinfo">${avTag(pOf(G.gv.pid),'lg')}<p><b>${t('gvWait',esc(nameOf(G.gv.pid)))}</b> <span class="tpill"><b data-gvcd>${Math.ceil(gvLeft()/1000)}</b></span></p><div class="cbar"><i style="--p:${(gvLeft()/(G.gv.total||1)).toFixed(3)};animation-duration:${gvLeft()}ms"></i></div></div>`:G.cardP?cardWaitHTML():G.step?stepInfoHTML():`<div class="stepinfo tbidle"><span class="tbl">${t('nowGuessing')}</span>${avTag(c,'lg')}<b class="tbn">${esc(c?.name||'')}</b><span class="small-note">${t('pickOnPhone',esc(c?.name||''))}</span></div>`;
   return `<section class="turnbar">${noteHTML()}<div class="tbmain">${body}</div>${logBtn()}</section>`}
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}">
@@ -3063,7 +3111,7 @@ document.getElementById('mbody').addEventListener('click',e=>{
   G.mode=b.dataset.gm==='teams'?'teams':null;store.set('seedny-gmode',G.mode);closeModal();push();
 });
 let tSel=null;
-function openCustom(){const c=CUS(),mp=c?.maxP||G.plMax||MAXP;cdraft={on:!!c,lives:c?.lives||livesFor(Math.min(mp,Math.max(6,players().length))),maxP:Math.max(mp,players().length,2),colors:(c?.colors||COLORS.map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice()).slice(),cards:Array.isArray(G.cardSet)?G.cardSet.slice():CARD_KINDS.slice(),box:!G.noBox};openModal(customHTML());mbody.classList.add('cusw')}
+function openCustom(){const c=CUS(),mp=c?.maxP||G.plMax||MAXP;cdraft={on:!!c,lives:c?.lives||livesFor(Math.min(mp,Math.max(2,players().length))),maxP:Math.max(mp,players().length,2),colors:(c?.colors||COLORS.map(x=>x.id)).slice(),shapes:(c?.shapes||SHAPES.slice()).slice(),cards:Array.isArray(G.cardSet)?G.cardSet.slice():CARD_KINDS.slice(),box:!G.noBox};openModal(customHTML());mbody.classList.add('cusw')}
 function customHTML(){
   const d=cdraft,k=d.colors.length*d.shapes.length,joined=players().length,minP=Math.max(2,joined),ok=d.maxP>=minP&&(!d.on||(k>=d.maxP&&d.colors.length>=2&&d.shapes.length>=2));
   const stp=(lab,dm,dp,val,d1,d2,ex='')=>`<div class="cstep"><p class="step">${lab}</p><div class="stepper" dir="ltr"><button class="ghost" data-c="${dm}" ${d1?'disabled':''} aria-label="−">−</button><b aria-live="polite">${val}</b><button class="ghost" data-c="${dp}" ${d2?'disabled':''} aria-label="+">+</button>${ex}</div></div>`;
@@ -3102,6 +3150,7 @@ function cardCdHTML(big){const ms=cardLeft(),C=276.5;
 setInterval(()=>{const c=G?.cardP;if(!c)return;const ms=cardLeft(),sec=Math.ceil(ms/1000),C=276.5;
   document.querySelectorAll('[data-ccd]').forEach(e=>{if(e.textContent!==String(sec))e.textContent=sec});
   document.querySelectorAll('[data-cring]').forEach(e=>e.style.strokeDashoffset=(C*(1-ms/(c.total||1))).toFixed(1))},200);
+setInterval(()=>{if(!G?.gv)return;const sec=String(Math.ceil(gvLeft()/1000));document.querySelectorAll('[data-gvcd]').forEach(e=>{if(e.textContent!==sec)e.textContent=sec})},250);
 const MIRI='<svg class="miri" viewBox="6 0 52 64" aria-hidden="true"><rect x="27" y="44" width="10" height="19" rx="5" fill="#7a4a1d"/><rect x="24" y="42" width="16" height="6" rx="3" fill="#b8862f"/><ellipse cx="32" cy="23" rx="23" ry="22" fill="#d4a63a" stroke="#7a5a14" stroke-width="2"/><ellipse cx="32" cy="23" rx="17.5" ry="16.5" fill="#9ad8ff"/><ellipse cx="32" cy="23" rx="17.5" ry="16.5" fill="url(#mirg)"/><defs><linearGradient id="mirg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f7ff"/><stop offset="1" stop-color="#4fa8e0"/></linearGradient></defs><path d="M21 27 L33 11 M25 33 L41 13" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".95"/></svg>';
 const cIc=k=>CARDTH[G?.theme]?.[k]?.ic||CARDIC[k];
 const CARDIC={scout:'🔦',spy:'👁️',again:'🎯',shield:'🛡️',mirror:MIRI,life:'❤️',swap:'🔄',liar:'🎭',redirect:'⏭️',peek:'🎨',double:'✌️',secret:'🤫'};
@@ -3125,7 +3174,7 @@ let cardYesK='';const cardKey=()=>G?.cardP?G.turn+':'+G.cardP.end:'';
 function actWin(html,_,key){if(!html)return '';return `<div class="actov" data-ak="${esc(key||'')}"><div class="actbox" role="dialog" aria-modal="true">${html}</div></div>`}
 function cardUI(){
   if(!myCard)return `<section class="card hand"><p>${t('gettingSym')}</p></section>`;
-  const k=myCard.k,need=CARD_T.includes(k),liar=k==='liar',opps=players().filter(p=>!p.out&&p.pid!==pid);
+  const k=myCard.k,need=CARD_T.includes(k),liar=k==='liar',opps=TEAMS()&&G.teams?oppsOf(pid).map(pOf).filter(p=>p&&!p.found):players().filter(p=>!p.out&&p.pid!==pid);
   const okT=p=>!protOf(p)&&(k!=='redirect'||targetsFor(p.pid).length>0);
   if(pick.pk&&!opps.some(p=>p.pid===pick.pk&&okT(p)))pick.pk=null;
   const lx=pick.lc?{c:pick.lc}:pick.ls?{s:pick.ls}:null;
@@ -3150,8 +3199,9 @@ function ghostUI(mine){
   const opts=alive();
   return `<section class="card hand ghostc"><div class="ghostic">👻</div><h2>${t('ghostH')}</h2><p>${t('youOutP',esc(whyText(mine)))}</p>
   ${mine.voted||vt?`<p><b>${t('voted',esc(nameOf(vt)))}</b></p><p class="url">${t('votedP')}</p>`
-   :`<p>${t('voteP')}</p><div class="opps">${opts.map(p=>`<button class="opp" data-a="vote" data-u="${esc(p.pid)}"><span class="nm">${nmRow(p)}</span></button>`).join('')}</div>`}</section>`;
+   :mine.nov||G.gv?.pid!==pid?`<p class="url">${t('gvLate')}</p>`:`<p>${t('voteP')}</p><div class="opps">${opts.map(p=>`<button class="opp" data-a="vote" data-u="${esc(p.pid)}"><span class="nm">${nmRow(p)}</span></button>`).join('')}</div>`}</section>`;
 }
+const gvLeft=()=>{const v=G?.gv;if(!v)return 0;if(v.frz!=null)return Math.min(v.total,v.frz);return Math.min(v.total,Math.max(0,(role==='host'?v.end:gvEndLocal)-Date.now()))};
 function scoreHTML(){
   const sc=G.score||{},pt=G.pts||{};if(!Object.keys(sc).length&&!Object.keys(pt).length)return '';
   const rows=players().slice().sort((a,b)=>(sc[b.pid]||0)-(sc[a.pid]||0));
@@ -3182,7 +3232,7 @@ setInterval(()=>{const p=G?.plan;if(!p)return;const ms=planLeft(),sec=Math.ceil(
   document.querySelectorAll('[data-pcd]').forEach(e=>{if(e.textContent!==String(sec))e.textContent=sec});
   document.querySelectorAll('[data-pring]').forEach(e=>e.style.strokeDashoffset=(C*(1-ms/(p.total||1))).toFixed(1))},200);
 const tColor=i=>TEAMC[i]?.hex||'#888';
-const tHearts=i=>{const h=G.T?.[i]?.h??T_HEARTS;return `<span class="strikes" aria-label="${t('tHeartsAria',h,T_HEARTS)}">${Array.from({length:T_HEARTS},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<h?'full':'lost'}">${HEART}</svg>`).join('')}</span>`};
+const tHearts=i=>{const h=G.T?.[i]?.h??T_HEARTS,mx=Math.max(h,tMax(i));return `<span class="strikes" aria-label="${t('tHeartsAria',h,mx)}">${Array.from({length:mx},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<h?'full':'lost'}">${HEART}</svg>`).join('')}</span>`};
 const shList=x=>String(x||'').split('').map(i=>shName(G.shapes[+i])).join(L()==='ar'?'، ':', ');
 const probePub=(pr,scId)=>pr?(pr.k==='c'?t('tPubC',esc(nameOf(scId)),esc(nameOf(pr.t))):t('tPubS',esc(nameOf(scId)),esc(nameOf(pr.t)),shList(pr.x))):'';
 const probeRes=r=>{const tn=esc(nameOf(r.t));
@@ -3199,14 +3249,14 @@ function tTurnHTML(){
 }
 function tlogLine(r){
   const e=r.e===-1?'🌫️':r.e!=null?SIGS[r.e]:'–';
-  const res=r.res==='pass'?t('tLogPass',esc(nameOf(r.hu))):t('logLine',esc(nameOf(r.hu)),esc(nameOf(r.t)),lab(r.c,r.s),r.res==='ok')+(r.res==='ok'?'':' '+hintHTML(r));
+  const res=r.res==='pass'?t('tLogPass',esc(nameOf(r.hu))):t('logLine',esc(nameOf(r.hu)),esc(nameOf(r.t)),lab(r.c,r.s),r.res==='ok'||r.res==='sv')+(r.res==='sv'?' 🛡️':r.res==='ok'?'':' '+hintHTML(r));
   return `<li><span class="tdot" style="background:${tColor(r.team)}"></span><span class="tsig">${e}</span><span>${r.pr?probePub(r.pr,r.sc)+' · ':''}${res}</span></li>`;
 }
 function tTableHTML(){
   const T=teamsOf();if(!T)return '';const tt=G.tt;
   const col=i=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b>${G.T?tHearts(i):''}</div>
    ${T[i].map(id=>{const p=pOf(id);if(!p)return '';
-     const rl=tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?t('tScout'):t('tHunter')}</span>`:'';
+     const rl=(tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?t('tScout'):t('tHunter')}</span>`:'')+(p.found?'':peekTag(p));
      return `<div class="trow2${p.found?' found':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'',`<span class="nmsub">${rl}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span>`)}</span><span class="nots">${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:hintSlots(id)}${kickBtn(p)}</span></div>`}).join('')}
    ${G.T?`<span class="tag jamt${G.T[i].jam?'':' used'}">${G.T[i].jam?t('tJamOk'):t('tJamDone')}</span>`:''}</div>`;
   return `<section class="card"><h2>${t('tTeamsH')}</h2><div class="tcols">${col(0)}${col(1)}</div>
@@ -3284,6 +3334,18 @@ function defendUI(slim){
   if(slim)return can?`<section class="card hand"><p>${t('tDefendP')}</p><button class="big jambtn" data-a="jam">${t('tJamBtn')}</button><p class="url">${t('tJamP')}</p></section>`:'';
   return `<section class="card hand">${tTurnHTML()}<p>${t('tDefendP')}</p>${can?`<button class="big jambtn" data-a="jam">${t('tJamBtn')}</button><p class="url">${t('tJamP')}</p>`:G.T[my]?.jam?'':`<p class="url">${t('tJamUsed')}</p>`}</section>`;
 }
+let raceAt=0;
+const raceBar=()=>`<div class="tturn race"><div class="tthead"><span class="tag sdt">${t('tSdTag')}</span><h2>⚡ ${t('rcBigH')}</h2></div><p class="tstage">${t('rcBigP')}</p><div class="rcn">${[0,1].map(i=>`<span style="--tc:${tColor(i)}"><b>${esc(tName(i))}</b> ${t('rcN',G.race.n[i])}</span>`).join('')}</div></div>`;
+function raceUI(){const R=G.race,opps=oppsOf(pid).map(pOf).filter(Boolean),rh=(symBox&&symBox.deal===G.deal&&symBox.rh)||[];
+  if(pick.rid!==R.id){pick={t:null,c:null,s:null,rid:R.id,tid:pick.tid}}
+  if(pick.t&&!opps.some(p=>p.pid===pick.t))pick.t=null;
+  const cd=Math.max(0,RACE_CD-(Date.now()-raceAt)),ready=pick.t&&pick.c&&pick.s&&!cd;
+  return `<section class="card race"><h2>⚡ ${t('rcH')}</h2><p class="small-note">${t('rcP')}</p>
+   <p class="step">${t('tStepT')}</p><div class="opps">${opps.map(p=>`<button class="opp" data-a="t" data-u="${esc(p.pid)}" aria-pressed="${pick.t===p.pid}"><span class="nm">${nmRow(p)}</span></button>`).join('')}</div>
+   <p class="step">${t('step2')}</p><div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${pick.c===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
+   <p class="step">${t('step3')}</p><div class="pick">${actS().map(x=>`<button data-a="s" data-v="${x}" aria-pressed="${pick.s===x}">${icon(x)}${shName(x)}</button>`).join('')}</div>
+   <button class="big gbtn" data-a="rguess" ${ready?'':'disabled'}>${cd?t('rcWait',Math.ceil(cd/1000)):pick.c&&pick.s?`<span class="mini">${sym(pick.c,pick.s)}</span>${t('makeGuess')}: ${lab(pick.c,pick.s)}`:t('makeGuess')}</button>
+   ${rh.length?`<h3 class="logh">${t('rcLog')}</h3><ul class="log">${rh.slice().reverse().map(r=>`<li>${t('logLine',esc(nameOf(r.by)),esc(nameOf(r.t)),lab(r.c,r.s),false)} ${hintHTML(r)}</li>`).join('')}</ul>`:''}</section>`}
 function tPhoneView(nc,mine){
   const my=teamOf(pid),tt=G.tt;let main='',win='';
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}</div><div class="ovB">${scoreHTML()}${tRevealHTML()}</div></div>`;
@@ -3295,8 +3357,10 @@ function tPhoneView(nc,mine){
   else if(G.phase==='wheel'&&G.cup)main=cupPhoneHTML();
   else if(G.phase==='wheel'&&G.vt)main=vtPhoneHTML();
   else if(G.phase==='wheel')main=G.fm==='wheel'?spinFS(false):`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('tWhoFirst')}</p></section>`;
+  else if(G.phase==='play'&&G.race)win=actWin(raceUI(),0,'race'+G.race.id);
   else if(G.phase==='play'&&tt){
     if(G.pending)main='';
+    else if(G.cardP){if(G.cardP.pid===pid)win=actWin(cardUI(),0,'card'+(cardYesK===cardKey()?'2':'1'))}
     else if(tt.team===my){
       if(pid===tt.sc)win=tt.stage==='probe'?actWin(probeUI(),0,'probe'):tt.stage==='signal'?actWin(signalUI(),0,'signal'):'';
       else win=tt.stage==='hunt'?actWin(huntUI(),0,'hunt'):'';
@@ -3444,7 +3508,7 @@ function phoneView(){
     else if(mine.out)main=`<section class="card hand"><h2>${t('youLeft')}</h2><p>${t('youLeftP')}</p></section>`;
     else if(G.cardP&&G.cardP.pid===pid)win=actWin(cardUI(),0,'card'+(cardYesK===cardKey()?'2':'1'));
     else if(G.cardP)main='';
-    else if(G.cur===mi){const st=G.step;if(sentTurn!==G.turn&&(st?st.stage==='guess':!G.pending&&!G.box&&!G.hold))win=actWin(guessUI(),0,st?'guess':'pick')}
+    else if(G.cur===mi){const st=G.step;if(sentTurn!==G.turn&&(st?st.stage==='guess':!G.pending&&!G.box&&!G.hold&&!G.gv))win=actWin(guessUI(),0,st?'guess':'pick')}
     else if(G.step&&G.step.t===pid){const st=G.step;if(st.stage==='ask'||st.stage==='talk')win=actWin(targetUI(),0,'t'+st.stage)}
     else main='';
   }
@@ -4524,6 +4588,7 @@ app.addEventListener('click',e=>{
   else if(a==='sig'){if(!G?.tt||pick.sg==null)return;send({type:'sig',seq:G.tt.id,e:pick.sg});b.disabled=true}
   else if(a==='jam'){if(!G?.tt)return;send({type:'jam',seq:G.tt.id});b.disabled=true}
   else if(a==='tguess'){if(!G?.tt||!pick.t||!pick.c||!pick.s)return;send({type:'tguess',seq:G.tt.id,t:pick.t,c:pick.c,s:pick.s});sentTurn=G.turn;render()}
+  else if(a==='rguess'){if(!G?.race||!pick.t||!pick.c||!pick.s||Date.now()-raceAt<RACE_CD)return;send({type:'rguess',r:G.race.id,t:pick.t,c:pick.c,s:pick.s});raceAt=Date.now();pick.c=null;pick.s=null;render();[1000,2000,RACE_CD+60].forEach(ms=>setTimeout(render,ms))}
   else if(a==='tpass'){if(!G?.tt)return;send({type:'pass',seq:G.tt.id});sentTurn=G.turn;render()}
   else if(a==='again')useGame();
   else if(a==='unwait'){send({type:'leave'});return}
@@ -4734,48 +4799,52 @@ const DECK={
  en:[
   {ic:'🎯',h:'The idea',p:['Everyone gets a secret symbol: a colour and a shape.','Work out the others\' symbols and knock them out.','The last player standing wins.'],v:'syms'},
   {ic:'📱',h:'Join in',p:['Scan the QR code on the big screen, type the game code, or open the link the host sent.','Type your name and pick an animal. 2 to 12 players.','Hold "Your secret symbol" to peek. Let go and it hides.']},
-  {ic:'🧩',h:'Symbols and hearts',p:['No two players ever share a symbol.','All 6 colours and all 6 shapes are always in play, whatever the number of players.','2 to 6 players: 3 hearts each. 7 to 12: 4 hearts. The host can change this in Customize.'],v:'tiers'},
+  {ic:'🧩',h:'Symbols and hearts',p:['No two players ever share a symbol.','All 6 colours and all 6 shapes are always in play, whatever the number of players.','2 or 3 players: 5 hearts each. 4 players or more: 4 hearts. The host can change this in Customize.'],v:'tiers'},
   {ic:'🎡',h:'Who goes first?',p:['After the symbols are dealt, the host picks a challenge to decide who starts. When there is a winner, the host presses "Start the game".','Spin the wheel: luck picks the first player.','Stop the clock: the big screen shows a random time between 10 and 25 seconds. After the host presses Start, a clock runs on your phone for 3 seconds, then hides. Press Stop when you think the time is reached; the closest player starts. If two or more are exactly as close, only they play again with a new time.'],v:'first'},
-  {ic:'🪢',h:'Tug of war',p:['Players split into left and right, and the host presses Start. After a 5-second countdown you have 15 seconds to tap the big button as fast as you can.','Each side counts as its average, so team size doesn\'t matter. The side that pulls the rope all the way, or is faster when time runs out, wins.','On a tie, the first side to average 250 taps wins.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.']},
+  {ic:'🪢',h:'Tug of war',p:['Players split into left and right, and the host presses Start. After a 5-second countdown you have 30 seconds to tap the big button as fast as you can.','Each side counts as its average, so team size doesn\'t matter. The side that pulls the rope all the way, or is faster when time runs out, wins.','On a tie when time runs out, keep tapping: the first side to average 250 taps wins (if they are already past it, the first to add 30 more). If nobody wins within a minute, a draw picks.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.']},
   {ic:'🧠',h:'More ways to pick who starts',p:['Memory: 4 symbols show for 2 seconds, then hide. Tap them in the same order; the fastest player who gets it right starts.','Where is it? A symbol hides under one of 4 cups and the cups swap around. The fastest player to pick the right cup starts.','In Memory and Where is it?: if nobody gets it right, everyone plays again; if two or more tie on exactly the same time, only they play again.'],v:'first2'},
   {ic:'🗳️',h:'The vote',p:['The host starts the vote, and everyone secretly votes for who should go first. You can\'t vote for yourself.','At the end only the number of votes shows above each name; nobody sees who voted for whom. The most votes starts.','A tie is re-voted between the tied players, at most twice, then a draw picks. The host can also end the vote early.']},
   {ic:'🔁',h:'Your turn',p:['If you have a secret card, it is offered first at the start of your turn.','Choose an opponent. They agree, or press "Distract": they get 30 seconds to talk and throw you off, and they can announce a colour and shape for their symbol on the big screen, true or a bluff. Announcing ends the time straight away.','30 seconds with no answer counts as agree.','Then guess their colour and shape. If you guess right, everyone sees whether their announcement was true or a bluff.'],v:'flow'},
-  {ic:'💡',h:'Right or wrong',p:['Right: they are out, you get a point, and the turn moves to the next player in order.','Wrong: you lose a heart, "Wrong" stays on screen for a few seconds, then the turn passes to the player you guessed.','If your hearts run out you are out, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
+  {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point. Then the turn goes to a random player still in, never you (unless they are the only one left).','Wrong: you lose a heart, "Wrong" stays on screen for a few seconds, then the turn passes to the player you guessed.','If your hearts run out you are out, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess:'],v:'hints'},
   {ic:'🛡️',h:'Safe this turn',p:['Whoever just guessed is safe on the next turn: nobody can guess them or use a card on them straight back.','When only two players are left, there is no protection: they guess each other turn by turn.']},
   {ic:'🃏',h:'Secret cards',p:['Everyone gets one random secret card from the cards the host picked, to use once only.','It is offered at the start of each of your turns until you use it, with 30 seconds to decide each time.'],v:'cards'},
   {ic:'⭐',h:'Points',p:['Uncover a player\'s symbol and knock them out: 1 point.','Win the game (be the last one standing): 3 points.','Win the lucky box: 1 bonus point.','As a ghost, vote for the right winner: 1 point.','Teams mode: uncover an opponent: 1 point. Your team wins: 3 points each.','Points add up while you keep playing with the same players.']},
-  {ic:'👻',h:'Ghosts',p:['You become a ghost when your hearts run out, or when someone uncovers your symbol.','A ghost doesn\'t guess and nobody can guess them, but they stay in the game.','Vote once for who you think will win. If they win, you get 1 point.','Ghosts still play the lucky box rounds and can win a point.','Teams mode has no ghosts: a player who is uncovered becomes their team\'s scout.']},
-  {ic:'🎁',h:'Lucky box',p:['After every knockout comes a lucky box round, except the last knockout that ends the game. The big screen counts down 10 seconds, then the boxes appear on everyone\'s phone.','Every player, still in or a ghost, picks one box within 20 seconds. Each box can be taken only once: first come, first served. No pick in time, no chance.','One box hides +1 point. When everyone has picked or time runs out, the boxes lock for 5 seconds and then open together.','The game waits until the round is over. The host can switch lucky boxes off in Customize.'],v:'boxes'},
+  {ic:'👻',h:'Ghosts',p:['You become a ghost when your hearts run out, or when someone uncovers your symbol.','A ghost doesn\'t guess and nobody can guess them, but they stay in the game.','As soon as you become a ghost, the game waits 15 seconds for you to vote for who you think will win. If they win, you get 1 point. No vote in time, no vote point.','Ghosts still play the lucky box rounds and can win a point.','Teams mode has no ghosts: a player who is uncovered becomes their team\'s scout.']},
+  {ic:'🎁',h:'Lucky box',p:['After every knockout (and the ghost\'s vote) comes a lucky box round, except the last knockout that ends the game. The big screen counts down 10 seconds, then the boxes appear on everyone\'s phone.','Every player, still in or a ghost, picks one box within 20 seconds. Each box can be taken only once: first come, first served. No pick in time, no chance.','One box hides +1 point. When everyone has picked or time runs out, the boxes lock for 5 seconds and then open together.','The game waits until the round is over. The host can switch lucky boxes off in Customize.'],v:'boxes'},
   {ic:'😂',h:'Reactions',p:['Every player, in the game or a ghost, can send reactions that show on the big screen, to cheer others on or throw them off.','Each player has 25 reactions per game, one every 4 seconds.','Reactions open at the who-goes-first challenge and stop during a break.']},
   {ic:'🤝',h:'Teams 2 v 2',p:['4 players in two teams. Each player gets one of 18 symbols (3 colours × 6 shapes), and you see your partner\'s symbol on your phone.','Each team shares 4 hearts. At the start you get 1 minute to secretly agree on a code: each of 12 signals gets a meaning, like a colour, "Shape is one of them", "Shape is not", "Guess now" or "Pass".','When you\'re done, tap "Ready"; the host can also start the game for you.','Roles swap every turn: the scout finds things out, the hunter decides and guesses.']},
   {ic:'📡',h:'A team turn',p:['The scout secretly checks one opponent who isn\'t uncovered: their colour, or whether their shape is one of 3 they pick. Only the scout sees the result.','The scout sends one signal on the big screen, like 🌊 🔥 🌙. Everyone sees it. No talking.','The hunter guesses an opponent who isn\'t uncovered, or passes. A wrong guess costs a team heart and gives a hint.','Once per game the other team can jam before the signal is sent: there is no signal that turn.']},
-  {ic:'🏆',h:'Winning as a team',p:['The first team to uncover both opponents wins, or when the other team runs out of hearts.','An uncovered player stays in: they scout for good and their partner hunts.','Equal turns: if the team that started uncovers both opponents, the other team gets a last turn. If they uncover both too, a decider round starts with new symbols, and the first team to uncover one opponent wins.']},
+  {ic:'🏆',h:'Winning as a team',p:['The first team to uncover both opponents wins, or when the other team runs out of hearts.','An uncovered player stays in: they scout for good and their partner hunts.','Equal turns: if the team that started uncovers both opponents, the other team gets a last turn. If they uncover both too, a decider starts.']},
+  {ic:'⚡',h:'The decider',p:['New symbols for everyone, and both teams guess at the same time on their phones. No roles and no hearts.','Each player can guess any opponent, with a 3-second wait between guesses.','Hints show only to the guesser and their partner; the big screen shows how many guesses each team made.','The first right guess wins it for their team.']},
+  {ic:'🃏',h:'Cards and boxes in teams',p:['Secret cards, lucky boxes and reactions all work in teams mode.','A card is offered at the start of your team\'s turn: to the scout first, or to the hunter if the scout\'s card is used. Each time there are 30 seconds to decide.','The Redirect card isn\'t used in teams. An extra life adds a heart to the team, the Second Shot gives the hunter another guess, and the Mirror lasts until your team\'s next turn.','There are no cards in the decider.']},
   {ic:'🚪',h:'Leaving the game',p:['Tap "Leave game" to quit. Your symbol is shown to everyone; if it was your turn, it passes on.','A player who leaves doesn\'t vote or play the lucky boxes.','In teams mode, if a player leaves, the other team wins.']},
   {ic:'🎨',h:'Extras for the host',p:['Choose the game mode: classic or teams 2 v 2.','Pick a theme from many groups, like Gulf, heritage, nature & world, mystery and electronics. A theme only changes the pictures and names of the symbols; the rules stay the same.','Customize players, colours, shapes, hearts, secret cards and lucky boxes.','Control the distract time (pause, restart or end it), and take a break that stops every timer.']}],
  ar:[
   {ic:'🎯',h:'الفكرة',p:['كل لاعب عنده رمز سري: لون وشكل.','اكشف رموز الباقين وطلّعهم من اللعبة.','آخر واحد يبقى هو الفايز.'],v:'syms'},
   {ic:'📱',h:'الدخول',p:['امسح كود QR اللي على الشاشة الكبيرة، أو اكتب كود اللعبة، أو افتح الرابط اللي أرسله المضيف.','اكتب اسمك واختر حيوانك. من 2 إلى 12 لاعب.','اضغط مطوّل على «رمزك السري» عشان تشوفه، وشيل إصبعك يختفي.']},
-  {ic:'🧩',h:'الرموز والقلوب',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل الألوان الـ6 وكل الأشكال الـ6 موجودة دايماً، مهما كان عدد اللاعبين.','من 2 إلى 6 لاعبين: 3 قلوب لكل لاعب. من 7 إلى 12: 4 قلوب. والمضيف يقدر يغيّر هذا من التخصيص.'],v:'tiers'},
+  {ic:'🧩',h:'الرموز والقلوب',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل الألوان الـ6 وكل الأشكال الـ6 موجودة دايماً، مهما كان عدد اللاعبين.','لاعبين أو 3: 5 قلوب لكل لاعب. من 4 لاعبين وفوق: 4 قلوب. والمضيف يقدر يغيّر هذا من التخصيص.'],v:'tiers'},
   {ic:'🎡',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار تحدي يحدد مين يبدأ. لما يطلع الفايز، المضيف يضغط «ابدأ اللعبة».','عجلة الحظ: العجلة تختار أول لاعب.','وقّف الوقت: الشاشة الكبيرة تعرض وقت عشوائي بين 10 و25 ثانية. بعد ما يضغط المضيف ابدأ، يمشي الوقت في جوالك أول 3 ثواني وبعدين يختفي. اضغط وقّف لما تحس إنك وصلت الوقت، وأقرب واحد يبدأ. وإذا تعادل أكثر من واحد بنفس القرب بالضبط، يعيدون هم بس بوقت جديد.'],v:'first'},
-  {ic:'🪢',h:'شد الحبل',p:['اللاعبين يتقسمون يسار ويمين، والمضيف يضغط ابدأ. بعد عد تنازلي 5 ثواني، عندكم 15 ثانية تضغطون الزر الكبير بأسرع ما تقدرون.','سرعة كل جهة تنحسب بالمعدل، فعدد اللاعبين ما يفرق. الجهة اللي تسحب الحبل لآخره، أو تكون أسرع لين يخلص الوقت، تفوز.','إذا تعادلوا، أول جهة يوصل معدلها 250 ضغطة تفوز.','الفايزين يتقسمون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق جولة وحدة، فريق ضد فريق.']},
+  {ic:'🪢',h:'شد الحبل',p:['اللاعبين يتقسمون يسار ويمين، والمضيف يضغط ابدأ. بعد عد تنازلي 5 ثواني، عندكم 30 ثانية تضغطون الزر الكبير بأسرع ما تقدرون.','سرعة كل جهة تنحسب بالمعدل، فعدد اللاعبين ما يفرق. الجهة اللي تسحب الحبل لآخره، أو تكون أسرع لين يخلص الوقت، تفوز.','إذا تعادلوا لما يخلص الوقت، يكملون: أول جهة يوصل معدلها 250 ضغطة تفوز (وإذا كانوا فوقها، أول جهة تزيد 30 ضغطة). وإذا ما فاز أحد خلال دقيقة، القرعة تختار.','الفايزين يتقسمون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق جولة وحدة، فريق ضد فريق.']},
   {ic:'🧠',h:'طرق ثانية لمين يبدأ',p:['الذاكرة: تطلع 4 رموز ثانيتين وتختفي. اضغطها بنفس الترتيب، وأسرع واحد يرتبها صح يبدأ.','وين الرمز؟ رمز يختفي تحت واحد من 4 فناجين، والفناجين تتحرك. أسرع واحد يختار الفنجان الصح يبدأ.','في الذاكرة والفناجين: إذا محد جاوب صح يعيد الكل، وإذا تعادل أكثر من واحد بنفس الوقت بالضبط يعيدون هم بس.'],v:'first2'},
   {ic:'🗳️',h:'التصويت',p:['المضيف يبدأ التصويت، والكل يصوّت سرّاً على اللي يبغاه يبدأ أول. ما تقدر تصوّت لنفسك.','في الآخر يطلع بس عدد الأصوات فوق كل اسم، محد يعرف مين صوّت لمين. واللي ياخذ أكثر أصوات يبدأ.','إذا تعادلوا، يعاد التصويت بينهم مرتين بالكثير، وبعدها القرعة تختار. والمضيف يقدر ينهي التصويت قبل لا يخلص.']},
   {ic:'🔁',h:'دورك',p:['إذا عندك كرت سري، ينعرض عليك أول شي في بداية دورك.','اختر خصم. الخصم يوافق، أو يضغط «شتّت»: عنده 30 ثانية يكلّمك ويلخبطك، ويقدر يعلن على الشاشة لون وشكل لرمزه، صج ولا كذب. الإعلان ينهي الوقت على طول.','إذا ما رد الخصم خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله. وإذا خمّنت صح، ينكشف إذا كان إعلانه صدق ولا كذب.'],v:'flow'},
-  {ic:'💡',h:'صح أو غلط',p:['صح: الخصم يطلع من اللعبة وتاخذ نقطة، والدور ينتقل للاعب اللي بعده بالترتيب.','غلط: تخسر قلب، وكلمة «غلط» تبقى ظاهرة كم ثانية، وبعدها الدور يروح للي خمّنت عليه.','إذا خلصت قلوبك تطلع من اللعبة، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
+  {ic:'💡',h:'صح أو غلط',p:['صح: الخصم يطلع من اللعبة وتاخذ نقطة. بعدها الدور يروح للاعب عشوائي من الباقين، غيرك أنت (إلا إذا ما بقى غيره).','غلط: تخسر قلب، وكلمة «غلط» تبقى ظاهرة كم ثانية، وبعدها الدور يروح للي خمّنت عليه.','إذا خلصت قلوبك تطلع من اللعبة، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل:'],v:'hints'},
   {ic:'🛡️',h:'محمي هالدور',p:['اللي توه خمّن يكون محمي في الدور اللي بعده: محد يقدر يخمّن عليه أو يستخدم ضده كرت على طول.','إذا بقى لاعبين بس، تروح الحماية ويخمّنون على بعض دور بدور.']},
   {ic:'🃏',h:'الكروت السرية',p:['كل لاعب ياخذ كرت سري عشوائي من الكروت اللي اختارها المضيف، ويستخدمه مرة وحدة بس.','الكرت ينعرض عليك في بداية كل دور لك لين تستخدمه، وكل مرة عندك 30 ثانية تقرر.'],v:'cards'},
   {ic:'⭐',h:'النقاط',p:['تكشف رمز لاعب وتطلّعه: نقطة.','تفوز باللعبة (آخر واحد يبقى): 3 نقاط.','تفوز بالصندوق المحظوظ: نقطة إضافية.','إذا كنت شبح وصوّتت صح على الفايز: نقطة.','في وضع الفرق: تكشف خصم نقطة، وإذا فاز فريقك كل واحد ياخذ 3 نقاط.','النقاط تتجمع إذا كملتوا تلعبون بنفس اللاعبين.']},
-  {ic:'👻',h:'الأشباح',p:['تصير شبح إذا خلصت قلوبك، أو إذا أحد كشف رمزك.','الشبح ما يخمّن ومحد يخمّن عليه، بس يبقى معانا في اللعبة.','تصوّت مرة وحدة على اللي تتوقع بيفوز. إذا فاز تاخذ نقطة.','تقدر تلعب جولات الصندوق المحظوظ وتكسب نقطة.','في وضع الفرق ما في أشباح: اللي ينكشف رمزه يصير كشّاف لفريقه.']},
-  {ic:'🎁',h:'الصندوق المحظوظ',p:['بعد كل إقصاء تبدأ جولة صناديق، إلا الإقصاء الأخير اللي ينهي اللعبة. الشاشة الكبيرة تعد 10 ثواني، وبعدها تطلع الصناديق على جوال كل لاعب.','كل لاعب، سواء باقي في اللعبة أو شبح، يختار صندوق واحد خلال 20 ثانية. كل صندوق ياخذه لاعب واحد بس: الأسرع ياخذه. واللي ما يختار في الوقت تروح عليه.','واحد من الصناديق فيه نقطة إضافية. إذا الكل اختار أو خلص الوقت، تتقفل الصناديق 5 ثواني وبعدين تنفتح كلها مع بعض.','اللعبة توقف لين تخلص الجولة. والمضيف يقدر يطفي الصناديق من التخصيص.'],v:'boxes'},
+  {ic:'👻',h:'الأشباح',p:['تصير شبح إذا خلصت قلوبك، أو إذا أحد كشف رمزك.','الشبح ما يخمّن ومحد يخمّن عليه، بس يبقى معانا في اللعبة.','أول ما تصير شبح، اللعبة تنتظرك 15 ثانية تصوّت على اللي تتوقع بيفوز. إذا فاز تاخذ نقطة. وإذا ما صوّت في الوقت، تروح عليك نقطة التصويت.','تقدر تلعب جولات الصندوق المحظوظ وتكسب نقطة.','في وضع الفرق ما في أشباح: اللي ينكشف رمزه يصير كشّاف لفريقه.']},
+  {ic:'🎁',h:'الصندوق المحظوظ',p:['بعد كل إقصاء (وبعد تصويت الشبح) تبدأ جولة صناديق، إلا الإقصاء الأخير اللي ينهي اللعبة. الشاشة الكبيرة تعد 10 ثواني، وبعدها تطلع الصناديق على جوال كل لاعب.','كل لاعب، سواء باقي في اللعبة أو شبح، يختار صندوق واحد خلال 20 ثانية. كل صندوق ياخذه لاعب واحد بس: الأسرع ياخذه. واللي ما يختار في الوقت تروح عليه.','واحد من الصناديق فيه نقطة إضافية. إذا الكل اختار أو خلص الوقت، تتقفل الصناديق 5 ثواني وبعدين تنفتح كلها مع بعض.','اللعبة توقف لين تخلص الجولة. والمضيف يقدر يطفي الصناديق من التخصيص.'],v:'boxes'},
   {ic:'😂',h:'الإيحاءات',p:['كل لاعب، في اللعبة أو شبح، يقدر يرسل إيحاءات تطلع للكل على الشاشة الكبيرة، يشجّعهم أو يلخبطهم.','لكل لاعب 25 إيحاء في كل لعبة، وإيحاء واحد كل 4 ثواني.','الإيحاءات تنفتح من تحدي مين يبدأ، وتوقف وقت الاستراحة.']},
   {ic:'🤝',h:'وضع الفرق 2 ضد 2',p:['4 لاعبين في فريقين. كل لاعب له رمز من 18 (3 ألوان × 6 أشكال)، وتشوف رمز شريكك على جوالك.','لكل فريق 4 قلوب مشتركة. في البداية عندكم دقيقة تتفقون فيها بالسر على شفرة: لكل إشارة من 12 إشارة معنى، مثل لون، «الشكل منهم»، «الشكل مو منهم»، «خمّن الحين» أو «عدّي».','لما تخلصون اضغطوا «جاهزين»، والمضيف يقدر يبدأ اللعبة عنكم.','الأدوار تتبدل كل دور: الكشّاف يجيب المعلومة، والصيّاد يقرر ويخمّن.']},
   {ic:'📡',h:'دور الفريق',p:['الكشّاف يفحص بالسر خصم ما انكشف: يا يعرف لونه، يا يختار 3 أشكال ويعرف إذا شكله واحد منها. النتيجة تطلع على جواله بس.','يرسل إشارة وحدة على الشاشة الكبيرة، مثل 🌊 أو 🔥 أو 🌙. الكل يشوفها، والكلام ممنوع.','الصيّاد يخمّن على خصم ما انكشف، أو يعدّي. الغلط ينقص قلب من قلوب الفريق ويطلع تلميح.','الفريق الثاني يقدر يشوّش مرة وحدة في اللعبة قبل لا تنرسل الإشارة، فتنلغي الإشارة ذاك الدور.']},
-  {ic:'🏆',h:'الفوز في الفرق',p:['يفوز أول فريق يكشف الخصمين، أو إذا خلصت قلوب الفريق الثاني.','اللي ينكشف ما يطلع: يصير كشّاف دائم، وشريكه صيّاد دائم.','أدوار متساوية: إذا الفريق اللي بدأ كشف الخصمين، ياخذ الفريق الثاني دور أخير. وإذا كشف هو بعد الخصمين، تصير جولة حاسمة برموز جديدة، وأول فريق يكشف خصم واحد يفوز.']},
+  {ic:'🏆',h:'الفوز في الفرق',p:['يفوز أول فريق يكشف الخصمين، أو إذا خلصت قلوب الفريق الثاني.','اللي ينكشف ما يطلع: يصير كشّاف دائم، وشريكه صيّاد دائم.','أدوار متساوية: إذا الفريق اللي بدأ كشف الخصمين، ياخذ الفريق الثاني دور أخير. وإذا كشف هو بعد الخصمين، تصير جولة حاسمة.']},
+  {ic:'⚡',h:'الجولة الحاسمة',p:['رموز جديدة للكل، والفريقين يخمّنون في نفس الوقت من جوالاتهم. ما فيه أدوار ولا قلوب.','كل لاعب يخمّن على أي خصم، وبين كل تخمين والثاني لازم ينتظر 3 ثواني.','التلميحات تطلع للاعب وشريكه بس، والشاشة الكبيرة تعرض عدد تخمينات كل فريق.','أول تخمين صح يفوز لفريقه.']},
+  {ic:'🃏',h:'الكروت والصناديق في الفرق',p:['الكروت السرية والصناديق والإيحاءات شغالة في وضع الفرق.','الكرت ينعرض في بداية دور فريقك: على الكشّاف أول، وإذا كرته مستخدم ينعرض على الصيّاد. وكل مرة عنده 30 ثانية يقرر.','كرت التحويل ما ينلعب في الفرق. الحياة الإضافية تزيد قلب لقلوب الفريق، والطلقة الثانية تعطي الصيّاد تخمين ثاني، والمراية تبقى لين يرجع دور فريقك.','في الجولة الحاسمة ما فيه كروت.']},
   {ic:'🚪',h:'الطلوع من اللعبة',p:['اضغط «اطلع من اللعبة» إذا تبي تطلع. رمزك ينكشف للكل، وإذا كان دورك ينتقل للي بعدك.','اللي يطلع بنفسه ما يصوّت وما يلعب الصناديق.','في وضع الفرق، إذا طلع لاعب يفوز الفريق الثاني.']},
   {ic:'🎨',h:'إضافات للمضيف',p:['اختر طريقة اللعب: كلاسيك أو فرق 2 ضد 2.','اختر ثيم من أقسام كثيرة، مثل الخليج وتراثنا والطبيعة والعالم ومغامرة وغموض وإلكترونيات. الثيم يغيّر صور الرموز وأسمائها بس، والقواعد نفسها.','خصّص عدد اللاعبين والألوان والأشكال والقلوب والكروت السرية والصناديق.','تحكّم في وقت التشتيت (وقّفه أو أعده أو انهِه)، وخذ استراحة توقف كل المؤقتات.']}]};
 function deckVis(v){
   if(v==='syms')return `<div class="dv syms">${[['red','square'],['blue','circle'],['green','triangle']].map(([c,sh])=>`<span class="dsym">${sym(c,sh)}</span>`).join('')}</div>`;
-  if(v==='tiers'){const R=[['2–6','6 × 6','3'],['7–12','6 × 6','4']];
+  if(v==='tiers'){const R=[['2–3','6 × 6','5'],['4–12','6 × 6','4']];
     return `<div class="dv tiers">${R.map(r=>`<div><b dir="ltr">${r[0]}</b><small>${L()==='ar'?'لاعب':'players'}</small><span dir="ltr">${r[1]}</span><em>${'❤️'.repeat(+r[2])}</em></div>`).join('')}</div>`}
   if(v==='flow'){const a=L()==='ar'?['اختر','يوافق / يشتّت','خمّن']:['Choose','Agree / distract','Guess'];return `<div class="dv flow">${a.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join(`<b aria-hidden="true">${L()==='ar'?'←':'→'}</b>`)}</div>`}
   if(v==='hints')return `<div class="dv hints">${hintHTML({h:'c'})}${hintHTML({h:'s'})}${hintHTML({h:'n'})}</div>`;
@@ -4901,7 +4970,7 @@ document.getElementById('langBtn').addEventListener('click',()=>{const nl=L()===
     if(qs.has('admin'))history.replaceState(null,'',location.pathname);
     role='host';
     const s=store.get('seedny-host');
-    if(s?.code){code=s.code;G=s.KEYS?s.G||null:null;SEC=s.SEC||null;HID=s.HID||{cards:{},votes:{}};KEYS=s.KEYS||{};LASTN=s.LASTN||{};if(G?.pending)setTimeout(resolvePending,1000);if(G?.step)setTimeout(stepArm,500);if(G?.cardP)setTimeout(cardArm,500);if(G?.phase==='plan')setTimeout(planArm,500)}else code=newCode();
+    if(s?.code){code=s.code;G=s.KEYS?s.G||null:null;SEC=s.SEC||null;HID=s.HID||{cards:{},votes:{}};KEYS=s.KEYS||{};LASTN=s.LASTN||{};if(G?.pending)setTimeout(resolvePending,1000);if(G?.step)setTimeout(stepArm,500);if(G?.cardP)setTimeout(cardArm,500);if(G?.gv)setTimeout(gvArm,500);if(G?.phase==='plan')setTimeout(planArm,500)}else code=newCode();
     hostSave();render();hostStart();return;
   }
   role='home';render();
