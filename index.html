@@ -1334,11 +1334,15 @@ html[data-skin] #mbody .shopr .big,html #mbody .shopr .big{background:#fff!impor
 .lwopts{display:grid;gap:8px;margin:10px 0}.lwopts .opp{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px}.lwopts .opp.tr{outline:2px dashed var(--good,#16a34a);outline-offset:2px}.tag.lie{background:#f3e8ff;color:#6b21a8}.lwg{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800}.hint.h-w{background:var(--panel2);color:var(--mut)}.liesc .log li{padding:6px 0}
 .overg .btns .ovb{color:#fff!important;border:0!important;font-weight:900}.overg .btns .ovA1{background:#16a34a!important}.overg .btns .ovA1:hover{background:#15803d!important}.overg .btns .ovA2{background:#2563eb!important}.overg .btns .ovA2:hover{background:#1d4ed8!important}.overg .btns .ovA3{background:#ea580c!important}.overg .btns .ovA3:hover{background:#c2410c!important}
 :root[dir=rtl] #tlA>#thTop{background:linear-gradient(270deg,#ec4899,#3b82f6 50%,#8b5cf6) padding-box,linear-gradient(135deg,#fff3b0,#f5c542 25%,#b8860b 50%,#ffe27a 75%,#c99a1e) border-box!important;background-size:100% 100%,100% 100%!important}
-.catb.catbg{position:relative;overflow:hidden;isolation:isolate;min-height:100px;justify-content:center;background:#1e1b4b}
-.catb.catbg .thbg{position:absolute;inset:0;z-index:-2;pointer-events:none}.catb.catbg .thbg .dk{display:inline!important}.catb.catbg .thbg .lt{display:none!important}:root[dir=rtl] .catb.catbg .thbg{transform:scaleX(-1)}.catb.catbg .thbg svg{width:100%;height:100%;display:block}
-.catb.catbg .catsh{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to left,rgba(8,6,24,.7),rgba(8,6,24,.3) 50%,rgba(8,6,24,0) 85%)}
-:root[dir=ltr] .catb.catbg .catsh{background:linear-gradient(to right,rgba(8,6,24,.7),rgba(8,6,24,.3) 50%,rgba(8,6,24,0) 85%)}
-.catb.catbg b,.catb.catbg small{text-shadow:0 1px 3px rgba(0,0,0,.65);max-width:78%}.catb.catbg .catn{background:rgba(255,255,255,.28);backdrop-filter:blur(2px)}
+.catb.catbg{position:relative;overflow:hidden;isolation:isolate;min-height:100px;justify-content:center;background:#fff;color:#1e1b4b;border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(60,40,160,.18)}
+.catb.catbg .thbg{position:absolute;inset:0;z-index:-2;pointer-events:none}.catb.catbg .thbg .lt{display:inline!important}.catb.catbg .thbg .dk{display:none!important}:root[dir=rtl] .catb.catbg .thbg{transform:scaleX(-1)}
+.catb.catbg .thbg svg{width:100%;height:100%;display:block;filter:saturate(1.45) brightness(1.03)}
+.catb.catbg .catsh{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to left,rgba(255,255,255,.88),rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 82%)}
+:root[dir=ltr] .catb.catbg .catsh{background:linear-gradient(to right,rgba(255,255,255,.88),rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 82%)}
+.catb.catbg b{color:#1e1b4b;text-shadow:0 1px 0 #fff;max-width:78%}.catb.catbg small{color:#3b3470;opacity:1;text-shadow:0 1px 0 rgba(255,255,255,.8);max-width:78%}
+.catb.catbg .catn{background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff}
+.catb.catbg:hover{box-shadow:0 10px 22px rgba(60,40,160,.28)}
+#musHint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(90deg,#ec4899,#3b82f6,#8b5cf6);box-shadow:0 6px 18px rgba(60,40,160,.35);cursor:pointer;animation:musP 1.8s ease-in-out infinite}@keyframes musP{0%,100%{box-shadow:0 6px 18px rgba(60,40,160,.35),0 0 0 0 rgba(236,72,153,.5)}50%{box-shadow:0 6px 18px rgba(60,40,160,.35),0 0 0 12px rgba(236,72,153,0)}}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1892,6 +1896,7 @@ Object.assign(TX.en,{spinWait:'The host is about to spin the wheel…',spinGo:'S
 Object.assign(TX.en,{tugGoBtn:'Start ▶',tugWaitHost:'Waiting for the host to start…'});Object.assign(TX.ar,{tugGoBtn:'ابدأ ▶',tugWaitHost:'استنوا المضيف يبدأ…'});
 Object.assign(TX.en,{fmStp:'Stop the clock',fmStpP:'Closest to the time wins',stpTgP:'Stop your clock at exactly:',stpRun:'The clock is running… STOP it on time!',stpStop:'STOP!',stpDone:'✓ Stopped! Waiting for the others…',stpOk:'✓ Stopped',stpNo:'No stop',stpTie:n=>`Tie! ${n} go again`,stpRound:n=>`round ${n}`,stpHide:'The clock hides after 3 seconds. Keep counting in your head!',stpWatch:'Watch this round on the big screen'});Object.assign(TX.ar,{fmStp:'وقّف الوقت',fmStpP:'أقرب واحد للوقت يفوز',stpTgP:'وقّفوا الوقت على هالرقم بالضبط:',stpRun:'الوقت يمشي… وقّفوه على الوقت!',stpStop:'وقّف!',stpDone:'✓ وقّفت! استنى الباقين…',stpOk:'✓ وقّف',stpNo:'ما وقّف',stpTie:n=>`تعادل! ${n} يعيدون`,stpRound:n=>`جولة ${n}`,stpHide:'الوقت يختفي بعد ٣ ثواني. كمّل العد براسك!',stpWatch:'تابع هالجولة على الشاشة الكبيرة'});
 Object.assign(TX.en,{fmMem:'Memory',fmMemP:'Put the symbols in order',fmCup:'Where is it?',fmCupP:'Follow the right cup',fmVt:'The vote',fmVtP:'Who do you want to go first?',memRun:'Remember the order… then tap them in order!',memShow:'Remember the order!',memPick:'Tap the symbols in the same order',memOk:'✓ Done! Waiting for the others…',memBad:'✗ Wrong order. Waiting for the others…',cupRun:'Follow the cup with the symbol!',cupPick:'Where is it? Pick a cup!',fmNone:'Nobody got it right! Again…',fmNoAns:'No answer',stpOk2:'✓ Answered',vtQ:'Who do you want to go first?',vtSecret:'Secret vote: nobody sees who voted for whom.',vtDone:n=>`✓ You voted for ${n}`,vtVoted:'✓ Voted',vtReveal:'Reveal the votes',vtTie:n=>`Tie! Vote again between ${n}`,vtRnd:'It was a tie, so a draw picked.',fmEndBtn:n=>`Start the game: ${n} goes first ▶`,fmEndWait:'Waiting for the host to start the game…'});Object.assign(TX.ar,{fmMem:'الذاكرة',fmMemP:'رتّب الرموز بالترتيب',fmCup:'وين الرمز؟',fmCupP:'تابع الفنجان الصح',fmVt:'التصويت',fmVtP:'تبغى مين يبدأ أول؟',memRun:'احفظوا الترتيب… وبعدين رتبوها!',memShow:'احفظ الترتيب!',memPick:'اضغط الرموز بنفس الترتيب',memOk:'✓ خلصت! استنى الباقين…',memBad:'✗ الترتيب غلط. استنى الباقين…',cupRun:'تابعوا الفنجان اللي تحته الرمز!',cupPick:'وين الرمز؟ اختار فنجان!',fmNone:'محد جابها صح! نعيد…',fmNoAns:'ما جاوب',stpOk2:'✓ جاوب',vtQ:'تبغى مين يبدأ أول؟',vtSecret:'التصويت سري، محد يشوف مين صوّت لمين.',vtDone:n=>`✓ صوّتت لـ${n}`,vtVoted:'✓ صوّت',vtReveal:'اكشف الأصوات',vtTie:n=>`تعادل! نعيد التصويت بين ${n}`,vtRnd:'تعادلوا، فالقرعة اختارت.',fmEndBtn:n=>`ابدأ اللعبة: ${n} يبدأ أول ▶`,fmEndWait:'استنوا المضيف يبدأ اللعبة…'});
+Object.assign(TX.en,{musTap:'Tap the screen to turn the music back on'});Object.assign(TX.ar,{musTap:'اضغط على الشاشة عشان ترجع الموسيقى'});
 Object.assign(TX.en,{themeTop:'Change theme'});Object.assign(TX.ar,{themeTop:'غيّر الثيم'});
 Object.assign(TX.en,{cfAgainQ:'Play again?',cfAgainP:'Same players and same settings, with new symbols. Points keep adding up.',cfAgainYes:'Yes, play again',cfLobbyQ:'Same players, change settings?',cfLobbyP:'Everyone goes back to the lobby, and you can change the settings before the next game. Points keep adding up.',cfLobbyYes:'Yes, change settings',cfFreshQ:'Start with new players?',cfFreshP:'This game closes and everyone leaves. A new game starts with a new code, and points start from zero.',cfFreshYes:'Yes, new players'});
 Object.assign(TX.ar,{cfAgainQ:'تبي تعيد اللعب؟',cfAgainP:'نفس اللاعبين ونفس الإعدادات، برموز جديدة. والنقاط تكمل.',cfAgainYes:'إيه، العب مرة ثانية',cfLobbyQ:'نفس اللاعبين وتغيّر الإعدادات؟',cfLobbyP:'الكل يرجع للوبي، وتقدر تغيّر الإعدادات قبل اللعبة الجاية. والنقاط تكمل.',cfLobbyYes:'إيه، غيّر الإعدادات',cfFreshQ:'تبدأ بلاعبين جدد؟',cfFreshP:'اللعبة هذي تتسكر والكل يطلع. تبدأ لعبة جديدة بكود جديد، والنقاط تبدأ من الصفر.',cfFreshYes:'إيه، لاعبين جدد'});
@@ -2309,7 +2314,7 @@ function cardArm(){clearTimeout(cardT);const c=G?.cardP;if(!c)return;cardT=setTi
 const CARD_KINDS=['scout','peek','spy','again','shield','mirror','life','swap','liar','redirect'],CARD_T=['scout','peek','spy','redirect'];
 const armOf=id=>{HID.arm=HID.arm||{};return HID.arm[id]=HID.arm[id]||{}};
 function symChanged(id){for(const c of Object.values(HID.cards||{}))if(c.pk?.t===id)c.pk=null;const p=pOf(id);if(p)p.lie=null}
-if(window.SEEDNY_DEBUG)window.__dbg=()=>({G,SEC,HID,bgm:!!bgm,bgmSt:bgm?.st,tugTaps,send});
+if(window.SEEDNY_DEBUG)window.__dbg=()=>({G,SEC,HID,bgm:!!bgm,bgmSt:bgm?.st,acSt:ac?.state||null,tugTaps,send});
 function hostCard(id,d){
   const cp=G.cardP;if(G.phase!=='play'||!cp||cp.pid!==id||d.seq!==G.turn)return;
   const c=HID.cards?.[id],p=pOf(id);
@@ -4195,6 +4200,16 @@ function applyMode(){const m=effMode();document.documentElement.dataset.mode=m;c
 let ac=null,soundOn=store.get('seedny-sound')!==false,noiseBuf=null;
 function actx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ac=new C()}catch(e){return null}}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
 addEventListener('pointerdown',()=>{if(soundOn&&role==='host'){actx();bgmSync()}},{passive:true});
+/* after a reload, iPad/iPhone Safari keeps sound off until the first tap: unlock it on the first touch, key or click and bring the chosen music back */
+function unlockHost(){if(role!=='host'||!soundOn)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  const a=actx();if(!a)return;try{if(!a._unlocked){const b=a.createBuffer(1,1,22050),sn=a.createBufferSource();sn.buffer=b;sn.connect(a.destination);sn.start(0);a._unlocked=true}}catch(e){}
+  if(a.state!=='running')a.resume().then(()=>{bgmSync();musHint()}).catch(()=>{});bgmSync();musHint()}
+['touchend','pointerup','click','keydown'].forEach(ev=>addEventListener(ev,unlockHost,{passive:true}));
+function musHint(){let el=document.getElementById('musHint');const need=role==='host'&&bgmWant()&&(!ac||ac.state!=='running');
+  if(!need){if(el)el.remove();return}
+  if(!el){el=document.createElement('button');el.type='button';el.id='musHint';el.addEventListener('click',unlockHost);document.body.appendChild(el)}
+  const tx='🔊 '+t('musTap');if(el.textContent!==tx)el.textContent=tx}
+setInterval(musHint,700);
 /* ---------- calm background tune for the host: start page and waiting room only ---------- */
 let bgm=null;
 const BGM_STEP=60/112/2,BGM_CH=[[261.63,329.63,392],[246.94,293.66,392],[220,261.63,329.63],[261.63,349.23,440]],BGM_BASS=[130.81,98,110,87.31];
