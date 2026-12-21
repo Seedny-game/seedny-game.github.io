@@ -2237,7 +2237,7 @@ function stepTo(stage,how){
 }
 function stepClear(){clearTimeout(stepT);if(G)G.step=null}
 function hostTarget(id,m){
-  if(G.phase!=='play'||!SEC||G.pending||G.step||G.cardP||G.box)return;
+  if(G.phase!=='play'||!SEC||G.pending||G.step||G.cardP||G.box||G.hold)return;
   const g=G.players[G.cur];if(!g||g.pid!==id||m.seq!==G.turn)return;
   const tp=G.players.find(p=>p.pid===m.t);if(!tp||tp.pid===id||tp.out||protOf(tp))return;
   G.sid=(G.sid||0)+1;G.step={id:G.sid,g:id,t:tp.pid,stage:'ask',end:Date.now()+ASK_MS,total:ASK_MS,paused:false};
@@ -2262,8 +2262,9 @@ const CARD_MS=window.SEEDNY_CARD_MS||30000;let cardT=0;
 const rndI=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 function freeSyms(){const used=new Set(Object.values(SEC||{}).map(x=>x.c+'|'+x.s));return (G.colors||[]).flatMap(c=>(G.shapes||[]).map(s=>({c,s}))).filter(x=>!used.has(x.c+'|'+x.s))}
 const targetsFor=id=>alive().filter(p=>p.pid!==id&&!protOf(p));
+let missT=0;const MISS_GAP=window.SEEDNY_MISS_GAP??4000;
 function turnStart(n=0,nc=false){
-  clearTimeout(cardT);G.cardP=null;
+  clearTimeout(cardT);G.cardP=null;delete G.hold;clearTimeout(missT);
   if(G.phase!=='play')return;
   const p=G.players[G.cur];if(!p||p.out)return;
   // a mirror lasts until its owner's next turn starts
@@ -2375,7 +2376,8 @@ function resolvePending(){
   G.log.push(entry);G.last=entry;G.turn++;
   if(alive().length===1)finish();
   else if(ag){G.sid=(G.sid||0)+1;G.step={id:G.sid,g:g.pid,t:tp.pid,stage:'guess',end:0,left:0,total:0,paused:false,how:'again'};G.nid=(G.nid||0)+1;G.note={k:'again',p:g.pid,t:tp.pid,id:G.nid,at:G.turn}}
-  else{G.cur=ok2?nextAlive(ti):ti;if(ok2||gOut)boxBegin('turn');else turnStart()}
+  else if(ok2||gOut){G.cur=ok2?nextAlive(ti):ti;boxBegin('turn')}
+  else{const tt=G.turn,gc=G.cur;clearTimeout(missT);G.hold=1;const go=()=>{if(!G||G.phase!=='play'||G.turn!==tt||G.cur!==gc||G.pending||G.step||G.cardP){if(G)delete G.hold;return}if(G.brk){missT=setTimeout(go,1000);return}G.cur=G.players[ti]&&!G.players[ti].out?ti:nextAlive(ti);turnStart();push()};missT=setTimeout(go,MISS_GAP)}
   push();
 }
 function hostLeave(id,kick){
@@ -3416,7 +3418,7 @@ function guessUI(){
   pick.t=st.t;const tp2=pOf(st.t),dbl=dblOn();if(dbl&&!pick.dm)pick.dm='c';
   const cs=pick.cs||[],ss=pick.ss||[],ready=dbl?(pick.dm==='c'?cs.length===2&&pick.s:ss.length===2&&pick.c):pick.c&&pick.s;
   const gl=dbl?(pick.dm==='c'?{c:cs[0],c2:cs[1],s:pick.s}:{c:pick.c,s:ss[0],s2:ss[1]}):{c:pick.c,s:pick.s};
-  return `<section class="card"><h2>${t('guessOn',esc(tp2?.name||''))}</h2>${guessBoardHTML()}${avTag(tp2,'lg')}${strikes(tp2)}${notsFor(st.t).length?`<p class="nots">${t('notLbl')} ${notsFor(st.t).map(notChip).join('')}</p>`:''}
+  return `<section class="card"><h2>${t('guessOn',esc(tp2?.name||''))}</h2>${guessBoardHTML()}
   ${claimHTML(st)}${dbl?`<p class="dblhint">✌️ ${t('dblH')}</p><div class="seg dblseg" role="group"><button data-a="dm" data-v="c" aria-pressed="${pick.dm==='c'}">${t('dblC')}</button><button data-a="dm" data-v="s" aria-pressed="${pick.dm==='s'}">${t('dblS')}</button></div>`:''}<p class="step">${t('step2')}${dbl&&pick.dm==='c'?` · ${t('pick2')}`:''}</p>
   <div class="pick">${actC().map(c=>`<button data-a="c" data-v="${c.id}" aria-pressed="${dbl&&pick.dm==='c'?cs.includes(c.id):pick.c===c.id}"><span class="sw" style="background:${hexOf(c.id)}"></span>${t('colors')[c.id]}</button>`).join('')}</div>
   <p class="step">${t('step3')}${dbl&&pick.dm==='s'?` · ${t('pick2')}`:''}</p>
@@ -3477,7 +3479,7 @@ function phoneView(){
     else if(mine.out)main=`<section class="card hand"><h2>${t('youLeft')}</h2><p>${t('youLeftP')}</p></section>`;
     else if(G.cardP&&G.cardP.pid===pid)win=actWin(cardUI(),0,'card'+(cardYesK===cardKey()?'2':'1'));
     else if(G.cardP)main='';
-    else if(G.cur===mi){const st=G.step;if(sentTurn!==G.turn&&(st?st.stage==='guess':!G.pending&&!G.box))win=actWin(guessUI(),0,st?'guess':'pick')}
+    else if(G.cur===mi){const st=G.step;if(sentTurn!==G.turn&&(st?st.stage==='guess':!G.pending&&!G.box&&!G.hold))win=actWin(guessUI(),0,st?'guess':'pick')}
     else if(G.step&&G.step.t===pid){const st=G.step;if(st.stage==='ask'||st.stage==='talk')win=actWin(targetUI(),0,'t'+st.stage)}
     else main='';
   }
