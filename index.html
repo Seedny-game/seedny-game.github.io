@@ -3139,7 +3139,7 @@ function netCard(){
     if(net!=='open')return `<section class="card hand"><p>${t('connBig')}</p></section>`;
   }else{
     if(gameClosed)return `<section class="card hand"><h2>${t('closedH')}</h2><p>${t('closedP')}</p><button type="button" class="big clnew" data-hj="ask" aria-haspopup="dialog">🔑 ${t('closedNew')}</button></section>`;
-    if(net==='notfound')return `<section class="card hand"><p>${t('notFound')}</p></section>`;
+    if(net==='notfound')return `<section class="card hand"><p>${t('notFound')}</p><button type="button" class="big clnew" data-hj="ask" aria-haspopup="dialog">🔑 ${t('outBtn')}</button></section>`;
     if(net==='lost')return `<section class="card hand"><p>${t('lost')}</p></section>`;
     if(net!=='open')return `<section class="card hand"><p>${t('connPhone')}</p></section>`;
   }
@@ -4933,7 +4933,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='hjf')return;e.preventDe
 function auDone(){const fn=auV&&auV.then;auV=null;closeModal();render();if(fn)fn();else if(role==='host'&&!G)setTimeout(()=>hjOpen('pick'),200)}
 function openModal(html){lastFocus=document.activeElement;mbody.classList.remove('wide','thw');mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
 function closeModal(){modal.hidden=true;modal.classList.remove('ontop');mbody.classList.remove('shopw','repw','cusw','authw','profw','giftw','aboutw');lastFocus?.focus?.()}
-modal.addEventListener('click',e=>{if(e.target===modal)return closeModal();const b=e.target.closest('[data-m]');if(!b)return;closeModal();if(b.dataset.m==='leave'){leaving=true;send({type:'leave'})}});
+modal.addEventListener('click',e=>{if(e.target===modal)return closeModal();const b=e.target.closest('[data-m]');if(!b)return;closeModal();if(b.dataset.m==='leave'){leaving=true;outLeft='left';err='';try{history.replaceState(null,'',location.pathname)}catch(e){}send({type:'leave'});render()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();else if(e.key==='Escape'&&editOpen){editOpen=false;err='';render()}});
 /* ---------- rules as a short slide deck ---------- */
 let deckI=0;
