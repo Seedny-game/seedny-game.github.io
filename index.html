@@ -1888,12 +1888,12 @@ Object.assign(TX.en,{repAtt:'Attach a screenshot (optional)',repAttC:'Change the
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',elec:'Electronics',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
- shopH:'Shop',shopP:'What would you like to get?',shopTry:'Trial version: no real payment yet.',shopCat:{themes:['🎨','Buy themes','New theme packs for your gatherings'],emo:['😂','More reactions','Send more reactions each game'],avs:['🦁','Unlock all animals','Every avatar, including exclusive ones']},
+ shopH:'Shop',shopP:'What would you like to get?',shopTry:'Trial version: no real payment yet.',shopCat:{themes:['🎨','Buy themes','New theme packs for your gatherings'],avs:['🦁','Unlock all animals','Every avatar, including exclusive ones']},
  shopBack:'Back',shopBuy:'Buy',shopOkH:'Purchase (trial) ✓',shopOkP:x=>`You picked: ${x}. This is a trial — real purchases are coming soon, and nothing was charged.`,cur:'QAR',
 });Object.assign(TX.ar,{xClose:'سكّر',emoLock:'🔒 الإيحاءات تنفتح لمّا يبدا القيم.',shopBtn:'شراء',repBtn:'بلّغ',
  thG:{base:'الأساسي',gulf:'الخليج',heritage:'تراثنا',world:'الطبيعة والعالم',sport:'رياضة وأبطال',life:'ناس ويوميات',mystery:'مغامرة وغموض',elec:'إلكترونيات',fun:'خفيفة ومضحكة',more:'منوعات'},
  repH:'بلّغ عن مشكلة',repP:'اختار نوع البلاغ واكتب لنا شنو صار.',repTypes:{bug:'مشكلة تقنية',idea:'اقتراح',other:'شي ثاني'},repPh:'اشرح مشكلتك هنا',repNeed:'اكتب المشكلة أول عشان تقدر ترسل البلاغ.',repSend:'بلّغ',repOkH:'تم إرسال البلاغ ✓',repOkP:'مشكور! وصلنا بلاغك وبنشوفه.',repDone:'تم',
- shopH:'المتجر',shopP:'شنو تبي تشتري؟',shopTry:'نسخة تجريبية: ما في دفع حقيقي للحين.',shopCat:{themes:['🎨','شراء ثيمات','باقات ثيمات جديدة للمّتكم'],emo:['😂','زيد عدد الإيحاءات','أرسل إيحاءات أكثر في كل قيم'],avs:['🦁','فتح جميع الحيوانات','كل الحيوانات، وفيها حيوانات حصرية']},
+ shopH:'المتجر',shopP:'شنو تبي تشتري؟',shopTry:'نسخة تجريبية: ما في دفع حقيقي للحين.',shopCat:{themes:['🎨','شراء ثيمات','باقات ثيمات جديدة للمّتكم'],avs:['🦁','فتح جميع الحيوانات','كل الحيوانات، وفيها حيوانات حصرية']},
  shopBack:'رجوع',shopBuy:'اشتري',shopOkH:'تم الشراء (تجربة) ✓',shopOkP:x=>`اخترت: ${x}. هذي تجربة — الشراء الحقيقي قريب، وما انخصم منك شي.`,cur:'ر.ق',
 });
 TX.en.subs.plan='Agree on your code';TX.ar.subs.plan='اتفقوا على الشفرة';
@@ -4829,9 +4829,9 @@ function repMail(r,img){
 function repSave(r){const a=store.get('seedny-reports')||[];a.push(r);store.set('seedny-reports',a.slice(-100))}
 const repN={};
 function openShop(view){openModal(shopHTML(view));mbody.classList.add('shopw')}
-const SHOP={themes:[['🕌','pkRam',5],['⚽','pkSport',5],['🏫','pkSchool',5],['🎁','pkAllT',12]],emo:[['➕','em10',3],['🔥','em25',6],['♾️','emInf',10]],avs:[['🐾','avAll',8],['✨','avEx',5],['👑','avBoth',11]]};
-const SHOPN={en:{pkRam:'Ramadan pack',pkSport:'Sports pack',pkSchool:'School pack',pkAllT:'All theme packs',em10:'+10 reactions per game',em25:'+25 reactions per game',emInf:'Unlimited reactions',avAll:'Unlock all animals',avEx:'Exclusive animals pack',avBoth:'All animals + exclusive'},
- ar:{pkRam:'باقة رمضان',pkSport:'باقة الرياضة',pkSchool:'باقة المدرسة',pkAllT:'كل باقات الثيمات',em10:'+١٠ إيحاءات كل قيم',em25:'+٢٥ إيحاء كل قيم',emInf:'إيحاءات بلا حدود',avAll:'فتح جميع الحيوانات',avEx:'باقة حيوانات حصرية',avBoth:'كل الحيوانات + الحصرية'}};
+const SHOP={themes:[['🕌','pkRam',5],['⚽','pkSport',5],['🏫','pkSchool',5],['🎁','pkAllT',12]],avs:[['🐾','avAll',8],['✨','avEx',5],['👑','avBoth',11]]};
+const SHOPN={en:{pkRam:'Ramadan pack',pkSport:'Sports pack',pkSchool:'School pack',pkAllT:'All theme packs',avAll:'Unlock all animals',avEx:'Exclusive animals pack',avBoth:'All animals + exclusive'},
+ ar:{pkRam:'باقة رمضان',pkSport:'باقة الرياضة',pkSchool:'باقة المدرسة',pkAllT:'كل باقات الثيمات',avAll:'فتح جميع الحيوانات',avEx:'باقة حيوانات حصرية',avBoth:'كل الحيوانات + الحصرية'}};
 const SHOPG=[['g10',10,59,74,20],['g5',5,30,35.5,15],['g2',2,13,15.3,15],['g1',1,6.99,0,0],['gcat',0,10,0,0],['gth',0,99,0,0]];let shopCatSel='';
 function catPickHTML(gift){return `<div class="xbar hb"><button type="button" class="xbtn" data-m="close" aria-label="${t('xClose')}">✕</button><button type="button" class="backb" ${gift?'data-gv="buy"':'data-shop=""'} aria-label="${t('shopBack')}" title="${t('shopBack')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><h2 id="mt">🗂️ ${t('catPickH')}</h2><p>${t('catPickP')}</p><div class="catpk">${thGroups().filter(([g])=>g!=='base'&&g!=='more').map(([g,ks])=>`<button type="button" class="catb" data-pcat="${g}"${gift?' data-gift="1"':''}><b>${t('thG')[g]}</b><small>${ks.map(k=>THEMES[k][L()]).join(' · ')}</small><span class="catn">${t('catN',ks.length)}</span></button>`).join('')}</div>`}const SHOPIC={gcat:'🗂️'};
 const usd=v=>'$'+(Number.isInteger(v)?v:v.toFixed(2));
