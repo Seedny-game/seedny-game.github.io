@@ -59,6 +59,7 @@ main.phone{max-width:560px}
 nav.top,header,main,.symfab,.sympop,.ov>*,.brk>*{zoom:var(--z,1)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html.fit nav.top,html.fit header,html.fit main{zoom:var(--zf,1)}
+html.fit main{max-width:calc(1240px / min(1,var(--zf,1)))}html.fit main:has(.overg){max-width:calc(1500px / min(1,var(--zf,1)))}html.fit body[data-role=host] nav.top{max-width:calc(1500px / min(1,var(--zf,1)))}
 html.fit,html.fit body{overflow:hidden;height:100%}html.fitz,html.fitz body{overflow:auto}
 html.fit main{padding-bottom:12px}html.fit main .card:last-child,html.fit .pgc>.card:last-child,html.fit .stage>.card{margin-bottom:0}
 html.fit .logd .log{max-height:132px;overflow:auto}
