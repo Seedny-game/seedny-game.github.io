@@ -1434,6 +1434,27 @@ html.hmob .hplay .hsc{width:20px!important;height:20px!important}
 html.hmob .hplay .hss{width:22px!important;height:22px!important}
 html.hmob .hplay .trow:not(.out)>.nots{flex:0 0 auto!important}
 html.hmob .hplay .nmrow{min-width:0}
+
+/* ---- 3D look: depth from shadows and light only (no transforms on cards, so overlays inside them still cover the screen) ---- */
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1200px 700px at 50% -10%,rgba(255,255,255,.4),rgba(255,255,255,0) 60%),radial-gradient(900px 600px at 50% 120%,rgba(124,92,240,.16),rgba(124,92,240,0) 70%)}
+:root:not([data-mode=light]) body::after{background:radial-gradient(1200px 700px at 50% -10%,rgba(255,255,255,.08),rgba(255,255,255,0) 60%),radial-gradient(900px 600px at 50% 120%,rgba(0,0,0,.35),rgba(0,0,0,0) 70%)}
+#deco svg{transform:perspective(1400px) rotateX(7deg) scale(1.12);transform-origin:50% 100%}
+#deco svg .sh>*{filter:drop-shadow(0 14px 12px rgba(60,30,140,.24)) drop-shadow(0 3px 0 rgba(0,0,0,.1))}
+h1{text-shadow:0 1px 0 color-mix(in srgb,currentColor 30%,#fff),0 2px 0 color-mix(in srgb,currentColor 40%,#fff),0 3px 0 color-mix(in srgb,currentColor 50%,#fff),0 4px 0 color-mix(in srgb,currentColor 60%,#fff),0 5px 0 color-mix(in srgb,currentColor 70%,#fff),0 12px 18px rgba(40,20,110,.4)!important}
+.card,section.card{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 46px 40px -34px rgba(255,255,255,.16),inset 0 -3px 0 rgba(0,0,0,.05),0 3px 0 var(--line),0 6px 0 color-mix(in srgb,var(--line),#000 12%),0 22px 36px -12px rgba(20,10,60,.4)!important}
+button.big,.spgo,#brkBtn,.spx{box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -4px 0 rgba(0,0,0,.16),0 6px 0 rgba(30,20,90,.45),0 14px 20px -8px rgba(30,20,90,.4)!important;position:relative}
+button.big:not(:disabled):active,.spgo:active,#brkBtn:active,.spx:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.16),0 2px 0 rgba(30,20,90,.45)!important}
+button.big::after,.spgo::after,#brkBtn::after,.spx::after{content:'';position:absolute;inset:0 0 50% 0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0));pointer-events:none}
+button.big:disabled::after{display:none}
+nav.top button.ghost,#gamesBtn,#profBtn,#homeBtn,#endBtn{box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 3px 0 rgba(90,70,170,.26),0 9px 14px -7px rgba(60,40,140,.35)!important}
+:root:not([data-mode=light]) nav.top button.ghost{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 0 rgba(0,0,0,.45),0 9px 14px -7px rgba(0,0,0,.5)!important}
+.ri,.plist li,.trow,.thban{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 color-mix(in srgb,var(--line),#000 15%),0 8px 12px -7px rgba(60,40,140,.28)!important}
+.rail{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 color-mix(in srgb,var(--line),#000 10%),0 8px 0 color-mix(in srgb,var(--line),#000 20%),0 20px 28px -12px rgba(55,30,140,.32)!important}
+.ri svg,.ri .sw,.dsym,.spsy{filter:drop-shadow(0 4px 3px rgba(30,20,90,.32))}
+.ri .sw{background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 45%)!important}
+.codebig{text-shadow:0 1px 0 #9fb2ff,0 2px 0 #8aa0fb,0 3px 0 #7590f5,0 4px 0 #5f7cf0,0 10px 14px rgba(30,40,140,.32)!important}.codebig>span{text-shadow:none!important}
+.qr img{box-shadow:0 4px 0 #e3dcfa,0 14px 22px -8px rgba(55,30,140,.4)}
+@media (prefers-reduced-transparency:reduce){body::after{display:none}}
 </style>
 </head>
 <body>
