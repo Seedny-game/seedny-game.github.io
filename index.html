@@ -1200,12 +1200,14 @@ body.actlock{overflow:hidden}
 .paym:hover{filter:brightness(1.06);transform:translateY(-1px)}.paym:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (max-width:560px){.payl{grid-template-columns:1fr 1fr}.paym.pmC{grid-column:1/-1}}
 .backb{position:absolute;top:-10px;right:-8px;z-index:6;display:grid;place-items:center;width:42px;height:42px;min-height:0;min-width:0;padding:0;margin:0;box-shadow:0 3px 10px -2px rgba(0,0,0,.35);border-radius:50%!important;border:2px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}.backb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}:root[dir=rtl] .backb svg{transform:scaleX(-1)}.xbar.hb+h2{padding-inline:50px!important}.xbtn{min-height:0!important;min-width:0!important;aspect-ratio:1}.backb svg{width:22px;height:22px}.backb:hover{border-color:var(--blue)}
-.auf{display:grid;gap:10px;margin-top:10px}.aulbl{font-weight:800;color:var(--mut);font-size:14px}
-.auph{display:grid;grid-template-columns:auto 1fr;gap:8px}
-.auph select,.auin{font:inherit;font-size:20px;font-weight:800;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);min-width:0;box-sizing:border-box;width:100%}
-.auph select{width:auto;padding-inline:10px}.auin:focus,.auph select:focus{outline:3px solid var(--blue);outline-offset:1px}
-.aucode{text-align:center;letter-spacing:.5em;font-size:28px;padding-inline-start:calc(14px + .5em)}
-.auerr{color:var(--bad);font-weight:800;margin:0}.aurs{margin-top:8px;width:100%}.aurs:disabled{opacity:.6;cursor:default}
+.auf{display:grid;gap:8px;margin-top:10px}.aulbl{font-weight:800;color:var(--mut);font-size:14px;margin-top:4px;text-align:start}.auf .small-note{text-align:start}
+.auin{font:inherit;font-size:18px;font-weight:700;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);min-width:0;box-sizing:border-box;width:100%;min-height:0}.auin:focus{outline:3px solid var(--blue);outline-offset:1px}
+.aupw{position:relative}.aupw .auin{padding-inline-end:52px}:root[dir=rtl] .aupw .auin{padding-inline-end:14px;padding-left:52px}
+.aueye{position:absolute;top:50%;left:6px;right:auto;transform:translateY(-50%);width:40px;height:40px;min-height:0;padding:0;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:10px}:root[dir=ltr] .aueye{left:auto;right:6px}
+.aueye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}.aueye.on{color:var(--blue)}
+.autabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 2px}.autabs button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.auf .small-note{margin:0}.auerr{color:var(--bad);font-weight:800;margin:0}.auok{color:var(--good);font-weight:800;margin:0}
+.aulnk{display:block;margin:10px auto 0;background:none;border:0;color:var(--blue);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;min-height:0;padding:6px}
 .autest{margin-top:10px;background:#fff7d6;color:#6b4b00;border-radius:10px;padding:8px 10px}:root:not([data-mode=light]) .autest{background:#3b2a0e;color:#ffe2a8}
 .auchip{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-weight:800;color:var(--mut)}.auchip b{color:var(--ink)}
 .aulo{background:none;border:0;color:var(--blue);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:4px;min-height:0}
@@ -1726,8 +1728,8 @@ Object.assign(TX.en,{shopGames:n=>n===1?'1 game':`${n} games`,shopGamesS:'Full g
 Object.assign(TX.ar,{shopGames:n=>n===1?'لعبة وحدة':n===2?'لعبتين':`${n} ألعاب`,shopGamesS:'ألعاب كاملة بكل المتعة',shopAllTh:'جميع الثيمات',shopAllThS:'كل الثيمات مفتوحة، الحالية واللي بتنزل',shopSave:p=>`وفّر <bdi dir="ltr">${p}%</bdi>`,shopWas:'كان',shopBest:'الأوفر',shopSpecial:'⏳ سعر خاص · لفترة محدودة'});
 Object.assign(TX.en,{payH:'Choose how to pay',payCardS:'Card',payBackP:'↩️ Back to packs',payBackM:'↩️ Change payment method',payCard:'Debit / credit card',payVia:'Payment method',payTry:'Trial version: choosing a method charges nothing for now.'});
 Object.assign(TX.ar,{payH:'اختار طريقة الدفع',payCardS:'بطاقة',payBackP:'↩️ رجوع وغيّر الباقة',payBackM:'↩️ رجوع وغيّر طريقة الدفع',payCard:'بطاقة بنكية / ائتمانية',payVia:'طريقة الدفع',payTry:'نسخة تجريبية: اختيار طريقة الدفع ما يخصم شي للحين.'});
-Object.assign(TX.en,{auH:'Log in to host',auP:'To start a game, log in with your mobile number. We\'ll send you a code.',auNumL:'Mobile number',auCcL:'Country code',auSend:'Send code',auBadNum:'Check the mobile number.',auCodeH:'Enter the code',auCodeP:'We sent a 6-digit code to',auCodeL:'Verification code',auVerify:'Confirm',auBadCode:'The code is 6 digits.',auWrongCode:'Wrong code, try again.',auResend:'Resend code',auResendIn:s=>`Resend code in ${s}s`,auBack:'Change number',auUserH:'Choose a username',auUserP:'This is how you\'ll appear as the host.',auUserPh:'e.g. Adel_99',auUserRule:'3–16 characters: letters, numbers or _',auBadUser:'Use 3–16 letters, numbers or _ (no spaces).',auGo:'Let\'s go',auOut:'Log out',auTest:'Test mode: no SMS is sent. The code is 123456.'});
-Object.assign(TX.ar,{auH:'سجّل دخولك',auP:'عشان تبدأ لعبة، سجّل برقم جوالك ويوصلك كود تأكيد.',auNumL:'رقم الجوال',auCcL:'مفتاح الدولة',auSend:'أرسل الكود',auBadNum:'تأكد من رقم الجوال.',auCodeH:'اكتب الكود',auCodeP:'أرسلنا كود من 6 أرقام على',auCodeL:'كود التأكيد',auVerify:'تأكيد',auBadCode:'الكود 6 أرقام.',auWrongCode:'الكود غلط، جرب مرة ثانية.',auResend:'أرسل الكود مرة ثانية',auResendIn:s=>`تقدر تعيد الإرسال بعد ${s} ثانية`,auBack:'غيّر الرقم',auUserH:'اختار اسم المستخدم',auUserP:'بهالاسم بتطلع للاعبين كمضيف.',auUserPh:'مثلاً: عادل_99',auUserRule:'من 3 لين 16: حروف أو أرقام أو _',auBadUser:'استخدم من 3 لين 16 حرف أو رقم أو _ (بدون مسافات).',auGo:'يلا نبدأ',auOut:'تسجيل خروج',auTest:'وضع تجريبي: ما ينرسل SMS. الكود هو 123456.'});
+Object.assign(TX.en,{auH:'Log in',auUpH:'Create an account',auP:'To host a game, log in to your Seedny account.',auTabIn:'Log in',auTabUp:'New account',auEmL:'E-mail',auPwL:'Password',auUserL:'Username',auShow:'Show password',auHide:'Hide password',auInBtn:'Log in',auUpBtn:'Create account',auFg:'Forgot your password?',auFgH:'Reset password',auFgP:'Enter your e-mail and we\'ll send you a link to set a new password.',auFgBtn:'Send link',auFgSent:'If this e-mail has an account, a reset link is on its way.',auBack:'Back',auBadEm:'Check the e-mail address.',auBadPw:'Password: at least 8 characters with letters and numbers.',auPwRule:'At least 8 characters, with letters and numbers.',auWrong:'Wrong e-mail or password.',auEmTaken:'This e-mail already has an account. Log in instead.',auUserTaken:'This username is taken, pick another.',auUserPh:'e.g. Adel_99',auUserRule:'3–16 characters: letters, numbers or _',auBadUser:'Username: 3–16 letters, numbers or _ (no spaces).',auOut:'Log out',auTest:'Test mode: accounts are saved on this device only, and no e-mails are sent yet.'});
+Object.assign(TX.ar,{auH:'سجّل دخولك',auUpH:'سوّ حساب جديد',auP:'عشان تستضيف لعبة، سجّل دخولك بحسابك في صيدني.',auTabIn:'تسجيل دخول',auTabUp:'حساب جديد',auEmL:'الإيميل',auPwL:'كلمة السر',auUserL:'اسم المستخدم',auShow:'اظهر كلمة السر',auHide:'اخفِ كلمة السر',auInBtn:'دخول',auUpBtn:'سوّ الحساب',auFg:'نسيت كلمة السر؟',auFgH:'استرجاع كلمة السر',auFgP:'اكتب إيميلك ونرسل لك رابط تحط فيه كلمة سر جديدة.',auFgBtn:'أرسل الرابط',auFgSent:'إذا عندك حساب بهالإيميل، بيوصلك رابط الاسترجاع.',auBack:'رجوع',auBadEm:'تأكد من الإيميل.',auBadPw:'كلمة السر: 8 خانات على الأقل فيها حروف وأرقام.',auPwRule:'8 خانات على الأقل، فيها حروف وأرقام.',auWrong:'الإيميل أو كلمة السر غلط.',auEmTaken:'هالإيميل عنده حساب، سجّل دخول بداله.',auUserTaken:'اسم المستخدم مأخوذ، اختار غيره.',auUserPh:'مثلاً: عادل_99',auUserRule:'من 3 لين 16: حروف أو أرقام أو _',auBadUser:'اسم المستخدم: من 3 لين 16 حرف أو رقم أو _ (بدون مسافات).',auOut:'تسجيل خروج',auTest:'وضع تجريبي: الحسابات تنحفظ في هالجهاز بس، وما تنرسل إيميلات للحين.'});
 Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
@@ -4400,38 +4402,46 @@ app.addEventListener('keyup',e=>{if(e.target.closest?.('[data-hold]')&&(e.key===
 for(const ev of ['blur','pagehide'])addEventListener(ev,()=>{if(showSym)setPeek(false)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&showSym)setPeek(false)});
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');let lastFocus=null;
-/* ---- host login (phone + OTP + username). TEST MODE until a real SMS provider (Firebase) is connected ---- */
-const AUTH_TEST=true,AUTH_TEST_CODE='123456',AU_RESEND=30;
-const AU_CC=[['+974','🇶🇦',8],['+966','🇸🇦',9],['+971','🇦🇪',9],['+965','🇰🇼',8],['+973','🇧🇭',8],['+968','🇴🇲',8],['+20','🇪🇬',10],['+962','🇯🇴',9],['+1','🇺🇸',10],['+44','🇬🇧',10]];
-let AU=store.get('seedny-auth')||null,auV=null,auTick=0;
-function authOk(){return !!(AU&&AU.ph&&AU.u)||!!window.SEEDNY_SKIPAUTH}
-function authChip(){return AU&&AU.u?`<p class="auchip">👤 <b dir="auto">${esc(AU.u)}</b><button type="button" class="aulo" data-a="logout">${t('auOut')}</button></p>`:''}
+/* ---- host login (e-mail + username + password). LOCAL TEST MODE: accounts live only on this device until Firebase Auth is connected ---- */
+const AUTH_TEST=true;
+let AU=store.get('seedny-auth')||null,auV=null;
+if(AU&&!AU.em)AU=null;
+function authOk(){return !!(AU&&AU.em&&AU.u)||!!window.SEEDNY_SKIPAUTH}
+function authChip(){return authOk()&&AU?`<p class="auchip">👤 <b dir="auto">${esc(AU.u)}</b><button type="button" class="aulo" data-a="logout">${t('auOut')}</button></p>`:''}
 function authOut(){AU=null;store.set('seedny-auth',null);render()}
-function needAuth(fn){if(authOk())return fn();auV={st:AU&&AU.ph&&!AU.u?'user':'phone',cc:store.get('seedny-cc')||'+974',num:'',err:'',sentAt:0,then:fn};auOpen()}
-function auOpen(){openModal(authHTML());mbody.classList.add('authw');auFocus();clearInterval(auTick);auTick=setInterval(auTimer,500)}
-function auFocus(){setTimeout(()=>mbody.querySelector('.auin')?.focus(),30)}
-function auPhone(){const n=auV.num.replace(/\D/g,'').replace(/^0+/,'');return auV.cc+' '+n}
-function auTimer(){if(modal.hidden||!auV){clearInterval(auTick);return}const b=document.getElementById('auRs');if(!b)return;const s=Math.max(0,AU_RESEND-Math.floor((Date.now()-auV.sentAt)/1000));b.disabled=s>0;b.textContent=s>0?t('auResendIn',s):t('auResend')}
+function needAuth(fn){if(authOk())return fn();auV={st:(store.get('seedny-accts')&&Object.keys(store.get('seedny-accts')).length)?'in':'up',em:'',u:'',err:'',busy:false,then:fn};auOpen()}
+function auOpen(){openModal(authHTML());mbody.classList.add('authw');auFocus()}
+function auFocus(){setTimeout(()=>{const f=[...mbody.querySelectorAll('.auin')].find(x=>!x.value)||mbody.querySelector('.auin');f?.focus()},30)}
+const auEye=`<button type="button" class="aueye" data-au="eye" aria-label="${'%EYE%'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>`;
+function auPw(id,ac){return `<div class="aupw"><input id="${id}" class="auin" type="password" autocomplete="${ac}" minlength="8" maxlength="64" dir="ltr" aria-label="${t('auPwL')}">${auEye.replace('%EYE%',t('auShow'))}</div>`}
 function authHTML(){const v=auV,err=v.err?`<p class="auerr" role="alert">${v.err}</p>`:'',tst=AUTH_TEST?`<p class="small-note autest">🧪 ${t('auTest')}</p>`:'';
-  const head=(back)=>back?`<div class="xbar hb"><button type="button" class="xbtn" data-m="close" aria-label="${t('xClose')}">✕</button><button type="button" class="backb" data-au="back" aria-label="${t('auBack')}" title="${t('auBack')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>`:xBtn();
-  if(v.st==='phone')return `${head(false)}<h2 id="mt">${t('auH')}</h2><p>${t('auP')}</p><form class="auf" data-auf="phone" novalidate><label class="aulbl" for="auNum">${t('auNumL')}</label><div class="auph" dir="ltr"><select id="auCc" aria-label="${t('auCcL')}">${AU_CC.map(([c,f])=>`<option value="${c}"${c===v.cc?' selected':''}>${f} ${c}</option>`).join('')}</select><input id="auNum" class="auin" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="${(AU_CC.find(x=>x[0]===v.cc)||[0,0,8])[2]===8?'5555 1234':'5xx xxx xxxx'}" value="${esc(v.num)}"></div>${err}<button class="big" type="submit">${t('auSend')}</button></form>${tst}`;
-  if(v.st==='code')return `${head(true)}<h2 id="mt">${t('auCodeH')}</h2><p>${t('auCodeP')} <b dir="ltr">${esc(auPhone())}</b></p><form class="auf" data-auf="code" novalidate><input id="auCode" class="auin aucode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="${t('auCodeL')}" dir="ltr">${err}<button class="big" type="submit">${t('auVerify')}</button></form><button type="button" class="ghost aurs" id="auRs" data-au="resend" disabled>${t('auResendIn',AU_RESEND)}</button>${tst}`;
-  return `${xBtn()}<h2 id="mt">${t('auUserH')}</h2><p>${t('auUserP')}</p><form class="auf" data-auf="user" novalidate><input id="auUser" class="auin" type="text" maxlength="16" autocomplete="username" placeholder="${t('auUserPh')}" aria-label="${t('auUserH')}" dir="auto" value="${esc(v.u||'')}"><p class="small-note">${t('auUserRule')}</p>${err}<button class="big" type="submit">${t('auGo')}</button></form>`}
-function auRender(){mbody.innerHTML=authHTML();auFocus();auTimer()}
-function auSendCode(){/* TEST MODE: no SMS is sent. Later: Firebase signInWithPhoneNumber */auV.sentAt=Date.now();auV.st='code';auV.err='';auRender()}
-mbody.addEventListener('submit',e=>{const f=e.target.closest('[data-auf]');if(!f||!auV)return;e.preventDefault();const k=f.dataset.auf;
-  if(k==='phone'){auV.cc=document.getElementById('auCc').value;auV.num=document.getElementById('auNum').value;const d=auV.num.replace(/\D/g,'').replace(/^0+/,''),need=(AU_CC.find(x=>x[0]===auV.cc)||[0,0,0])[2];
-    if(d.length<6||d.length>14||(need&&d.length!==need)){auV.err=t('auBadNum');auRender();return}store.set('seedny-cc',auV.cc);auSendCode();return}
-  if(k==='code'){const c=(document.getElementById('auCode').value||'').replace(/\D/g,'');if(c.length!==6){auV.err=t('auBadCode');auRender();return}
-    if(AUTH_TEST&&c!==AUTH_TEST_CODE){auV.err=t('auWrongCode');auRender();return}
-    const ph=auPhone().replace(' ',''),known=(store.get('seedny-users')||{})[ph];AU={ph,u:known||'',at:Date.now()};store.set('seedny-auth',AU);
-    if(known){auDone();return}auV.st='user';auV.err='';auRender();return}
-  if(k==='user'){const u=(document.getElementById('auUser').value||'').trim();auV.u=u;if(!/^[\p{L}\p{N}_]{3,16}$/u.test(u)){auV.err=t('auBadUser');auRender();return}
-    AU.u=u;store.set('seedny-auth',AU);const m=store.get('seedny-users')||{};m[AU.ph]=u;store.set('seedny-users',m);auDone()}
-});
-mbody.addEventListener('change',e=>{if(e.target.id==='auCc'&&auV){auV.cc=e.target.value;auV.num=document.getElementById('auNum').value;auRender()}});
-mbody.addEventListener('click',e=>{const b=e.target.closest('[data-au]');if(!b||!auV)return;if(b.dataset.au==='back'){auV.st='phone';auV.err='';auRender()}else if(b.dataset.au==='resend'&&!b.disabled)auSendCode()});
-function auDone(){const fn=auV&&auV.then;auV=null;clearInterval(auTick);closeModal();render();fn&&fn()}
+  const tabs=`<div class="seg autabs" role="tablist"><button type="button" role="tab" data-au="in" aria-selected="${v.st==='in'}">${t('auTabIn')}</button><button type="button" role="tab" data-au="up" aria-selected="${v.st==='up'}">${t('auTabUp')}</button></div>`;
+  if(v.st==='forgot')return `<div class="xbar hb"><button type="button" class="xbtn" data-m="close" aria-label="${t('xClose')}">✕</button><button type="button" class="backb" data-au="in" aria-label="${t('auBack')}" title="${t('auBack')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><h2 id="mt">${t('auFgH')}</h2><p>${t('auFgP')}</p><form class="auf" data-auf="forgot" novalidate><label class="aulbl" for="auEm">${t('auEmL')}</label><input id="auEm" class="auin" type="email" autocomplete="email" maxlength="120" dir="ltr" value="${esc(v.em)}">${v.sent?`<p class="auok" role="status">${t('auFgSent')}</p>`:err}<button class="big" type="submit">${t('auFgBtn')}</button></form>${tst}`;
+  if(v.st==='in')return `${xBtn()}<h2 id="mt">${t('auH')}</h2><p>${t('auP')}</p>${tabs}<form class="auf" data-auf="in" novalidate><label class="aulbl" for="auEm">${t('auEmL')}</label><input id="auEm" class="auin" type="email" autocomplete="email" maxlength="120" dir="ltr" placeholder="name@email.com" value="${esc(v.em)}"><label class="aulbl" for="auPw">${t('auPwL')}</label>${auPw('auPw','current-password')}${err}<button class="big" type="submit"${v.busy?' disabled':''}>${t('auInBtn')}</button></form><button type="button" class="aulnk" data-au="forgot">${t('auFg')}</button>${tst}`;
+  return `${xBtn()}<h2 id="mt">${t('auUpH')}</h2><p>${t('auP')}</p>${tabs}<form class="auf" data-auf="up" novalidate><label class="aulbl" for="auEm">${t('auEmL')}</label><input id="auEm" class="auin" type="email" autocomplete="email" maxlength="120" dir="ltr" placeholder="name@email.com" value="${esc(v.em)}"><label class="aulbl" for="auUser">${t('auUserL')}</label><input id="auUser" class="auin" type="text" maxlength="16" autocomplete="username" dir="auto" placeholder="${t('auUserPh')}" value="${esc(v.u)}"><p class="small-note">${t('auUserRule')}</p><label class="aulbl" for="auPw">${t('auPwL')}</label>${auPw('auPw','new-password')}<p class="small-note">${t('auPwRule')}</p>${err}<button class="big" type="submit"${v.busy?' disabled':''}>${t('auUpBtn')}</button></form>${tst}`}
+function auRender(){mbody.innerHTML=authHTML();auFocus()}
+const auEmOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+async function auHash(em,pw,salt){return sha(salt+'|'+em+'|'+pw)}
+mbody.addEventListener('submit',async e=>{const f=e.target.closest('[data-auf]');if(!f||!auV)return;e.preventDefault();const k=f.dataset.auf,v=auV;
+  const em=(document.getElementById('auEm')?.value||'').trim().toLowerCase();v.em=em;v.err='';v.sent=false;
+  if(!auEmOk(em)){v.err=t('auBadEm');auRender();return}
+  if(k==='forgot'){v.sent=true;auRender();return}
+  const pw=document.getElementById('auPw')?.value||'',A=store.get('seedny-accts')||{};
+  if(k==='up'){const u=(document.getElementById('auUser')?.value||'').trim();v.u=u;
+    if(!/^[\p{L}\p{N}_]{3,16}$/u.test(u)){v.err=t('auBadUser');auRender();return}
+    if(pw.length<8||!/\p{L}/u.test(pw)||!/\d/.test(pw)){v.err=t('auBadPw');auRender();return}
+    if(A[em]){v.err=t('auEmTaken');auRender();return}
+    if(Object.values(A).some(a=>a.u.toLowerCase()===u.toLowerCase())){v.err=t('auUserTaken');auRender();return}
+    const s=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
+    A[em]={u,s,h:await auHash(em,pw,s),at:Date.now()};store.set('seedny-accts',A);AU={em,u};store.set('seedny-auth',AU);auDone();return}
+  const a=A[em];if(!a||await auHash(em,pw,a.s)!==a.h){v.err=t('auWrong');auRender();return}
+  AU={em,u:a.u};store.set('seedny-auth',AU);auDone()});
+mbody.addEventListener('click',e=>{const b=e.target.closest('[data-au]');if(!b||!auV)return;const a=b.dataset.au;
+  if(a==='eye'){const i=b.previousElementSibling;const sh=i.type==='password';i.type=sh?'text':'password';b.classList.toggle('on',sh);b.setAttribute('aria-label',t(sh?'auHide':'auShow'));i.focus();return}
+  const em=document.getElementById('auEm')?.value;if(em!=null)auV.em=em.trim();const u=document.getElementById('auUser')?.value;if(u!=null)auV.u=u;
+  if(a==='in'||a==='up'||a==='forgot'){auV.st=a;auV.err='';auV.sent=false;auRender()}});
+mbody.addEventListener('input',e=>{if(auV&&e.target.classList.contains('auin')){auV.err='';mbody.querySelector('.auerr')?.remove()}});
+function auDone(){const fn=auV&&auV.then;auV=null;closeModal();render();fn&&fn()}
 function openModal(html){lastFocus=document.activeElement;mbody.classList.remove('wide','thw');mbody.innerHTML=html;modal.hidden=false;mbody.querySelector('button')?.focus()}
 function closeModal(){modal.hidden=true;modal.classList.remove('ontop');mbody.classList.remove('shopw','repw','cusw','authw');lastFocus?.focus?.()}
 modal.addEventListener('click',e=>{if(e.target===modal)return closeModal();const b=e.target.closest('[data-m]');if(!b)return;closeModal();if(b.dataset.m==='leave'){leaving=true;send({type:'leave'})}});
