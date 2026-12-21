@@ -5031,7 +5031,7 @@ const SHOP={themes:[['🕌','pkRam',5],['⚽','pkSport',5],['🏫','pkSchool',5]
 const SHOPN={en:{pkRam:'Ramadan pack',pkSport:'Sports pack',pkSchool:'School pack',pkAllT:'All theme packs',avAll:'Unlock all animals',avEx:'Exclusive animals pack',avBoth:'All animals + exclusive'},
  ar:{pkRam:'باقة رمضان',pkSport:'باقة الرياضة',pkSchool:'باقة المدرسة',pkAllT:'كل باقات الثيمات',avAll:'فتح جميع الحيوانات',avEx:'باقة حيوانات حصرية',avBoth:'كل الحيوانات + الحصرية'}};
 /* packs: [key, games, price, price at 1-game rate, % saved vs buying single games at $6.99] */
-const SHOPG=[['g10',10,59,69.9,16],['g5',5,29,34.95,17],['g2',2,12,13.98,14],['g1',1,6.99,0,0],['gcat',0,10,0,0],['gth',0,99,0,0]];let shopCatSel='';
+const SHOPG=[['g10',10,55.92,69.9,20],['g5',5,29.71,34.95,15],['g2',2,12.58,13.98,10],['g1',1,6.99,0,0],['gcat',0,10,0,0],['gth',0,99,0,0]];let shopCatSel='';
 /* one theme category: 1-5 themes $10, 6-10 themes $15, more than 10 $19 */
 const catN=g=>(thGroups().find(x=>x[0]===g)?.[1]||[]).length,catPrice=g=>{const n=catN(g);return n<=3?10:n<=9?15:19};
 /* each category button shows a scene from one of its own themes */
