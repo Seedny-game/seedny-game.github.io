@@ -3987,7 +3987,7 @@ function thfxSound(k){
 const SKINF={horror:'Rakkas',beach:'Changa:wght@800',funfair:'Lalezar',babies:'Baloo+Bhaijaan+2:wght@800',dunes:'Reem+Kufi:wght@700',planets:'Kufam:wght@700',pearling:'Reem+Kufi:wght@700',grocery:'Baloo+Bhaijaan+2:wght@800',bathroom:'Changa:wght@700',souq:'Amiri:wght@700',port:'Rubik:wght@800',wedding:'Aref+Ruqaa:wght@700',detective:'Noto+Kufi+Arabic:wght@800',hackers:'IBM+Plex+Sans+Arabic:wght@700',pirates:'Lalezar',cyber:'Readex+Pro:wght@700',office:'Tajawal:wght@800',menwear:'Noto+Naskh+Arabic:wght@700',saudi:'Noto+Kufi+Arabic:wght@800',kuwait:'Noto+Naskh+Arabic:wght@700',bahrain:'Lalezar',uae:'Alexandria:wght@800',oman:'Ruwudu:wght@700',continents:'Readex+Pro:wght@700',heroes:'Cairo:wght@900',gym:'Rubik:wght@900',body:'IBM+Plex+Sans+Arabic:wght@700',islamic:'Scheherazade+New:wght@700',qatar:'Amiri:wght@700',fruits:'Mada:wght@900',farm:'Rakkas',girls:'Mirza:wght@700',space:'Kufam:wght@700',sea:'El+Messiri:wght@700',majlis:'Aref+Ruqaa:wght@700',desert:'Reem+Kufi:wght@700',garangao:'Lemonada:wght@700',food:'Marhey:wght@700',games:'Baloo+Bhaijaan+2:wght@800',people:'Almarai:wght@800',cars:'Changa:wght@800',phones:'Tajawal:wght@800'};
 Object.assign(SKINF,{aviation:'El+Messiri:wght@700',family:'Baloo+Bhaijaan+2:wght@800',tech:'Readex+Pro:wght@700',gaming:'Lalezar',build:'Changa:wght@800'});
 function applyThemeBg(){
-  const k=G?.theme&&THEMES[G.theme]&&THBG[G.theme]?G.theme:'';if(k===thBgKey)return;thBgKey=k;
+  const k=G?.theme&&THEMES[G.theme]&&THBG[G.theme]?G.theme:'';if(k===thBgKey)return;thBgKey=k;hzMode=null;applyMode();
   if(k)document.documentElement.dataset.skin=k;else delete document.documentElement.dataset.skin;
   if(k&&SKINF[k]&&!document.getElementById('skf-'+k)){const l=document.createElement('link');l.id='skf-'+k;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+SKINF[k]+'&display=swap';document.head.appendChild(l);l.onload=()=>typeof fitSoon==='function'&&fitSoon()}
   const deco=document.getElementById('deco'),g=document.getElementById('thdeco');deco.classList.toggle('themed',!!k);
@@ -3998,7 +3998,8 @@ function applyThemeBg(){
   g.innerHTML=`<defs>${grad('l',B.l)}${grad('d',B.d)}</defs><rect class="lt" width="1000" height="1000" fill="url(#thg-l)"/><rect class="dk" width="1000" height="1000" fill="url(#thg-d)"/>${icons}`;
   scn.innerHTML=`<g class="sc lt">${B.sc(true)}</g><g class="sc dk">${B.sc(false)}</g>`;
 }
-function applyMode(){document.documentElement.dataset.mode=mode;const b=document.getElementById('modeBtn'),toLight=mode==='dark',lbl=t(toLight?'toLight':'toDark');b.innerHTML=toLight?SUN:MOON;b.setAttribute('aria-label',lbl);b.title=lbl}
+let hzMode=null;const effMode=()=>G?.theme==='horror'?(hzMode||'dark'):mode;
+function applyMode(){const m=effMode();document.documentElement.dataset.mode=m;const b=document.getElementById('modeBtn'),toLight=m==='dark',lbl=t(toLight?'toLight':'toDark');b.innerHTML=toLight?SUN:MOON;b.setAttribute('aria-label',lbl);b.title=lbl}
 
 /* ---------- sounds (made in the browser, no files) ---------- */
 let ac=null,soundOn=store.get('seedny-sound')!==false,noiseBuf=null;
@@ -4839,7 +4840,7 @@ function musMenu(open){document.getElementById('musMenu')?.remove();const b=docu
 document.getElementById('musBtn').addEventListener('click',e=>{e.stopPropagation();musMenu(!document.getElementById('musMenu'))});
 addEventListener('click',e=>{const it=e.target.closest?.('[data-mus]');if(it){bgmStyle=it.dataset.mus;store.set('seedny-bgm',bgmStyle);actx();bgmSync();musMenu(true);return}if(!e.target.closest?.('#musMenu'))musMenu(false)});
 document.getElementById('sndBtn').addEventListener('click',()=>{soundOn=!soundOn;store.set('seedny-sound',soundOn);applySnd();bgmSync();if(soundOn)sfx('join')});
-document.getElementById('modeBtn').addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';store.set('seedny-mode',mode);applyMode()});
+document.getElementById('modeBtn').addEventListener('click',()=>{if(G?.theme==='horror'){hzMode=effMode()==='dark'?'light':'dark'}else{mode=mode==='dark'?'light':'dark';store.set('seedny-mode',mode)}applyMode()});
 document.getElementById('langBtn').addEventListener('click',()=>{const nl=L()==='ar'?'en':'ar';setLang(nl);if(role==='host'&&G){G.lang=nl;push()}else render()});
 
 /* ---------- start ---------- */
