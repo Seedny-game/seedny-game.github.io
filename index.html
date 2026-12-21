@@ -1350,6 +1350,7 @@ html[data-skin] #mbody .shopr .big,html #mbody .shopr .big{background:#fff!impor
 .lxrow{display:flex;gap:10px;justify-content:center;margin-top:10px}.lxb{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;min-height:0;line-height:1.2;transition:transform .15s}.lxb i{font-style:normal;font-size:17px}.lxb span{text-shadow:0 1px 2px rgba(0,0,0,.22)}.lxb:hover{transform:translateY(-1px)}.lxb.spgift,.lxb.spabout{box-shadow:0 3px 0 #6d28d9!important}.lxb.spabout{box-shadow:0 3px 0 #14532d!important}
 .hjr1{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6)!important}.hjr2{background:linear-gradient(135deg,#22b8cf,#3b82f6 60%,#4f46e5)!important}
 .clnew{margin-top:14px;width:100%;background:linear-gradient(135deg,#3b82f6,#2563eb 60%,#1d4ed8)!important;color:#fff!important}
+.fmbk{height:0}.fmback{position:fixed;top:max(14px,env(safe-area-inset-top));inset-inline-start:14px;z-index:80;display:grid;place-items:center;width:48px;height:48px;min-height:0;min-width:0;padding:0;border-radius:50%!important;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 4px 12px -3px rgba(0,0,0,.35)}.fmback svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}:root[dir=rtl] .fmback svg{transform:scaleX(-1)}.fmback:hover{border-color:var(--blue)}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1939,12 +1940,12 @@ Object.assign(TX.en,{repAtt:'Attach a screenshot (optional)',repAttC:'Change the
 Object.assign(TX.en,{agFree:g=>`🎯 Second Shot: this miss doesn't cost ${g} a heart.`});Object.assign(TX.ar,{agFree:g=>`🎯 الطلقة الثانية: هالغلطة ما تنحسب على ${g}.`});
 Object.assign(TX.en,{gvH:'Vote now!',gvP:'You have 15 seconds: who do you think will win? If they win, you get a point.',gvWait:n=>`👻 ${n} is voting for who will win…`,gvLate:"You didn't vote in time, so no vote point this game."});Object.assign(TX.ar,{gvH:'صوّت الحين!',gvP:'عندك 15 ثانية: مين تتوقع يفوز؟ إذا فاز تاخذ نقطة.',gvWait:n=>`👻 ${n} يصوّت على اللي يتوقع يفوز…`,gvLate:'ما لحقت تصوّت في الوقت، فما في نقطة تصويت لك هالقيم.'});
 Object.assign(TX.en,{rcH:'Decider: guess fast!',rcP:'Both teams guess at the same time. The first right guess on any opponent wins it for your team. You wait 3 seconds between guesses, and the hints show only to you and your partner.',rcWait:n=>`Wait ${n}…`,rcLog:"Your team's guesses",rcBigH:'The decider!',rcBigP:'Both teams guess at the same time on their phones. The first right guess wins!',rcN:n=>`${n} ${n===1?'guess':'guesses'}`});Object.assign(TX.ar,{rcH:'جولة حاسمة: خمّن بسرعة!',rcP:'الفريقين يخمّنون في نفس الوقت. أول تخمين صح على أي خصم يفوز لفريقك. بين كل تخمين والثاني تنتظر 3 ثواني، والتلميحات تطلع لك ولشريكك بس.',rcWait:n=>`استنّى ${n}…`,rcLog:'تخمينات فريقك',rcBigH:'الجولة الحاسمة!',rcBigP:'الفريقين يخمّنون في نفس الوقت من جوالاتهم. أول تخمين صح يفوز!',rcN:n=>n===1?'تخمين واحد':n===2?'تخمينين':`${n} تخمينات`});
-Object.assign(TX.en,{outLeftH:'You left the game',outKickH:'The host removed you from the game',outP:'To play again, enter the game code.',outBtn:'Enter the game code',closedNew:'Enter the new game code here',hjBtn:'Have a code? Join a game',hjH:'What would you like to do?',hjP:'Host a game on this screen, or join a game someone else is hosting.',hjHost:'Host a game',hjHostS:'Start a new game on this screen',hjJoin:'Join a game',hjJoinS:'Have a code? Enter it and play',});Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
+Object.assign(TX.en,{fmBack:'Back: pick another challenge',outLeftH:'You left the game',outKickH:'The host removed you from the game',outP:'To play again, enter the game code.',outBtn:'Enter the game code',closedNew:'Enter the new game code here',hjBtn:'Have a code? Join a game',hjH:'What would you like to do?',hjP:'Host a game on this screen, or join a game someone else is hosting.',hjHost:'Host a game',hjHostS:'Start a new game on this screen',hjJoin:'Join a game',hjJoinS:'Have a code? Enter it and play',});Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',elec:'Electronics',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
  shopH:'Shop',shopP:'What would you like to get?',shopTry:'Trial version: no real payment yet.',shopCat:{themes:['🎨','Buy themes','New theme packs for your gatherings'],avs:['🦁','Unlock all animals','Every avatar, including exclusive ones']},
  shopBack:'Back',shopBuy:'Buy',shopOkH:'Purchase (trial) ✓',shopOkP:x=>`You picked: ${x}. This is a trial — real purchases are coming soon, and nothing was charged.`,cur:'QAR',
-});Object.assign(TX.ar,{outLeftH:'طلعت من اللعبة',outKickH:'المضيف طلّعك من اللعبة',outP:'عشان تلعب مرة ثانية، اكتب كود اللعبة.',outBtn:'اكتب كود اللعبة',closedNew:'ادخل كود اللعبة الجديدة هنا',hjBtn:'عندك كود؟ ادخل لعبة',hjH:'وش تبي تسوي؟',hjP:'استضف لعبة على هالشاشة، أو ادخل لعبة يستضيفها أحد ثاني.',hjHost:'استضف لعبة',hjHostS:'ابدأ لعبة جديدة على هالشاشة',hjJoin:'ادخل لعبة',hjJoinS:'عندك كود؟ اكتبه والعب',});Object.assign(TX.ar,{xClose:'سكّر',emoLock:'🔒 الإيحاءات تنفتح لمّا يبدا القيم.',shopBtn:'شراء',repBtn:'بلّغ',
+});Object.assign(TX.ar,{fmBack:'رجوع: اختر تحدي ثاني',outLeftH:'طلعت من اللعبة',outKickH:'المضيف طلّعك من اللعبة',outP:'عشان تلعب مرة ثانية، اكتب كود اللعبة.',outBtn:'اكتب كود اللعبة',closedNew:'ادخل كود اللعبة الجديدة هنا',hjBtn:'عندك كود؟ ادخل لعبة',hjH:'وش تبي تسوي؟',hjP:'استضف لعبة على هالشاشة، أو ادخل لعبة يستضيفها أحد ثاني.',hjHost:'استضف لعبة',hjHostS:'ابدأ لعبة جديدة على هالشاشة',hjJoin:'ادخل لعبة',hjJoinS:'عندك كود؟ اكتبه والعب',});Object.assign(TX.ar,{xClose:'سكّر',emoLock:'🔒 الإيحاءات تنفتح لمّا يبدا القيم.',shopBtn:'شراء',repBtn:'بلّغ',
  thG:{base:'الأساسي',gulf:'الخليج',heritage:'تراثنا',world:'الطبيعة والعالم',sport:'رياضة وأبطال',life:'ناس ويوميات',mystery:'مغامرة وغموض',elec:'إلكترونيات',fun:'خفيفة ومضحكة',more:'منوعات'},
  repH:'بلّغ عن مشكلة',repP:'اختار نوع البلاغ واكتب لنا شنو صار.',repTypes:{bug:'مشكلة تقنية',idea:'اقتراح',other:'شي ثاني'},repPh:'اشرح مشكلتك هنا',repNeed:'اكتب المشكلة أول عشان تقدر ترسل البلاغ.',repSend:'بلّغ',repOkH:'تم إرسال البلاغ ✓',repOkP:'مشكور! وصلنا بلاغك وبنشوفه.',repDone:'تم',
  shopH:'المتجر',shopP:'شنو تبي تشتري؟',shopTry:'نسخة تجريبية: ما في دفع حقيقي للحين.',shopCat:{themes:['🎨','شراء ثيمات','باقات ثيمات جديدة للمّتكم'],avs:['🦁','فتح جميع الحيوانات','كل الحيوانات، وفيها حيوانات حصرية']},
@@ -2635,6 +2636,8 @@ function fmWinner(){
   if(G.spin?.res)return spinWinName();
   if(G.tug?.st==='done'){const T=G.tug;return T.tm?esc(tName(T.win==='R'?1:0)):esc(nameOf(T[T.win||'L'][0]))}
   for(const k of ['stp','mem','cup','vt'])if(G[k]?.st==='done')return esc(nameOf(G[k].win));return ''}
+function fmBk(){return role==='host'&&G?.fm&&!G.spin?`<div class="fmbk"><button type="button" class="fmback" data-a="fmBack" aria-label="${t('fmBack')}" title="${t('fmBack')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>`:''}
+function fmBack(){if(role!=='host'||G?.phase!=='wheel'||!G.fm)return;clearTimeout(tugT);clearInterval(tugIv);clearTimeout(stpT);clearTimeout(memT);clearTimeout(vtT);spinning=false;G.fm=null;G.tug=null;G.stp=null;G.mem=null;G.cup=null;G.vt=null;G.spin=null;HID.fmv={};push()}
 function fmEndBtn(host){return host?`<button class="big tggo fmend" data-a="fmEnd">${t('fmEndBtn',fmWinner())}</button>`:`<p class="tgwait">${t('fmEndWait')}</p>`}
 function fmEnd(){if(role!=='host'||G?.phase!=='wheel')return;
   if(G.spin?.res)return spinEnd();
@@ -3400,12 +3403,12 @@ function tRevealHTML(){
 function tHostView(nc){
   if(G.phase==='plan')return `${nc}<div class="stage"><section class="card hand">${tPlanHTML(false)}${G.teams?tPlanReady():''}<button class="big" data-a="planGo">${t('tPlanGoF')}</button></section>${tTableHTML()}</div>`;
   if(G.phase==='wheel'&&!G.fm)return `${nc}${fmChoiceHTML()}`;
-  if(G.phase==='wheel'&&G.tug)return `${nc}${tugHostHTML()}`;
-  if(G.phase==='wheel'&&G.stp)return `${nc}${stpHostHTML()}`;
-  if(G.phase==='wheel'&&G.mem)return `${nc}${memHostHTML()}`;
-  if(G.phase==='wheel'&&G.cup)return `${nc}${cupHostHTML()}`;
-  if(G.phase==='wheel'&&G.vt)return `${nc}${vtHostHTML()}`;
-  if(G.phase==='wheel')return `${nc}${spinFS(true)}`;
+  if(G.phase==='wheel'&&G.tug)return `${nc}${fmBk()}${tugHostHTML()}`;
+  if(G.phase==='wheel'&&G.stp)return `${nc}${fmBk()}${stpHostHTML()}`;
+  if(G.phase==='wheel'&&G.mem)return `${nc}${fmBk()}${memHostHTML()}`;
+  if(G.phase==='wheel'&&G.cup)return `${nc}${fmBk()}${cupHostHTML()}`;
+  if(G.phase==='wheel'&&G.vt)return `${nc}${fmBk()}${vtHostHTML()}`;
+  if(G.phase==='wheel')return `${nc}${fmBk()}${spinFS(true)}`;
   if(G.phase==='play')return `${nc}<div class="hplay hteams">${turnBarHTML()}${tTableHTML()}</div>`;
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${tOverHTML()}${liesHTML()}<section class="card"><div class="btns"><button class="big ovb ovA1" data-a="ovAsk" data-v="cfAgain">🔁 ${t('again')}</button><button class="big ovb ovA2" data-a="ovAsk" data-v="cfLobby">⚙️ ${t('toLobby')}</button><button class="big ovb ovA3" data-a="ovAsk" data-v="cfFresh">👥 ${t('newPlayers')}</button></div></section>${tRevealHTML()}</div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${tTableHTML()}</div></div>`;
   return '';
@@ -3510,12 +3513,12 @@ function hostView(){
   }
   if(TEAMS()&&G.teams)return tHostView(nc);
   if(G.phase==='wheel'&&!G.fm)return `${nc}${fmChoiceHTML()}`;
-  if(G.phase==='wheel'&&G.tug)return `${nc}${tugHostHTML()}`;
-  if(G.phase==='wheel'&&G.stp)return `${nc}${stpHostHTML()}`;
-  if(G.phase==='wheel'&&G.mem)return `${nc}${memHostHTML()}`;
-  if(G.phase==='wheel'&&G.cup)return `${nc}${cupHostHTML()}`;
-  if(G.phase==='wheel'&&G.vt)return `${nc}${vtHostHTML()}`;
-  if(G.phase==='wheel')return `${nc}${spinFS(true)}`;
+  if(G.phase==='wheel'&&G.tug)return `${nc}${fmBk()}${tugHostHTML()}`;
+  if(G.phase==='wheel'&&G.stp)return `${nc}${fmBk()}${stpHostHTML()}`;
+  if(G.phase==='wheel'&&G.mem)return `${nc}${fmBk()}${memHostHTML()}`;
+  if(G.phase==='wheel'&&G.cup)return `${nc}${fmBk()}${cupHostHTML()}`;
+  if(G.phase==='wheel'&&G.vt)return `${nc}${fmBk()}${vtHostHTML()}`;
+  if(G.phase==='wheel')return `${nc}${fmBk()}${spinFS(true)}`;
   if(G.phase==='play'){const c=players()[G.cur];
     return `${nc}<div class="hplay">${turnBarHTML()}${tableHTML()}</div>`}
   if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${rankCard()}${liesHTML()}<section class="card"><div class="btns"><button class="big ovb ovA1" data-a="ovAsk" data-v="cfAgain">🔁 ${t('again')}</button><button class="big ovb ovA2" data-a="ovAsk" data-v="cfLobby">⚙️ ${t('toLobby')}</button><button class="big ovb ovA3" data-a="ovAsk" data-v="cfFresh">👥 ${t('newPlayers')}</button></div></section></div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${allSymHTML()}</div></div>`;
@@ -4685,6 +4688,7 @@ app.addEventListener('click',e=>{
   else if(a==='spin')spin();
   else if(a==='pmenu'){pmOpen=pmOpen===b.dataset.u?null:b.dataset.u;render()}
   else if(a==='nudge'){const p=pOf(b.dataset.u);pmOpen=null;if(!canNudge(p)){render();return}G.nudge={pid:p.pid,id:(G.nudge?.id||0)+1};push();sfx('ping');hostToast(t('nudgeSent',esc(p.name)))}
+  else if(a==='fmBack')fmBack();
   else if(a==='fmWheel'){if(role==='host'&&G?.phase==='wheel'&&!G.fm){G.fm='wheel';push()}}
   else if(a==='fmEnd')fmEnd();
   else if(a==='memGo'){if(role==='host')memGo()}
