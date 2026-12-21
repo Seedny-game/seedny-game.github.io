@@ -1387,6 +1387,7 @@ html[data-skin] #mbody .shopr .big,html #mbody .shopr .big{background:#fff!impor
 @keyframes emG{50%{transform:scale(1.06)}}
 .fabspace{height:100px}
 main.phone:has(.prails){padding-bottom:110px}
+body.endwait main{visibility:hidden}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -4424,7 +4425,7 @@ function sfx(k,o){
     else if(k==='fanfare'){
       // big victory sound timed to the podium: drum roll, a timpani hit per step, then a full brass fanfare
       // with a cymbal crash, cheering crowd and sparkles when the winner appears (through a compressor so it can be loud)
-      const bus=a.createGain();bus.gain.value=1;const comp=a.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=6;comp.ratio.value=20;comp.attack.value=.002;comp.release.value=.25;const out=a.createGain();out.gain.value=1.55;bus.connect(comp).connect(out).connect(a.destination);
+      const bus=a.createGain();bus.gain.value=1;const comp=a.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=6;comp.ratio.value=20;comp.attack.value=.002;comp.release.value=.25;const out=a.createGain();out.gain.value=.55;bus.connect(comp).connect(out).connect(a.destination);
       const nb=a.createBuffer(1,a.sampleRate*3,a.sampleRate),ch=nb.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
       const nz=(t0,d,g,type,fq,q=1,att=.005)=>{const src=a.createBufferSource();src.buffer=nb;const f=a.createBiquadFilter();f.type=type;f.frequency.value=fq;f.Q.value=q;const v=a.createGain();
         v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+att);v.gain.exponentialRampToValueAtTime(.0001,t0+d);src.connect(f).connect(v).connect(bus);src.start(t0);src.stop(t0+d+.05)};
@@ -4563,11 +4564,11 @@ function endCheck(){
   if(!G)return;
   const key=G.phase==='over'?(G.deal||0)+':'+(G.outN||0):null;
   if(seenEnd===null){seenEnd=key||'';return}
-  if(key&&key!==seenEnd){seenEnd=key;clearTimeout(outroDelay);outroDelay=setTimeout(playOutro,G.last?3200:600)}
-  if(!key){seenEnd='';if(!outroEl.hidden)hideOutro()}
+  if(key&&key!==seenEnd){seenEnd=key;clearTimeout(outroDelay);document.body.classList.add('endwait');outroDelay=setTimeout(playOutro,G.last?3200:600)}
+  if(!key){seenEnd='';document.body.classList.remove('endwait');if(!outroEl.hidden)hideOutro()}
 }
 let outroAt=0;
-function playOutro(){outroAt=Date.now();
+function playOutro(){outroAt=Date.now();document.body.classList.remove('endwait');
   if(!G||G.phase!=='over')return;
   fxHide();clearTimeout(outroT);
   if(TEAMS()&&G.win!=null&&G.teams){const ws=G.teams[G.win].map(pOf).filter(Boolean),me=teamOf(pid);
