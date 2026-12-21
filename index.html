@@ -1999,7 +1999,7 @@ var CARDTH={
  pearling:{life:{en:'Pearl',ar:'لؤلؤة',ic:'🦪'},shield:{en:'Saib rope',ar:'حبل السيب',ic:'🪢'},spy:{en:'Nakhoda eye',ar:'عين النوخذة',ic:'🧭'}},
  office:{shield:{en:'Sick leave',ar:'إجازة مرضية',ic:'🤒'},life:{en:'Promotion',ar:'ترقية',ic:'📈'},redirect:{en:'Pass it to a colleague',ar:'حوّلها على زميلك',ic:'📨'},swap:{en:'Desk swap',ar:'تبديل المكاتب',ic:'🪑'},spy:{en:'Office gossip',ar:'نقّال الكلام',ic:'🗣️'}}
 };
-const t=(k,...a)=>{if(k?.startsWith?.('card_')){const o=CARDTH[G?.theme]?.[k.slice(5)];if(o)return o[L()]}if(k==='colors'&&TH()?.c){const C=TH().c,o={};for(const id in C)o[id]=C[id][L()];return o}const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
+const t=(k,...a)=>{if(k==='colors'&&TH()?.c){const C=TH().c,o={};for(const id in C)o[id]=C[id][L()];return o}const v=TX[L()][k]??TX.en[k];return typeof v==='function'?v(...a):v};
 const lab=(c,s)=>TX[L()].lab(c,s);
 const whyText=p=>{if(p.kick)return t('kickedTag');const f=TX[L()].why[p.why];return f?f(p.by||'',maxL()):''};
 function setLang(l){savedLang=l;store.set('seedny-lang',l)}
@@ -2391,8 +2391,8 @@ function hostCard(id,d){
   c.used=true;if(nk!=='secret')p.cu=c.k;
   G.cardP=null;clearTimeout(cardT);G.nid=(G.nid||0)+1;
   if(c.k==='redirect'){G.turn++;G.cur=G.players.findIndex(q=>q.pid===t);G.note={k:'redirect',p:id,t,id:G.nid,at:G.turn};sfx('card');turnStart(0,true);push();return}
-  G.note={k:nk,p:id,t,x,id:G.nid,at:G.turn};
-  sfx('card');push();
+  G.note={k:nk,p:id,t,x,id:G.nid,at:G.turn};if(c.k==='shield'||c.k==='mirror')G.note.h=1;
+  if(!G.note.h)sfx('card');push();
 }
 /* ---------- ghosts and points ---------- */
 function liesOut(){clearTimeout(lwT);G.lw=null;G.lies=(HID.lies||[]).slice();for(const x of G.lies){const p=pOf(x.p);if(p)p.cu='liar'}}
@@ -3291,7 +3291,7 @@ setInterval(()=>{const c=G?.cardP;if(!c)return;const ms=cardLeft(),sec=Math.ceil
   document.querySelectorAll('[data-cring]').forEach(e=>e.style.strokeDashoffset=(C*(1-ms/(c.total||1))).toFixed(1))},200);
 setInterval(()=>{if(!G?.gv)return;const sec=String(Math.ceil(gvLeft()/1000));document.querySelectorAll('[data-gvcd]').forEach(e=>{if(e.textContent!==sec)e.textContent=sec})},250);
 const MIRI='<svg class="miri" viewBox="6 0 52 64" aria-hidden="true"><rect x="27" y="44" width="10" height="19" rx="5" fill="#7a4a1d"/><rect x="24" y="42" width="16" height="6" rx="3" fill="#b8862f"/><ellipse cx="32" cy="23" rx="23" ry="22" fill="#d4a63a" stroke="#7a5a14" stroke-width="2"/><ellipse cx="32" cy="23" rx="17.5" ry="16.5" fill="#9ad8ff"/><ellipse cx="32" cy="23" rx="17.5" ry="16.5" fill="url(#mirg)"/><defs><linearGradient id="mirg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f7ff"/><stop offset="1" stop-color="#4fa8e0"/></linearGradient></defs><path d="M21 27 L33 11 M25 33 L41 13" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".95"/></svg>';
-const cIc=k=>CARDTH[G?.theme]?.[k]?.ic||CARDIC[k];
+const cIc=k=>CARDIC[k];
 const CARDIC={scout:'🔦',spy:'👁️',again:'🎯',shield:'🛡️',mirror:MIRI,life:'❤️',swap:'🔄',liar:'🎭',redirect:'⏭️',peek:'🎨',double:'✌️',secret:'🤫'};
 Object.assign(TX.en,{card_peek:'The Glance',cardP_peek:"See one opponent's colour (not the shape) — only on your phone.",use_peek:n=>`🎨 See ${n}'s colour`,pickT_peek:'Pick an opponent:',note_peek:(p,tn)=>`${p} took a glance at ${tn}'s colour!`,cardWhen_peek:'you want to know an opponent\'s colour to narrow your guess.',
  cardP_scout:"See one opponent's shape (not the colour) — only on your phone.",use_scout:n=>`🔦 See ${n}'s shape`,note_scout:(p,tn)=>`${p} shone the Torch on ${tn}'s shape!`,cardWhen_scout:'you want to know an opponent\'s shape to narrow your guess.',
@@ -3319,7 +3319,7 @@ Object.assign(TX.ar,{cardP_shield:'مخفي: محد يدري إنك لعبته. 
 const CARDCAT={scout:'r',peek:'r',spy:'r',again:'r',shield:'d',mirror:'d',life:'d',swap:'x',liar:'x',redirect:'x'};
 const cNm=c=>TH()?.c?.[c]?.[L()]||t('colors')[c]||'';const lieTxt=x=>x?.c?cNm(x.c):x?.s?shName(x.s):'';
 function noteHTML(){
-  const n=G?.note;if(!n||n.at!==G.turn)return '';
+  const n=G?.note;if(!n||n.at!==G.turn||n.h)return '';
   const pn=esc(nameOf(n.p)),tn=esc(nameOf(n.t));
   const txt=n.k==='pass'?t('notePass',pn):n.k==='final'?t('noteFinal',esc(tName(G.tt?.team??0))):n.k==='sd'?t('noteSd'):n.k==='skip'?t('noteSkip',pn):t('note_'+n.k,pn,tn,n.x?esc(lieTxt(n.x)):'');
   return `<div class="note n-${n.k}">${cIc(n.k)?`<span class="nic">${cIc(n.k)}</span>`:''}<span>${txt}</span></div>`;
