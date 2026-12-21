@@ -1135,7 +1135,7 @@ button.memb,button.cup,button.vtb{all:unset;box-sizing:border-box}
 @keyframes fmPulse{from{opacity:.55}to{opacity:1}}
 .tugfs{isolation:isolate}.tugfs>.fmbg{position:fixed;inset:0;z-index:-1;pointer-events:none}.tugfs>.fmbg>svg{width:100%;height:100%}
 .fmbg #thscene,.fmbg svg>svg{position:absolute;inset:0;width:100%;height:100%}.fmbg .ic{opacity:var(--sho)}
-.tugfs.sL>.fmbg::after,.tugfs.sR>.fmbg::after{content:'';position:absolute;inset:0}.tugfs.sL>.fmbg::after{background:rgba(239,68,68,.14)}.tugfs.sR>.fmbg::after{background:rgba(59,111,246,.14)}
+#app.phone .tugfs .tugc h2{font-size:clamp(23px,6.6vw,30px);line-height:1.25}#app.phone .fmwait .tugc h2{font-size:clamp(34px,10.5vw,46px);line-height:1.2}#app.phone .tugfs .tugc h2 .tgic{height:1.15em}
 .fmwait .tgwait{font-size:clamp(22px,6.4vw,30px);font-weight:900;opacity:1;color:var(--ink);line-height:1.4;margin:10px 0 4px}
 /* ---- turn windows: the page stays put, each step opens above it ---- */
 .actov{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(15,10,40,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -1586,11 +1586,11 @@ Object.assign(TX.en,{brkBtn:'Break',brkH:'Break',brkP:'Back in a bit',brkDone:"B
 Object.assign(TX.ar,{brkBtn:'استراحة',brkH:'استراحة',brkP:'راجعين بعد شوي',brkDone:'خلصت الاستراحة',brkEnd:'رجعنا',brkMin:n=>n===2?'دقيقتين':`${n} دقايق`,brkQuarter:'15 دقيقة',brkNoTimer:'بدون تايمر'});
 Object.assign(TX.en,{discuss:'Distract',youChosenP:'Agree or distract?',waitAns:n=>`${n}: agree or distract?`,stAsk:n=>`${n}: agree or distract?`,
   talkNow:'Distract them!',talkNowP:n=>`Tell ${n} your symbol. The truth or a bluff, your call.`,stTalk:n=>`${n} is choosing what to say…`,talking:n=>`${n} is trying to distract you…`,
-  claimPick:'Pick a colour and a shape',claimSend:s=>`Say: ${s}`,claimSays:(n,s)=>`${n} says: "${s}"`,
+  claimPick:'Pick a colour and a shape',claimSend:s=>`Say: ${s}`,claimSays:(n,s)=>`${n}'s dodge: "${s}"`,
   claimTrue:(n,s)=>`${n} said ${s}, and it was true`,claimLie:(n,s)=>`${n} said ${s}, it was a bluff`,claimSaid:(n,s)=>`${n} said ${s}`});
 Object.assign(TX.ar,{discuss:'شتّت',youChosenP:'توافق ولا تشتّت؟',waitAns:n=>`${n}: يوافق ولا يشتّت؟`,stAsk:n=>`${n}: يوافق ولا يشتّت؟`,
   talkNow:'شتّته!',talkNowP:n=>`قول لـ${n} رمزك. صج ولا كذب، بكيفك.`,stTalk:n=>`${n} يختار وش يقول…`,talking:n=>`${n} يحاول يشتّتك…`,
-  claimPick:'اختر لون وشكل',claimSend:s=>`قول: ${s}`,claimSays:(n,s)=>`${n} يقول: «${s}»`,
+  claimPick:'اختر لون وشكل',claimSend:s=>`قول: ${s}`,claimSays:(n,s)=>`تشتيت ${n}: «${s}»`,
   claimTrue:(n,s)=>`${n} قال ${s}، وطلع صادق`,claimLie:(n,s)=>`${n} قال ${s}، وطلع يكذب`,claimSaid:(n,s)=>`${n} قال إن رمزه ${s}`});
 Object.assign(TX.en,{railS:'Shapes',railC:'Colours'});Object.assign(TX.ar,{railS:'الأشكال',railC:'الألوان'});
 Object.assign(TX.en,{toLobby:'Same players, change settings'});Object.assign(TX.ar,{toLobby:'نفس اللاعبين، غيّر الإعدادات'});
@@ -2967,7 +2967,7 @@ setInterval(()=>{
   document.querySelectorAll('[data-ring]').forEach(e=>e.style.strokeDashoffset=(C*(1-ms/(st.total||1))).toFixed(1));
   if(role==='host'&&st.stage==='talk'&&!st.paused&&sec<=5&&sec>0&&sec!==lastTick){lastTick=sec;sfx('tick')}
 },200);
-const claimHTML=(st,big)=>st?.claim?`<div class="claim${big?' cbig':''}"><span class="mini">${sym(st.claim.c,st.claim.s)}</span><span>${t('claimSays',esc(nameOf(st.t)),lab(st.claim.c,st.claim.s))}</span></div>`:'';
+const claimHTML=(st,big)=>st?.claim?`<div class="claim${big?' cbig':''}"><span>${t('claimSays',esc(nameOf(st.t)),lab(st.claim.c,st.claim.s))}</span><span class="mini">${sym(st.claim.c,st.claim.s)}</span></div>`:'';
 function stepInfoHTML(){
   const st=G.step;if(!st)return '';const g=esc(nameOf(st.g)),tn=esc(nameOf(st.t));
   const line=st.stage==='ask'?t('stAsk',tn):st.stage==='talk'?t('stTalk',tn):t('stGuess',g,tn);
