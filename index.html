@@ -16,8 +16,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-
 #deco{position:fixed;inset:0;z-index:-1;pointer-events:none}
 #deco svg{width:100%;height:100%}
 .sh>*{opacity:var(--sho)}
-:is(#deco,.brkbg).themed .sh{display:none}#thdeco .ic{opacity:var(--sho)}#thscene{position:absolute;inset:0;width:100%;height:100%}#thscene .sc{opacity:.9}
-:root[data-mode=light] :is(#deco,.brkbg) .dk,:root:not([data-mode=light]) :is(#deco,.brkbg) .lt{display:none}.pk{fill:#ff5fa2}.rd{fill:#ff4b4b}.gr{fill:#2ecc71}.bl{fill:#4f7dff}.pu{fill:#a06bff}.yl{fill:#ffc53d}
+:is(#deco,.brkbg,.fmbg).themed .sh{display:none}#thdeco .ic{opacity:var(--sho)}#thscene{position:absolute;inset:0;width:100%;height:100%}#thscene .sc{opacity:.9}
+:root[data-mode=light] :is(#deco,.brkbg,.fmbg) .dk,:root:not([data-mode=light]) :is(#deco,.brkbg,.fmbg) .lt{display:none}.pk{fill:#ff5fa2}.rd{fill:#ff4b4b}.gr{fill:#2ecc71}.bl{fill:#4f7dff}.pu{fill:#a06bff}.yl{fill:#ffc53d}
 :root{--sho:.5}:root[data-mode=light]{--sho:.42}
 header{text-align:center;padding:24px 16px 4px}
 h1{font:400 clamp(38px,6vw,56px)/1.05 'Lilita One',Nunito,sans-serif;margin:0;letter-spacing:.5px}
@@ -51,8 +51,8 @@ html.fit,html.fit body{overflow:hidden;height:100%}html.fitz,html.fitz body{over
 html.fit main{padding-bottom:12px}html.fit main .card:last-child,html.fit .pgc>.card:last-child,html.fit .stage>.card{margin-bottom:0}
 html.fit .logd .log{max-height:132px;overflow:auto}
 :root:not([data-skin]) :is(.card,.dlg){background-image:linear-gradient(90deg,#ef4444 0 16.67%,#3b6ff6 0 33.33%,#22b35e 0 50%,#8b45e8 0 66.67%,#f45bb5 0 83.33%,#f5c400 0);background-size:100% 7px;background-repeat:no-repeat;background-position:top}
-:is(#deco,.brkbg) .clp .dt{fill:#7c6cf0;opacity:.2}:root:not([data-mode=light]) :is(#deco,.brkbg) .clp .dt{fill:#fff;opacity:.07}:is(#deco,.brkbg).themed .clp{display:none}
-:is(#deco,.brkbg) .clp .ol{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;opacity:.32}
+:is(#deco,.brkbg,.fmbg) .clp .dt{fill:#7c6cf0;opacity:.2}:root:not([data-mode=light]) :is(#deco,.brkbg,.fmbg) .clp .dt{fill:#fff;opacity:.07}:is(#deco,.brkbg,.fmbg).themed .clp{display:none}
+:is(#deco,.brkbg,.fmbg) .clp .ol{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;opacity:.32}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);box-shadow:0 16px 0 -6px var(--shadow);margin-bottom:22px}
 p{margin:0 0 10px}
 .stage{display:grid;gap:22px;align-items:start}
@@ -1133,6 +1133,10 @@ button.memb,button.cup,button.vtb{all:unset;box-sizing:border-box}
 .fmwait .fmwg span:nth-child(2n){animation-delay:.6s}.fmwait .fmwg span:nth-child(3n){animation-delay:1.2s}
 .fmwait .fmwg i{display:grid;place-items:center;height:44px}.fmwait .fmwg i .fmsvg{height:100%;width:auto}.fmwait .fmwg b{font-size:13px}
 @keyframes fmPulse{from{opacity:.55}to{opacity:1}}
+.tugfs{isolation:isolate}.tugfs>.fmbg{position:fixed;inset:0;z-index:-1;pointer-events:none}.tugfs>.fmbg>svg{width:100%;height:100%}
+.fmbg #thscene,.fmbg svg>svg{position:absolute;inset:0;width:100%;height:100%}.fmbg .ic{opacity:var(--sho)}
+.tugfs.sL>.fmbg::after,.tugfs.sR>.fmbg::after{content:'';position:absolute;inset:0}.tugfs.sL>.fmbg::after{background:rgba(239,68,68,.14)}.tugfs.sR>.fmbg::after{background:rgba(59,111,246,.14)}
+.fmwait .tgwait{font-size:clamp(22px,6.4vw,30px);font-weight:900;opacity:1;color:var(--ink);line-height:1.4;margin:10px 0 4px}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1545,11 +1549,11 @@ Object.assign(TX.en,{brkBtn:'Break',brkH:'Break',brkP:'Back in a bit',brkDone:"B
 Object.assign(TX.ar,{brkBtn:'استراحة',brkH:'استراحة',brkP:'راجعين بعد شوي',brkDone:'خلصت الاستراحة',brkEnd:'رجعنا',brkMin:n=>n===2?'دقيقتين':`${n} دقايق`,brkQuarter:'15 دقيقة',brkNoTimer:'بدون تايمر'});
 Object.assign(TX.en,{discuss:'Distract',youChosenP:'Agree or distract?',waitAns:n=>`${n}: agree or distract?`,stAsk:n=>`${n}: agree or distract?`,
   talkNow:'Distract them!',talkNowP:n=>`Tell ${n} your symbol. The truth or a bluff, your call.`,stTalk:n=>`${n} is choosing what to say…`,talking:n=>`${n} is trying to distract you…`,
-  claimPick:'Pick a colour and a shape',claimSend:s=>`Say: ${s}`,claimSays:(n,s)=>`${n} says: "My symbol is ${s}"`,
+  claimPick:'Pick a colour and a shape',claimSend:s=>`Say: ${s}`,claimSays:(n,s)=>`${n} says: "${s}"`,
   claimTrue:(n,s)=>`${n} said ${s}, and it was true`,claimLie:(n,s)=>`${n} said ${s}, it was a bluff`,claimSaid:(n,s)=>`${n} said ${s}`});
 Object.assign(TX.ar,{discuss:'شتّت',youChosenP:'توافق ولا تشتّت؟',waitAns:n=>`${n}: يوافق ولا يشتّت؟`,stAsk:n=>`${n}: يوافق ولا يشتّت؟`,
   talkNow:'شتّته!',talkNowP:n=>`قول لـ${n} رمزك. صج ولا كذب، بكيفك.`,stTalk:n=>`${n} يختار وش يقول…`,talking:n=>`${n} يحاول يشتّتك…`,
-  claimPick:'اختر لون وشكل',claimSend:s=>`قول: ${s}`,claimSays:(n,s)=>`${n} يقول: «رمزي ${s}»`,
+  claimPick:'اختر لون وشكل',claimSend:s=>`قول: ${s}`,claimSays:(n,s)=>`${n} يقول: «${s}»`,
   claimTrue:(n,s)=>`${n} قال ${s}، وطلع صادق`,claimLie:(n,s)=>`${n} قال ${s}، وطلع يكذب`,claimSaid:(n,s)=>`${n} قال إن رمزه ${s}`});
 Object.assign(TX.en,{railS:'Shapes',railC:'Colours'});Object.assign(TX.ar,{railS:'الأشكال',railC:'الألوان'});
 Object.assign(TX.en,{toLobby:'Same players, change settings'});Object.assign(TX.ar,{toLobby:'نفس اللاعبين، غيّر الإعدادات'});
@@ -1567,20 +1571,20 @@ Object.assign(TX.en,{cardCat:{r:'Reveal card',d:'Defence card',x:'Chaos card'},
  cardP_scout:"See one opponent's full symbol — only on your phone.",cardP_spy:"Find out an opponent's secret card, or that they already used it.",cardP_again:'If you guess wrong this turn, you guess again straight away.',
  cardP_shield:'If someone finds you, you stay in the game and get a new symbol. Nobody knows you played it.',cardP_mirror:'Until your next turn: whoever guesses you wrong takes two strikes. Nobody knows you played it.',cardP_life:'You get one extra heart.',
  cardP_swap:'Swap your symbol with an opponent. Each of you sees your new symbol.',cardP_liar:'Announce something about your symbol on the big screen — true or a lie. Let them wonder!',cardP_redirect:'Throw your turn to another player and force them to guess now.',
- use_scout:n=>`🔦 See ${n}'s symbol`,use_spy:n=>`👂 Spy on ${n}`,use_again:'🎯 Load the second shot',use_shield:'🛡️ Raise the shield',use_mirror:'🪞 Set the mirror',use_life:'❤️ Take the extra life',use_swap:n=>`🔄 Swap my symbol with ${n}`,use_liar:x=>`🎭 Announce: my symbol is ${x}`,use_redirect:n=>`⏭️ Pass my turn to ${n}`,
+ use_scout:n=>`🔦 See ${n}'s symbol`,use_spy:n=>`👂 Spy on ${n}`,use_again:'🎯 Load the second shot',use_shield:'🛡️ Raise the shield',use_mirror:'🪞 Set the mirror',use_life:'❤️ Take the extra life',use_swap:n=>`🔄 Swap my symbol with ${n}`,use_liar:x=>`🎭 Announce: ${x}`,use_redirect:n=>`⏭️ Pass my turn to ${n}`,
  pickT_scout:'Pick an opponent:',pickT_spy:'Pick an opponent:',pickT_swap:'Swap with:',pickT_redirect:'Who has to guess now?',pickLie:'Pick a colour or a shape to announce:',pickLieFirst:'Pick what to announce',spyNone:'no card',
  note_scout:(p,tn)=>`${p} shone the Torch on ${tn}'s symbol!`,note_spy:(p,tn)=>`${p} spied on ${tn}'s secret card.`,note_secret:p=>`${p} played a secret card…`,note_again:p=>`Second Shot! ${p} guesses again.`,note_life:p=>`${p} got an extra life`,
- note_swap:(p,tn)=>`${p} swapped symbols with ${tn}! Check your new symbols.`,note_liar:(p,tn,x)=>`${p} says: “My symbol is ${x}” — true or a lie?`,note_redirect:(p,tn)=>`${p} passed the turn to ${tn} — ${tn} has to guess now!`,
+ note_swap:(p,tn)=>`${p} swapped symbols with ${tn}! Check your new symbols.`,note_liar:(p,tn,x)=>`${p} says: “${x}” — true or a lie?`,note_redirect:(p,tn)=>`${p} passed the turn to ${tn} — ${tn} has to guess now!`,
  svH:'🛡️ Shield!',svLine:(tn,s,gn)=>`${gn} was right that ${tn} is ${s}, but ${tn} had a Shield: ${tn} stays in and gets a new symbol.`,mirLine:gn=>`🪞 Mirror! ${gn} takes two strikes.`,agLine:gn=>`🎯 Second Shot: ${gn} guesses again now.`,
 });Object.assign(TX.ar,{cardCat:{r:'كرت كشف',d:'كرت دفاع',x:'كرت فوضى'},
  card_scout:'الكشّاف',card_spy:'الجاسوس',card_again:'الطلقة الثانية',card_shield:'الدرع',card_mirror:'المراية',card_life:'حياة إضافية',card_swap:'التبديل',card_liar:'الكذّاب',card_redirect:'التحويل',
  cardP_scout:'تعرف رمز خصمك كامل، والنتيجة على جوالك بس.',cardP_spy:'تعرف وش الكرت السري للخصم، أو إنه استخدمه.',cardP_again:'إذا خمّنت غلط هالدور، تخمّن مرة ثانية على طول.',
  cardP_shield:'إذا أحد كشفك، تبقى في اللعبة وتاخذ رمز جديد. محد يدري إنك لعبته.',cardP_mirror:'لين يرجع دورك: اللي يخمّن عليك غلط تنحسب عليه غلطتين. محد يدري إنك لعبتها.',cardP_life:'تاخذ قلب زيادة.',
  cardP_swap:'تتبادل رمزك مع خصم، وكل واحد منكم يشوف رمزه الجديد.',cardP_liar:'تعلن على الشاشة معلومة عن رمزك — صدق أو كذب، والكل يحتار!',cardP_redirect:'ترمي دورك على لاعب ثاني وتجبره يخمّن الحين.',
- use_scout:n=>`🔦 اكشف رمز ${n}`,use_spy:n=>`👂 تجسس على ${n}`,use_again:'🎯 جهّز الطلقة الثانية',use_shield:'🛡️ فعّل الدرع',use_mirror:'🪞 حط المراية',use_life:'❤️ خذ الحياة الإضافية',use_swap:n=>`🔄 بدّل رمزي مع ${n}`,use_liar:x=>`🎭 أعلن: رمزي ${x}`,use_redirect:n=>`⏭️ حوّل الدور لـ ${n}`,
+ use_scout:n=>`🔦 اكشف رمز ${n}`,use_spy:n=>`👂 تجسس على ${n}`,use_again:'🎯 جهّز الطلقة الثانية',use_shield:'🛡️ فعّل الدرع',use_mirror:'🪞 حط المراية',use_life:'❤️ خذ الحياة الإضافية',use_swap:n=>`🔄 بدّل رمزي مع ${n}`,use_liar:x=>`🎭 أعلن: ${x}`,use_redirect:n=>`⏭️ حوّل الدور لـ ${n}`,
  pickT_scout:'اختار خصم:',pickT_spy:'اختار خصم:',pickT_swap:'تبدّل مع منو؟',pickT_redirect:'منو لازم يخمّن الحين؟',pickLie:'اختار لون أو شكل تعلنه:',pickLieFirst:'اختار شنو تعلن',spyNone:'ما عنده كرت',
  note_scout:(p,tn)=>`${p} سلّط الكشّاف على رمز ${tn}!`,note_spy:(p,tn)=>`${p} تجسس على كرت ${tn} السري.`,note_secret:p=>`${p} لعب كرت سري…`,note_again:p=>`الطلقة الثانية! ${p} بيخمّن مرة ثانية.`,note_life:p=>`${p} أخذ حياة إضافية`,
- note_swap:(p,tn)=>`${p} بدّل رمزه مع ${tn}! شيكوا رموزكم الجديدة.`,note_liar:(p,tn,x)=>`${p} يقول: «رمزي ${x}» — صدق ولا كذب؟`,note_redirect:(p,tn)=>`${p} حوّل الدور على ${tn} — ${tn} لازم يخمّن الحين!`,
+ note_swap:(p,tn)=>`${p} بدّل رمزه مع ${tn}! شيكوا رموزكم الجديدة.`,note_liar:(p,tn,x)=>`${p} يقول: «${x}» — صدق ولا كذب؟`,note_redirect:(p,tn)=>`${p} حوّل الدور على ${tn} — ${tn} لازم يخمّن الحين!`,
  svH:'🛡️ الدرع!',svLine:(tn,s,gn)=>`${gn} كان صح إن رمز ${tn} ${s}، بس ${tn} عنده درع: يبقى في اللعبة وياخذ رمز جديد.`,mirLine:gn=>`🪞 مراية! انحسبت على ${gn} غلطتين.`,agLine:gn=>`🎯 الطلقة الثانية: ${gn} بيخمّن مرة ثانية الحين.`,
 });
 Object.assign(TX.en,{cusPlayersN:'Number of players',tRand:'🎲 Random teams',tSwapHint:'Want to choose? Tap ⇄ on one player from each team to swap them.',tSwapPick:n=>`Now tap ⇄ on a player from the other team to swap with ${n}.`,tSwapAria:n=>`Swap ${n}`});Object.assign(TX.ar,{cusPlayersN:'عدد اللاعبين',tRand:'🎲 فرق عشوائية',tSwapHint:'تبي تختار بنفسك؟ اضغط ⇄ على لاعب من كل فريق وبيتبادلون.',tSwapPick:n=>`الحين اضغط ⇄ على لاعب من الفريق الثاني عشان يتبادل مع ${n}.`,tSwapAria:n=>`بدّل ${n}`});
@@ -1631,9 +1635,9 @@ Object.assign(TX.ar,{cardP_swap:'تبدّل رمزك برمز جديد من ال
  cardP_again:'إذا خمّنت غلط هالدور، ما تخسر قلب وتخمّن مرة ثانية على طول. طلقتين على نفس الحياة.',agLine:gn=>`🎯 الطلقة الثانية: ${gn} ما خسر قلب، ويخمّن مرة ثانية الحين.`,agWrong:(tn,s,gn)=>`رمز ${tn} مو ${s}.`,cardWhen_again:'مو متأكد من تخمينك: لو غلطت ما تخسر قلب وتاخذ محاولة ثانية.'});
 Object.assign(TX.en,{hsCol:'Colour',hsShp:'Shape',hsNot:x=>`Not ${x}`});Object.assign(TX.ar,{hsCol:'اللون',hsShp:'الشكل',hsNot:x=>`مو ${x}`});
 Object.assign(TX.en,{edSave:'Save'});Object.assign(TX.ar,{edSave:'احفظ'});
-Object.assign(TX.en,{cpUsed:k=>`You used ${k}`,cpScout:n=>`${n}'s shape is:`,cpPeek:n=>`${n}'s colour is:`,cpSpy:n=>`${n}'s secret card:`,cpLiar:x=>`You told everyone: “My symbol is ${x}”`,cpRedirect:n=>`${n} has to guess now instead of you.`,
+Object.assign(TX.en,{cpUsed:k=>`You used ${k}`,cpScout:n=>`${n}'s shape is:`,cpPeek:n=>`${n}'s colour is:`,cpSpy:n=>`${n}'s secret card:`,cpLiar:x=>`You told everyone: “${x}”`,cpRedirect:n=>`${n} has to guess now instead of you.`,
  cpOnYou:(n,k)=>`${n} used ${k} on you!`,cpOnYou_scout:'They now know your shape.',cpOnYou_peek:'They now know your colour.',cpOnYou_spy:'They now know your secret card.',cpOnYou_redirect:'They passed their turn to you: you have to guess now!'});
-Object.assign(TX.ar,{cpUsed:k=>`استخدمت «${k}»`,cpScout:n=>`شكل رمز ${n}:`,cpPeek:n=>`لون رمز ${n}:`,cpSpy:n=>`كرت ${n} السري:`,cpLiar:x=>`أعلنت للكل: «رمزي ${x}»`,cpRedirect:n=>`${n} لازم يخمّن الحين بدالك.`,
+Object.assign(TX.ar,{cpUsed:k=>`استخدمت «${k}»`,cpScout:n=>`شكل رمز ${n}:`,cpPeek:n=>`لون رمز ${n}:`,cpSpy:n=>`كرت ${n} السري:`,cpLiar:x=>`أعلنت للكل: «${x}»`,cpRedirect:n=>`${n} لازم يخمّن الحين بدالك.`,
  cpOnYou:(n,k)=>`${n} استخدم «${k}» عليك!`,cpOnYou_scout:'صار يعرف شكل رمزك.',cpOnYou_peek:'صار يعرف لون رمزك.',cpOnYou_spy:'صار يعرف كرتك السري.',cpOnYou_redirect:'حوّل دوره عليك: لازم تخمّن الحين!'});
 Object.assign(TX.en,{logNone:'No guesses yet.',logAll:'All guesses, newest first'});Object.assign(TX.ar,{logNone:'ما في تخمينات للحين.',logAll:'كل التخمينات، الأحدث فوق'});
 Object.assign(TX.en,{gpVote:'Vote now for who you think will win. If you\'re right, you get 1 point!'});Object.assign(TX.ar,{gpVote:'صوّت الحين للي تتوقع بيفوز. إذا طلع صح تاخذ نقطة!'});
@@ -2543,6 +2547,7 @@ setInterval(()=>{const b=G?.brk;if(!b||!b.end)return;const ms=brkLeft();
   document.querySelectorAll('[data-btime]').forEach(e=>{const v=mmss(ms);if(e.textContent!==v)e.textContent=v;e.classList.toggle('done',!ms)});
   if(!ms){document.querySelectorAll('[data-bsub]').forEach(e=>e.textContent=t('brkDone'));if(role==='host'&&brkRang!==b.id){brkRang=b.id;sfx('bell');brkEnd()}}},250);
 function brkBg(){const d=document.getElementById('deco'),th=d.classList.contains('themed');return `<div class="brkbg${th?' themed':''}" aria-hidden="true">${d.innerHTML.replace(/ id="[^"]*"/g,'')}</div>`}
+function fmBg(){const d=document.getElementById('deco'),th=d.classList.contains('themed');return `<div class="fmbg${th?' themed':''}" aria-hidden="true">${d.innerHTML.replace(/ id="[^"]*"/g,'')}</div>`}
 function brkRulesBtn(){return `<button type="button" class="brkrules" data-brk="rules">📖 ${t('rulesBtn')}</button>`}
 document.getElementById('brk').addEventListener('click',e=>{if(e.target.closest('[data-brk=end]')&&role==='host')brkEnd()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-brk=rules]'))openRules()});
@@ -3918,9 +3923,10 @@ function playIntro(solid){
   clearTimeout(introT);introEl.classList.remove('ihome');introEl.classList.toggle('solid',!!solid);
   const W=innerWidth,H=innerHeight,cell=Math.min(W,H)*.22,rnd=a=>(Math.random()*2-1)*a;
   let h='<div class="igrid">';
+  const RX=Math.min(W*.42,cell*3.1),RY=Math.min(H*.4,cell*1.9),slotOf=[];{const ga=i=>(Math.atan2(Math.floor(i/3)-1,(i%3)-1)+Math.PI/2+Math.PI*4)%(Math.PI*2);[0,1,2,3,5,6,7,8].sort((a,b)=>ga(a)-ga(b)).forEach((i,k)=>slotOf[i]=k+1);slotOf[4]=0}
   for(let i=0;i<9;i++){
-    const sh=SHAPES[[0,1,2,3,4,5,3,1,2][i]],ang=Math.random()*Math.PI*2,far=Math.max(W,H)*.9,gx=((i%3)-1)*cell,gy=(Math.floor(i/3)-1)*cell;
-    h+=`<div class="ip" style="--s:${cell*.78}px;--d:${(i*.07).toFixed(2)}s;--x0:${Math.cos(ang)*far}px;--y0:${Math.sin(ang)*far}px;--r0:${rnd(540)}deg;--gx:${gx}px;--gy:${gy}px;--ex:${i===4?0:Math.cos(Math.atan2(gy,gx))*Math.min(W*.42,cell*3.1)}px;--ey:${i===4?-H*.38:Math.sin(Math.atan2(gy,gx))*Math.min(H*.4,cell*1.9)}px;--x1:${gx*4+rnd(W*.3)}px;--y1:${gy*4+rnd(H*.3)}px;--r1:${rnd(360)}deg"><svg viewBox="0 0 100 100"><g fill="${IPAL[i]}" stroke="#fff" stroke-width="5">${shapeEl(sh)}</g></svg></div>`;
+    const sh=SHAPES[[0,1,2,3,4,5,3,1,2][i]],sa=-Math.PI/2+slotOf[i]*Math.PI*2/9,ang=Math.random()*Math.PI*2,far=Math.max(W,H)*.9,gx=((i%3)-1)*cell,gy=(Math.floor(i/3)-1)*cell;
+    h+=`<div class="ip" style="--s:${cell*.78}px;--d:${(i*.07).toFixed(2)}s;--x0:${Math.cos(ang)*far}px;--y0:${Math.sin(ang)*far}px;--r0:${rnd(540)}deg;--gx:${gx}px;--gy:${gy}px;--ex:${(Math.cos(sa)*RX).toFixed(1)}px;--ey:${(Math.sin(sa)*RY).toFixed(1)}px;--x1:${gx*4+rnd(W*.3)}px;--y1:${gy*4+rnd(H*.3)}px;--r1:${rnd(360)}deg"><svg viewBox="0 0 100 100"><g fill="${IPAL[i]}" stroke="#fff" stroke-width="5">${shapeEl(sh)}</g></svg></div>`;
   }
   h+='</div>';
   for(let i=0;i<3;i++)h+=`<div class="ring" style="--d:${i*.12}s"></div>`;
@@ -4128,6 +4134,7 @@ function render(){
   const oldBrk=app.querySelector('.brkin');
   if(!modal.hidden&&mbody.querySelector('[data-logm]')){const sc=mbody.scrollTop;mbody.innerHTML=logModalHTML();mbody.scrollTop=sc}
   app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?phoneView()+(ghostPop?ghostPopHTML():cardPopHTML()):homeView());
+  {const fs=app.querySelectorAll('.tugfs');if(fs.length){const bg=fmBg();fs.forEach(f=>{if(!f.querySelector(':scope>.fmbg'))f.insertAdjacentHTML('afterbegin',bg)})}}
   {const nb=app.querySelector('.brkin');if(nb&&!oldBrk)nb.classList.add('bfin');if(oldBrk&&!nb&&!document.getElementById('brk').classList.contains('on')){const c=oldBrk.cloneNode(true);c.classList.remove('bfin');c.classList.add('bfout');c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>c.remove(),1150)}}
   {const av=document.querySelector('.avs');if(av&&avsc)av.scrollTop=avsc}
   if(f==='name'||f==='code'){const n=document.getElementById(f);if(n){n.value=f==='name'?draftName:homeCode;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
