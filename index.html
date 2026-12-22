@@ -1462,6 +1462,11 @@ body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pd
 .pmnote .pmncd{width:64px;height:64px;border-radius:50%;background:#7c3aed;color:#fff;display:grid;place-items:center;font-size:32px;font-weight:900;font-family:Nunito,Cairo,sans-serif;margin-top:4px}
 .outro .wann{display:grid;justify-items:center;gap:14px}.outro .wann .owin{animation:oSub .6s ease .5s both}.outro .wann .osub{animation:oSub .6s ease 1.2s both}
 .outro .wtag{font:800 clamp(18px,3.4vw,30px)/1.2 Nunito,Cairo,sans-serif;background:rgba(124,58,237,.85);padding:8px 18px;border-radius:999px;animation:oSub .5s ease both}
+/* a caught player's symbol: big on the left of their row */
+.trow.out,.hplay .trow.out{opacity:1}.trow.out>.nm,.trow.out>.nots>:not(.mini){opacity:.7}
+.trow.out>.nots{flex:1 1 auto;flex-wrap:nowrap}
+.trow.out>.nots>.mini{order:9;margin-inline-start:auto;width:clamp(48px,4.6vw,72px);height:clamp(48px,4.6vw,72px);border-radius:14px;padding:5px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);outline:3px solid rgba(239,68,68,.55)}
+.table.many .trow.out>.nots>.mini{width:clamp(44px,3.8vw,60px);height:clamp(44px,3.8vw,60px)}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
