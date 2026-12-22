@@ -1367,7 +1367,7 @@ html[data-skin] #mbody .shopr .big,html #mbody .shopr .big{background:#fff!impor
 .emx{position:absolute;left:50%;top:calc(50% + 15px);transform:translate(-50%,-50%);width:70px;height:70px;min-height:0;min-width:0;padding:0;border-radius:50%!important;border:4px solid #fff;background:var(--panel);color:var(--ink);font-size:24px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .emof .et{background:#fff;color:#1e1b4b;font-weight:900;font-size:clamp(18px,2.2vw,30px);padding:8px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25);white-space:nowrap}
 .tag.expo{background:#ffe4e6;color:#9f1239;display:inline-flex;align-items:center;gap:4px}.tag.expo .sym,.tag.expo svg{width:16px;height:16px}
-.trow.aimed{background:#fecaca!important;--panel2:#fee2e2;--ink:#2a0d12;--mut:#7f1d1d;color:#2a0d12;border:2px solid #f87171!important;box-shadow:0 0 0 3px rgba(244,63,94,.35),0 8px 20px -8px rgba(244,63,94,.6)!important;animation:aimP 1.2s ease-in-out infinite}
+:is(.trow,.trow2).aimed{background:#fecaca!important;--panel2:#fee2e2;--ink:#2a0d12;--mut:#7f1d1d;color:#2a0d12;border:2px solid #f87171!important;box-shadow:0 0 0 3px rgba(244,63,94,.35),0 8px 20px -8px rgba(244,63,94,.6)!important;animation:aimP 1.2s ease-in-out infinite}
 @keyframes aimP{50%{box-shadow:0 0 0 6px rgba(244,63,94,.18),0 8px 20px -8px rgba(244,63,94,.6)}}
 .tag.aim{background:#f43f5e;color:#fff}
 .prails{display:grid;gap:6px;padding:8px;margin-bottom:10px;background:var(--panel);border:2px solid var(--line);border-radius:18px;box-shadow:0 8px 0 -4px var(--shadow)}
@@ -1391,9 +1391,9 @@ body.endwait main{visibility:hidden}
 .pdock{z-index:200!important}.sympop{z-index:201!important}
 body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pdock) .emov{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .plist li{position:relative}.plist li .pmw{position:relative!important;top:auto;left:auto;margin-inline-start:auto!important;align-self:center}.plist li .pmb{width:34px;height:34px}.plist li .pmb i{width:5px;height:5px}.plist li .pmm{top:calc(100% + 4px);left:0;z-index:40}
-.trow.aimed .hslot{background:#fff5f5!important;border-color:#fca5a5!important;color:#2a0d12}
-.trow.cur:not(.out){background:#bbf7d0!important;--panel2:#dcfce7;--ink:#052e16;--mut:#14532d;color:#052e16;border:2px solid #4ade80!important;outline:none!important;box-shadow:0 0 0 3px rgba(34,197,94,.3),0 8px 20px -8px rgba(22,163,74,.55)!important}
-.trow.cur:not(.out) .hslot{background:#f0fdf4!important;border-color:#86efac!important;color:#052e16}
+:is(.trow,.trow2).aimed .hslot{background:#fff5f5!important;border-color:#fca5a5!important;color:#2a0d12}
+:is(.trow,.trow2).cur:not(.out){background:#bbf7d0!important;--panel2:#dcfce7;--ink:#052e16;--mut:#14532d;color:#052e16;border:2px solid #4ade80!important;outline:none!important;box-shadow:0 0 0 3px rgba(34,197,94,.3),0 8px 20px -8px rgba(22,163,74,.55)!important}
+:is(.trow,.trow2).cur:not(.out) .hslot{background:#f0fdf4!important;border-color:#86efac!important;color:#052e16}
 .trow.cur:not(.out) .tag.cur{background:#16a34a!important;color:#fff!important;font-size:15px;font-weight:900;padding:3px 12px;letter-spacing:0}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
@@ -3420,8 +3420,9 @@ function tTableHTML(){
   const T=teamsOf();if(!T)return '';const tt=G.tt;
   const col=i=>`<div class="tcol" style="--tc:${tColor(i)}"><div class="tcolh"><b>${esc(tName(i))}</b>${G.T?tHearts(i):''}</div>
    ${T[i].map(id=>{const p=pOf(id);if(!p)return '';
-     const rl=(tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?t('tScout'):t('tHunter')}</span>`:'')+(p.found?'':peekTag(p)+(p.exp?`<span class="tag expo">🔓 ${t('expTag')}</span>`:p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''));
-     return `<div class="trow2${p.found?' found':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'',`<span class="nmsub">${rl}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span>`)}</span><span class="nots">${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:hintSlots(id)}${kickBtn(p)}</span></div>`}).join('')}
+     const rl=(!p.found&&tt&&!G.race&&(G.pending?.t||tt.probe?.t)===id?`<span class="tag aim">🎯 ${t('aimBy',esc(nameOf(G.pending?.t===id?tt.hu:tt.sc)))}</span>`:'')+(tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?t('tScout'):t('tHunter')}</span>`:'')+(p.found?'':peekTag(p)+(p.exp?`<span class="tag expo">🔓 ${t('expTag')}</span>`:p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''));
+     const act=!p.found&&tt&&!G.race&&(tt.stage==='hunt'?tt.hu:tt.sc)===id,tg=!p.found&&tt&&!G.race&&(G.pending?.t||tt.probe?.t)===id;
+     return `<div class="trow2${p.found?' found':''}${act?' cur':''}${tg?' aimed':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'',`<span class="nmsub">${rl}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span>`)}</span><span class="nots">${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:hintSlots(id)}${kickBtn(p)}</span></div>`}).join('')}
    ${G.T?`<span class="tag jamt${G.T[i].jam?'':' used'}">${G.T[i].jam?t('tJamOk'):t('tJamDone')}</span>`:''}</div>`;
   return `<section class="card"><h2>${t('tTeamsH')}</h2><div class="tcols">${col(0)}${col(1)}</div>
    </section>`;
@@ -4802,7 +4803,7 @@ app.addEventListener('click',e=>{
   else if(a==='gpClose'||(a==='gpBg'&&e.target===b)){ghostPop=false;render()}
   else if(a==='cpClose'||(a==='cpBg'&&e.target===b)){cardPop=null;render()}
   else if(a==='logOpen'){openModal(logModalHTML());mbody.classList.add('wide')}
-  else if(a==='edOpen'){const me=players().find(p=>p.pid===pid)||G?.wait?.find(w=>w.pid===pid);if(me){draftName=me.name;draftAv=me.av}err='';editOpen=true;render();setTimeout(()=>document.getElementById('name')?.focus(),50)}
+  else if(a==='edOpen'){const me=players().find(p=>p.pid===pid)||G?.wait?.find(w=>w.pid===pid);if(me){draftName=me.name;draftAv=me.av}if(G?.phase==='lobby'&&(G.lrdy||{})[pid]){G.lrdy[pid]=0;send({type:'lrdy',on:false})}err='';editOpen=true;render();setTimeout(()=>document.getElementById('name')?.focus(),50)}
   else if(a==='edClose'||(a==='edBg'&&e.target===b)){editOpen=false;err='';render()}
   else if(a==='av'){draftAv=b.dataset.v;store.set('seedny-av',draftAv);render()}
   else if(a==='emoT'){if(!emoOn()){hostToast(t('emoLockT'));const el=document.getElementById('htoast');if(el)el.style.bottom='calc(112px + env(safe-area-inset-bottom))';return}if(!emoOpen&&Date.now()-emoT<EMO_GAP)return;emoOpen=!emoOpen;emoJust=emoOpen;render();emoJust=false}
