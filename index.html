@@ -197,7 +197,7 @@ body.splash header{display:none}body.splash #app{min-height:calc(100vh - 90px);d
 .pcard.k-shield .cardbig{background:linear-gradient(160deg,#3b6ff6,#1e3a8a)}.pcard.k-swap .cardbig{background:linear-gradient(160deg,#f7931e,#d9480f);box-shadow:0 8px 0 -2px #9a3412}.pcard.k-life .cardtile,.pcard.k-life .cardbig,.dv.dcards .k-life{background:linear-gradient(160deg,#f43f5e,#9f1239)}.pcard.k-life .cardbig{box-shadow:0 8px 0 -2px #881337}
 .k-double .cardtile,.pcard.k-double .cardbig,.dv.dcards .k-double{background:linear-gradient(160deg,#10b981,#047857)}.pcard.k-double .cardbig{box-shadow:0 8px 0 -2px #065f46}
 .note.n-life{background:#ffe0e7;color:#9f1239}.note.n-double{background:#d1fae5;color:#065f46}
-.strikes svg.xl.full{filter:drop-shadow(0 0 3px #f43f5e)}
+.strikes svg.xl.full{filter:drop-shadow(0 0 4px #facc15)}svg.xl.full path{fill:#facc15!important;stroke:#ca8a04}svg.xl.lost path{stroke:#ca8a04}
 .symbox.two{width:min(340px,82vw);aspect-ratio:auto;display:flex;gap:12px;align-items:center}.symbox.two svg{flex:1;min-width:0}
 .dblseg{margin:6px 0 4px}.dblhint{font-weight:800;color:#047857;margin:4px 0}
 .k-peek .cardbig{background:linear-gradient(160deg,#a855f7,#6d28d9);box-shadow:0 8px 0 -2px #4c1d95}
@@ -2381,7 +2381,7 @@ const nameOf=id=>players().find(p=>p.pid===id)?.name||t('someone');
 const nextAlive=from=>{const n=players().length;for(let k=1;k<=n;k++){const j=(from+k)%n;if(!players()[j].out)return j}return from};
 const HEART='<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" stroke-width="2" stroke-linejoin="round"/>';
 // one heart per allowed wrong guess: red while still available, an empty outline once used
-const strikes=p=>`<span class="strikes" aria-label="${t('strikesAria',p.strikes,mL(p))}">${Array.from({length:mL(p)},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<mL(p)-p.strikes?'full':'lost'}${k>=maxL()?' xl':''}">${HEART}</svg>`).join('')}</span>`;
+const strikes=p=>`<span class="strikes" aria-label="${t('strikesAria',p.strikes,mL(p))}">${Array.from({length:mL(p)},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<mL(p)-p.strikes?'full':'lost'}${k<(p.xl||0)?' xl':''}">${HEART}</svg>`).join('')}</span>`;
 const notsFor=id=>{const from=players().find(p=>p.pid===id)?.swapAt||0;return (G?.log||[]).filter((l,i)=>i>=from&&l.t===id&&!l.ok&&!l.sv)};
 // after a wrong guess everyone learns a hint: the colour was right, the shape was right, or neither
 const hintNm=l=>l.h==='c'&&l.c?t('colors')[l.hc||l.c]:l.h==='s'&&l.s?shName(l.hs||l.s):'';
@@ -4023,7 +4023,7 @@ setInterval(()=>{const p=G?.plan;if(!p)return;const ms=planLeft(),sec=Math.ceil(
   document.querySelectorAll('[data-pcd]').forEach(e=>{if(e.textContent!==String(sec))e.textContent=sec});
   document.querySelectorAll('[data-pring]').forEach(e=>e.style.strokeDashoffset=(C*(1-ms/(p.total||1))).toFixed(1))},200);
 const tColor=i=>TEAMC[i]?.hex||'#888';
-const tHearts=i=>{const h=G.T?.[i]?.h??T_HEARTS,mx=Math.max(h,tMax(i));return `<span class="strikes" aria-label="${t('tHeartsAria',h,mx)}">${Array.from({length:mx},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<h?'full':'lost'}">${HEART}</svg>`).join('')}</span>`};
+const tHearts=i=>{const h=G.T?.[i]?.h??T_HEARTS,mx=Math.max(h,tMax(i));return `<span class="strikes" aria-label="${t('tHeartsAria',h,mx)}">${Array.from({length:mx},(_,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k<h?'full':'lost'}${k<(G.T?.[i]?.x||0)?' xl':''}">${HEART}</svg>`).join('')}</span>`};
 const shList=x=>String(x||'').split('').map(i=>shName(G.shapes[+i])).join(L()==='ar'?'، ':', ');
 const probePub=(pr,scId)=>pr?(pr.k==='c'?t('tPubC',esc(nameOf(scId)),esc(nameOf(pr.t))):t('tPubS',esc(nameOf(scId)),esc(nameOf(pr.t)),shList(pr.x))):'';
 const probeRes=r=>{const tn=esc(nameOf(r.t));
