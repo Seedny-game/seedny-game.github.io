@@ -1420,6 +1420,25 @@ body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pd
 .fpv.done button:not([aria-pressed=true]){opacity:.45}.fpv button:disabled{cursor:default}
 .throw .thprev:empty{min-height:34px}
 .thcpk .catb[aria-pressed=true]{outline:3px solid var(--blue);outline-offset:2px}.thcur{background:#22c55e;color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12px}
+.pmov[hidden],.pmbar[hidden]{display:none!important}
+.pmbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:150;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;max-width:min(96vw,1100px);padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#312e81,#6d28d9);color:#fff;box-shadow:0 8px 28px rgba(49,46,129,.45);font-weight:800;font-size:17px;animation:pmIn .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pmIn{from{transform:translate(-50%,40px);opacity:0}}
+.pmbar .pmic{font-size:26px}.pmbar .pmtt{display:grid;line-height:1.1}.pmbar .pmtt small{opacity:.8;font-size:12px}.pmbar .pmr{background:rgba(255,255,255,.18);border-radius:999px;padding:2px 10px;font-size:13px}
+.pmbar .pmps{display:flex;gap:8px;flex-wrap:wrap}.pmbar .pmp{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px}.pmbar .pmp.done{background:#16a34a}
+.pmbar .pmwait{flex-basis:100%;text-align:center;opacity:.85;font-size:13px}.pmwon{background:linear-gradient(135deg,#312e81,#6d28d9);color:#fff;border-radius:14px;padding:8px 14px;font-weight:800;text-align:center;margin:6px 0}
+.pmbar .pmtm{min-width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#5b21b6;font-size:20px}
+.pmbar.ok{background:linear-gradient(135deg,#15803d,#22c55e)}.pmbar.fail{background:linear-gradient(135deg,#991b1b,#ef4444)}.pmbar .pmbig{font-size:24px}.pmbar.fin{background:#1e293b}
+.pmov{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 30%,#1e3a8a,#0b1a3f 70%,#050b1e);color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.pmov .pmwrap{margin:auto;text-align:center;display:grid;gap:14px;justify-items:center;padding:0 10px}.pmov .pmhd{font-size:24px;font-weight:900}.pmov p{margin:0;opacity:.9;font-weight:700}
+.pmov .pmcd{font-size:96px;font-weight:900;font-family:Nunito,Cairo,sans-serif;animation:pmPulse 1s infinite}@keyframes pmPulse{50%{transform:scale(1.12)}}
+.pmov .pmres{font-size:38px;font-weight:900}.pmov.ok{background:radial-gradient(circle,#15803d,#052e16)}.pmov.fail{background:radial-gradient(circle,#991b1b,#2a0606)}
+.pmov .pmtop{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:520px}.pmov .pmtm{width:54px;height:54px;border-radius:50%;background:#fff;color:#1e3a8a;display:grid;place-items:center;font-size:24px;font-weight:900}
+.pmov .pmme{display:flex;align-items:center;gap:5px}.pmov .pmme i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5)}.pmov .pmme i.on{background:radial-gradient(circle at 35% 30%,#fff,#d8cdea);border-color:#fff;box-shadow:0 0 8px #fff}.pmov .pmme b{font-size:20px;margin-inline-start:6px}
+.pmov .pmteam{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:13px;font-weight:800}.pmov .pmteam span{background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px}.pmov .pmteam .done{background:#16a34a}
+.pmov .pmfield{position:relative;flex:1;width:100%;max-width:520px;border-radius:22px;background:linear-gradient(#0e3a6e,#082247);box-shadow:inset 0 0 40px rgba(0,0,0,.5);overflow:hidden}
+.pmov .pmpearl{position:absolute;left:0;top:0;width:80px;height:80px;padding:6px;border:0;background:none;border-radius:50%;transition:opacity .18s;filter:drop-shadow(0 0 12px rgba(255,255,255,.65));cursor:pointer;touch-action:none}.pmov .pmpearl svg{width:100%;height:100%}
+.pmov .pmplus{position:absolute;left:20px;top:10px;font-size:28px;font-weight:900;color:#fde047;pointer-events:none;animation:pmUp .7s ease-out forwards}@keyframes pmUp{to{margin-top:-60px;opacity:0}}
+.pmov .pmhint{font-weight:800}.pmov.mine .pmfield{opacity:.5}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2009,12 +2028,12 @@ Object.assign(TX.en,{repAtt:'Attach a screenshot (optional)',repAttC:'Change the
 Object.assign(TX.en,{agFree:g=>`🎯 Second Shot: this miss doesn't cost ${g} a heart.`});Object.assign(TX.ar,{agFree:g=>`🎯 الطلقة الثانية: هالغلطة ما تنحسب على ${g}.`});
 Object.assign(TX.en,{gvH:'Vote now!',gvP:'You have 15 seconds: who do you think will win? If they win, you get a point.',gvWait:n=>`👻 ${n} is voting for who will win…`,gvLate:"You didn't vote in time, so no vote point this game."});Object.assign(TX.ar,{gvH:'صوّت الحين!',gvP:'عندك 15 ثانية: مين تتوقع يفوز؟ إذا فاز تاخذ نقطة.',gvWait:n=>`👻 ${n} يصوّت على اللي يتوقع يفوز…`,gvLate:'ما لحقت تصوّت في الوقت، فما في نقطة تصويت لك هالقيم.'});
 Object.assign(TX.en,{rcH:'Decider: guess fast!',rcP:'Both teams guess at the same time. The first right guess on any opponent wins it for your team. You wait 3 seconds between guesses, and the hints show only to you and your partner.',rcWait:n=>`Wait ${n}…`,rcLog:"Your team's guesses",rcBigH:'The decider!',rcBigP:'Both teams guess at the same time on their phones. The first right guess wins!',rcN:n=>`${n} ${n===1?'guess':'guesses'}`});Object.assign(TX.ar,{rcH:'جولة حاسمة: خمّن بسرعة!',rcP:'الفريقين يخمّنون في نفس الوقت. أول تخمين صح على أي خصم يفوز لفريقك. بين كل تخمين والثاني تنتظر 3 ثواني، والتلميحات تطلع لك ولشريكك بس.',rcWait:n=>`استنّى ${n}…`,rcLog:'تخمينات فريقك',rcBigH:'الجولة الحاسمة!',rcBigP:'الفريقين يخمّنون في نفس الوقت من جوالاتهم. أول تخمين صح يفوز!',rcN:n=>n===1?'تخمين واحد':n===2?'تخمينين':`${n} تخمينات`});
-Object.assign(TX.en,{fpGo:'Let the players vote',fpOr:'or pick a game yourself below',fpOpen:'Voting is open',fpCount:(n,m)=>`${n} of ${m} voted`,fpEnd:'End the vote',fpNone:'Nobody voted.',fpPick:'Pick a game yourself',fpWon:'The players chose',fpTie:'tie, picked at random',fpVotes:n=>`${n} vote${n===1?'':'s'}`,fpOk:'OK, play it',fpNo:'No, I\'ll choose',fpH:'Vote: which game?',fpPhoneP:'Pick the game you want. Careful: you can\'t change your vote!',fpTap:'Tap a game to vote.',fpDone:'Voted ✓ Waiting for the others…',fpSelf:'I\'ll pick myself',fpAgain:'Vote again',fpTieH:'It\'s a tie!',fpTieP:'You decide, host: pick one of these',fpTieWait:'The votes are tied. The host decides…',fpWatch:'The players are voting…',fpWaitHost:'Waiting for the host to approve…',fpNoneP:'Nobody voted. The host will pick.',emoLockT:'🔓 Reactions open once the game starts!',nudgeLob:'The host is nudging you: press "I\'m ready"!',kickPL:'They will leave the waiting room and can join again with the game code.',aimBy:n=>`${n} picked them`,expTag:'Exposed',emoPick:'Pick a reaction',fmBack:'Back: pick another challenge',outLeftH:'You left the game',outKickH:'The host removed you from the game',outP:'To play again, enter the game code.',outBtn:'Enter the game code',closedNew:'Enter the new game code here',hjBtn:'Have a code? Join a game',hjH:'What would you like to do?',hjP:'Host a game on this screen, or join a game someone else is hosting.',hjHost:'Host a game',hjHostS:'Start a new game on this screen',hjJoin:'Join a game',hjJoinS:'Have a code? Enter it and play',});Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
+Object.assign(TX.en,{pmT:'Ghost mission: Pearl Snatcher',pmSoon:n=>`Ghost mission starts in ${n}`,pmRound:n=>`Round ${n}`,pmGoal:'Each ghost grabs 5 pearls! If one misses, the mission breaks for everyone.',pmTap:'Tap the pearl!',pmMine:'You got yours ✅ Waiting for the others…',pmOk:'✅ They did it!',pmFail:'❌ Mission broken!',pmMiss:n=>`${n} didn't make it`,pmFin:'🏁 The winner is announced after the ghost mission…',pmDead:'The ghost mission is over for this game.',pmWonN:'👻 Ghost mission complete: every ghost +1 point',fpGo:'Let the players vote',fpOr:'or pick a game yourself below',fpOpen:'Voting is open',fpCount:(n,m)=>`${n} of ${m} voted`,fpEnd:'End the vote',fpNone:'Nobody voted.',fpPick:'Pick a game yourself',fpWon:'The players chose',fpTie:'tie, picked at random',fpVotes:n=>`${n} vote${n===1?'':'s'}`,fpOk:'OK, play it',fpNo:'No, I\'ll choose',fpH:'Vote: which game?',fpPhoneP:'Pick the game you want. Careful: you can\'t change your vote!',fpTap:'Tap a game to vote.',fpDone:'Voted ✓ Waiting for the others…',fpSelf:'I\'ll pick myself',fpAgain:'Vote again',fpTieH:'It\'s a tie!',fpTieP:'You decide, host: pick one of these',fpTieWait:'The votes are tied. The host decides…',fpWatch:'The players are voting…',fpWaitHost:'Waiting for the host to approve…',fpNoneP:'Nobody voted. The host will pick.',emoLockT:'🔓 Reactions open once the game starts!',nudgeLob:'The host is nudging you: press "I\'m ready"!',kickPL:'They will leave the waiting room and can join again with the game code.',aimBy:n=>`${n} picked them`,expTag:'Exposed',emoPick:'Pick a reaction',fmBack:'Back: pick another challenge',outLeftH:'You left the game',outKickH:'The host removed you from the game',outP:'To play again, enter the game code.',outBtn:'Enter the game code',closedNew:'Enter the new game code here',hjBtn:'Have a code? Join a game',hjH:'What would you like to do?',hjP:'Host a game on this screen, or join a game someone else is hosting.',hjHost:'Host a game',hjHostS:'Start a new game on this screen',hjJoin:'Join a game',hjJoinS:'Have a code? Enter it and play',});Object.assign(TX.en,{xClose:'Close',emoLock:'🔒 Reactions unlock when the game starts.',shopBtn:'Shop',repBtn:'Report',
  thG:{base:'Default',gulf:'Gulf',heritage:'Our heritage',world:'Nature & world',sport:'Sport & heroes',life:'People & daily life',mystery:'Adventure & mystery',elec:'Electronics',fun:'Light & funny',more:'More'},
  repH:'Report a problem',repP:'Pick the report type and tell us what happened.',repTypes:{bug:'Technical issue',idea:'Suggestion',other:'Something else'},repPh:'Explain your problem here',repNeed:'Write the problem first to send the report.',repSend:'Report',repOkH:'Report sent ✓',repOkP:'Thanks! We received your report and will look into it.',repDone:'Done',
  shopH:'Shop',shopP:'What would you like to get?',shopTry:'Trial version: no real payment yet.',shopCat:{themes:['🎨','Buy themes','New theme packs for your gatherings'],avs:['🦁','Unlock all animals','Every avatar, including exclusive ones']},
  shopBack:'Back',shopBuy:'Buy',shopOkH:'Purchase (trial) ✓',shopOkP:x=>`You picked: ${x}. This is a trial — real purchases are coming soon, and nothing was charged.`,cur:'QAR',
-});Object.assign(TX.ar,{fpGo:'يلا صوّتوا',fpOr:'أو اختار اللعبة بنفسك من تحت',fpOpen:'التصويت شغال',fpCount:(n,m)=>`صوّت ${n} من ${m}`,fpEnd:'أنهِ التصويت',fpNone:'محد صوّت.',fpPick:'اختار اللعبة بنفسك',fpWon:'اللاعبين اختاروا',fpTie:'تعادل، انختارت عشوائياً',fpVotes:n=>n===1?'صوت واحد':n===2?'صوتين':`${n} أصوات`,fpOk:'تم، يلا نلعبها',fpNo:'رفض، بختار بنفسي',fpH:'صوّت: أي لعبة؟',fpPhoneP:'اختار اللعبة اللي تبيها. انتبه: ما تقدر تغيّر صوتك بعدين!',fpTap:'اضغط على لعبة عشان تصوّت.',fpDone:'صوّتت ✓ ننتظر الباقين…',fpSelf:'أختار بنفسي',fpAgain:'إعادة التصويت',fpTieH:'تعادلت الأصوات!',fpTieP:'القرار لك يا المضيف: اختار وحدة منهم',fpTieWait:'تعادلت الأصوات، المضيف بيقرر…',fpWatch:'اللاعبين يصوّتون…',fpWaitHost:'ننتظر المضيف يوافق…',fpNoneP:'محد صوّت. المضيف بيختار.',emoLockT:'🔓 الإيحاءات تنفتح لك أول ما تبدأ اللعبة!',nudgeLob:'المضيف ينبّهك: اضغط «أنا جاهز»!',kickPL:'بيطلع من غرفة الانتظار، ويقدر يرجع يدخل بكود اللعبة.',aimBy:n=>`${n} اختاره`,expTag:'مكشوف',emoPick:'اختر إيحاء',fmBack:'رجوع: اختر تحدي ثاني',outLeftH:'طلعت من اللعبة',outKickH:'المضيف طلّعك من اللعبة',outP:'عشان تلعب مرة ثانية، اكتب كود اللعبة.',outBtn:'اكتب كود اللعبة',closedNew:'ادخل كود اللعبة الجديدة هنا',hjBtn:'عندك كود؟ ادخل لعبة',hjH:'وش تبي تسوي؟',hjP:'استضف لعبة على هالشاشة، أو ادخل لعبة يستضيفها أحد ثاني.',hjHost:'استضف لعبة',hjHostS:'ابدأ لعبة جديدة على هالشاشة',hjJoin:'ادخل لعبة',hjJoinS:'عندك كود؟ اكتبه والعب',});Object.assign(TX.ar,{xClose:'سكّر',emoLock:'🔒 الإيحاءات تنفتح لمّا يبدا القيم.',shopBtn:'شراء',repBtn:'بلّغ',
+});Object.assign(TX.ar,{pmT:'مهمة الأشباح: خاطف المجوهرات',pmSoon:n=>`مهمة الأشباح تبدأ بعد ${n}`,pmRound:n=>`الراوند ${n}`,pmGoal:'كل شبح يجمع 5 لؤلؤات! إذا واحد ما لحق، المهمة تخرب على الكل.',pmTap:'اضغط على اللؤلؤة!',pmMine:'جمعت حقك ✅ ننتظر الباقين…',pmOk:'✅ نجحوا!',pmFail:'❌ خربت المهمة!',pmMiss:n=>`${n} ما لحق`,pmFin:'🏁 الفايز ينعلن بعد ما تخلص مهمة الأشباح…',pmDead:'مهمة الأشباح خلصت لهاللعبة.',pmWonN:'👻 الأشباح نجحوا في المهمة: كل شبح +1 نقطة',fpGo:'يلا صوّتوا',fpOr:'أو اختار اللعبة بنفسك من تحت',fpOpen:'التصويت شغال',fpCount:(n,m)=>`صوّت ${n} من ${m}`,fpEnd:'أنهِ التصويت',fpNone:'محد صوّت.',fpPick:'اختار اللعبة بنفسك',fpWon:'اللاعبين اختاروا',fpTie:'تعادل، انختارت عشوائياً',fpVotes:n=>n===1?'صوت واحد':n===2?'صوتين':`${n} أصوات`,fpOk:'تم، يلا نلعبها',fpNo:'رفض، بختار بنفسي',fpH:'صوّت: أي لعبة؟',fpPhoneP:'اختار اللعبة اللي تبيها. انتبه: ما تقدر تغيّر صوتك بعدين!',fpTap:'اضغط على لعبة عشان تصوّت.',fpDone:'صوّتت ✓ ننتظر الباقين…',fpSelf:'أختار بنفسي',fpAgain:'إعادة التصويت',fpTieH:'تعادلت الأصوات!',fpTieP:'القرار لك يا المضيف: اختار وحدة منهم',fpTieWait:'تعادلت الأصوات، المضيف بيقرر…',fpWatch:'اللاعبين يصوّتون…',fpWaitHost:'ننتظر المضيف يوافق…',fpNoneP:'محد صوّت. المضيف بيختار.',emoLockT:'🔓 الإيحاءات تنفتح لك أول ما تبدأ اللعبة!',nudgeLob:'المضيف ينبّهك: اضغط «أنا جاهز»!',kickPL:'بيطلع من غرفة الانتظار، ويقدر يرجع يدخل بكود اللعبة.',aimBy:n=>`${n} اختاره`,expTag:'مكشوف',emoPick:'اختر إيحاء',fmBack:'رجوع: اختر تحدي ثاني',outLeftH:'طلعت من اللعبة',outKickH:'المضيف طلّعك من اللعبة',outP:'عشان تلعب مرة ثانية، اكتب كود اللعبة.',outBtn:'اكتب كود اللعبة',closedNew:'ادخل كود اللعبة الجديدة هنا',hjBtn:'عندك كود؟ ادخل لعبة',hjH:'وش تبي تسوي؟',hjP:'استضف لعبة على هالشاشة، أو ادخل لعبة يستضيفها أحد ثاني.',hjHost:'استضف لعبة',hjHostS:'ابدأ لعبة جديدة على هالشاشة',hjJoin:'ادخل لعبة',hjJoinS:'عندك كود؟ اكتبه والعب',});Object.assign(TX.ar,{xClose:'سكّر',emoLock:'🔒 الإيحاءات تنفتح لمّا يبدا القيم.',shopBtn:'شراء',repBtn:'بلّغ',
  thG:{base:'الأساسي',gulf:'الخليج',heritage:'تراثنا',world:'الطبيعة والعالم',sport:'رياضة وأبطال',life:'ناس ويوميات',mystery:'مغامرة وغموض',elec:'إلكترونيات',fun:'خفيفة ومضحكة',more:'منوعات'},
  repH:'بلّغ عن مشكلة',repP:'اختار نوع البلاغ واكتب لنا شنو صار.',repTypes:{bug:'مشكلة تقنية',idea:'اقتراح',other:'شي ثاني'},repPh:'اشرح مشكلتك هنا',repNeed:'اكتب المشكلة أول عشان تقدر ترسل البلاغ.',repSend:'بلّغ',repOkH:'تم إرسال البلاغ ✓',repOkP:'مشكور! وصلنا بلاغك وبنشوفه.',repDone:'تم',
  shopH:'المتجر',shopP:'شنو تبي تشتري؟',shopTry:'نسخة تجريبية: ما في دفع حقيقي للحين.',shopCat:{themes:['🎨','شراء ثيمات','باقات ثيمات جديدة للمّتكم'],avs:['🦁','فتح جميع الحيوانات','كل الحيوانات، وفيها حيوانات حصرية']},
@@ -2327,6 +2346,7 @@ function hostMsg(id,d){
   if(d.type==='lrdy'){if(G.phase!=='lobby'||!players().some(p=>p.pid===id))return;G.lrdy=G.lrdy||{};G.lrdy[id]=d.on?1:0;if(d.on&&players().every(p=>G.lrdy[p.pid]))sfx('bell');push();return}
   if(d.type==='emo'){hostEmo(id,d);return}
   if(d.type==='box'){hostBox(id,d);return}
+  if(d.type==='pmp'){hostPm(id,d);return}
   if(d.type==='tug'){tugTap(id,d);return}
   if(d.type==='stp'){stpHit(id,d);return}
   if(d.type==='mem'){const o=Array.isArray(d.o)?d.o.slice(0,4).map(x=>x|0):[];fmHit('mem',id,d,o.length===4&&o.every((v,i)=>v===i));return}
@@ -2436,7 +2456,35 @@ function hostVote(id,d){
   if(G.phase!=='play'||!p||!p.out||p.why==='left'||HID.votes[id]||!tp||tp.out||G.gv?.pid!==id)return;
   HID.votes[id]=tp.pid;p.voted=1;gvDone(false);
 }
+/* ---------- ghost mission (pearl snatcher): every knockout opens a round after the box round; round k = the first k ghosts, 5 pearls each in 25 s; one miss breaks it for everyone; success to the end = +1 for every ghost ---------- */
+const PM_N=5,PM_MS=window.SEEDNY_PM_MS||25000,PM_CD=3000,PM_SHOW=3500;let pmT=0;
+const pmOn=()=>!TEAMS();
+const pmGhosts=()=>G.players.filter(p=>p.out&&p.why!=='left').sort((a,b)=>(a.outAt||0)-(b.outAt||0));
+const pmBusy=()=>{const P=G?.pm;return !!P&&!P.fail&&(['cd','run','ok'].includes(P.st)||P.q>0)};
+function pmAdd(){if(!pmOn()||G.phase!=='play')return;const P=G.pm||(G.pm={r:0,q:0,st:'idle',id:0});if(P.fail)return;P.q++;if(P.st==='idle')pmNext()}
+function pmNext(){const P=G.pm;if(!P)return;
+  if(P.fail||P.q<=0){P.q=0;P.st=P.fail?'dead':'idle';pmAfter();return}
+  P.q--;P.r++;const who=pmGhosts().slice(0,P.r).map(p=>p.pid);
+  if(!who.length){P.st='idle';pmAfter();return}
+  Object.assign(P,{id:P.id+1,who,got:{},st:'cd',cdEnd:Date.now()+PM_CD,end:0,miss:null});sfx('bell');pmArm()}
+function pmAfter(){const P=G.pm;if(P&&['cd','run','ok','fail'].includes(P.st))return;
+  if(G.pmBox&&G.phase==='play'){const n=G.pmBox;G.pmBox=null;boxBegin(n)}
+  else if(G.pmFin&&!pmBusy()){G.pmFin=0;delete G.hold;finish()}}
+function pmArm(){clearTimeout(pmT);const P=G?.pm;if(!P)return;const id=P.id,ok=()=>G?.pm&&G.pm.id===id;
+  if(P.st==='cd')pmT=setTimeout(()=>{if(!ok()||G.pm.st!=='cd')return;G.pm.st='run';G.pm.end=Date.now()+PM_MS;sfx('roll');push();pmArm()},Math.max(0,P.cdEnd-Date.now()));
+  else if(P.st==='run')pmT=setTimeout(()=>{if(ok()&&G.pm.st==='run')pmResult(false)},Math.max(0,P.end-Date.now()));
+  else if(P.st==='ok'||P.st==='fail')pmT=setTimeout(()=>{if(!ok())return;const Q=G.pm;if(Q.st==='fail'){Q.st='dead';pmAfter()}else{Q.st='idle';pmNext()}push()},Math.max(0,P.showEnd-Date.now()));
+  push()}
+function pmResult(win){const P=G.pm;if(!P||P.st!=='run')return;P.showEnd=Date.now()+PM_SHOW;
+  if(win){P.st='ok';sfx('boxwin')}else{P.st='fail';P.fail=1;P.q=0;P.miss=P.who.filter(x=>(P.got[x]||0)<PM_N);sfx('buzz')}
+  pmArm()}
+function hostPm(id,d){const P=G?.pm;if(!P||P.st!=='run'||d.id!==P.id||!P.who.includes(id))return;const n=Math.min(PM_N,Math.floor(Number(d.c)||0));
+  if(n<=(P.got[id]||0))return;P.got[id]=n;if(P.who.every(x=>(P.got[x]||0)>=PM_N))pmResult(true);else push()}
+function pmAward(){const P=G.pm;if(!P||P.fail||!P.r)return;G.pmWon=1;pmGhosts().forEach(p=>award(p.pid,1))}
 function finish(){
+  if(pmOn()&&pmBusy()){if(!G.pmFin){G.pmFin=1;clearTimeout(cardT);G.cardP=null;stepClear();G.hold=1}return}
+  finish0();pmAward()}
+function finish0(){
   G.phase='over';G.reveal=SEC;liesOut();clearTimeout(cardT);G.cardP=null;stepClear();
   const w=alive()[0];
   if(w){award(w.pid,3);for(const [gh,v] of Object.entries(HID.votes||{}))if(v===w.pid)award(gh,1)}
@@ -2458,6 +2506,7 @@ function hostGuess(id,m){
 /* ---------- lucky box: after every knockout, each player picks a box on their phone; one hides +1 point ---------- */
 const BOX_GAP=window.SEEDNY_BOX_GAP??6000,BOX_MS=window.SEEDNY_BOX_MS||20000,BOX_WAIT=window.SEEDNY_BOX_WAIT||5000,BOX_SHOW=5600;let boxT=0;
 function boxBegin(next){
+  if(G.pm&&['cd','run','ok','fail'].includes(G.pm.st)){G.pmBox=next;push();return}
   if(G.noBox)return boxNext(next);
   const who=G.players.filter(p=>p.why!=='left').map(p=>p.pid);if(who.length<2)return boxNext(next);
   G.bid=(G.bid||0)+1;G.box={id:G.bid,stage:'gap',n:who.length,who,picks:{},next};HID.boxWin=rndI(who.length);
@@ -2481,7 +2530,7 @@ function boxReveal(){
   push();boxT=setTimeout(boxEnd,BOX_SHOW);
 }
 function boxEnd(){clearTimeout(boxT);const B=G?.box;if(!B)return;G.box=null;boxNext(B.next);push()}
-function boxNext(n){if(G.phase!=='play')return;if(n==='team')tAfter();else turnStart()}
+function boxNext(n){if(G.phase!=='play')return;if(n!=='team')pmAdd();if(n==='team')tAfter();else turnStart()}
 function resolvePending(){
   if(!G?.pending)return;
   if(G.pending.tm)return tResolve();
@@ -2548,7 +2597,7 @@ function mergeWait(){
 function toLobby(){
   mergeWait();stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
   G.players=G.players.map(p=>({...p,strikes:0,out:false,kick:0,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,exp:null,swapAt:0,cu:'',voted:0,xl:0,lie:null}));
-  Object.assign(G,{fmPoll:null,lrdy:{},dbl:null,lw:null,lies:null,race:null,sd:0,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
+  Object.assign(G,{pm:null,pmFin:0,pmBox:null,fmPoll:null,lrdy:{},dbl:null,lw:null,lies:null,race:null,sd:0,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
   push();
 }
 function deal(){
@@ -3008,7 +3057,7 @@ function brkEnd(){
   if(G.plan&&G.plan.frz!=null){G.plan.end=now+G.plan.frz;delete G.plan.frz}
   if(G.gv&&G.gv.frz!=null){G.gv.end=now+G.gv.frz;delete G.gv.frz}
   if(G.lw&&G.lw.frz!=null){G.lw.end=now+G.lw.frz;delete G.lw.frz}
-  push();if(G.step)stepArm();if(G.cardP)cardArm();if(G.plan)planArm();if(G.gv)gvArm();if(G.lw)lwArm();if(G.tug)tugArm();
+  push();if(G.step)stepArm();if(G.cardP)cardArm();if(G.plan)planArm();if(G.gv)gvArm();if(G.lw)lwArm();if(G.pm)pmArm();if(G.tug)tugArm();
 }
 const brkLeft=()=>{const b=G?.brk;if(!b||!b.end)return 0;return Math.max(0,(role==='host'?b.end:brkEndLocal)-Date.now())};
 const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -3424,7 +3473,7 @@ const gvLeft=()=>{const v=G?.gv;if(!v)return 0;if(v.frz!=null)return Math.min(v.
 function scoreHTML(){
   const sc=G.score||{},pt=G.pts||{};if(!Object.keys(sc).length&&!Object.keys(pt).length)return '';
   const rows=players().slice().sort((a,b)=>(sc[b.pid]||0)-(sc[a.pid]||0));
-  return `<section class="card"><h2>${t('scoreH')}</h2><div class="scores">${rows.map(p=>{const v=G.votes?.[p.pid];return `<div class="srow">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}<span class="sv">${v?`<span class="tag">${t('votedFor',esc(nameOf(v)))}</span>`:''}${pt[p.pid]?`<span class="tag plus" dir="ltr">+${pt[p.pid]}</span>`:''}<b>⭐ ${sc[p.pid]||0}</b></span></div>`}).join('')}</div><p class="step">${TEAMS()&&G.teams?t('tScoreNote'):t('scoreNote')}</p></section>`;
+  return `<section class="card"><h2>${t('scoreH')}</h2>${G.pmWon?`<p class="pmwon">${t('pmWonN')}</p>`:''}<div class="scores">${rows.map(p=>{const v=G.votes?.[p.pid];return `<div class="srow">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}<span class="sv">${v?`<span class="tag">${t('votedFor',esc(nameOf(v)))}</span>`:''}${pt[p.pid]?`<span class="tag plus" dir="ltr">+${pt[p.pid]}</span>`:''}<b>⭐ ${sc[p.pid]||0}</b></span></div>`}).join('')}</div><p class="step">${TEAMS()&&G.teams?t('tScoreNote'):t('scoreNote')}</p></section>`;
 }
 function cdHTML(big){const st=G.step,ms=stepLeft(),C=276.5;
   return `<div class="cdw${big?' huge':''}${st.stage==='talk'?' talk':''}${st.paused?' paused':''}" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" data-ring style="stroke-dasharray:${C};stroke-dashoffset:${(C*(1-ms/(st.total||1))).toFixed(1)}"/></svg><span class="cdn" data-cd>${Math.ceil(ms/1000)}</span></div>`}
@@ -4664,6 +4713,53 @@ function confetti(){
 
 
 /* ---------- lucky box overlay (host big screen + phones) ---------- */
+/* ghost mission views: a bar at the bottom of the big screen, a pearl field on the ghosts' phones */
+const pmBar=document.createElement('div');pmBar.id='pmbar';pmBar.className='pmbar';pmBar.hidden=true;document.body.appendChild(pmBar);
+const pmOv=document.createElement('div');pmOv.id='pmov';pmOv.className='pmov';pmOv.hidden=true;document.body.appendChild(pmOv);
+let pmIv=0,pmLoc={id:0,n:0,at:0},pmRaf=0,pmPos=null;
+const PEARL='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="pmg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1ecf7"/><stop offset="1" stop-color="#c9bfe0"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#pmg)" stroke="#b9acd6" stroke-width="2"/><ellipse cx="36" cy="32" rx="12" ry="8" fill="#fff" opacity=".9"/></svg>';
+const pmLeft=()=>{const P=G?.pm;if(!P)return 0;return Math.max(0,(P.st==='cd'?P.cdEnd:P.end)-Date.now())};
+function pmMineN(){const P=G.pm;return Math.max(P.got?.[pid]||0,pmLoc.id===P.id?pmLoc.n:0)}
+function pmSync(){const P=G?.pm,live=!!P&&G.phase==='play'&&['cd','run','ok','fail'].includes(P.st);
+  if(role==='host'){
+    if(!live&&!G?.pmFin){pmBar.hidden=true;pmBar.innerHTML='';clearInterval(pmIv);return}
+    const nm=x=>esc(pOf(x)?.name||'?'),sec=Math.ceil(pmLeft()/1000);let body;
+    if(!live)body=`<b>${t('pmFin')}</b>`;
+    else if(P.st==='cd')body=`<span class="pmic">👻</span><b>${t('pmSoon',`<i data-pms>${sec}</i>`)}</b><span class="pmr">${t('pmRound',P.r)}</span>`;
+    else if(P.st==='ok')body=`<b class="pmbig">${t('pmOk')}</b>`;
+    else if(P.st==='fail')body=`<b class="pmbig">${t('pmFail')}</b><span>${t('pmMiss',(P.miss||[]).map(nm).join('، '))}</span>`;
+    else body=`<span class="pmic">👻</span><span class="pmtt">${t('pmT')}<small>${t('pmRound',P.r)}</small></span><span class="pmps">${P.who.map(x=>{const n=P.got[x]||0;return `<span class="pmp${n>=PM_N?' done':''}">${nm(x)} <b dir="ltr">${n}/${PM_N}</b>${n>=PM_N?' ✅':''}</span>`}).join('')}</span><span class="pmtm" data-pms>${sec}</span>`;
+    if(live&&G.pmFin)body+=`<small class="pmwait">${t('pmFin')}</small>`;pmBar.className='pmbar'+(live?' '+P.st:' fin');pmBar.innerHTML=body;pmBar.hidden=false;pmTick();return}
+  // phone: only ghosts in this round
+  const me=P&&P.who?.includes(pid)&&live;
+  if(!me){if(!pmOv.hidden){pmOv.hidden=true;pmOv.innerHTML='';pmOv.dataset.k='';cancelAnimationFrame(pmRaf)}return}
+  const k=P.id+P.st;
+  if(pmOv.dataset.k!==k){pmOv.dataset.k=k;cancelAnimationFrame(pmRaf);
+    if(P.st==='cd')pmOv.innerHTML=`<div class="pmwrap"><div class="pmhd">👻 ${t('pmT')}</div><p>${t('pmGoal')}</p><div class="pmcd" data-pms>${Math.ceil(pmLeft()/1000)}</div></div>`;
+    else if(P.st==='run'){if(pmLoc.id!==P.id)pmLoc={id:P.id,n:0,at:0};
+      pmOv.innerHTML=`<div class="pmtop"><span class="pmtm" data-pms>${Math.ceil(pmLeft()/1000)}</span><span class="pmme"></span></div><div class="pmteam"></div><div class="pmfield"><button type="button" class="pmpearl" aria-label="${t('pmTap')}">${PEARL}</button></div><p class="pmhint">${t('pmTap')}</p>`;
+      pmField()}
+    else pmOv.innerHTML=`<div class="pmwrap"><div class="pmres">${P.st==='ok'?t('pmOk'):t('pmFail')}</div></div>`;
+    pmOv.className='pmov '+P.st;pmOv.hidden=false;if(P.st!=='run')try{navigator.vibrate?.(60)}catch(e){}}
+  if(P.st==='run'){const n=pmMineN();const me2=pmOv.querySelector('.pmme');if(me2)me2.innerHTML=[...Array(PM_N)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')+` <b dir="ltr">${n}/${PM_N}</b>`;
+    const tm=pmOv.querySelector('.pmteam');if(tm)tm.innerHTML=P.who.filter(x=>x!==pid).map(x=>{const g=P.got[x]||0;return `<span class="${g>=PM_N?'done':''}">${esc(pOf(x)?.name||'?')} ${g}/${PM_N}${g>=PM_N?' ✅':''}</span>`}).join('');
+    pmOv.classList.toggle('mine',n>=PM_N);const hn=pmOv.querySelector('.pmhint');if(hn)hn.textContent=n>=PM_N?t('pmMine'):t('pmTap');
+    if(pmLoc.id===P.id&&pmLoc.n>(P.got[pid]||0)&&Date.now()-pmLoc.at>900){pmLoc.at=Date.now();send({type:'pmp',id:P.id,c:pmLoc.n})}}
+  pmTick()}
+function pmTick(){clearInterval(pmIv);pmIv=setInterval(()=>{const P=G?.pm;if(!P||!['cd','run'].includes(P.st)){clearInterval(pmIv);return}const s=Math.ceil(pmLeft()/1000);document.querySelectorAll('[data-pms]').forEach(e=>e.textContent=s);
+  if(role==='phone'&&P.st==='run'&&pmLoc.id===P.id&&pmLoc.n>(P.got?.[pid]||0)&&Date.now()-pmLoc.at>1000){pmLoc.at=Date.now();send({type:'pmp',id:P.id,c:pmLoc.n})}},250)}
+function pmField(){const f=pmOv.querySelector('.pmfield'),b=pmOv.querySelector('.pmpearl');if(!f||!b)return;
+  const spawn=()=>{const W=f.clientWidth-80,H=f.clientHeight-80,a=Math.random()*6.283,sp=1.6+pmMineN()*.45;pmPos={x:Math.random()*Math.max(W,1),y:Math.random()*Math.max(H,1),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,live:Date.now()+180};b.classList.remove('pop');b.style.opacity='0'};
+  spawn();
+  const step=()=>{const P=G?.pm;if(!P||P.st!=='run'||!b.isConnected)return;const W=f.clientWidth-80,H=f.clientHeight-80,q=pmPos;
+    q.x+=q.vx;q.y+=q.vy;if(q.x<0||q.x>W){q.vx*=-1;q.x=Math.max(0,Math.min(W,q.x))}if(q.y<0||q.y>H){q.vy*=-1;q.y=Math.max(0,Math.min(H,q.y))}
+    if(Math.random()<.012){const a=Math.atan2(q.vy,q.vx)+(Math.random()-.5)*2,s=Math.hypot(q.vx,q.vy);q.vx=Math.cos(a)*s;q.vy=Math.sin(a)*s}
+    b.style.transform=`translate(${q.x}px,${q.y}px)`;if(Date.now()>q.live)b.style.opacity='1';pmRaf=requestAnimationFrame(step)};
+  pmRaf=requestAnimationFrame(step);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();const P=G?.pm;if(!P||P.st!=='run'||Date.now()<pmPos.live||pmMineN()>=PM_N)return;
+    if(pmLoc.id!==P.id)pmLoc={id:P.id,n:0,at:0};pmLoc.n=Math.min(PM_N,pmMineN()+1);pmLoc.at=Date.now();send({type:'pmp',id:P.id,c:pmLoc.n});
+    try{navigator.vibrate?.(25)}catch(e){}const fx=document.createElement('span');fx.className='pmplus';fx.textContent='+1';fx.style.transform=b.style.transform;f.appendChild(fx);setTimeout(()=>fx.remove(),700);
+    if(pmLoc.n>=PM_N){b.style.opacity='0';b.disabled=true}else spawn();pmSync()})}
 const boxEl=document.createElement('div');boxEl.id='boxov';boxEl.className='boxov';boxEl.hidden=true;document.body.appendChild(boxEl);let boxHideT=0,boxSeenShow=0;
 Object.assign(KO,{horror:['float','#8e44ec','Taken by the ghosts','خطفته الأشباح'],beach:['sink','#1d7fd8','Swept away by a wave','سحبته الموجة','#1fa2d6'],funfair:['pow','#e8283c','Ride over!','خلصت لفّته!'],babies:['drop','#9b7cf0','Nap time!','راح ينام!'],dunes:['sink','#c2410c','Lost in the mirage','ضاع في السراب','#e3b56d'],planets:['float','#a78bfa','Out of orbit','طلع من المدار']});
 Object.assign(KO,{aviation:['float','#8a1538','Missed the flight!','فاتته الطيارة!'],family:['drop','#f08c1a','Sent to his room!','انطرد للحجرة!'],tech:['hack','#2f80ff','System crash!','طاح السيستم!'],gaming:['pow','#ff3b5c','Game over!','جيم أوفر!'],build:['drop','#efb300','Fell off the scaffold!','طاح من السقالة!']});
@@ -4754,7 +4850,7 @@ setInterval(boxTick,200);
 boxEl.addEventListener('click',e=>{const b=e.target.closest('.bx');const B=G?.box;if(!b||b.disabled||role!=='phone'||!B||B.stage!=='pick')return;
   boxEl.querySelectorAll('.bx').forEach(x=>x.disabled=true);b.classList.add('pend');send({type:'box',b:B.id,i:+b.dataset.i});sfx('card')});
 function render(){
-  fxCheck();endCheck();emoCheck();boxSync();
+  fxCheck();endCheck();emoCheck();boxSync();pmSync();
   const lang=L(),root=document.documentElement;
   root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
   document.title=t('title')+(L()==='ar'?' · Seedny':' · صيدني');
@@ -5096,9 +5192,10 @@ const DECK={
   {ic:'🃏',h:'Secret cards',p:['Everyone gets one random secret card from the cards the host picked, to use once only.','It is offered at the start of each of your turns until you use it, with 15 seconds to decide each time. Except the Liar: it pops up by itself when someone guesses you wrong.'],v:'cards'},
   {ic:'🎯',h:'Card details',p:['Second Shot: one guess with two picks, either two colours and a shape, or a colour and two shapes. If one of them is right you uncover them; if all are wrong you lose just one heart.','The Mirror beats the Second Shot: anyone who guesses the Mirror\'s owner wrong loses two hearts, even with the Second Shot.','Shield: it\'s hidden, nobody knows you played it. If someone guesses you right, the shield breaks and you stay in, but your symbol is now known to everyone… good luck next round 😇']},
   {ic:'🎭',h:'The Liar and the Redirect',p:['Liar: when someone guesses you wrong, it pops up on your phone and you have 15 seconds to pick the hint everyone sees. Pick the real one and you keep the card; any other hint uses it. If time runs out, the real hint shows.','At the end of the game everyone sees which hints were fake, and what the truth was.','Redirect: throw your turn to a player and they guess now. If they guess wrong, the turn goes to the player they guessed, as usual; if they guess right, it goes to a random player.']},
-  {ic:'⭐',h:'Points',p:['Uncover a player\'s symbol and knock them out: 1 point.','Win the game (be the last one standing): 3 points.','Win the lucky box: 1 bonus point.','As a ghost, vote for the right winner: 1 point.','Teams mode: uncover an opponent: 1 point. Your team wins: 3 points each.','Points add up while you keep playing with the same players.']},
+  {ic:'⭐',h:'Points',p:['Uncover a player\'s symbol and knock them out: 1 point.','Win the game (be the last one standing): 3 points.','Win the lucky box: 1 bonus point.','As a ghost, vote for the right winner: 1 point.','Ghost mission completed to the end: 1 point for every ghost.','Teams mode: uncover an opponent: 1 point. Your team wins: 3 points each.','Points add up while you keep playing with the same players.']},
   {ic:'👻',h:'Ghosts',p:['You become a ghost when your hearts run out, or when someone uncovers your symbol.','A ghost doesn\'t guess and nobody can guess them, but they stay in the game.','As soon as you become a ghost, the game waits 15 seconds for you to vote for who you think will win. If they win, you get 1 point. No vote in time, no vote point.','Ghosts still play the lucky box rounds and can win a point.','Teams mode has no ghosts: a player who is uncovered becomes their team\'s scout.']},
   {ic:'🎁',h:'Lucky box',p:['After every knockout (and the ghost\'s vote) comes a lucky box round, except the last knockout that ends the game. The big screen counts down 5 seconds, then the boxes appear on everyone\'s phone.','Every player, still in or a ghost, picks one box within 20 seconds. Each box can be taken only once: first come, first served. No pick in time, no chance.','One box hides +1 point. When everyone has picked or time runs out, the boxes lock for 3 seconds and then open together.','The game waits until the round is over. The host can switch lucky boxes off in Customize.'],v:'boxes'},
+  {ic:'🦪',h:'Ghost mission',p:['Every time a player becomes a ghost, the ghosts get a round of a team mission on their phones, after the lucky box round and a 3-second countdown.','Each ghost grabs 5 moving pearls by tapping them. Round 1 is for the first ghost only, round 2 for the first two, and so on. You have 25 seconds; if everyone finishes early, the round ends right away.','If one ghost misses, the mission breaks for everyone and no more rounds open. If you win every round until the end of the game, every ghost gets 1 point.','The game doesn\'t stop: the big screen shows each ghost\'s pearls at the bottom. If the game ends during a round, the winner is announced after it.']},
   {ic:'😂',h:'Reactions',p:['Every player, in the game or a ghost, can send reactions that show on the big screen, to cheer others on or throw them off.','Tap the 💬 circle at the bottom to open a wheel of funny lines, then tap one to send it. No limit, just one every 4 seconds.','Reactions open at the who-goes-first challenge and stop during a break.']},
   {ic:'🤝',h:'Teams 2 v 2',p:['4 players in two teams. Each player gets one of 18 symbols (3 colours × 6 shapes), and you see your partner\'s symbol on your phone.','Each team shares 4 hearts. At the start you get 1 minute to secretly agree on a code: each of 12 signals gets a meaning, like a colour, "Shape is one of them", "Shape is not", "Guess now" or "Pass".','When you\'re done, tap "Ready"; the host can also start the game for you.','Roles swap every turn: the scout finds things out, the hunter decides and guesses.']},
   {ic:'📡',h:'A team turn',p:['The scout secretly checks one opponent who isn\'t uncovered: their colour, or whether their shape is one of 3 they pick. Only the scout sees the result.','The scout sends one signal on the big screen, like 🌊 🔥 🌙. Everyone sees it. No talking.','The hunter guesses an opponent who isn\'t uncovered, or passes. A wrong guess costs a team heart and gives a hint.','Once per game the other team can jam before the signal is sent: there is no signal that turn.']},
@@ -5121,9 +5218,10 @@ const DECK={
   {ic:'🃏',h:'الكروت السرية',p:['كل لاعب ياخذ كرت سري عشوائي من الكروت اللي اختارها المضيف، ويستخدمه مرة وحدة بس.','الكرت ينعرض عليك في بداية كل دور لك لين تستخدمه، وكل مرة عندك 15 ثانية تقرر. إلا الكذّاب: يطلع لك بنفسه لما أحد يخمّن عليك غلط.'],v:'cards'},
   {ic:'🎯',h:'تفاصيل الكروت',p:['الطلقة الثانية: تخمّن باختيارين في نفس التخمين، يا لونين ورمز، يا لون ورمزين. إذا واحد منهم صح تكشف الخصم، وإذا كله غلط تخسر قلب واحد بس.','المراية أقوى من الطلقة الثانية: أي أحد يخمّن غلط على صاحب المراية يخسر قلبين، حتى لو معه الطلقة الثانية.','الدرع مخفي، محد يدري إنك لعبته. إذا أحد خمّن رمزك صح، الدرع ينكسر وتبقى في اللعبة، بس رمزك يصير مكشوف للكل… الله يعينك الراوند الجاي 😇']},
   {ic:'🎭',h:'الكذّاب والتحويل',p:['الكذّاب: إذا أحد خمّن عليك غلط، يطلع لك على جوالك وعندك 15 ثانية تختار التلميح اللي يشوفه الكل. إذا اخترت الصحيح يبقى الكرت معك، وأي تلميح ثاني يستهلكه. وإذا خلص الوقت يطلع الصحيح.','في آخر اللعبة ينكشف للكل أي تلميح كان مزيّف، والصحيح وش كان.','التحويل: ترمي دورك على لاعب ويخمّن هو الحين. إذا خمّن غلط، الدور يروح للي خمّن عليه مثل العادة، وإذا خمّن صح يروح لواحد عشوائي.']},
-  {ic:'⭐',h:'النقاط',p:['تكشف رمز لاعب وتطلّعه: نقطة.','تفوز باللعبة (آخر واحد يبقى): 3 نقاط.','تفوز بالصندوق المحظوظ: نقطة إضافية.','إذا كنت شبح وصوّتت صح على الفايز: نقطة.','في وضع الفرق: تكشف خصم نقطة، وإذا فاز فريقك كل واحد ياخذ 3 نقاط.','النقاط تتجمع إذا كملتوا تلعبون بنفس اللاعبين.']},
+  {ic:'⭐',h:'النقاط',p:['تكشف رمز لاعب وتطلّعه: نقطة.','تفوز باللعبة (آخر واحد يبقى): 3 نقاط.','تفوز بالصندوق المحظوظ: نقطة إضافية.','إذا كنت شبح وصوّتت صح على الفايز: نقطة.','إذا نجحت مهمة الأشباح لين نهاية اللعبة: كل شبح نقطة.','في وضع الفرق: تكشف خصم نقطة، وإذا فاز فريقك كل واحد ياخذ 3 نقاط.','النقاط تتجمع إذا كملتوا تلعبون بنفس اللاعبين.']},
   {ic:'👻',h:'الأشباح',p:['تصير شبح إذا خلصت قلوبك، أو إذا أحد كشف رمزك.','الشبح ما يخمّن ومحد يخمّن عليه، بس يبقى معانا في اللعبة.','أول ما تصير شبح، اللعبة تنتظرك 15 ثانية تصوّت على اللي تتوقع بيفوز. إذا فاز تاخذ نقطة. وإذا ما صوّت في الوقت، تروح عليك نقطة التصويت.','تقدر تلعب جولات الصندوق المحظوظ وتكسب نقطة.','في وضع الفرق ما في أشباح: اللي ينكشف رمزه يصير كشّاف لفريقه.']},
   {ic:'🎁',h:'الصندوق المحظوظ',p:['بعد كل إقصاء (وبعد تصويت الشبح) تبدأ جولة صناديق، إلا الإقصاء الأخير اللي ينهي اللعبة. الشاشة الكبيرة تعد 5 ثواني، وبعدها تطلع الصناديق على جوال كل لاعب.','كل لاعب، سواء باقي في اللعبة أو شبح، يختار صندوق واحد خلال 20 ثانية. كل صندوق ياخذه لاعب واحد بس: الأسرع ياخذه. واللي ما يختار في الوقت تروح عليه.','واحد من الصناديق فيه نقطة إضافية. إذا الكل اختار أو خلص الوقت، تتقفل الصناديق 3 ثواني وبعدين تنفتح كلها مع بعض.','اللعبة توقف لين تخلص الجولة. والمضيف يقدر يطفي الصناديق من التخصيص.'],v:'boxes'},
+  {ic:'🦪',h:'مهمة الأشباح',p:['كل ما أحد يطلع ويصير شبح، تنفتح للأشباح جولة من مهمة جماعية على جوالاتهم، بعد ما تخلص جولة الصناديق وعد تنازلي 3 ثواني.','كل شبح يجمع 5 لؤلؤات بالضغط عليها وهي تتحرك. أول جولة للشبح الأول بس، والثانية لأول شبحين، وهكذا. عندكم 25 ثانية، وإذا جمعتوا كلكم قبلها تخلص الجولة على طول.','إذا شبح واحد ما لحق، المهمة تخرب على الكل وما تنفتح جولات بعدها. وإذا نجحتوا في كل الجولات لين نهاية اللعبة، كل شبح ياخذ نقطة.','اللعبة ما توقف، والشاشة الكبيرة تعرض تحت كم جمع كل شبح. وإذا خلصت اللعبة والجولة شغالة، الفايز ينعلن بعد ما تخلص.']},
   {ic:'😂',h:'الإيحاءات',p:['كل لاعب، في اللعبة أو شبح، يقدر يرسل إيحاءات تطلع للكل على الشاشة الكبيرة، يشجّعهم أو يلخبطهم.','اضغط الدائرة 💬 تحت، تنفتح عجلة فيها كلام يضحك، واضغط على اللي تبيه يطلع على طول. ما فيه حد، بس إيحاء واحد كل 4 ثواني.','الإيحاءات تنفتح من تحدي مين يبدأ، وتوقف وقت الاستراحة.']},
   {ic:'🤝',h:'وضع الفرق 2 ضد 2',p:['4 لاعبين في فريقين. كل لاعب له رمز من 18 (3 ألوان × 6 أشكال)، وتشوف رمز شريكك على جوالك.','لكل فريق 4 قلوب مشتركة. في البداية عندكم دقيقة تتفقون فيها بالسر على شفرة: لكل إشارة من 12 إشارة معنى، مثل لون، «الشكل منهم»، «الشكل مو منهم»، «خمّن الحين» أو «عدّي».','لما تخلصون اضغطوا «جاهزين»، والمضيف يقدر يبدأ اللعبة عنكم.','الأدوار تتبدل كل دور: الكشّاف يجيب المعلومة، والصيّاد يقرر ويخمّن.']},
   {ic:'📡',h:'دور الفريق',p:['الكشّاف يفحص بالسر خصم ما انكشف: يا يعرف لونه، يا يختار 3 أشكال ويعرف إذا شكله واحد منها. النتيجة تطلع على جواله بس.','يرسل إشارة وحدة على الشاشة الكبيرة، مثل 🌊 أو 🔥 أو 🌙. الكل يشوفها، والكلام ممنوع.','الصيّاد يخمّن على خصم ما انكشف، أو يعدّي. الغلط ينقص قلب من قلوب الفريق ويطلع تلميح.','الفريق الثاني يقدر يشوّش مرة وحدة في اللعبة قبل لا تنرسل الإشارة، فتنلغي الإشارة ذاك الدور.']},
