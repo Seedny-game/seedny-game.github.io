@@ -4687,10 +4687,12 @@ function playIntro(solid){
   clearTimeout(introT);introEl.classList.remove('ihome');introEl.classList.toggle('solid',!!solid);
   const W=innerWidth,H=innerHeight,cell=Math.min(W,H)*.22,rnd=a=>(Math.random()*2-1)*a;
   let h='<div class="igrid">';
-  const RX=Math.min(W*.42,cell*3.1),RY=Math.min(H*.4,cell*1.9),slotOf=[];{const ga=i=>(Math.atan2(Math.floor(i/3)-1,(i%3)-1)+Math.PI/2+Math.PI*4)%(Math.PI*2);[0,1,2,3,5,6,7,8].sort((a,b)=>ga(a)-ga(b)).forEach((i,k)=>slotOf[i]=k+1);slotOf[4]=0}
-  for(let i=0;i<9;i++){
-    const sh=SHAPES[[0,1,2,3,4,5,3,1,2][i]],sa=-Math.PI/2+slotOf[i]*Math.PI*2/9,ang=Math.random()*Math.PI*2,far=Math.max(W,H)*.9,gx=((i%3)-1)*cell,gy=(Math.floor(i/3)-1)*cell;
-    h+=`<div class="ip" style="--s:${cell*.78}px;--d:${(i*.07).toFixed(2)}s;--x0:${Math.cos(ang)*far}px;--y0:${Math.sin(ang)*far}px;--r0:${rnd(540)}deg;--gx:${gx}px;--gy:${gy}px;--ex:${(Math.cos(sa)*RX).toFixed(1)}px;--ey:${(Math.sin(sa)*RY).toFixed(1)}px;--x1:${gx*4+rnd(W*.3)}px;--y1:${gy*4+rnd(H*.3)}px;--r1:${rnd(360)}deg"><svg viewBox="0 0 100 100"><g fill="${IPAL[i]}" stroke="#fff" stroke-width="5">${shapeEl(sh)}</g></svg></div>`;
+  // the 6 shapes, each once in its own colour: they land in a 3x2 grid, then spread into an even ring around the title
+  const RX=Math.min(W*.4,cell*2.9),RY=Math.min(H*.36,cell*1.75),SC=['#ff4b4b','#4f7dff','#2ecc71','#a06bff','#ff5fa2','#ffc53d'];
+  const slotOf=[0,1,2,3,4,5].map(i=>({i,a:(Math.atan2(Math.floor(i/3)-.5,(i%3)-1)+Math.PI/2+Math.PI*4)%(Math.PI*2)})).sort((a,b)=>a.a-b.a).reduce((o,x,k)=>(o[x.i]=k,o),[]);
+  for(let i=0;i<6;i++){
+    const sh=SHAPES[i],sa=-Math.PI/2+slotOf[i]*Math.PI*2/6,ang=Math.random()*Math.PI*2,far=Math.max(W,H)*.9,gx=((i%3)-1)*cell*1.05,gy=(Math.floor(i/3)-.5)*cell*1.05;
+    h+=`<div class="ip" style="--s:${cell*.82}px;--d:${(i*.09).toFixed(2)}s;--x0:${Math.cos(ang)*far}px;--y0:${Math.sin(ang)*far}px;--r0:${rnd(540)}deg;--gx:${gx}px;--gy:${gy}px;--ex:${(Math.cos(sa)*RX).toFixed(1)}px;--ey:${(Math.sin(sa)*RY).toFixed(1)}px;--x1:${gx*4+rnd(W*.3)}px;--y1:${gy*4+rnd(H*.3)}px;--r1:${rnd(360)}deg"><svg viewBox="0 0 100 100"><g fill="${SC[i]}" stroke="#fff" stroke-width="5">${shapeEl(sh)}</g></svg></div>`;
   }
   h+='</div>';
   for(let i=0;i<3;i++)h+=`<div class="ring" style="--d:${i*.12}s"></div>`;
