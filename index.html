@@ -1463,10 +1463,12 @@ body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pd
 .outro .wann{display:grid;justify-items:center;gap:14px}.outro .wann .owin{animation:oSub .6s ease .5s both}.outro .wann .osub{animation:oSub .6s ease 1.2s both}
 .outro .wtag{font:800 clamp(18px,3.4vw,30px)/1.2 Nunito,Cairo,sans-serif;background:rgba(124,58,237,.85);padding:8px 18px;border-radius:999px;animation:oSub .5s ease both}
 /* a caught player's symbol: big on the left of their row */
-.trow.out,.hplay .trow.out{opacity:1}.trow.out>.nm,.trow.out>.nots>:not(.mini){opacity:.7}
-.trow.out>.nots{flex:1 1 auto;flex-wrap:nowrap}
-.trow.out>.nots>.mini{order:9;margin-inline-start:auto;width:clamp(48px,4.6vw,72px);height:clamp(48px,4.6vw,72px);border-radius:14px;padding:5px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);outline:3px solid rgba(239,68,68,.55)}
-.table.many .trow.out>.nots>.mini{width:clamp(44px,3.8vw,60px);height:clamp(44px,3.8vw,60px)}
+.trow.out,.hplay .trow.out{opacity:1}.trow.out>.nm,.trow.out>.nots>:not(.osym):not(.pmw){opacity:.7}
+.trow.out>.nots,.trow2.found>.nots{flex:1 1 auto;flex-wrap:nowrap}
+.osym{order:9;margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px}
+.osym .onm{display:grid;line-height:1.15;text-align:center}.osym .onm b{font-size:clamp(13px,1.15vw,17px);color:var(--ink);font-weight:900}.osym .onm small{font-size:clamp(11px,.95vw,14px);color:var(--mut);font-weight:800}
+.osym .mini{width:clamp(48px,4.6vw,72px);height:clamp(48px,4.6vw,72px);border-radius:14px;padding:5px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);outline:3px solid rgba(239,68,68,.55)}
+.table.many .osym .mini{width:clamp(44px,3.8vw,60px);height:clamp(44px,3.8vw,60px)}.trow2 .osym .mini{width:clamp(44px,3.8vw,60px);height:clamp(44px,3.8vw,60px)}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -3182,10 +3184,11 @@ function qrModal(){const q=qrSrc();return `${xBtn()}<h2 id="mt">${t('qrH')}</h2>
 document.getElementById('qrBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;openModal(qrModal())});
 function rstHTML(){return `<h2 id="mt">${t('rstH')}</h2><p>${t('rstP')}</p><p class="rstw">${t('rstW')}</p><div class="btns"><button class="big" data-rst="yes">${t('rstYes')}</button><button class="ghost" data-m="close">${t('rstNo')}</button></div>`}
 document.getElementById('rstBtn').addEventListener('click',()=>{if(role!=='host'||!G||G.phase==='lobby'||spinning)return;openModal(rstHTML())});
-const canKick=p=>role==='host'&&G&&p&&G.phase==='lobby'||role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.out&&!p.left&&!G.pending&&!G.box&&!G.tug&&!G.stp&&!G.mem&&!G.cup&&!G.vt;
+const ghostOf=p=>!!p&&G?.phase==='play'&&(p.out||p.found)&&!p.left&&p.why!=='left';
+const canKick=p=>role==='host'&&G&&p&&G.phase==='lobby'||role==='host'&&ghostOf(p)||role==='host'&&G&&!['lobby','over'].includes(G.phase)&&p&&!p.out&&!p.left&&!G.pending&&!G.box&&!G.tug&&!G.stp&&!G.mem&&!G.cup&&!G.vt;
 const kickBtn=p=>{const k=canKick(p),nd=canNudge(p);if(!k&&!nd)return '';const id=esc(p.pid);
   return `<span class="pmw"><button type="button" class="pmb" data-a="pmenu" data-u="${id}" aria-haspopup="true" aria-expanded="${pmOpen===p.pid}" aria-label="${t('pmAria',esc(p.name))}"><i></i><i></i><i></i></button>${pmOpen===p.pid?`<span class="pmm" role="menu">${nd?`<button type="button" role="menuitem" data-a="nudge" data-u="${id}">🔔 ${t('nudgeBtn')}</button>`:''}${k?`<button type="button" role="menuitem" class="pmk" data-a="gkick" data-u="${id}">${t('kickBtn')}</button>`:''}</span>`:''}</span>`};
-const canNudge=p=>role==='host'&&G&&G.phase!=='over'&&p&&!p.out&&!p.left;
+const canNudge=p=>role==='host'&&G&&G.phase!=='over'&&p&&!p.left&&p.why!=='left';
 let pmOpen=null,nudgeSeen=0,nudgeT=0,htT=0,cpSeen=-1,cardPop=null,ghostPop=false,ghostT=0;
 function hostToast(s){clearTimeout(htT);let el=document.getElementById('htoast');if(!el){el=document.createElement('div');el.id='htoast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=s;el.className='htoast on';htT=setTimeout(()=>{el.className='htoast'},2200)}
 document.addEventListener('click',e=>{if(pmOpen&&!e.target.closest?.('.pmw')){pmOpen=null;render()}});
@@ -3193,7 +3196,11 @@ function nudgeShow(){clearTimeout(nudgeT);let el=document.getElementById('nudge'
   el.innerHTML=`<b>🔔</b><span>${G?.phase==='lobby'?t('nudgeLob'):t('nudgeMe')}</span>`;el.className='nudge on';nudgeT=setTimeout(()=>{el.className='nudge'},4500);
   try{if(document.hidden&&'Notification' in window&&Notification.permission==='granted')new Notification('Seedny',{body:t('nudgeMe'),tag:'seedny-nudge'})}catch(e){}}
 
-document.getElementById('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b||role!=='host')return;const p=pOf(b.dataset.gk);closeModal();if(!canKick(p))return;if(G.phase==='lobby'){G.players=G.players.filter(x=>x.pid!==p.pid);push();render();return}hostLeave(p.pid,true)});
+document.getElementById('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b||role!=='host')return;const p=pOf(b.dataset.gk);closeModal();if(!canKick(p))return;if(G.phase==='lobby'){G.players=G.players.filter(x=>x.pid!==p.pid);push();render();return}if(ghostOf(p)){ghostKick(p.pid);return}hostLeave(p.pid,true)});
+/* kick a player who is already caught (a ghost): they leave the ghost mission and the ghost vote, the game goes on */
+function ghostKick(id){const p=pOf(id);if(!ghostOf(p))return;p.out=true;p.why='left';p.kick=1;p.left=true;if(HID?.votes)delete HID.votes[id];
+  const P=G.pm;if(P&&P.who?.includes(id)){P.who=P.who.filter(x=>x!==id);if(['cd','run'].includes(P.st)&&(!P.who.length||P.st==='run'&&P.who.every(x=>(P.got[x]||0)>=PM_N))){if(P.st==='cd'){P.st='run'}pmResult(true)}}
+  push();render()}
 document.getElementById('mbody').addEventListener('click',e=>{if(!e.target.closest('[data-rst=yes]')||role!=='host'||!G||G.phase==='lobby')return;closeModal();restartGame()});
 function restartGame(){clearTimeout(planT);G.plan=null;G.brk=null;G.win=null;G.winWhy=null;G.final=null;G.emoQ=[];toLobby();sfx('bell')}
 document.getElementById('brkBtn').addEventListener('click',()=>{if(role!=='host'||!G)return;if(G.brk)brkEnd();else openModal(brkHTML())});
@@ -3347,7 +3354,7 @@ function turnBarHTML(){if(!G||G.phase!=='play')return '';const c=players()[G.cur
 function tableHTML(){
   return `<section class="card"><h2>${t('table')}</h2><div class="table${players().length>6&&role==='host'?' many':''}">${players().map((p,i)=>`<div class="trow ${p.out?'out':''} ${G.phase==='play'&&i===G.cur?'cur':''}${G.phase==='play'&&G.step&&G.step.t===p.pid&&!p.out?' aimed':''}">
     <span class="nm">${nmRow(p,(p.pid===pid&&role==='phone'?t('you'):''),p.out?'':`<span class="nmsub">${G.phase==='play'&&G.step&&G.step.t===p.pid&&!p.out?`<span class="tag aim">🎯 ${t('aimBy',esc(nameOf(G.step.g)))}</span>`:''}${strikes(p)}${peekTag(p)}${shieldOn(p)?`<span class="tag safe">${t('safe')}</span>`:p.exp?`<span class="tag expo">🔓 ${t('expTag')}</span>`:p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''}${scoreTag(p)}${online(p.pid)?'':`<span class="tag">${t('offline')}</span>`}${G.phase==='play'&&i===G.cur?`<span class="tag cur">${t('guessing')}</span>`:''}${p.pid===safeId()?`<span class="tag safe">${t('safe')}</span>`:''}</span>`)}</span>
-    ${p.out&&p.rev?`<span class="nots"><span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}</span>`
+    ${p.out&&p.rev?`<span class="nots"><span class="tag x">${t('out')}${esc(whyText(p))}</span>${p.voted&&G.phase==='play'?`<span class="tag">${t('ghostVoted')}</span>`:''}${scoreTag(p)}${outSym(p.rev)}${kickBtn(p)}</span>`
       :`<span class="nots">${G.phase==='play'?hintSlots(p.pid):''}${kickBtn(p)}</span>`}</div>`).join('')}</div>
     ${G.phase==='play'?'':`<p class="step">${t('tableNote')}</p>`}</section>`;
 }
@@ -3523,7 +3530,7 @@ Object.assign(TX.ar,{cardP_shield:'مخفي: محد يدري إنك لعبته. 
  lwH:g=>`${g} خمّن عليك غلط!`,lwP:'اختار التلميح اللي يطلع للكل. الصحيح يخلي كرتك معك، وأي تلميح ثاني يستهلكه.',lwTrue:'الصحيح',lwFake:'مزيّف',lwFoot:'إذا خلص الوقت يطلع التلميح الصحيح.',lwWaitH:'التلميح جاي…',
  cardP_redirect:'ترمي دورك على لاعب ثاني وتجبره يخمّن الحين. وإذا غلط، الدور يروح للي خمّن عليه.', liesH:'التلميحات المزيّفة',lieLine:(p,g,f,r)=>`${p} عطى ${g} تلميح مزيّف: «${f}». الصحيح كان «${r}».`});
 const CARDCAT={scout:'r',peek:'r',spy:'r',again:'r',shield:'d',mirror:'d',life:'d',swap:'x',liar:'x',redirect:'x'};
-const cNm=c=>TH()?.c?.[c]?.[L()]||t('colors')[c]||'';const lieTxt=x=>x?.c?cNm(x.c):x?.s?shName(x.s):'';
+const cNm=c=>TH()?.c?.[c]?.[L()]||t('colors')[c]||'';const outSym=r=>`<span class="osym"><span class="onm"><b>${esc(shName(r.s))}</b><small>${esc(cNm(r.c))}</small></span><span class="mini">${sym(r.c,r.s)}</span></span>`;const lieTxt=x=>x?.c?cNm(x.c):x?.s?shName(x.s):'';
 function noteHTML(){
   const n=G?.note;if(!n||n.at!==G.turn||n.h)return '';
   const pn=esc(nameOf(n.p)),tn=esc(nameOf(n.t));
@@ -3621,7 +3628,7 @@ function tTableHTML(){
    ${T[i].map(id=>{const p=pOf(id);if(!p)return '';
      const rl=(!p.found&&tt&&!G.race&&(G.pending?.t||tt.probe?.t)===id?`<span class="tag aim">🎯 ${t('aimBy',esc(nameOf(G.pending?.t===id?tt.hu:tt.sc)))}</span>`:'')+(tt&&tt.team===i?`<span class="tag tr">${tt.sc===id?t('tScout'):t('tHunter')}</span>`:'')+(p.found?'':peekTag(p)+(p.exp?`<span class="tag expo">🔓 ${t('expTag')}</span>`:p.shield?`<span class="tag shield">🛡️ ${t('shieldTag')}</span>`:''));
      const act=!p.found&&tt&&!G.race&&(tt.stage==='hunt'?tt.hu:tt.sc)===id,tg=!p.found&&tt&&!G.race&&(G.pending?.t||tt.probe?.t)===id;
-     return `<div class="trow2${p.found?' found':''}${act?' cur':''}${tg?' aimed':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'',`<span class="nmsub">${rl}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span>`)}</span><span class="nots">${p.found&&p.rev?`<span class="mini">${sym(p.rev.c,p.rev.s)}</span><span class="tag x">${t('tFoundTag')}</span>`:hintSlots(id)}${kickBtn(p)}</span></div>`}).join('')}
+     return `<div class="trow2${p.found?' found':''}${act?' cur':''}${tg?' aimed':''}"><span class="nm">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'',`<span class="nmsub">${rl}${scoreTag(p)}${online(id)?'':`<span class="tag">${t('offline')}</span>`}</span>`)}</span><span class="nots">${p.found&&p.rev?`<span class="tag x">${p.left?t('kickedTag'):t('tFoundTag')}</span>${outSym(p.rev)}`:hintSlots(id)}${kickBtn(p)}</span></div>`}).join('')}
    ${G.T?`<span class="tag jamt${G.T[i].jam?'':' used'}">${G.T[i].jam?t('tJamOk'):t('tJamDone')}</span>`:''}</div>`;
   return `<section class="card"><h2>${t('tTeamsH')}</h2><div class="tcols">${col(0)}${col(1)}</div>
    </section>`;
