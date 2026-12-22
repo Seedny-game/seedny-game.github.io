@@ -1469,6 +1469,41 @@ body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pd
 .osym .onm{display:grid;line-height:1.15;text-align:center}.osym .onm b{font-size:clamp(13px,1.15vw,17px);color:var(--ink);font-weight:900}.osym .onm small{font-size:clamp(11px,.95vw,14px);color:var(--mut);font-weight:800}
 .osym .mini{width:clamp(48px,4.6vw,72px);height:clamp(48px,4.6vw,72px);border-radius:14px;padding:5px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);outline:3px solid rgba(239,68,68,.55)}
 .table.many .osym .mini{width:clamp(44px,3.8vw,60px);height:clamp(44px,3.8vw,60px)}.trow2 .osym .mini{width:clamp(44px,3.8vw,60px);height:clamp(44px,3.8vw,60px)}
+/* crocodile teeth (who goes first) */
+.crocbox{position:relative;width:min(100%,600px);aspect-ratio:4/3;margin:clamp(40px,6vw,70px) auto 6px;flex-shrink:0;user-select:none;-webkit-user-select:none}
+.crocbox>svg{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 8px 0 rgba(0,0,0,.12))}
+.crocbox .cteeth{position:absolute;inset:0;z-index:2}
+.crocbox .cupw{position:absolute;left:0;top:0;width:100%;height:63.4%;z-index:3;transform:translateY(-14%) rotate(0);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.crocbox .cupw svg{width:100%;height:100%;display:block;overflow:visible}
+.crocbox.s-press .cupw{animation:crWob 1.4s ease-in-out infinite}
+@keyframes crWob{50%{transform:translateY(-10%) rotate(-1.5deg)}}
+.crocbox.s-snap .cupw{transform:translateY(34%);transition:transform .12s cubic-bezier(.6,0,1,.6)}
+.crocbox.s-snap{animation:crShake .45s ease .1s}
+@keyframes crShake{20%{transform:translate(-8px,4px) rotate(-2deg)}40%{transform:translate(8px,-3px) rotate(2deg)}60%{transform:translate(-6px,2px)}80%{transform:translate(4px,0)}}
+.ctooth{all:unset;box-sizing:border-box;position:absolute;width:var(--tw);aspect-ratio:.77;transform:translate(-50%,-100%);transform-origin:50% 100%;transition:transform .2s ease,filter .2s;cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ctooth svg{width:100%;height:100%;display:block;overflow:visible}
+.ctooth path{fill:#fff;stroke:#78716c;stroke-width:3.5;transition:fill .2s}
+.ctooth.free{cursor:pointer;animation:crGlow 1.2s ease-in-out infinite}
+.ctooth.free:active{transform:translate(-50%,-100%) scale(.92)}
+@keyframes crGlow{50%{filter:drop-shadow(0 0 6px #fde047) drop-shadow(0 0 2px #fde047)}}
+.ctooth.mine path{fill:#dbeafe;stroke:#2563eb;stroke-width:5}
+.ctooth.down{transform:translate(-50%,-100%) translateY(55%) scaleY(.45);filter:brightness(.82)}
+.ctooth.bad path{fill:#ef4444;stroke:#7f1d1d}
+.ctooth .cown{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);width:max(28px,110%);display:grid;place-items:center;pointer-events:none}
+.ctooth .cown .av{width:100%;height:auto;aspect-ratio:1;font-size:inherit;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ctooth.mine .cown .av{border-color:#2563eb}
+.ctooth.down .cown{opacity:.55;transform:translate(-50%,-4px) scaleY(2.2)}
+.crst{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(18px,2vw,24px)}
+.crbit{color:#dc2626!important;font-size:clamp(22px,3vw,36px)!important;animation:oSub .3s ease both}
+.crout{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;margin:6px 0 0;font-weight:800;color:var(--mut)}
+.crout span{background:#fee2e2;color:#991b1b;border-radius:999px;padding:3px 10px}
+.ph .crocbox{margin-top:clamp(34px,8vw,56px)}
+.fmc .fmopts{display:flex!important;flex-wrap:wrap;justify-content:center}.fmc .fmopts>.fmo{flex:0 0 calc((100% - 60px)/4);min-width:0}
+@media(max-width:1000px){.fmc .fmopts>.fmo{flex-basis:calc((100% - 40px)/3)}}
+@media(max-width:700px){.fmc .fmopts>.fmo{flex-basis:100%}}
+html.hmob .fmc .fmopts>.fmo{flex-basis:calc((100% - 10px)/2)!important}
+.fppoll .fmwg.fpv>button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)!important}
+.fmwait .fmwg>span:last-child:nth-child(3n+1){grid-column:2}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2024,13 +2059,13 @@ Object.assign(TX.en,{gpVote:'You have 15 seconds: vote for who you think will wi
 Object.assign(TX.en,{spinWait:'The host is about to spin the wheel…',spinGo:'Spinning…',tugOT:n=>`It's a tie! First to ${n} taps wins!`});Object.assign(TX.ar,{spinWait:'المضيف بيدوّر العجلة الحين…',spinGo:'العجلة تدور…',tugOT:n=>`تعادل! أول واحد يوصل ${n} ضغطة يفوز!`});
 Object.assign(TX.en,{tugGoBtn:'Start ▶',tugWaitHost:'Waiting for the host to start…'});Object.assign(TX.ar,{tugGoBtn:'ابدأ ▶',tugWaitHost:'استنوا المضيف يبدأ…'});
 Object.assign(TX.en,{fmStp:'Stop the clock',fmStpP:'Closest to the time wins',stpTgP:'Stop your clock at exactly:',stpRun:'The clock is running… STOP it on time!',stpStop:'STOP!',stpDone:'✓ Stopped! Waiting for the others…',stpOk:'✓ Stopped',stpNo:'No stop',stpTie:n=>`Tie! ${n} go again`,stpRound:n=>`round ${n}`,stpHide:'The clock hides after 3 seconds. Keep counting in your head!',stpWatch:'Watch this round on the big screen'});Object.assign(TX.ar,{fmStp:'وقّف الوقت',fmStpP:'أقرب واحد للوقت يفوز',stpTgP:'وقّفوا الوقت على هالرقم بالضبط:',stpRun:'الوقت يمشي… وقّفوه على الوقت!',stpStop:'وقّف!',stpDone:'✓ وقّفت! استنى الباقين…',stpOk:'✓ وقّف',stpNo:'ما وقّف',stpTie:n=>`تعادل! ${n} يعيدون`,stpRound:n=>`جولة ${n}`,stpHide:'الوقت يختفي بعد ٣ ثواني. كمّل العد براسك!',stpWatch:'تابع هالجولة على الشاشة الكبيرة'});
-Object.assign(TX.en,{fmMem:'Memory',fmMemP:'Put the symbols in order',fmCup:'Where is it?',fmCupP:'Follow the right cup',fmVt:'You pick the person',fmVtP:'Who do you want to go first?',memRun:'Remember the order… then tap them in order!',memShow:'Remember the order!',memPick:'Tap the symbols in the same order',memOk:'✓ Done! Waiting for the others…',memBad:'✗ Wrong order. Waiting for the others…',cupRun:'Follow the cup with the symbol!',cupPick:'Where is it? Pick a cup!',fmNone:'Nobody got it right! Again…',fmNoAns:'No answer',stpOk2:'✓ Answered',vtQ:'Who do you want to go first?',vtSecret:'Secret vote: nobody sees who voted for whom.',vtDone:n=>`✓ You voted for ${n}`,vtVoted:'✓ Voted',vtReveal:'Reveal the votes',vtTie:n=>`Tie! Vote again between ${n}`,vtRnd:'It was a tie, so a draw picked.',fmEndBtn:n=>`Start the game: ${n} goes first ▶`,fmEndWait:'Waiting for the host to start the game…'});Object.assign(TX.ar,{fmMem:'الذاكرة',fmMemP:'رتّب الرموز بالترتيب',fmCup:'وين الرمز؟',fmCupP:'تابع الفنجان الصح',fmVt:'أنت تختار الشخص',fmVtP:'تبغى مين يبدأ أول؟',memRun:'احفظوا الترتيب… وبعدين رتبوها!',memShow:'احفظ الترتيب!',memPick:'اضغط الرموز بنفس الترتيب',memOk:'✓ خلصت! استنى الباقين…',memBad:'✗ الترتيب غلط. استنى الباقين…',cupRun:'تابعوا الفنجان اللي تحته الرمز!',cupPick:'وين الرمز؟ اختار فنجان!',fmNone:'محد جابها صح! نعيد…',fmNoAns:'ما جاوب',stpOk2:'✓ جاوب',vtQ:'تبغى مين يبدأ أول؟',vtSecret:'التصويت سري، محد يشوف مين صوّت لمين.',vtDone:n=>`✓ صوّتت لـ${n}`,vtVoted:'✓ صوّت',vtReveal:'اكشف الأصوات',vtTie:n=>`تعادل! نعيد التصويت بين ${n}`,vtRnd:'تعادلوا، فالقرعة اختارت.',fmEndBtn:n=>`ابدأ اللعبة: ${n} يبدأ أول ▶`,fmEndWait:'استنوا المضيف يبدأ اللعبة…'});
+Object.assign(TX.en,{fmCroc:'Crocodile teeth',fmCrocP:'Don\'t get bitten!',crocQ:'Each player picks a tooth. The croc presses them one by one… whoever it bites is out!',crocGoBtn:'🐊 Start',crocWait:'Wait for the host to start',crocPick:'Pick a tooth! Nobody else can take yours',crocPicked:'Your tooth is picked ✓ Waiting for the others',crocCount:(a,b)=>`Picked: ${a}/${b}`,crocPress:'🐊 The croc is pressing the teeth…',crocBit:n=>`🐊 CHOMP! It bit ${n}, they\'re out!`,crocBitMe:'🐊 CHOMP! It bit you, you\'re out',crocOut:'Bitten:',crocWatch:'You\'re out, watch the others',fmMem:'Memory',fmMemP:'Put the symbols in order',fmCup:'Where is it?',fmCupP:'Follow the right cup',fmVt:'You pick the person',fmVtP:'Who do you want to go first?',memRun:'Remember the order… then tap them in order!',memShow:'Remember the order!',memPick:'Tap the symbols in the same order',memOk:'✓ Done! Waiting for the others…',memBad:'✗ Wrong order. Waiting for the others…',cupRun:'Follow the cup with the symbol!',cupPick:'Where is it? Pick a cup!',fmNone:'Nobody got it right! Again…',fmNoAns:'No answer',stpOk2:'✓ Answered',vtQ:'Who do you want to go first?',vtSecret:'Secret vote: nobody sees who voted for whom.',vtDone:n=>`✓ You voted for ${n}`,vtVoted:'✓ Voted',vtReveal:'Reveal the votes',vtTie:n=>`Tie! Vote again between ${n}`,vtRnd:'It was a tie, so a draw picked.',fmEndBtn:n=>`Start the game: ${n} goes first ▶`,fmEndWait:'Waiting for the host to start the game…'});Object.assign(TX.ar,{fmMem:'الذاكرة',fmMemP:'رتّب الرموز بالترتيب',fmCup:'وين الرمز؟',fmCupP:'تابع الفنجان الصح',fmVt:'أنت تختار الشخص',fmVtP:'تبغى مين يبدأ أول؟',memRun:'احفظوا الترتيب… وبعدين رتبوها!',memShow:'احفظ الترتيب!',memPick:'اضغط الرموز بنفس الترتيب',memOk:'✓ خلصت! استنى الباقين…',memBad:'✗ الترتيب غلط. استنى الباقين…',cupRun:'تابعوا الفنجان اللي تحته الرمز!',cupPick:'وين الرمز؟ اختار فنجان!',fmNone:'محد جابها صح! نعيد…',fmNoAns:'ما جاوب',stpOk2:'✓ جاوب',vtQ:'تبغى مين يبدأ أول؟',vtSecret:'التصويت سري، محد يشوف مين صوّت لمين.',vtDone:n=>`✓ صوّتت لـ${n}`,vtVoted:'✓ صوّت',vtReveal:'اكشف الأصوات',vtTie:n=>`تعادل! نعيد التصويت بين ${n}`,vtRnd:'تعادلوا، فالقرعة اختارت.',fmEndBtn:n=>`ابدأ اللعبة: ${n} يبدأ أول ▶`,fmEndWait:'استنوا المضيف يبدأ اللعبة…'});
 Object.assign(TX.en,{musTap:'Tap the screen to turn the music back on'});Object.assign(TX.ar,{musTap:'اضغط على الشاشة عشان ترجع الموسيقى'});
 Object.assign(TX.en,{themeTop:'Change theme'});Object.assign(TX.ar,{themeTop:'غيّر الثيم'});
 Object.assign(TX.en,{cfAgainQ:'Play again?',cfAgainP:'Same players and same settings, with new symbols. Points keep adding up.',cfAgainYes:'Yes, play again',cfLobbyQ:'Same players, change settings?',cfLobbyP:'Everyone goes back to the lobby, and you can change the settings before the next game. Points keep adding up.',cfLobbyYes:'Yes, change settings',cfFreshQ:'Start with new players?',cfFreshP:'This game closes and everyone leaves. A new game starts with a new code, and points start from zero.',cfFreshYes:'Yes, new players'});
 Object.assign(TX.ar,{cfAgainQ:'تبي تعيد اللعب؟',cfAgainP:'نفس اللاعبين ونفس الإعدادات، برموز جديدة. والنقاط تكمل.',cfAgainYes:'إيه، العب مرة ثانية',cfLobbyQ:'نفس اللاعبين وتغيّر الإعدادات؟',cfLobbyP:'الكل يرجع للوبي، وتقدر تغيّر الإعدادات قبل اللعبة الجاية. والنقاط تكمل.',cfLobbyYes:'إيه، غيّر الإعدادات',cfFreshQ:'تبدأ بلاعبين جدد؟',cfFreshP:'اللعبة هذي تتسكر والكل يطلع. تبدأ لعبة جديدة بكود جديد، والنقاط تبدأ من الصفر.',cfFreshYes:'إيه، لاعبين جدد'});
 Object.assign(TX.en,{fmPicking:'The host is choosing how to decide who starts…',vtEnd:'End the vote'});Object.assign(TX.ar,{fmPicking:'المضيف يختار الحين طريقة تحديد مين يبدأ…',vtEnd:'انهي التصويت'});
-Object.assign(TX.en,{vtGoBtn:'🗳️ Start the vote',vtWaitHost:'Waiting for the host to start the vote…'});Object.assign(TX.ar,{vtGoBtn:'🗳️ ابدأ التصويت',vtWaitHost:'استنوا المضيف يبدأ التصويت…'});
+Object.assign(TX.en,{vtGoBtn:'🗳️ Start the vote',vtWaitHost:'Waiting for the host to start the vote…'});Object.assign(TX.ar,{fmCroc:'أسنان التمساح',fmCrocP:'لا يعضك!',crocQ:'كل واحد يختار سن. التمساح يضغط الأسنان وحدة وحدة… واللي يعضه يطلع!',crocGoBtn:'🐊 ابدأ',crocWait:'استنوا المضيف يبدأ',crocPick:'اختار سن! محد يقدر ياخذ سنك',crocPicked:'اخترت سنك ✓ استنى الباقين',crocCount:(a,b)=>`اختاروا: ${a}/${b}`,crocPress:'🐊 التمساح يضغط الأسنان…',crocBit:n=>`🐊 هاب! التمساح عض ${n}، وطلع!`,crocBitMe:'🐊 هاب! التمساح عضك، طلعت',crocOut:'انعضوا:',crocWatch:'طلعت، تابع الباقين',vtGoBtn:'🗳️ ابدأ التصويت',vtWaitHost:'استنوا المضيف يبدأ التصويت…'});
 Object.assign(TX.en,{cardYesBtn:'✅ Yes, use it',cardBack:'↩️ Back'});Object.assign(TX.ar,{cardYesBtn:'✅ ايه، بستخدمه',cardBack:'↩️ رجوع'});
 Object.assign(TX.en,{gbH:'👀 Players and the guesses on them'});Object.assign(TX.ar,{gbH:'👀 اللاعبين والتخمينات اللي عليهم'});
 Object.assign(TX.en,{shopGames:n=>n===1?'1 game':`${n} games`,shopGamesS:'Full games with all the fun',shopAllTh:'All themes',shopAllThS:'Every theme unlocked, plus all new ones for free',shopCatTh:'One theme category',shopCatThS:'Pick one category (like Gulf or Electronics) and unlock all its themes',shopSave:p=>`Save ${p}%`,shopWas:'was',shopBest:'Best value',shopSpecial:'⏳ Special price · limited time'});
@@ -2383,6 +2418,7 @@ function hostMsg(id,d){
   if(d.type==='mem'){const o=Array.isArray(d.o)?d.o.slice(0,4).map(x=>x|0):[];fmHit('mem',id,d,o.length===4&&o.every((v,i)=>v===i));return}
   if(d.type==='cup'){fmHit('cup',id,d,(d.c|0)===G?.cup?.ball);return}
   if(d.type==='fmv'){vtHit(id,d);return}
+  if(d.type==='croc'){crocHit(id,d);return}
   if(d.type==='fmpv'){const P=G.fmPoll;if(G.phase!=='wheel'||G.fm||!P||P.st!=='open'||d.id!==P.id||P.v[id]||!FMK.includes(d.k)||!players().some(p=>p.pid===id&&!p.out))return;P.v[id]=d.k;if(players().filter(p=>!p.out).every(p=>P.v[p.pid]))fpEnd();else push();return}
   if((G?.box||G?.gv||G?.lw)&&['guess','target','agree','discuss','endtalk','claim','card','probe','sig','jam','pass','tguess'].includes(d.type))return;
   if(d.type==='guess')hostGuess(id,d);
@@ -2523,6 +2559,7 @@ function botTick(){
       const S=G.stp;if(S?.st==='run'&&S.ids.includes(id)&&S.res[id]==null)bOnce('st'+id+S.id+'_'+S.round,3000,6000,()=>bMsg(id,{type:'stp',r:S.id,ms:Math.max(0,S.target+Math.round(bRnd(-2500,2500)))}));
       const M=G.mem;if(M?.st==='run'&&M.ids.includes(id)&&!M.res[id]){const ms=bRnd(5000,12000);bOnce('me'+id+M.id,ms,ms+1,()=>bMsg(id,{type:'mem',r:M.id,ms:Math.round(ms),o:Math.random()<.7?[0,1,2,3]:[1,0,2,3]}))}
       const C=G.cup;if(C?.st==='run'&&C.ids.includes(id)&&!C.res[id]){const ms=bRnd(1500,5000);bOnce('cu'+id+C.id,ms,ms+1,()=>bMsg(id,{type:'cup',r:C.id,ms:Math.round(ms),c:rndI(3)}))}
+      const K=G.croc;if(K?.st==='run'&&K.ids.includes(id)&&!Object.values(K.pk).includes(id))bOnce('cr'+id+K.id,1200,5500,()=>{const S=G.croc;if(!S||S.st!=='run')return;const fr=[...Array(S.n).keys()].filter(k=>!S.pk[k]);if(fr.length)bMsg(id,{type:'croc',r:S.id,k:bPick(fr)})});
       const V=G.vt;if(V?.st==='run'&&V.ids.includes(id)&&!V.voted.includes(id)){const c=V.cands.filter(x=>x!==id);if(c.length)bOnce('vt'+id+V.id+'_'+V.round,2000,6000,()=>bMsg(id,{type:'fmv',r:V.id,v:bPick(c)}))}
       continue}
     if(G.phase!=='play')continue;
@@ -2705,7 +2742,7 @@ function deal(){
   SEC={};ps.forEach((p,i)=>SEC[p.pid]=combos[i]);
   stepClear();clearTimeout(cardT);clearTimeout(lwT);G.dbl=null;G.lw=null;G.lies=null;G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;
   {const free=combos.length>ps.length,kinds=window.SEEDNY_CARD_KIND?[window.SEEDNY_CARD_KIND]:Array.isArray(G.cardSet)?G.cardSet.filter(k=>CARD_KINDS.includes(k)):CARD_KINDS;HID={cards:{},votes:{},arm:{}};const KK=window.SEEDNY_CARD_KIND,kd=free?kinds:kinds.filter(k=>k!=='swap');if(kd.length)ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:kd[crypto.getRandomValues(new Uint32Array(1))[0]%kd.length],used:false})}
-  Object.assign(G,{dbl:null,step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0,fm:null,tug:null,stp:null,mem:null,cup:null,vt:null});
+  Object.assign(G,{dbl:null,step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'wheel',cur:0,fm:null,tug:null,stp:null,mem:null,cup:null,vt:null,croc:null});
   push();playIntro(true);
 }
 const SPIN_MS=4500;let spinSeen={};
@@ -2789,8 +2826,8 @@ function tugStatus(){const T=G.tug;
   const w=T[T.win||'L'];
   if(T.st==='done'){const nm=T.tm?tName(T.win==='R'?1:0):esc(nameOf(w[0]));return `<p class="tgs win">🏆 ${t('tugStarts',nm)}</p>${fmEndBtn(role==='host')}`}
   return `<p class="tgs win">${t('tugSideWin',w.map(id=>esc(nameOf(id))).join('، '))}</p>`}
-const FMK=['wheel','tug','stp','mem','cup','vt'],FMKA={wheel:'fmWheel',tug:'fmTug',stp:'fmStp',mem:'fmMem',cup:'fmCup',vt:'fmVt'};
-const fmIc=k=>({wheel:FMWHL,tug:FMTUG,stp:FMSTP,mem:FMMEM,cup:FMCUP,vt:FMVOTE})[k];
+const FMK=['wheel','tug','stp','mem','cup','vt','croc'],FMKA={wheel:'fmWheel',tug:'fmTug',stp:'fmStp',mem:'fmMem',cup:'fmCup',vt:'fmVt',croc:'fmCroc'};
+const fmIc=k=>({wheel:FMWHL,tug:FMTUG,stp:FMSTP,mem:FMMEM,cup:FMCUP,vt:FMVOTE,croc:FMCROC})[k];
 const FP_MS=20000;let fpT=0,fpIv=0;
 function fpOpen(){clearTimeout(fpT);G.fmPoll={id:(G.fmPoll?.id||0)+1,st:'open',v:{},win:null,end:Date.now()+FP_MS};fpT=setTimeout(fpEnd,FP_MS+300);push()}
 function fpEnd(){clearTimeout(fpT);const P=G?.fmPoll;if(!P||P.st!=='open')return;const c={};for(const k of Object.values(P.v))c[k]=(c[k]||0)+1;const mx=Math.max(0,...Object.values(c)),top=FMK.filter(k=>c[k]===mx&&mx>0);
@@ -2806,7 +2843,7 @@ function fmPollBar(){const P=G.fmPoll,ps=players().filter(p=>!p.out);
   if(!P.win)return `<div class="fmpoll res"><b>${t('fpNone')}</b><div class="fpbtns">${again}${self}</div></div>`;
   return `<div class="fmpoll res"><span class="fpwic">${fmIc(P.win)}</span><div class="fpwt"><small>${t('fpWon')}</small><b>${t(FMKA[P.win])}</b><span>${t('fpVotes',P.c[P.win]||0)}</span></div><div class="fpbtns"><button type="button" class="big fpok" data-a="fmPollOk">✅ ${t('fpOk')}</button>${again}${self}</div></div>`}
 const fmVc=k=>{const P=G?.fmPoll;if(!P)return '';const n=Object.values(P.v).filter(x=>x===k).length;return `<i class="fmvc${n?'':' z'}${P.st==='res'&&(P.win===k||P.tie?.includes(k))?' win':''}">${n}</i>`};
-function fmChoiceHTML(){return `<section class="card center fmc${G.fmPoll?' polling':''}"><h2>${t('fmH')}</h2><p>${t('fmP')}</p>${fmPollBar()}<div class="fmopts"><button class="fmo" data-a="fmWheel">${fmVc('wheel')}<span class="fmi">${FMWHL}</span><b>${t('fmWheel')}</b><small>${t('fmWheelP')}</small></button><button class="fmo tg" data-a="fmTug">${fmVc('tug')}<span class="fmi">${FMTUG}</span><b>${t('fmTug')}</b><small>${t('fmTugP')}</small></button><button class="fmo st" data-a="fmStp">${fmVc('stp')}<span class="fmi">${FMSTP}</span><b>${t('fmStp')}</b><small>${t('fmStpP')}</small></button><button class="fmo" data-a="fmMem">${fmVc('mem')}<span class="fmi">${FMMEM}</span><b>${t('fmMem')}</b><small>${t('fmMemP')}</small></button><button class="fmo" data-a="fmCup">${fmVc('cup')}<span class="fmi">${FMCUP}</span><b>${t('fmCup')}</b><small>${t('fmCupP')}</small></button><button class="fmo" data-a="fmVt">${fmVc('vt')}<span class="fmi">${FMVOTE}</span><b>${t('fmVt')}</b><small>${t('fmVtP')}</small></button></div></section>`}
+function fmChoiceHTML(){return `<section class="card center fmc${G.fmPoll?' polling':''}"><h2>${t('fmH')}</h2><p>${t('fmP')}</p>${fmPollBar()}<div class="fmopts"><button class="fmo" data-a="fmWheel">${fmVc('wheel')}<span class="fmi">${FMWHL}</span><b>${t('fmWheel')}</b><small>${t('fmWheelP')}</small></button><button class="fmo tg" data-a="fmTug">${fmVc('tug')}<span class="fmi">${FMTUG}</span><b>${t('fmTug')}</b><small>${t('fmTugP')}</small></button><button class="fmo st" data-a="fmStp">${fmVc('stp')}<span class="fmi">${FMSTP}</span><b>${t('fmStp')}</b><small>${t('fmStpP')}</small></button><button class="fmo" data-a="fmMem">${fmVc('mem')}<span class="fmi">${FMMEM}</span><b>${t('fmMem')}</b><small>${t('fmMemP')}</small></button><button class="fmo" data-a="fmCup">${fmVc('cup')}<span class="fmi">${FMCUP}</span><b>${t('fmCup')}</b><small>${t('fmCupP')}</small></button><button class="fmo" data-a="fmVt">${fmVc('vt')}<span class="fmi">${FMVOTE}</span><b>${t('fmVt')}</b><small>${t('fmVtP')}</small></button><button class="fmo" data-a="fmCroc">${fmVc('croc')}<span class="fmi">${FMCROC}</span><b>${t('fmCroc')}</b><small>${t('fmCrocP')}</small></button></div></section>`}
 function tugHostHTML(){return `<div class="tugfs hfs" role="dialog" aria-modal="true" aria-label="${t('fmTug')}"><section class="tugc"><h2><span class="tgic">${FMTUG}</span> ${tugTitle()}</h2>${tugArena(true)}${tugStatus()}</section></div>`}
 let tugPend=0,tugMine=0,tugFlushIv=0;
 function tugPhoneHTML(){const T=G.tug,side=T.L.includes(pid)?'L':T.R.includes(pid)?'R':'';
@@ -2876,15 +2913,15 @@ function fmAuto(){const ms=window.SEEDNY_FM_AUTO;if(ms&&role==='host')setTimeout
 function fmWinner(){
   if(G.spin?.res)return spinWinName();
   if(G.tug?.st==='done'){const T=G.tug;return T.tm?esc(tName(T.win==='R'?1:0)):esc(nameOf(T[T.win||'L'][0]))}
-  for(const k of ['stp','mem','cup','vt'])if(G[k]?.st==='done')return esc(nameOf(G[k].win));return ''}
+  for(const k of ['stp','mem','cup','vt','croc'])if(G[k]?.st==='done')return esc(nameOf(G[k].win));return ''}
 function fmBk(){return role==='host'&&G?.fm&&!G.spin?`<div class="fmbk"><button type="button" class="fmback" data-a="fmBack" aria-label="${t('fmBack')}" title="${t('fmBack')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>`:''}
-function fmBack(){if(role!=='host'||G?.phase!=='wheel'||!G.fm)return;clearTimeout(tugT);clearInterval(tugIv);clearTimeout(stpT);clearTimeout(memT);clearTimeout(vtT);spinning=false;G.fm=null;G.tug=null;G.stp=null;G.mem=null;G.cup=null;G.vt=null;G.spin=null;HID.fmv={};push()}
+function fmBack(){if(role!=='host'||G?.phase!=='wheel'||!G.fm)return;clearTimeout(tugT);clearInterval(tugIv);clearTimeout(stpT);clearTimeout(memT);clearTimeout(vtT);clearTimeout(crocT);spinning=false;G.fm=null;G.tug=null;G.stp=null;G.mem=null;G.cup=null;G.vt=null;G.croc=null;G.spin=null;HID.fmv={};push()}
 function fmEndBtn(host){return host?`<button class="big tggo fmend" data-a="fmEnd">${t('fmEndBtn',fmWinner())}</button>`:`<p class="tgwait">${t('fmEndWait')}</p>`}
 function fmEnd(){if(role!=='host'||G?.phase!=='wheel')return;
   if(G.spin?.res)return spinEnd();
   if(G.tug?.st==='done')return tugFinish();
-  for(const k of ['stp','mem','cup','vt'])if(G[k]?.st==='done')return fmGo(k)}
-function fmGo(k){const w=G[k].win;G[k]=null;clearTimeout(stpT);clearTimeout(memT);clearTimeout(vtT);
+  for(const k of ['stp','mem','cup','vt','croc'])if(G[k]?.st==='done')return fmGo(k)}
+function fmGo(k){const w=G[k].win;G[k]=null;clearTimeout(stpT);clearTimeout(memT);clearTimeout(vtT);clearTimeout(crocT);
   if(TEAMS()&&G.teams){const ti=Math.max(0,teamOf(w));Object.assign(G,{phase:'play',first:ti});tTurn(ti);push();return}
   const i=G.players.findIndex(p=>p.pid===w);Object.assign(G,{cur:Math.max(0,i),phase:'play'});G.turn++;turnStart();push()}
 const fmNewId=()=>(Date.now()%1e9)+1;
@@ -3002,6 +3039,61 @@ function vtPhoneHTML(){const S=G.vt,inn=S.ids.includes(pid),mine=vtMine[S.id];le
 app.addEventListener('click',e=>{const b=e.target.closest('[data-vtv]');if(!b)return;const S=G?.vt;if(!S||S.st!=='run'||vtMine[S.id])return;
   vtMine[S.id]=b.dataset.vtv;send({type:'fmv',r:S.id,v:b.dataset.vtv});sfx('tick');render()});
 
+/* ---- CROCODILE TEETH: one tooth per player, everyone picks at once (a tooth can only be taken once);
+   the croc presses the teeth one by one in a random order, the hidden bad tooth snaps the jaw and its owner is out; last one left starts ---- */
+const CROC_PICK=window.SEEDNY_CROC_MS||20000,CROC_STEP=window.SEEDNY_CROC_STEP||750,CROC_SNAP=window.SEEDNY_CROC_SNAP||3800;
+let crocT=0,crocMine=null,crocCdIv=0,crocRT=0;
+const rnd32=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+function crocStart(){clearTimeout(crocT);G.fm='croc';G.croc={ids:stpPool(),round:1,st:'ready',n:0,pk:{},down:[],bit:null,bk:null,out:[],win:null,id:0,end:0};push()}
+function crocGo(){const S=G?.croc;if(!S||S.st!=='ready')return;crocRound()}
+function crocRound(){const S=G?.croc;if(!S)return;S.ids=S.ids.filter(tugAlive);
+  if(S.ids.length<=1){S.win=S.ids[0]||stpPool()[0];S.st='done';sfx('fanfare');push();fmAuto();return}
+  Object.assign(S,{n:S.ids.length,pk:{},down:[],bit:null,bk:null,st:'run',id:fmNewId(),end:Date.now()+CROC_PICK});sfx('bell');push();
+  clearTimeout(crocT);crocT=setTimeout(crocFill,CROC_PICK)}
+const crocOwner=(S,id)=>Object.keys(S.pk).find(k=>S.pk[k]===id);
+function crocHit(id,d){const S=G?.croc;if(!S||S.st!=='run'||d.r!==S.id||!S.ids.includes(id)||crocOwner(S,id)!=null)return;
+  const k=Math.floor(Number(d.k));if(!(k>=0&&k<S.n)||S.pk[k])return;S.pk[k]=id;sfx('tick');push();
+  if(S.ids.filter(tugAlive).every(x=>crocOwner(S,x)!=null))crocPress()}
+function crocFill(){const S=G?.croc;if(!S||S.st!=='run')return;
+  for(const x of S.ids.filter(tugAlive)){if(crocOwner(S,x)!=null)continue;const fr=[...Array(S.n).keys()].filter(k=>!S.pk[k]);if(fr.length)S.pk[fr[rnd32()%fr.length]]=x}
+  crocPress()}
+function crocPress(){const S=G?.croc;if(!S||S.st!=='run')return;clearTimeout(crocT);
+  const ks=Object.keys(S.pk).map(Number).filter(k=>tugAlive(S.pk[k]));
+  if(ks.length<2){crocRound();return}
+  for(let i=ks.length-1;i>0;i--){const j=rnd32()%(i+1);[ks[i],ks[j]]=[ks[j],ks[i]]}
+  HID.croc={order:ks,bad:ks[rnd32()%ks.length]};S.st='press';S.down=[];push();
+  let i=0;const step=()=>{const S=G?.croc;if(!S||S.st!=='press')return;const k=HID.croc.order[i++];
+    if(k===HID.croc.bad||i>=HID.croc.order.length){S.bit=S.pk[k];S.bk=k;S.st='snap';sfx('chomp');push();crocT=setTimeout(crocNext,CROC_SNAP);return}
+    S.down.push(k);sfx('click');push();crocT=setTimeout(step,CROC_STEP*(i>=HID.croc.order.length-2?1.5:1))};
+  crocT=setTimeout(step,1000)}
+function crocNext(){const S=G?.croc;if(!S||S.st!=='snap')return;S.out.push(S.bit);S.ids=S.ids.filter(x=>x!==S.bit);S.round++;crocRound()}
+const CROC_UP='<svg viewBox="0 0 400 190" aria-hidden="true"><path d="M60 168l14 28 14-32zM110 152l12 28 12-30zM160 146l12 28 12-29zM216 146l12 29 12-28zM266 150l12 30 12-28zM312 164l14 32 14-28z" fill="#fff" stroke="#9ca3af" stroke-width="2" stroke-linejoin="round"/><path d="M18 186 Q4 70 110 52 Q200 34 290 52 Q396 70 382 186 Q300 144 200 144 Q100 144 18 186 Z" fill="#4cc268" stroke="#14532d" stroke-width="7" stroke-linejoin="round"/><g fill="#2f8f47"><circle cx="160" cy="104" r="9"/><circle cx="240" cy="104" r="9"/><circle cx="104" cy="126" r="6"/><circle cx="296" cy="126" r="6"/><circle cx="200" cy="88" r="7"/></g><g stroke="#14532d" stroke-width="6" fill="#4cc268"><circle cx="128" cy="56" r="40"/><circle cx="272" cy="56" r="40"/></g><circle cx="128" cy="54" r="26" fill="#fff"/><circle cx="272" cy="54" r="26" fill="#fff"/><circle class="cpu" cx="134" cy="58" r="12" fill="#111"/><circle class="cpu" cx="266" cy="58" r="12" fill="#111"/><path d="M96 28 Q128 10 160 28M240 28 Q272 10 304 28" stroke="#14532d" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="186" cy="124" r="6" fill="#14532d"/><circle cx="214" cy="124" r="6" fill="#14532d"/></svg>';
+const CROC_LO='<svg viewBox="0 0 400 300" aria-hidden="true"><path d="M14 140 Q4 292 200 292 Q396 292 386 140 Z" fill="#3fae5a" stroke="#14532d" stroke-width="7" stroke-linejoin="round"/><g fill="#2f8f47"><circle cx="90" cy="250" r="8"/><circle cx="310" cy="250" r="8"/><circle cx="200" cy="272" r="7"/></g><ellipse cx="200" cy="168" rx="164" ry="94" fill="#b93a5a"/><ellipse cx="200" cy="170" rx="150" ry="82" fill="#e0607e"/><ellipse cx="200" cy="200" rx="80" ry="32" fill="#f59ab4"/><path d="M200 178 v40" stroke="#d9708f" stroke-width="5" stroke-linecap="round"/></svg>';
+const CROC_TOOTH='<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M4 50 Q2 20 20 3 Q38 20 36 50 Z" stroke-width="3" stroke-linejoin="round"/></svg>';
+function crocHTML(S,pick){const n=S.n||S.ids.length,st=S.st,bk=S.bk;
+  const teeth=[...Array(n)].map((_,k)=>{const th=(12+156*(k+.5)/n)*Math.PI/180,x=50-38*Math.cos(th),y=57+22*Math.sin(th),o=S.pk[k]||(role==='phone'&&crocMine?.id===S.id&&crocMine.k===k?pid:null),p=o?pOf(o):null,dn=S.down.includes(k),bad=(st==='snap')&&k===bk;
+    const cls=`ctooth${dn?' down':''}${bad?' bad':''}${o?' taken':''}${o&&o===pid?' mine':''}${pick&&!o?' free':''}`;
+    return `<button type="button" class="${cls}" data-ct="${k}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%" ${pick&&!o?'':'tabindex="-1"'} aria-label="${k+1}${p?' · '+esc(p.name):''}">${CROC_TOOTH}${p?`<span class="cown">${avTag(p)}</span>`:''}</button>`}).join('');
+  return `<div class="crocbox s-${st}" data-croc style="--tw:${Math.min(12.5,92/n).toFixed(2)}%">${CROC_LO}<div class="cteeth">${teeth}</div><div class="cupw">${CROC_UP}</div></div>`}
+const crocCd=S=>`<span class="fpcd crcd" style="--p:${Math.max(0,(S.end-Date.now())/CROC_PICK).toFixed(3)}" role="timer"><b data-crcd>${Math.ceil(Math.max(0,S.end-Date.now())/1000)}</b></span>`;
+function crocTick(){clearInterval(crocCdIv);crocCdIv=setInterval(()=>{const S=G?.croc;if(!S||S.st!=='run'){clearInterval(crocCdIv);return}const l=Math.max(0,S.end-Date.now());document.querySelectorAll('[data-crcd]').forEach(e=>{e.textContent=Math.ceil(l/1000);e.closest('.crcd')?.style.setProperty('--p',(l/CROC_PICK).toFixed(3))})},250)}
+function crocStatus(S,host){
+  if(S.st==='ready')return host?`<button class="big tggo" data-a="crocGo">${t('crocGoBtn')}</button>`:`<p class="tgwait">${t('crocWait')}</p>`;
+  if(S.st==='run'){crocTick();const a=S.ids.filter(x=>crocOwner(S,x)!=null).length;return `<div class="crst">${crocCd(S)}<b>${t('crocCount',a,S.ids.length)}</b></div>`}
+  if(S.st==='press')return `<p class="tgs crst2">${t('crocPress')}</p>`;
+  if(S.st==='snap')return `<p class="tgs crbit">${S.bit===pid&&!host?t('crocBitMe'):t('crocBit',esc(nameOf(S.bit)))}</p>`;
+  return `<p class="tgs win">🏆 ${t('tugStarts',esc(nameOf(S.win)))}</p>${fmEndBtn(host)}`}
+const crocOutL=S=>S.out.length?`<p class="crout"><b>${t('crocOut')}</b>${S.out.map(x=>`<span>🦷 ${esc(nameOf(x))}</span>`).join('')}</p>`:'';
+function crocHostHTML(){const S=G.croc;return `<div class="tugfs hfs stpfs fmfs crocfs" role="dialog" aria-modal="true" aria-label="${t('fmCroc')}"><section class="tugc">${fmHead(FMCROC,t('fmCroc'),S)}<p class="vtq">${t('crocQ')}</p>${crocStatus(S,true)}${crocHTML(S,false)}${crocOutL(S)}</section></div>`}
+function crocPhoneHTML(){const S=G.croc,inn=S.ids.includes(pid);if(crocMine&&(crocMine.id!==S.id||S.pk[crocMine.k]&&S.pk[crocMine.k]!==pid))crocMine=null;
+  const has=crocOwner(S,pid)!=null||!!crocMine,pick=S.st==='run'&&inn&&!has;
+  if(crocMine&&S.st==='run'&&crocOwner(S,pid)==null){clearTimeout(crocRT);crocRT=setTimeout(()=>{const Q=G?.croc;if(crocMine&&Q?.st==='run'&&Q.id===crocMine.id&&crocOwner(Q,pid)==null&&!Q.pk[crocMine.k])send({type:'croc',r:Q.id,k:crocMine.k})},1100)}
+  const line=S.st==='run'?(inn?`<p class="tgs${pick?' go':''}">${pick?t('crocPick'):t('crocPicked')}</p>`:`<p class="tgwait">${t('crocWatch')}</p>`):'';
+  return `<div class="tugfs stpfs fmfs crocfs" role="dialog" aria-modal="true" aria-label="${t('fmCroc')}"><section class="tugc ph">${fmHead(FMCROC,t('fmCroc'),S)}${line}${crocStatus(S,false)}${crocHTML(S,pick)}${crocOutL(S)}</section></div>`}
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-ct]');if(!b||role==='host')return;e.preventDefault();const S=G?.croc;
+  if(!e.isPrimary||!S||S.st!=='run'||!S.ids.includes(pid)||crocOwner(S,pid)!=null||crocMine)return;const k=+b.dataset.ct;if(S.pk[k])return;
+  crocMine={id:S.id,k};send({type:'croc',r:S.id,k});try{navigator.vibrate?.(30)}catch(x){}render()});
+
 /* ================= TEAMS MODE (2 v 2): a scout finds things out, a hunter guesses ================= */
 const TEAMS=()=>G?.mode==='teams';
 const T_HEARTS=4,PLAN_MS=window.SEEDNY_PLAN_MS||60000,INTRO_MS=window.SEEDNY_INTRO_MS??9000;
@@ -3025,7 +3117,7 @@ function teamsDeal(){
   stepClear();clearTimeout(cardT);clearTimeout(planT);HID={cards:{},votes:{},tp:{},code:{0:{},1:{}},arm:{}};
   {const K=(Array.isArray(G.cardSet)?G.cardSet.filter(k=>CARD_KINDS.includes(k)):CARD_KINDS).filter(k=>k!=='redirect'),KK=window.SEEDNY_CARD_KIND;if(K.length)ps.forEach((p,i)=>HID.cards[p.pid]={k:Array.isArray(KK)?KK[i%KK.length]:K[rndI(K.length)],used:false})}
   G.score=G.score||{};G.pts={};G.note=null;G.votes=null;G.cardP=null;G.pending=null;clearTimeout(lwT);
-  Object.assign(G,{dbl:null,lw:null,lies:null,fm:null,tug:null,stp:null,mem:null,cup:null,vt:null,teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,race:null,final:null,win:null,winWhy:'',leftBy:null,first:0,
+  Object.assign(G,{dbl:null,lw:null,lies:null,fm:null,tug:null,stp:null,mem:null,cup:null,vt:null,croc:null,teams:T,T:[{h:T_HEARTS,jam:1,n:0,r:0},{h:T_HEARTS,jam:1,n:0,r:0}],tt:null,tlog:[],sd:0,race:null,final:null,win:null,winWhy:'',leftBy:null,first:0,
     step:null,deal:(G.deal||0)+1,players:ps,log:[],last:null,reveal:null,phase:'plan',cur:0,ready:{},plan:{end:Date.now()+INTRO_MS+PLAN_MS,total:PLAN_MS}});
   push();playIntro(true);planArm();
 }
@@ -3361,6 +3453,7 @@ function tableHTML(){
 /* final ranking: the last one standing first, then whoever was knocked out latest */
 const ranking=()=>players().slice().sort((a,b)=>((G?.pts?.[b.pid]||0)-(G?.pts?.[a.pid]||0))||((b.out?b.outAt||0:1e9)-(a.out?a.outAt||0:1e9)));
 const FMMEM='<svg class="fmsvg" viewBox="0 0 64 66" aria-hidden="true"><rect x="5" y="5" width="25" height="25" rx="5" fill="#8b45e8" stroke="#1b0e48" stroke-width="2.5"/><rect x="34" y="5" width="25" height="25" rx="5" fill="#fff" stroke="#1b0e48" stroke-width="2.5"/><circle cx="46.5" cy="17.5" r="7.5" fill="#ef4444"/><rect x="5" y="35" width="25" height="25" rx="5" fill="#fff" stroke="#1b0e48" stroke-width="2.5"/><path d="M17.5 40l7.5 14h-15z" fill="#22b35e"/><rect x="34" y="35" width="25" height="25" rx="5" fill="#8b45e8" stroke="#1b0e48" stroke-width="2.5"/><text x="17.5" y="24" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#fff">?</text><text x="46.5" y="54" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#fff">?</text></svg>',
+FMCROC='<svg class="fmsvg" viewBox="0 0 120 80" aria-hidden="true"><path d="M10 50 Q8 74 60 76 Q112 74 110 50 Z" fill="#3fae5a" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="52" rx="42" ry="14" fill="#e0607e"/><path d="M26 54l5-10 5 10zM40 58l5-10 5 10zM55 60l5-10 5 10zM70 58l5-10 5 10zM84 54l5-10 5 10z" fill="#fff" stroke="#9ca3af" stroke-width="1.2" stroke-linejoin="round"/><g transform="rotate(-8 10 46)"><path d="M8 46 Q6 14 40 10 Q60 6 80 10 Q114 14 112 46 Q90 36 60 36 Q30 36 8 46 Z" fill="#4cc268" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="10" r="9" fill="#fff" stroke="#14532d" stroke-width="2.5"/><circle cx="80" cy="10" r="9" fill="#fff" stroke="#14532d" stroke-width="2.5"/><circle cx="42" cy="11" r="4" fill="#111"/><circle cx="82" cy="11" r="4" fill="#111"/></g></svg>',
 FMCUP='<svg class="fmsvg" viewBox="0 0 120 66" aria-hidden="true"><path d="M4 60h112" stroke="#d6c7a1" stroke-width="3" stroke-linecap="round"/><path d="M8 58l6-34q10-6 20 0l6 34z" fill="#ef4444" stroke="#1b0e48" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="52" r="7" fill="#f5c400" stroke="#1b0e48" stroke-width="2"/><path d="M44 38l6-30q10-6 20 0l6 30z" fill="#ef4444" stroke="#1b0e48" stroke-width="2.5" stroke-linejoin="round"/><path d="M80 58l6-34q10-6 20 0l6 34z" fill="#ef4444" stroke="#1b0e48" stroke-width="2.5" stroke-linejoin="round"/></svg>',
 FMVOTE='<svg class="fmsvg" viewBox="0 0 64 66" aria-hidden="true"><rect x="16" y="4" width="32" height="30" rx="3" fill="#fff" stroke="#1b0e48" stroke-width="2.5" transform="rotate(-8 32 19)"/><path d="M24 18l6 6 11-12" fill="none" stroke="#22b35e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-8 32 19)"/><rect x="6" y="28" width="52" height="34" rx="6" fill="#3b6ff6" stroke="#1b0e48" stroke-width="2.5"/><rect x="18" y="33" width="28" height="5" rx="2.5" fill="#1b0e48"/><text x="32" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="12" fill="#fff">?</text></svg>',
 FMSTP='<svg class="fmsvg" viewBox="0 0 64 68" aria-hidden="true"><rect x="26" y="2" width="12" height="6" rx="2.5" fill="#f5c400" stroke="#1b0e48" stroke-width="2"/><rect x="29.5" y="7" width="5" height="7" fill="#1b0e48"/><path d="M50 15l5-5" stroke="#1b0e48" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="40" r="25" fill="#ef4444" stroke="#1b0e48" stroke-width="2.5"/><circle cx="32" cy="40" r="19" fill="#fff"/><path d="M32 23.5v4M32 52.5v4M15.5 40h4M44.5 40h4" stroke="#1b0e48" stroke-width="2.5" stroke-linecap="round"/><path d="M32 40V27" stroke="#1b0e48" stroke-width="3.5" stroke-linecap="round"/><path d="M32 40l9 6" stroke="#3b6ff6" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="40" r="3.2" fill="#1b0e48"/></svg>',FMWHL='<svg class="fmsvg" viewBox="0 0 64 66" aria-hidden="true"><circle cx="32" cy="34" r="29" fill="#fff" stroke="#1f1a3d" stroke-width="3"/><path d="M32 34L32.0 7.0A27 27 0 0 1 55.4 20.5Z" fill="#ef4444"/><path d="M32 34L55.4 20.5A27 27 0 0 1 55.4 47.5Z" fill="#f5c400"/><path d="M32 34L55.4 47.5A27 27 0 0 1 32.0 61.0Z" fill="#22b35e"/><path d="M32 34L32.0 61.0A27 27 0 0 1 8.6 47.5Z" fill="#3b6ff6"/><path d="M32 34L8.6 47.5A27 27 0 0 1 8.6 20.5Z" fill="#8b45e8"/><path d="M32 34L8.6 20.5A27 27 0 0 1 32.0 7.0Z" fill="#f45bb5"/><circle cx="32" cy="34" r="5" fill="#fff" stroke="#1f1a3d" stroke-width="2.5"/><path d="M26 2h12l-6 11z" fill="#1f1a3d"/></svg>',FMTUG='<svg class="fmsvg" viewBox="0 0 120 66" aria-hidden="true"><path d="M4 60H116" stroke="#cbb68f" stroke-width="3" stroke-linecap="round"/><path d="M8 34H112" stroke="#a0703a" stroke-width="4.5" stroke-linecap="round"/><path d="M8 34H112" stroke="#d9a866" stroke-width="2" stroke-dasharray="3 4"/><path d="M60 34v12l7-6z" fill="#facc15" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/><path d="M60 30v8" stroke="#6b7280" stroke-width="2"/><g stroke="#ef4444" stroke-width="5" stroke-linecap="round" fill="none"><path d="M17 23 L25 40"/><path d="M25 40 L37 58"/><path d="M25 40 L28 58"/><path d="M17 23 L36 34"/></g><circle cx="13" cy="15" r="6.5" fill="#ef4444"/><g stroke="#3b6ff6" stroke-width="5" stroke-linecap="round" fill="none"><path d="M103 23 L95 40"/><path d="M95 40 L83 58"/><path d="M95 40 L92 58"/><path d="M103 23 L84 34"/></g><circle cx="107" cy="15" r="6.5" fill="#3b6ff6"/></svg>';
@@ -3666,6 +3759,7 @@ function tHostView(nc){
   if(G.phase==='wheel'&&G.stp)return `${nc}${fmBk()}${stpHostHTML()}`;
   if(G.phase==='wheel'&&G.mem)return `${nc}${fmBk()}${memHostHTML()}`;
   if(G.phase==='wheel'&&G.cup)return `${nc}${fmBk()}${cupHostHTML()}`;
+  if(G.phase==='wheel'&&G.croc)return `${nc}${fmBk()}${crocHostHTML()}`;
   if(G.phase==='wheel'&&G.vt)return `${nc}${fmBk()}${vtHostHTML()}`;
   if(G.phase==='wheel')return `${nc}${fmBk()}${spinFS(true)}`;
   if(G.phase==='play')return `${nc}<div class="hplay hteams">${turnBarHTML()}${tTableHTML()}</div>`;
@@ -3729,6 +3823,7 @@ function tPhoneView(nc,mine){
   else if(G.phase==='wheel'&&G.stp)main=stpPhoneHTML();
   else if(G.phase==='wheel'&&G.mem)main=memPhoneHTML();
   else if(G.phase==='wheel'&&G.cup)main=cupPhoneHTML();
+  else if(G.phase==='wheel'&&G.croc)main=crocPhoneHTML();
   else if(G.phase==='wheel'&&G.vt)main=vtPhoneHTML();
   else if(G.phase==='wheel')main=G.fm==='wheel'?spinFS(false):G.fmPoll?fmPollPhone():`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('tWhoFirst')}</p></section>`;
   else if(G.phase==='play'&&G.race)win=actWin(raceUI(),0,'race'+G.race.id);
@@ -3783,6 +3878,7 @@ function hostView(){
   if(G.phase==='wheel'&&G.stp)return `${nc}${fmBk()}${stpHostHTML()}`;
   if(G.phase==='wheel'&&G.mem)return `${nc}${fmBk()}${memHostHTML()}`;
   if(G.phase==='wheel'&&G.cup)return `${nc}${fmBk()}${cupHostHTML()}`;
+  if(G.phase==='wheel'&&G.croc)return `${nc}${fmBk()}${crocHostHTML()}`;
   if(G.phase==='wheel'&&G.vt)return `${nc}${fmBk()}${vtHostHTML()}`;
   if(G.phase==='wheel')return `${nc}${fmBk()}${spinFS(true)}`;
   if(G.phase==='play'){const c=players()[G.cur];
@@ -3849,10 +3945,10 @@ function fmPollPhone(){const P=G.fmPoll,me=pOf(pid),pend=P.st==='open'&&fpMine?.
   else body=P.win?`<div class="fpres"><i>${fmIc(P.win)}</i><b>${t(FMKA[P.win])}</b><span>${t('fpVotes',P.c[P.win]||0)}</span></div><p class="tgwait">${t('fpWaitHost')}</p>`:`<p class="tgwait">${t('fpNoneP')}</p>`;
   return `<div class="tugfs stpfs fmfs fppoll" role="dialog" aria-modal="true" aria-label="${t('fpH')}"><section class="tugc ph"><h2>🗳️ ${P.st==='open'?t('fpH'):P.tie?t('fpTieH'):t('fpWon')}</h2>${body}</section></div>`}
 function fmPhoneFS(){
-  if(G.tug)return tugPhoneHTML();if(G.stp)return stpPhoneHTML();if(G.mem)return memPhoneHTML();if(G.cup)return cupPhoneHTML();if(G.vt)return vtPhoneHTML();
+  if(G.tug)return tugPhoneHTML();if(G.stp)return stpPhoneHTML();if(G.mem)return memPhoneHTML();if(G.cup)return cupPhoneHTML();if(G.vt)return vtPhoneHTML();if(G.croc)return crocPhoneHTML();
   if(G.fm==='wheel')return spinFS(false);
   if(G.fmPoll)return fmPollPhone();
-  const o=[[FMWHL,'fmWheel'],[FMTUG,'fmTug'],[FMSTP,'fmStp'],[FMMEM,'fmMem'],[FMCUP,'fmCup'],[FMVOTE,'fmVt']];
+  const o=[[FMWHL,'fmWheel'],[FMTUG,'fmTug'],[FMSTP,'fmStp'],[FMMEM,'fmMem'],[FMCUP,'fmCup'],[FMVOTE,'fmVt'],[FMCROC,'fmCroc']];
   return `<div class="tugfs stpfs fmfs fmwait" role="dialog" aria-modal="true" aria-label="${t('fmH')}"><section class="tugc ph"><h2>${t('fmH')}</h2><p class="tgwait">${t('fmPicking')}</p><div class="fmwg">${o.map(([ic,k])=>`<span><i>${ic}</i><b>${t(k)}</b></span>`).join('')}</div></section></div>`}
 function phoneView(){
   const nc=netCard()+bellBar();
@@ -3892,6 +3988,7 @@ function phoneView(){
   else if(G.phase==='wheel'&&G.stp)main=stpPhoneHTML();
   else if(G.phase==='wheel'&&G.mem)main=memPhoneHTML();
   else if(G.phase==='wheel'&&G.cup)main=cupPhoneHTML();
+  else if(G.phase==='wheel'&&G.croc)main=crocPhoneHTML();
   else if(G.phase==='wheel'&&G.vt)main=vtPhoneHTML();
   else if(G.phase==='wheel')main=G.fm==='wheel'?spinFS(false):`<section class="card hand"><h2>${t('lookBig')}</h2><p>${t('lookBigP')}</p></section>`;
   else if(G.phase==='play'){
@@ -4618,6 +4715,8 @@ function sfx(k,o){
       else if(m==='cup'){[0,.14,.26,.42,.53,.68,.78,.95].forEach((d,i)=>{tone(i%2?330:440,n+d,.07,'triangle',.3,i%2?300:390);noise(n+d,.05,.08,900)});noise(n+1.1,.25,.07,700);tone(523,n+1.35,.3,'triangle',.25);tone(784,n+1.45,.4,'triangle',.22)}
       else if(m==='vt'){tone(784,n,.25,'triangle',.22);tone(988,n+.15,.3,'triangle',.22);tone(1175,n+.3,.35,'triangle',.2);noise(n+.8,.08,.45,300);tone(80,n+.8,.18,'sine',.45,45);noise(n+1.15,.08,.45,300);tone(80,n+1.15,.18,'sine',.45,45)}
     }
+    else if(k==='chomp'){noise(n,.05,.5,2600);tone(180,n,.12,'square',.25,60);noise(n+.02,.25,.35,500);tone(70,n+.04,.3,'sine',.5,40);tone(392,n+.45,.18,'triangle',.18,330);tone(311,n+.62,.3,'triangle',.18,260)}
+    else if(k==='click'){noise(n,.03,.25,3200);tone(1400,n,.03,'square',.06,900)}
     else if(k==='drum'){const D=SUSPENSE/1000-.15;for(let x=0;x<D;x+=.055)noise(n+x,.07,.04+.3*(x/D)**1.5,1200+Math.random()*500);tone(110,n,D,'sine',.05,180)}
     else if(k==='spin'&&o){
       // a click each time a slice passes the pointer, following the wheel's own ease-out curve, then a ding
@@ -5044,7 +5143,7 @@ app.addEventListener('click',e=>{
   else if(a==='nudge'){const p=pOf(b.dataset.u);pmOpen=null;if(!canNudge(p)){render();return}G.nudge={pid:p.pid,id:(G.nudge?.id||0)+1};push();sfx('ping');hostToast(t('nudgeSent',esc(p.name)))}
   else if(a==='fmBack')fmBack();
   else if(a==='fmPoll'){if(role==='host'&&G?.phase==='wheel'&&!G.fm)fpOpen()}
-  else if(a==='fmPollOk'){if(role==='host'&&G?.fmPoll?.st==='res'&&!G.fm){const k=b.dataset.v||G.fmPoll.win;if(!FMK.includes(k))return;clearTimeout(fpT);G.fmPoll=null;const f={wheel:()=>{G.fm='wheel';push()},tug:tugStart,stp:stpStart,mem:memStart,cup:cupStart,vt:vtStart}[k];if(f)f();else push()}}
+  else if(a==='fmPollOk'){if(role==='host'&&G?.fmPoll?.st==='res'&&!G.fm){const k=b.dataset.v||G.fmPoll.win;if(!FMK.includes(k))return;clearTimeout(fpT);G.fmPoll=null;const f={croc:crocStart,wheel:()=>{G.fm='wheel';push()},tug:tugStart,stp:stpStart,mem:memStart,cup:cupStart,vt:vtStart}[k];if(f)f();else push()}}
   else if(a==='fmPollNo'){if(role==='host'&&G?.fmPoll){clearTimeout(fpT);G.fmPoll=null;push()}}
   else if(a==='fmpv'){const P=G?.fmPoll;if(P?.st==='open'&&!P.v[pid]&&fpMine?.id!==P.id){fpMine={id:P.id,k:b.dataset.v,at:Date.now()};send({type:'fmpv',k:b.dataset.v,id:P.id});render()}}
   else if(a==='fmWheel'){if(role==='host'&&G?.phase==='wheel'&&!G.fm&&!(G.fmPoll=null)){G.fm='wheel';push()}}
@@ -5054,6 +5153,8 @@ app.addEventListener('click',e=>{
   else if(a==='vtGo'){if(role==='host')vtGo()}
   else if(a==='vtReveal'){if(role==='host')vtEval(true)}
   else if(a==='fmMem'){if(role==='host'&&G?.phase==='wheel'&&!G.fm&&!(G.fmPoll=null))memStart()}
+  else if(a==='fmCroc'){if(role==='host'&&G?.phase==='wheel'&&!G.fm&&!(G.fmPoll=null))crocStart()}
+  else if(a==='crocGo'){if(role==='host')crocGo()}
   else if(a==='fmCup'){if(role==='host'&&G?.phase==='wheel'&&!G.fm&&!(G.fmPoll=null))cupStart()}
   else if(a==='fmVt'){if(role==='host'&&G?.phase==='wheel'&&!G.fm&&!(G.fmPoll=null))vtStart()}
   else if(a==='stpGo'){if(role==='host'&&G?.stp?.st==='ready')stpGo()}
@@ -5310,7 +5411,7 @@ const DECK={
   {ic:'🧩',h:'Symbols and hearts',p:['No two players ever share a symbol.','All 6 colours and all 6 shapes are always in play, whatever the number of players.','2 or 3 players: 5 hearts each. 4 players or more: 4 hearts. The host can change this in Customize.'],v:'tiers'},
   {ic:'🎡',h:'Who goes first?',p:['After the symbols are dealt, the host picks a challenge to decide who starts, or presses "Let the players vote" and everyone votes on their phone within 20 seconds (no changing votes). The most-voted game wins; the host approves it, runs the vote again or picks one. On a tie, the host decides. When there is a winner, the host presses "Start the game".','Spin the wheel: luck picks the first player.','Stop the clock: the big screen shows a random time between 10 and 25 seconds. After the host presses Start, a clock runs on your phone for 3 seconds, then hides. Press Stop when you think the time is reached; the closest player starts. If two or more are exactly as close, only they play again with a new time.'],v:'first'},
   {ic:'🪢',h:'Tug of war',p:['Players split into left and right, and the host presses Start. After a 5-second countdown you have 30 seconds to tap the big button as fast as you can.','Each side counts as its average, so team size doesn\'t matter. The side that pulls the rope all the way, or is faster when time runs out, wins.','On a tie when time runs out, keep tapping: the first side to average 250 taps wins (if they are already past it, the first to add 30 more). If nobody wins within a minute, a draw picks.','The winners split again until it is 1 v 1, and the final winner starts. In teams mode it is one round, team v team.']},
-  {ic:'🧠',h:'More ways to pick who starts',p:['Memory: 4 symbols show for 2 seconds, then hide. Tap them in the same order; the fastest player who gets it right starts.','Where is it? A symbol hides under one of 4 cups and the cups swap around. The fastest player to pick the right cup starts.','In Memory and Where is it?: if nobody gets it right, everyone plays again; if two or more tie on exactly the same time, only they play again.'],v:'first2'},
+  {ic:'🧠',h:'More ways to pick who starts',p:['Memory: 4 symbols show for 2 seconds, then hide. Tap them in the same order; the fastest player who gets it right starts.','Where is it? A symbol hides under one of 4 cups and the cups swap around. The fastest player to pick the right cup starts.','Crocodile teeth: everyone picks a tooth (a tooth taken by one player can\'t be taken by another). The croc presses the teeth one by one, and whoever it bites is out. The rest play again; the last one left starts.','In Memory and Where is it?: if nobody gets it right, everyone plays again; if two or more tie on exactly the same time, only they play again.'],v:'first2'},
   {ic:'🗳️',h:'You pick the person',p:['The host starts the vote, and everyone secretly votes for who should go first. You can\'t vote for yourself.','At the end only the number of votes shows above each name; nobody sees who voted for whom. The most votes starts.','A tie is re-voted between the tied players, at most twice, then a draw picks. The host can also end the vote early.']},
   {ic:'🔁',h:'Your turn',p:['If you have a secret card, it is offered first at the start of your turn.','Choose an opponent. They agree, or press "Distract": they get 30 seconds to talk and throw you off, and they can announce a colour and shape for their symbol on the big screen, true or a bluff. Announcing ends the time straight away.','30 seconds with no answer counts as agree.','Then guess their colour and shape. If you guess right, everyone sees whether their announcement was true or a bluff.'],v:'flow'},
   {ic:'💡',h:'Right or wrong',p:['Right: they are out and you get a point. Then the turn goes to a random player still in: never you, and not a player who is safe (unless nobody else is left).','Wrong: you lose a heart, "Wrong" stays on screen for a few seconds, then the turn passes to the player you guessed.','If your hearts run out you are out, and the turn passes to the player you guessed.','Everyone sees a hint after a wrong guess (a player with the Liar card can pick a fake one):'],v:'hints'},
@@ -5336,7 +5437,7 @@ const DECK={
   {ic:'🧩',h:'الرموز والقلوب',p:['مستحيل لاعبين ياخذون نفس الرمز.','كل الألوان الـ6 وكل الأشكال الـ6 موجودة دايماً، مهما كان عدد اللاعبين.','لاعبين أو 3: 5 قلوب لكل لاعب. من 4 لاعبين وفوق: 4 قلوب. والمضيف يقدر يغيّر هذا من التخصيص.'],v:'tiers'},
   {ic:'🎡',h:'مين يبدأ أول؟',p:['بعد توزيع الرموز، المضيف يختار تحدي يحدد مين يبدأ، أو يضغط «يلا صوّتوا» وكل لاعب يصوّت من جواله خلال 20 ثانية (وما يقدر يغيّر صوته). الأكثر أصوات يطلع، والمضيف يوافق أو يعيد التصويت أو يختار بنفسه. وإذا تعادلت الأصوات القرار للمضيف. لما يطلع الفايز، المضيف يضغط «ابدأ اللعبة».','عجلة الحظ: العجلة تختار أول لاعب.','وقّف الوقت: الشاشة الكبيرة تعرض وقت عشوائي بين 10 و25 ثانية. بعد ما يضغط المضيف ابدأ، يمشي الوقت في جوالك أول 3 ثواني وبعدين يختفي. اضغط وقّف لما تحس إنك وصلت الوقت، وأقرب واحد يبدأ. وإذا تعادل أكثر من واحد بنفس القرب بالضبط، يعيدون هم بس بوقت جديد.'],v:'first'},
   {ic:'🪢',h:'شد الحبل',p:['اللاعبين يتقسمون يسار ويمين، والمضيف يضغط ابدأ. بعد عد تنازلي 5 ثواني، عندكم 30 ثانية تضغطون الزر الكبير بأسرع ما تقدرون.','سرعة كل جهة تنحسب بالمعدل، فعدد اللاعبين ما يفرق. الجهة اللي تسحب الحبل لآخره، أو تكون أسرع لين يخلص الوقت، تفوز.','إذا تعادلوا لما يخلص الوقت، يكملون: أول جهة يوصل معدلها 250 ضغطة تفوز (وإذا كانوا فوقها، أول جهة تزيد 30 ضغطة). وإذا ما فاز أحد خلال دقيقة، القرعة تختار.','الفايزين يتقسمون مرة ثانية لين يصير واحد ضد واحد، والفايز الأخير يبدأ. وفي وضع الفرق جولة وحدة، فريق ضد فريق.']},
-  {ic:'🧠',h:'طرق ثانية لمين يبدأ',p:['الذاكرة: تطلع 4 رموز ثانيتين وتختفي. اضغطها بنفس الترتيب، وأسرع واحد يرتبها صح يبدأ.','وين الرمز؟ رمز يختفي تحت واحد من 4 فناجين، والفناجين تتحرك. أسرع واحد يختار الفنجان الصح يبدأ.','في الذاكرة والفناجين: إذا محد جاوب صح يعيد الكل، وإذا تعادل أكثر من واحد بنفس الوقت بالضبط يعيدون هم بس.'],v:'first2'},
+  {ic:'🧠',h:'طرق ثانية لمين يبدأ',p:['الذاكرة: تطلع 4 رموز ثانيتين وتختفي. اضغطها بنفس الترتيب، وأسرع واحد يرتبها صح يبدأ.','وين الرمز؟ رمز يختفي تحت واحد من 4 فناجين، والفناجين تتحرك. أسرع واحد يختار الفنجان الصح يبدأ.','أسنان التمساح: كل واحد يختار سن (السن اللي ياخذه واحد ما ياخذه غيره). التمساح يضغط الأسنان وحدة وحدة، واللي يعضه يطلع. تعاد الجولة للباقين، وآخر واحد يتم يبدأ.','في الذاكرة والفناجين: إذا محد جاوب صح يعيد الكل، وإذا تعادل أكثر من واحد بنفس الوقت بالضبط يعيدون هم بس.'],v:'first2'},
   {ic:'🗳️',h:'أنت تختار الشخص',p:['المضيف يبدأ التصويت، والكل يصوّت سرّاً على اللي يبغاه يبدأ أول. ما تقدر تصوّت لنفسك.','في الآخر يطلع بس عدد الأصوات فوق كل اسم، محد يعرف مين صوّت لمين. واللي ياخذ أكثر أصوات يبدأ.','إذا تعادلوا، يعاد التصويت بينهم مرتين بالكثير، وبعدها القرعة تختار. والمضيف يقدر ينهي التصويت قبل لا يخلص.']},
   {ic:'🔁',h:'دورك',p:['إذا عندك كرت سري، ينعرض عليك أول شي في بداية دورك.','اختر خصم. الخصم يوافق، أو يضغط «شتّت»: عنده 30 ثانية يكلّمك ويلخبطك، ويقدر يعلن على الشاشة لون وشكل لرمزه، صج ولا كذب. الإعلان ينهي الوقت على طول.','إذا ما رد الخصم خلال 30 ثانية تنحسب موافقة.','بعدها خمّن لونه وشكله. وإذا خمّنت صح، ينكشف إذا كان إعلانه صدق ولا كذب.'],v:'flow'},
   {ic:'💡',h:'صح أو غلط',p:['صح: الخصم يطلع من اللعبة وتاخذ نقطة. بعدها الدور يروح للاعب عشوائي من الباقين: مو أنت، ومو لاعب محمي (إلا إذا ما بقى غيرهم).','غلط: تخسر قلب، وكلمة «غلط» تبقى ظاهرة كم ثانية، وبعدها الدور يروح للي خمّنت عليه.','إذا خلصت قلوبك تطلع من اللعبة، والدور يروح للي خمّنت عليه.','بعد كل غلط يطلع تلميح للكل (وصاحب كرت الكذّاب يقدر يختار تلميح مزيّف):'],v:'hints'},
@@ -5363,7 +5464,7 @@ function deckVis(v){
     return `<div class="dv tiers">${R.map(r=>`<div><span class="tr"><small>${lb[0]}</small><b dir="ltr">${r[0]}</b></span><span class="tr"><small>${lb[1]}</small><b>${sv}</b></span><span class="tr"><small>${lb[2]}</small><b><span dir="ltr">${r[2]}</span> <span class="hp" aria-hidden="true">${'❤️'.repeat(+r[2])}</span></b></span></div>`).join('')}</div>`}
   if(v==='flow'){const a=L()==='ar'?['اختر','يوافق / يشتّت','خمّن']:['Choose','Agree / distract','Guess'];return `<div class="dv flow">${a.map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join(`<b aria-hidden="true">${L()==='ar'?'←':'→'}</b>`)}</div>`}
   if(v==='hints')return `<div class="dv hints">${hintHTML({h:'c'})}${hintHTML({h:'s'})}${hintHTML({h:'n'})}</div>`;
-  if(v==='first2')return `<div class="dv dfirst"><span><i>${FMMEM}</i><b>${t('fmMem')}</b></span><span><i>${FMCUP}</i><b>${t('fmCup')}</b></span><span><i>${FMVOTE}</i><b>${t('fmVt')}</b></span></div>`;
+  if(v==='first2')return `<div class="dv dfirst"><span><i>${FMMEM}</i><b>${t('fmMem')}</b></span><span><i>${FMCUP}</i><b>${t('fmCup')}</b></span><span><i>${FMVOTE}</i><b>${t('fmVt')}</b></span><span><i>${FMCROC}</i><b>${t('fmCroc')}</b></span></div>`;
   if(v==='first')return `<div class="dv dfirst"><span><i>${FMWHL}</i><b>${t('fmWheel')}</b></span><em>${L()==='ar'?'أو':'or'}</em><span><i>${FMTUG}</i><b>${t('fmTug')}</b></span><em>${L()==='ar'?'أو':'or'}</em><span><i>${FMSTP}</i><b>${t('fmStp')}</b></span></div>`;
   if(v==='boxes'){const P=['#ef4444','#3b6ff6','#22b35e','#8b45e8'];return `<div class="dv dboxes">${P.map((c,i)=>`<span class="${i===2?'win':''}">${boxSVG('gift',c)}${i===2?'<b>+1</b>':''}</span>`).join('')}</div>`}
   if(v==='cards')return `<div class="dv dcards">${CARD_KINDS.map(k=>`<div class="k-${k}"><span>${cIc(k)}</span><b>${t('card_'+k)}</b><small>${t('cardP_'+k)}</small></div>`).join('')}</div>`;
