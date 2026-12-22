@@ -1353,7 +1353,7 @@ html[data-skin] #mbody .shopr .big,html #mbody .shopr .big{background:#fff!impor
 .fmbk{height:0}.fmback{position:fixed;top:max(14px,env(safe-area-inset-top));inset-inline-start:14px;z-index:80;display:grid;place-items:center;width:48px;height:48px;min-height:0;min-width:0;padding:0;border-radius:50%!important;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 4px 12px -3px rgba(0,0,0,.35)}.fmback svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}:root[dir=rtl] .fmback svg{transform:scaleX(-1)}.fmback:hover{border-color:var(--blue)}
 .emfab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;z-index:44;width:62px;height:62px;min-height:0;min-width:0;padding:0;border-radius:50%!important;border:3px solid #fff;background:linear-gradient(135deg,#fde68a,#f9a8d4 55%,#c4b5fd);color:#2e1065;font-size:30px;line-height:1;display:grid;place-items:center;box-shadow:0 6px 0 #a78bfa,0 12px 22px -8px rgba(60,20,120,.35);cursor:pointer}
 .emfab:active{transform:translateY(3px);box-shadow:0 3px 0 #a78bfa}
-.emfab.wait{background:var(--panel2);color:var(--ink);box-shadow:0 6px 0 var(--line)}.emfab.wait b{font-size:24px}
+.emfab.wait{background:radial-gradient(closest-side,#fff 76%,transparent 78%),conic-gradient(#a78bfa calc(var(--ep,1)*360deg),#ede9fe 0);color:#5b21b6;box-shadow:0 6px 0 #ddd6fe,0 0 0 4px rgba(255,255,255,.85),0 14px 28px rgba(60,20,120,.3)!important}.emfab.wait b{font-size:34px;font-weight:900;line-height:1;font-family:Nunito,Cairo,sans-serif}
 .emfab.lock{background:var(--panel2);font-size:24px;box-shadow:0 6px 0 var(--line);opacity:.8}
 .emov{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:grid;place-items:center;padding:12px}.emov.anim{animation:emoIn .2s ease-out}
 @keyframes emoIn{from{opacity:0}to{opacity:1}}
@@ -2250,7 +2250,7 @@ function emoCheck(){if(role!=='phone'||!G)return;const q=G.emoQ||[],mx=q.reduce(
   if(emoSeen===null){emoSeen=mx;return}
   for(const x of q)if(x.i>emoSeen){const p=players().find(y=>y.pid===x.p),e=EMO.find(y=>y[0]===x.e);if(p&&e&&!G.brk)emoShow(p,e)}
   emoSeen=Math.max(emoSeen,mx)}
-let emoOpen=false,emoJust=false;
+let emoIv=0,emoOpen=false,emoJust=false;
 function emoWheelSVG(dis){const n=EMO.length,R=200,ri=46,C=['#fecaca','#fde68a','#bbf7d0','#bfdbfe','#ddd6fe','#fbcfe8','#99f6e4','#fed7aa','#c7d2fe','#fecdd3'],ar=L()==='ar';
   const pt=(a,r)=>[(R+r*Math.sin(a)).toFixed(1),(R-r*Math.cos(a)).toFixed(1)];
   return `<svg class="emwh" viewBox="0 0 ${2*R} ${2*R}" role="group" aria-label="${t('emoH')}">${EMO.map(([k,em,en,a2],i)=>{const a0=i*2*Math.PI/n,a1=(i+1)*2*Math.PI/n,am=(a0+a1)/2,[x0,y0]=pt(a0,R-4),[x1,y1]=pt(a1,R-4),[u0,v0]=pt(a0,ri),[u1,v1]=pt(a1,ri);
@@ -2258,10 +2258,10 @@ function emoWheelSVG(dis){const n=EMO.length,R=200,ri=46,C=['#fecaca','#fde68a',
     return `<g class="ems${dis?' dis':''}" data-a="emo" data-v="${k}" role="button" tabindex="0" aria-label="${esc(lb)}"><path d="M${u0} ${v0} L${x0} ${y0} A${R-4} ${R-4} 0 0 1 ${x1} ${y1} L${u1} ${v1} A${ri} ${ri} 0 0 0 ${u0} ${v0}Z" fill="${C[i%C.length]}" stroke="#fff" stroke-width="3"/><text x="${ex}" y="${ey}" class="eme" text-anchor="middle" dominant-baseline="central">${em}</text><text x="${tx}" y="${ty}" class="emt" text-anchor="middle" dominant-baseline="central" transform="rotate(${rot.toFixed(1)} ${tx} ${ty})" font-size="${lb.length>12?13:lb.length>9?14:17}">${esc(lb)}</text></g>`}).join('')}</svg>`}
 function emoBar(){
   const me=players()[meIdx()];if(!me||!G||G.brk||me.out&&me.why==='left'){emoOpen=false;return ''}const lock=!emoOn(),wait=!lock&&Date.now()-emoT<EMO_GAP;
-  if(wait){clearTimeout(emoRT);emoRT=setTimeout(()=>render(),EMO_GAP-(Date.now()-emoT)+30)}
+  if(wait){clearTimeout(emoRT);emoRT=setTimeout(()=>render(),EMO_GAP-(Date.now()-emoT)+30);clearInterval(emoIv);emoIv=setInterval(()=>{const r=EMO_GAP-(Date.now()-emoT),el=document.querySelector('.emfab.wait');if(r<=0||!el){clearInterval(emoIv);return}el.style.setProperty('--ep',(r/EMO_GAP).toFixed(3));const b=el.querySelector('b');if(b)b.textContent=Math.ceil(r/1000)},100)}
   if(lock)emoOpen=false;
   const sec=wait?Math.ceil((EMO_GAP-(Date.now()-emoT))/1000):0;
-  return `<button type="button" class="emfab${lock?' lock':''}${wait?' wait':''}" data-a="emoT" aria-expanded="${emoOpen}" aria-label="${t('emoH')}" title="${lock?t('emoLock'):t('emoH')}">${lock?'🔒':wait?`<b>${sec}</b>`:'💬'}</button>${emoOpen?`<div class="emov${emoJust?' anim':''}" data-a="emoX"><div class="emwrap"><p class="emoh">${t('emoPick')}</p>${emoWheelSVG(wait)}<button type="button" class="emx" data-a="emoX" aria-label="${t('xClose')}">✕</button></div></div>`:''}`;
+  return `<button type="button" class="emfab${lock?' lock':''}${wait?' wait':''}"${wait?` style="--ep:${((EMO_GAP-(Date.now()-emoT))/EMO_GAP).toFixed(3)}"`:''} data-a="emoT" aria-expanded="${emoOpen}" aria-label="${t('emoH')}" title="${lock?t('emoLock'):t('emoH')}">${lock?'🔒':wait?`<b>${sec}</b>`:'💬'}</button>${emoOpen?`<div class="emov${emoJust?' anim':''}" data-a="emoX"><div class="emwrap"><p class="emoh">${t('emoPick')}</p>${emoWheelSVG(wait)}<button type="button" class="emx" data-a="emoX" aria-label="${t('xClose')}">✕</button></div></div>`:''}`;
 }
 function hostMsg(id,d){
   if(d.type==='ping')return;
