@@ -1394,7 +1394,7 @@ body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pd
 .trow.aimed .hslot{background:#fff5f5!important;border-color:#fca5a5!important;color:#2a0d12}
 .trow.cur:not(.out){background:#bbf7d0!important;--panel2:#dcfce7;--ink:#052e16;--mut:#14532d;color:#052e16;border:2px solid #4ade80!important;outline:none!important;box-shadow:0 0 0 3px rgba(34,197,94,.3),0 8px 20px -8px rgba(22,163,74,.55)!important}
 .trow.cur:not(.out) .hslot{background:#f0fdf4!important;border-color:#86efac!important;color:#052e16}
-.trow.cur:not(.out) .tag.cur{background:#16a34a!important;color:#fff!important}
+.trow.cur:not(.out) .tag.cur{background:#16a34a!important;color:#fff!important;font-size:15px;font-weight:900;padding:3px 12px;letter-spacing:0}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1642,7 +1642,7 @@ en:{
   correct:'Correct!',correctLine:(t,s)=>`${t} was ${s} and is out.`,
   wrong2:'Wrong, and no guesses left',wrong2Line:(t,s,g)=>`${t} is not ${s}. ${g} is out.`,
   wrong:'Wrong',wrongLine:(t,s,g,k,m)=>`${t} is not ${s}. ${g} has ${k} of ${m} wrong guesses.`,
-  table:'The table',you:' (you)',out:'Out, ',guessing:'Guessing',safe:'Safe this turn',offline:'Offline',not:s=>`Not ${s}`,
+  table:'The table',you:' (you)',out:'Out, ',guessing:'🎮 Their turn',safe:'Safe this turn',offline:'Offline',not:s=>`Not ${s}`,
   why:{found:b=>`found by ${b}`,strikes:(b,m)=>m===1?'a wrong guess':`${m} wrong guesses`,left:()=>'left the game'},
   hintC:'The colour is right',hintS:'The shape is right',hintN:'Neither is right',tagC:'colour✓',tagS:'shape✓',
   card_shield:'Shield',card_swap:'Swap symbol',card_peek:'Peek',
@@ -1695,7 +1695,7 @@ ar:{
   correct:'صح!',correctLine:(t,s)=>`رمز ${t} كان ${s}، وطلع من اللعبة.`,
   wrong2:'غلط، وخلصت محاولاته',wrong2Line:(t,s,g)=>`رمز ${t} مو ${s}. ${g} طلع من اللعبة.`,
   wrong:'غلط',wrongLine:(t,s,g,k,m)=>`رمز ${t} مو ${s}. ${g} عليه ${k} من ${m} غلطات.`,
-  table:'اللاعبين',you:' (أنت)',out:'طلع، ',guessing:'يخمّن',safe:'محمي هالدور',offline:'غير متصل',not:s=>`مو ${s}`,
+  table:'اللاعبين',you:' (أنت)',out:'طلع، ',guessing:'🎮 دوره',safe:'محمي هالدور',offline:'غير متصل',not:s=>`مو ${s}`,
   why:{found:b=>`كشفه ${b}`,strikes:(b,m)=>m===1?'غلط مرة':m===2?'غلط مرتين':`غلط ${m} مرات`,left:()=>'طلع بنفسه'},
   hintC:'اللون صح',hintS:'الشكل صح',hintN:'ولا شي صح',tagC:'لون✓',tagS:'شكل✓',
   card_shield:'درع',card_swap:'تبديل الرمز',card_peek:'نظرة',
