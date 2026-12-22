@@ -1392,6 +1392,9 @@ body.endwait main{visibility:hidden}
 body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pdock) .emov{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .plist li{position:relative}.plist li .pmw{position:relative!important;top:auto;left:auto;margin-inline-start:auto!important;align-self:center}.plist li .pmb{width:34px;height:34px}.plist li .pmb i{width:5px;height:5px}.plist li .pmm{top:calc(100% + 4px);left:0;z-index:40}
 .trow.aimed .hslot{background:#fff5f5!important;border-color:#fca5a5!important;color:#2a0d12}
+.trow.cur:not(.out){background:#bbf7d0!important;--panel2:#dcfce7;--ink:#052e16;--mut:#14532d;color:#052e16;border:2px solid #4ade80!important;outline:none!important;box-shadow:0 0 0 3px rgba(34,197,94,.3),0 8px 20px -8px rgba(22,163,74,.55)!important}
+.trow.cur:not(.out) .hslot{background:#f0fdf4!important;border-color:#86efac!important;color:#052e16}
+.trow.cur:not(.out) .tag.cur{background:#16a34a!important;color:#fff!important}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
