@@ -1460,6 +1460,8 @@ body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pd
 .pmnote .pmnic{font-size:54px;line-height:1;animation:pmBob 1.2s ease-in-out infinite}@keyframes pmBob{50%{transform:translateY(-6px) rotate(-6deg)}}
 .pmnote b{font-size:24px;font-weight:900}.pmnote p{margin:0;font-weight:700;color:#4c4a6b;opacity:1}
 .pmnote .pmncd{width:64px;height:64px;border-radius:50%;background:#7c3aed;color:#fff;display:grid;place-items:center;font-size:32px;font-weight:900;font-family:Nunito,Cairo,sans-serif;margin-top:4px}
+.outro .wann{display:grid;justify-items:center;gap:14px}.outro .wann .owin{animation:oSub .6s ease .5s both}.outro .wann .osub{animation:oSub .6s ease 1.2s both}
+.outro .wtag{font:800 clamp(18px,3.4vw,30px)/1.2 Nunito,Cairo,sans-serif;background:rgba(124,58,237,.85);padding:8px 18px;border-radius:999px;animation:oSub .5s ease both}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -1742,7 +1744,7 @@ en:{
   lookBig:'Look at the big screen',lookBigP:'The wheel decides who guesses first.',
   youLeft:'You left the game',youLeftP:'You can still watch how it ends.',youOut:"You're out",youOutP:w=>`Out: ${w}. Stay and watch who wins!`,
   bellOn:'Tap to turn on the bell',bellOnP:'So your phone rings when someone chooses you. Turn off silent mode too.',
-  themeBtn:'Theme',themeH:'Choose a theme',themeP:'Optional. A theme only changes the pictures and names of the symbols; the colours and the rules stay the same.',close:'Close',cusBtn:'Customize',cusH:'Customize the game',cusAuto:'Standard',cusOn:'Custom',cusAutoP:'Standard rules: all colours and all shapes are always in play (up to 12 players).',cusPlayers:'Most players',cusLives:'Lives (wrong guesses allowed)',cusColors:'Colours',cusShapes:'Shapes',cusSum:(k,n)=>`${k} different symbols for up to ${n} players.`,cusBad:(k,n)=>`Only ${k} symbols for ${n} players. Pick more colours or shapes, or fewer players.`,cusMin:'Pick at least 2.',cusTooFew:n=>`${n} players have already joined, so the limit can't go lower.`,save:'Save',cancel:'Cancel',chooseBtn:n=>`Choose ${n}`,waitAns:n=>`Waiting for ${n} to agree or discuss…`,talking:n=>`${n} is talking to you. Listen, then make your guess.`,youChosen:n=>`${n} chose you!`,youChosenP:'Agree, or discuss to try to throw them off. No answer in 30 seconds counts as agree.',agree:'Agree',discuss:'Discuss',talkNow:'Talk now!',talkNowP:n=>`You have one minute to talk to ${n} and shake their guess.`,endTime:'End time',beingGuessed:n=>`${n} is guessing your symbol now…`,chose:(g,tn)=>`${g} chose ${tn}`,stAsk:n=>`Waiting for ${n}: agree or discuss?`,stTalk:n=>`Discussion: ${n} has the floor`,stGuess:(g,tn)=>`${g} is picking a colour and shape for ${tn}`,pausedT:'Paused',tEnd:'End time',tRestart:'Restart time',tPause:'Pause',tResume:'Resume',guessOn:n=>`Your guess for ${n}`,closedH:'This game is closed',closedP:'Scan the new QR code on the big screen to join the next game.',youWin:'You win!',wins:n=>`${n} wins`,gameOver:'Game over!',winsBig:n=>`${n} wins!`,place:['Winner','2nd','3rd'],ranking:'Final ranking',
+  themeBtn:'Theme',themeH:'Choose a theme',themeP:'Optional. A theme only changes the pictures and names of the symbols; the colours and the rules stay the same.',close:'Close',cusBtn:'Customize',cusH:'Customize the game',cusAuto:'Standard',cusOn:'Custom',cusAutoP:'Standard rules: all colours and all shapes are always in play (up to 12 players).',cusPlayers:'Most players',cusLives:'Lives (wrong guesses allowed)',cusColors:'Colours',cusShapes:'Shapes',cusSum:(k,n)=>`${k} different symbols for up to ${n} players.`,cusBad:(k,n)=>`Only ${k} symbols for ${n} players. Pick more colours or shapes, or fewer players.`,cusMin:'Pick at least 2.',cusTooFew:n=>`${n} players have already joined, so the limit can't go lower.`,save:'Save',cancel:'Cancel',chooseBtn:n=>`Choose ${n}`,waitAns:n=>`Waiting for ${n} to agree or discuss…`,talking:n=>`${n} is talking to you. Listen, then make your guess.`,youChosen:n=>`${n} chose you!`,youChosenP:'Agree, or discuss to try to throw them off. No answer in 30 seconds counts as agree.',agree:'Agree',discuss:'Discuss',talkNow:'Talk now!',talkNowP:n=>`You have one minute to talk to ${n} and shake their guess.`,endTime:'End time',beingGuessed:n=>`${n} is guessing your symbol now…`,chose:(g,tn)=>`${g} chose ${tn}`,stAsk:n=>`Waiting for ${n}: agree or discuss?`,stTalk:n=>`Discussion: ${n} has the floor`,stGuess:(g,tn)=>`${g} is picking a colour and shape for ${tn}`,pausedT:'Paused',tEnd:'End time',tRestart:'Restart time',tPause:'Pause',tResume:'Resume',guessOn:n=>`Your guess for ${n}`,closedH:'This game is closed',closedP:'Scan the new QR code on the big screen to join the next game.',youWin:'You win!',wins:n=>`${n} wins`,gameOver:'Game over!',winsBig:n=>`${n} wins!`,pmDoneAll:'The ghost mission is over… and the winner is',place:['Winner','2nd','3rd'],ranking:'Final ranking',
   subs:{lobby:'Waiting for players',wheel:'Spin for first guess',play:"Find everyone's secret symbol",over:'Game over'},
   subPhone:'Your phone · ',subBig:'Big screen · ',subNone:'No game open',
   typeName:'Type a name first.',nameTaken:'Someone already has that name. Pick another.',
@@ -1795,7 +1797,7 @@ ar:{
   lookBig:'شوف الشاشة الكبيرة',lookBigP:'العجلة تحدد مين يخمّن أول.',
   youLeft:'طلعت من اللعبة',youLeftP:'تقدر تتابع لين تخلص.',youOut:'خسرت',youOutP:w=>`طلعت: ${w}. خلك وتابع مين يفوز!`,
   bellOn:'اضغط هنا عشان تشغّل الجرس',bellOnP:'عشان يرن جوالك لما أحد يختارك. وشيل الجوال من الصامت.',
-  themeBtn:'الثيم',themeH:'اختر ثيم',themeP:'اختياري. الثيم يغيّر بس صور الرموز وأسماءها؛ الألوان والقواعد نفسها.',close:'سكّر',cusBtn:'تخصيص',cusH:'خصّص اللعبة',cusAuto:'عادي',cusOn:'مخصص',cusAutoP:'القواعد العادية: كل الألوان وكل الأشكال موجودة دايماً (لين 12 لاعب).',cusPlayers:'أكثر عدد لاعبين',cusLives:'عدد الحياة (الغلطات المسموحة)',cusColors:'الألوان',cusShapes:'الأشكال',cusSum:(k,n)=>`${k} ${k<11?'رموز مختلفة':'رمز مختلف'} لين ${n} ${n<11?'لاعبين':'لاعب'}.`,cusBad:(k,n)=>`فيه ${k} ${k<11?'رموز':'رمز'} بس لـ ${n} ${n<11?'لاعبين':'لاعب'}. اختر ألوان أو أشكال أكثر، أو قلّل عدد اللاعبين.`,cusMin:'اختر 2 على الأقل.',cusTooFew:n=>`دخل ${n} لاعبين، فما تقدر تنزّل العدد أقل من كذا.`,save:'احفظ',cancel:'إلغاء',chooseBtn:n=>`اختر ${n}`,waitAns:n=>`بانتظار ${n} يوافق أو يناقش…`,talking:n=>`${n} يكلمك الحين. اسمع، وبعدها خمّن.`,youChosen:n=>`${n} اختارك!`,youChosenP:'وافق، أو ناقش وحاول تشتته. إذا ما رديت خلال 30 ثانية تنحسب موافقة.',agree:'وافق',discuss:'ناقش',talkNow:'تكلّم الحين!',talkNowP:n=>`عندك دقيقة وحدة تكلّم فيها ${n} وتحاول تأثر على تخمينه.`,endTime:'انهِ الوقت',beingGuessed:n=>`${n} يخمّن رمزك الحين…`,chose:(g,tn)=>`${g} اختار ${tn}`,stAsk:n=>`بانتظار ${n}: يوافق ولا يناقش؟`,stTalk:n=>`نقاش: الكلام عند ${n}`,stGuess:(g,tn)=>`${g} يختار اللون والشكل لـ ${tn}`,pausedT:'موقوف',tEnd:'انهِ الوقت',tRestart:'أعد الوقت',tPause:'وقّف الوقت',tResume:'كمّل الوقت',guessOn:n=>`تخمينك على ${n}`,closedH:'هذي اللعبة تسكّرت',closedP:'امسح كود QR الجديد اللي على الشاشة الكبيرة عشان تدخل اللعبة الجاية.',youWin:'فزت!',wins:n=>`${n} فاز`,gameOver:'انتهت اللعبة!',winsBig:n=>`${n} هو الفائز!`,place:['الفائز','الثاني','الثالث'],ranking:'الترتيب النهائي',
+  themeBtn:'الثيم',themeH:'اختر ثيم',themeP:'اختياري. الثيم يغيّر بس صور الرموز وأسماءها؛ الألوان والقواعد نفسها.',close:'سكّر',cusBtn:'تخصيص',cusH:'خصّص اللعبة',cusAuto:'عادي',cusOn:'مخصص',cusAutoP:'القواعد العادية: كل الألوان وكل الأشكال موجودة دايماً (لين 12 لاعب).',cusPlayers:'أكثر عدد لاعبين',cusLives:'عدد الحياة (الغلطات المسموحة)',cusColors:'الألوان',cusShapes:'الأشكال',cusSum:(k,n)=>`${k} ${k<11?'رموز مختلفة':'رمز مختلف'} لين ${n} ${n<11?'لاعبين':'لاعب'}.`,cusBad:(k,n)=>`فيه ${k} ${k<11?'رموز':'رمز'} بس لـ ${n} ${n<11?'لاعبين':'لاعب'}. اختر ألوان أو أشكال أكثر، أو قلّل عدد اللاعبين.`,cusMin:'اختر 2 على الأقل.',cusTooFew:n=>`دخل ${n} لاعبين، فما تقدر تنزّل العدد أقل من كذا.`,save:'احفظ',cancel:'إلغاء',chooseBtn:n=>`اختر ${n}`,waitAns:n=>`بانتظار ${n} يوافق أو يناقش…`,talking:n=>`${n} يكلمك الحين. اسمع، وبعدها خمّن.`,youChosen:n=>`${n} اختارك!`,youChosenP:'وافق، أو ناقش وحاول تشتته. إذا ما رديت خلال 30 ثانية تنحسب موافقة.',agree:'وافق',discuss:'ناقش',talkNow:'تكلّم الحين!',talkNowP:n=>`عندك دقيقة وحدة تكلّم فيها ${n} وتحاول تأثر على تخمينه.`,endTime:'انهِ الوقت',beingGuessed:n=>`${n} يخمّن رمزك الحين…`,chose:(g,tn)=>`${g} اختار ${tn}`,stAsk:n=>`بانتظار ${n}: يوافق ولا يناقش؟`,stTalk:n=>`نقاش: الكلام عند ${n}`,stGuess:(g,tn)=>`${g} يختار اللون والشكل لـ ${tn}`,pausedT:'موقوف',tEnd:'انهِ الوقت',tRestart:'أعد الوقت',tPause:'وقّف الوقت',tResume:'كمّل الوقت',guessOn:n=>`تخمينك على ${n}`,closedH:'هذي اللعبة تسكّرت',closedP:'امسح كود QR الجديد اللي على الشاشة الكبيرة عشان تدخل اللعبة الجاية.',youWin:'فزت!',wins:n=>`${n} فاز`,gameOver:'انتهت اللعبة!',winsBig:n=>`${n} هو الفائز!`,pmDoneAll:'خلصت مهمة الأشباح… والفايز هو',place:['الفائز','الثاني','الثالث'],ranking:'الترتيب النهائي',
   subs:{lobby:'بانتظار اللاعبين',wheel:'دوّر العجلة لأول تخمين',play:'اكشف رموز الكل السرية',over:'انتهت اللعبة'},
   subPhone:'جوالك · ',subBig:'الشاشة الكبيرة · ',subNone:'ما فيه لعبة',
   typeName:'اكتب اسمك أول.',nameTaken:'فيه أحد أخذ هذا الاسم. اختر غيره.',
@@ -2556,7 +2558,7 @@ function pmNext(){const P=G.pm;if(!P)return;
 function pmAfter(){const P=G.pm;if(P&&['cd','run','ok','fail'].includes(P.st))return;
   if(G.pmRes){G.pmRes=0;if(G.phase==='play'&&G.tt)tAfter();push();return}
   if(G.pmBox&&G.phase==='play'){const n=G.pmBox;G.pmBox=null;boxBegin(n)}
-  else if(G.pmFin&&!pmBusy()){G.pmFin=0;delete G.hold;finish()}}
+  else if(G.pmFin&&!pmBusy()){G.pmFin=0;delete G.hold;finish();G.winAnn=1;push()}}
 function pmArm(){clearTimeout(pmT);const P=G?.pm;if(!P)return;const id=P.id,ok=()=>G?.pm&&G.pm.id===id;
   if(P.st==='cd')pmT=setTimeout(()=>{if(!ok()||G.pm.st!=='cd')return;G.pm.st='run';G.pm.end=Date.now()+PM_MS;sfx('roll');push();pmArm()},Math.max(0,P.cdEnd-Date.now()));
   else if(P.st==='run')pmT=setTimeout(()=>{if(ok()&&G.pm.st==='run')pmResult(false)},Math.max(0,P.end-Date.now()));
@@ -2568,7 +2570,7 @@ function pmResult(win){const P=G.pm;if(!P||P.st!=='run')return;P.showEnd=Date.no
 function hostPm(id,d){const P=G?.pm;if(!P||P.st!=='run'||d.id!==P.id||!P.who.includes(id))return;const n=Math.min(PM_N,Math.floor(Number(d.c)||0));
   if(n<=(P.got[id]||0))return;P.got[id]=n;if(P.who.every(x=>(P.got[x]||0)>=PM_N))pmResult(true);else push()}
 function pmAward(){const P=G.pm;if(!P||P.fail||!P.r)return;G.pmWon=1;pmGhosts().forEach(p=>award(p.pid,1))}
-function finish(){
+function finish(){G.winAnn=0;
   if(pmOn()&&pmBusy()){if(!G.pmFin){G.pmFin=1;clearTimeout(cardT);G.cardP=null;stepClear();G.hold=1}return}
   finish0();pmAward()}
 function finish0(){
@@ -2684,7 +2686,7 @@ function mergeWait(){
 function toLobby(){
   mergeWait();stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
   G.players=G.players.map(p=>({...p,strikes:0,out:false,kick:0,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,exp:null,swapAt:0,cu:'',voted:0,xl:0,lie:null}));
-  Object.assign(G,{pm:null,pmFin:0,pmBox:null,pmList:null,pmRes:0,fmPoll:null,lrdy:{},dbl:null,lw:null,lies:null,race:null,sd:0,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
+  Object.assign(G,{pm:null,pmFin:0,winAnn:0,pmBox:null,pmList:null,pmRes:0,fmPoll:null,lrdy:{},dbl:null,lw:null,lies:null,race:null,sd:0,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
   push();
 }
 function deal(){
@@ -4776,10 +4778,16 @@ function endCheck(){
   if(!G)return;
   const key=G.phase==='over'?(G.deal||0)+':'+(G.outN||0):null;
   if(seenEnd===null){seenEnd=key||'';return}
-  if(key&&key!==seenEnd){seenEnd=key;clearTimeout(outroDelay);document.body.classList.add('endwait');outroDelay=setTimeout(playOutro,G.last?3200:600)}
+  if(key&&key!==seenEnd){seenEnd=key;clearTimeout(outroDelay);document.body.classList.add('endwait');if(G.winAnn){outroDelay=setTimeout(()=>{winAnn();outroDelay=setTimeout(playOutro,5200)},400)}else outroDelay=setTimeout(playOutro,G.last?3200:600)}
   if(!key){seenEnd='';document.body.classList.remove('endwait');if(!outroEl.hidden)hideOutro()}
 }
 let outroAt=0;
+/* the game ended while the ghosts were still on their mission: announce the winner first, then the podium/end page */
+function winAnn(){if(!G||G.phase!=='over')return;fxHide();clearTimeout(outroT);let ws,tc='#ffc53d',sub;
+  if(TEAMS()&&G.win!=null&&G.teams){ws=G.teams[G.win].map(pOf).filter(Boolean);tc=tColor(G.win);sub=role==='phone'&&teamOf(pid)===G.win?t('tYouWin'):t('tWins',esc(tName(G.win)))}
+  else{const w=G.players.filter(p=>!p.out&&!p.left)[0]||ranking()[0];ws=w?[w]:[];sub=w?.pid===pid&&role==='phone'?t('youWin'):t('winsBig',esc(w?.name||''))}
+  outroEl.innerHTML=`<div class="wann"><div class="wtag">👻 ${t('pmDoneAll')}</div><div class="owin" style="--tc:${tc}">${CROWN}<div class="fxrow">${ws.map(p=>avTag(p,'lg')).join('')}</div><b>${ws.map(p=>esc(p.name)).join(' & ')}</b></div><div class="osub">🏆 ${sub}</div></div>`;
+  outroEl.hidden=false;outroAt=Date.now();sfx('fanfare');if(!reduceMotion())outroConf=[700,2600].map(ms=>setTimeout(confetti,ms))}
 function playOutro(){outroAt=Date.now();document.body.classList.remove('endwait');
   if(!G||G.phase!=='over')return;
   fxHide();clearTimeout(outroT);
