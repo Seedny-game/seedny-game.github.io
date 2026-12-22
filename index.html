@@ -1419,6 +1419,7 @@ body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pd
 .fpres.tie{display:flex;justify-content:center;gap:16px}.fpres.tie span{display:grid;justify-items:center;gap:4px}.fpres.tie svg{width:64px;height:64px}.fpres.tie b{font-size:20px}
 .fpv.done button:not([aria-pressed=true]){opacity:.45}.fpv button:disabled{cursor:default}
 .throw .thprev:empty{min-height:34px}
+.thcpk .catb[aria-pressed=true]{outline:3px solid var(--blue);outline-offset:2px}.thcur{background:#22c55e;color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12px}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2003,7 +2004,7 @@ abSecs:[['🎯','وش هي صيدني؟','لعبة تخمين جماعية من 
 Object.assign(TX.en,{castH:'Show on your TV',castP:'Put the game on the big screen so everyone can see it.',castTip:'Then press the full-screen button ⛶ so the game fills the TV.',castW:[['🌐','Chrome or Edge (computer)','Open the browser menu ⋮ → Save and share (Cast, save and share) → Cast…, then pick your TV.'],['🍎','iPhone, iPad or Mac','Open Control Center → Screen Mirroring, then pick your Apple TV or AirPlay TV.'],['🪟','Windows','Press Windows + K, then pick your TV.'],['🔌','HDMI cable','Plug your laptop into the TV with an HDMI cable. It always works.']]});
 Object.assign(TX.ar,{castH:'اعرض على التلفزيون',castP:'حط اللعبة على الشاشة الكبيرة عشان الكل يشوفها.',castTip:'بعدها اضغط زر ملء الشاشة ⛶ عشان اللعبة تعبي التلفزيون.',castW:[['🌐','كروم أو إيدج (كمبيوتر)','افتح قائمة المتصفح ⋮ ← «حفظ ومشاركة» (Cast, save and share) ← «إرسال…» (Cast)، واختار التلفزيون.'],['🍎','آيفون أو آيباد أو ماك','افتح مركز التحكم ← «انعكاس الشاشة» (Screen Mirroring)، واختار Apple TV أو تلفزيون يدعم AirPlay.'],['🪟','ويندوز','اضغط Windows + K، واختار التلفزيون.'],['🔌','كيبل HDMI','وصّل اللابتوب بالتلفزيون بكيبل HDMI. هذي الطريقة تشتغل دايماً.']]});
 Object.assign(TX.en,{rstW:'⚠️ The game you already used won\'t come back, and starting again uses another game from your balance.'});Object.assign(TX.ar,{rstW:'⚠️ اللعبة اللي استخدمتها ما بترجع لرصيدك، ولما تبدأ من جديد بتنحسب عليك لعبة ثانية.'});
-Object.assign(TX.en,{catPickH:'Pick a category',catPickP:'Which theme category do you want to unlock?',catN:n=>`${n} themes`});Object.assign(TX.ar,{catPickH:'اختار الفئة',catPickP:'أي فئة ثيمات تبي تفتحها؟',catN:n=>n===2?'ثيمين':`${n} ثيمات`});
+Object.assign(TX.en,{catPickH:'Pick a category',catPickP:'Which theme category do you want to unlock?',catN:n=>`${n} themes`,thCatP:'Pick a category, then pick a theme inside it.',thCur:'Current'});Object.assign(TX.ar,{catPickH:'اختار الفئة',catPickP:'أي فئة ثيمات تبي تفتحها؟',catN:n=>n===2?'ثيمين':`${n} ثيمات`,thCatP:'اختار الفئة، وبعدين اختار الثيم اللي داخلها.',thCur:'الحالي'});
 Object.assign(TX.en,{repAtt:'Attach a screenshot (optional)',repAttC:'Change the picture',repAttA:'Attached screenshot',repAttX:'Remove the picture'});Object.assign(TX.ar,{repAtt:'أرفق صورة أو سكرين شوت (اختياري)',repAttC:'غيّر الصورة',repAttA:'الصورة المرفقة',repAttX:'شيل الصورة'});
 Object.assign(TX.en,{agFree:g=>`🎯 Second Shot: this miss doesn't cost ${g} a heart.`});Object.assign(TX.ar,{agFree:g=>`🎯 الطلقة الثانية: هالغلطة ما تنحسب على ${g}.`});
 Object.assign(TX.en,{gvH:'Vote now!',gvP:'You have 15 seconds: who do you think will win? If they win, you get a point.',gvWait:n=>`👻 ${n} is voting for who will win…`,gvLate:"You didn't vote in time, so no vote point this game."});Object.assign(TX.ar,{gvH:'صوّت الحين!',gvP:'عندك 15 ثانية: مين تتوقع يفوز؟ إذا فاز تاخذ نقطة.',gvWait:n=>`👻 ${n} يصوّت على اللي يتوقع يفوز…`,gvLate:'ما لحقت تصوّت في الوقت، فما في نقطة تصويت لك هالقيم.'});
@@ -3293,11 +3294,16 @@ function thLazy(){thIO?.disconnect();const mb=document.getElementById('mbody'),q
   const run=()=>{const t0=performance.now();while(q.length&&performance.now()-t0<12){const b=q.shift();if(!b.isConnected||b.dataset.lz!=='1')continue;b.dataset.lz='';const k=b.dataset.th;thFont1(k);if(THBG[k])b.insertAdjacentHTML('afterbegin',thTileBg(k));const pv=b.querySelector('.thprev');if(pv)pv.innerHTML=thPrev(k)}busy=q.length?requestAnimationFrame(run):0};
   thIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){thIO.unobserve(e.target);q.push(e.target)}});if(q.length&&!busy)busy=requestAnimationFrame(run)},{root:null,rootMargin:'300px 0px'});
   mb.querySelectorAll('.throw[data-lz="1"]').forEach(b=>thIO.observe(b))}
+let thCat='';
 function themeHTML(){const ids=SHAPES,cols=thPrevCols;
   const row=(k,name,names)=>`<button class="throw${k&&THBG[k]?' thb':k?'':' thcl'}" data-th="${k||''}" ${k?'data-lz="1"':''} ${thVars(k)} aria-pressed="${(G.theme||'')===(k||'')}"><b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(name)}</b><span class="thprev">${k?'':thPrev(null)}</span><small>${esc(names)}</small></button>`;
-  return `${xBtn()}<h2 id="mt">${t('themeH')}</h2><p class="step">${t('themeP')}</p><div class="thlist"><h3 class="thgh">${t('thG').base}</h3>${row(null,THEME_CLASSIC[L()],ids.map(x=>t('shapes')[x]).join(' · '))}${thGroups().map(([g,ks])=>(g==='base'?'':`<h3 class="thgh">${t('thG')[g]}</h3>`)+ks.map(k=>row(k,THEMES[k][L()],ids.map(x=>THEMES[k].s[x][L()]).join(' · '))).join('')).join('')}</div>`;
+  if(!thCat){const cur=G.theme||'',gs=thGroups(),gOf=gs.find(([g,ks])=>ks.includes(cur))?.[0]||(cur?'':'base');
+    return `${xBtn()}<h2 id="mt">🎨 ${t('themeH')}</h2><p class="step">${t('thCatP')}</p><div class="catpk thcpk">${gs.map(([g,ks])=>{const rep=CATREP[g]||ks.find(k=>THBG[k]),n=ks.length+(g==='base'?1:0);return `<button type="button" class="catb${rep&&THBG[rep]?' catbg cg-'+g:''}" data-thcat="${g}" aria-pressed="${g===gOf}">${rep&&THBG[rep]?thTileBg(rep)+'<span class="catsh" aria-hidden="true"></span>':''}<b>${t('thG')[g]}</b><small>${(g==='base'?[THEME_CLASSIC[L()]]:[]).concat(ks.map(k=>THEMES[k][L()])).join(' · ')}</small><span class="catft"><span class="catn">${t('catN',n)}</span>${g===gOf?`<span class="thcur">✓ ${t('thCur')}</span>`:''}</span></button>`}).join('')}</div>`}
+  const grp=thGroups().find(x=>x[0]===thCat)||['base',[]];
+  return `<div class="xbar hb"><button type="button" class="xbtn" data-m="close" aria-label="${t('xClose')}">✕</button><button type="button" class="backb" data-thcat="" aria-label="${t('shopBack')}" title="${t('shopBack')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><h2 id="mt">${t('thG')[grp[0]]}</h2><p class="step">${t('themeP')}</p><div class="thlist">${grp[0]==='base'?row(null,THEME_CLASSIC[L()],ids.map(x=>t('shapes')[x]).join(' · ')):''}${grp[1].map(k=>row(k,THEMES[k][L()],ids.map(x=>THEMES[k].s[x][L()]).join(' · '))).join('')}</div>`;
 }
 document.getElementById('mbody').addEventListener('click',e=>{
+  const c=e.target.closest('[data-thcat]');if(c&&role==='host'&&G?.phase==='lobby'){thCat=c.dataset.thcat;const mb=document.getElementById('mbody');mb.innerHTML=themeHTML();mb.scrollTop=0;mb.closest('dialog,.modal,#modal')?.scrollTo?.(0,0);thLazy();mb.querySelector('[aria-pressed=true],.backb,.catb')?.focus({preventScroll:true});return}
   const b=e.target.closest('[data-th]');if(!b||role!=='host'||!G||G.phase!=='lobby')return;
   G.theme=b.dataset.th||null;store.set('seedny-theme',G.theme);closeModal();push();themeFX(G.theme||'');
 });
@@ -4812,7 +4818,7 @@ app.addEventListener('click',e=>{
   else if(a==='kick'){const id=b.dataset.u;G.players=G.players.filter(p=>p.pid!==id);push()}
   else if(a==='deal')useGame();
   else if(a==='custom')openCustom();
-  else if(a==='theme'){if(role!=='host')return;openModal(themeHTML());document.getElementById('mbody').classList.add('wide','thw');thLazy()}
+  else if(a==='theme'){if(role!=='host')return;thCat='';openModal(themeHTML());document.getElementById('mbody').classList.add('wide','thw')}
   else if(a==='spin')spin();
   else if(a==='pmenu'){pmOpen=pmOpen===b.dataset.u?null:b.dataset.u;render()}
   else if(a==='nudge'){const p=pOf(b.dataset.u);pmOpen=null;if(!canNudge(p)){render();return}G.nudge={pid:p.pid,id:(G.nudge?.id||0)+1};push();sfx('ping');hostToast(t('nudgeSent',esc(p.name)))}
@@ -5227,7 +5233,7 @@ mbody.addEventListener('click',e=>{
 });
 function openRules(){deckI=0;openModal(deckHTML());modal.classList.toggle('ontop',!!G?.brk);mbody.classList.add('wide');deckFit();requestAnimationFrame(deckFit)}
 document.getElementById('rulesBtn').addEventListener('click',openRules);
-document.getElementById('thTop').addEventListener('click',()=>{if(role!=='host'||G?.phase!=='lobby')return;openModal(themeHTML());document.getElementById('mbody').classList.add('wide','thw');thLazy()});
+document.getElementById('thTop').addEventListener('click',()=>{if(role!=='host'||G?.phase!=='lobby')return;thCat='';openModal(themeHTML());document.getElementById('mbody').classList.add('wide','thw')});
 mbody.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,a=b.dataset.d;deckGo(a==='prev'?Math.max(0,deckI-1):a==='next'?Math.min(D.length-1,deckI+1):+a)});
 addEventListener('keydown',e=>{if(modal.hidden||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,fw=L()==='ar'?'ArrowLeft':'ArrowRight',bk=L()==='ar'?'ArrowRight':'ArrowLeft';if(e.key===fw&&deckI<D.length-1)deckGo(deckI+1);else if(e.key===bk&&deckI>0)deckGo(deckI-1)});
 {let sx=null;mbody.addEventListener('touchstart',e=>{sx=mbody.querySelector('[data-deck]')?e.touches[0].clientX:null},{passive:true});
