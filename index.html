@@ -2741,7 +2741,7 @@ function tugSplit(pool){const s=shuffle(pool.slice()),h=Math.ceil(s.length/2);re
 function tugStart(){
   const tm=TEAMS()&&G.teams;let L,R;
   if(tm){L=G.teams[0].slice();R=G.teams[1].slice()}else{const pool=players().filter(p=>!p.out).map(p=>p.pid);if(pool.length<2){G.fm='wheel';push();return}[L,R]=tugSplit(pool)}
-  G.fm='tug';G.tug={L,R,round:1,st:'split',pos:0,tm:tm?1:0,win:null,n:0};sfx('fm',{k:'tug'});push();tugArm()}
+  G.fm='tug';G.tug={L,R,round:1,st:'split',pos:0,tm:tm?1:0,win:null,n:0};push();tugArm()}
 function tugArm(){
   clearTimeout(tugT);clearInterval(tugIv);const T=G?.tug;if(!T)return;
   if(T.st==='pull'||T.st==='count'){T.st='split';T.pos=0;push()}
@@ -2792,7 +2792,7 @@ function tugStatus(){const T=G.tug;
 const FMK=['wheel','tug','stp','mem','cup','vt'],FMKA={wheel:'fmWheel',tug:'fmTug',stp:'fmStp',mem:'fmMem',cup:'fmCup',vt:'fmVt'};
 const fmIc=k=>({wheel:FMWHL,tug:FMTUG,stp:FMSTP,mem:FMMEM,cup:FMCUP,vt:FMVOTE})[k];
 const FP_MS=20000;let fpT=0,fpIv=0;
-function fpOpen(){clearTimeout(fpT);G.fmPoll={id:(G.fmPoll?.id||0)+1,st:'open',v:{},win:null,end:Date.now()+FP_MS};sfx('fm',{k:'vt'});fpT=setTimeout(fpEnd,FP_MS+300);push()}
+function fpOpen(){clearTimeout(fpT);G.fmPoll={id:(G.fmPoll?.id||0)+1,st:'open',v:{},win:null,end:Date.now()+FP_MS};fpT=setTimeout(fpEnd,FP_MS+300);push()}
 function fpEnd(){clearTimeout(fpT);const P=G?.fmPoll;if(!P||P.st!=='open')return;const c={};for(const k of Object.values(P.v))c[k]=(c[k]||0)+1;const mx=Math.max(0,...Object.values(c)),top=FMK.filter(k=>c[k]===mx&&mx>0);
   P.st='res';P.c=c;P.tie=top.length>1?top:null;P.win=top.length===1?top[0]:null;sfx('bell');push()}
 const fpLeft=()=>Math.max(0,(G?.fmPoll?.end||0)-Date.now());
@@ -2825,7 +2825,7 @@ let stpT=0,stpSeen=0,stpT0=0,stpMine=null;
 const stpFmt=ms=>(Math.round(ms)/1000).toFixed(3);
 const stpPool=()=>players().filter(p=>!p.out&&!p.left).map(p=>p.pid);
 function stpTarget(){if(window.SEEDNY_STP_TARGET)return window.SEEDNY_STP_TARGET;return 10000+crypto.getRandomValues(new Uint32Array(1))[0]%15001}
-function stpStart(){clearTimeout(stpT);G.fm='stp';G.stp={ids:stpPool(),round:1,st:'ready',target:stpTarget(),res:{},win:null,tie:null,id:0};sfx('fm',{k:'stp'});push()}
+function stpStart(){clearTimeout(stpT);G.fm='stp';G.stp={ids:stpPool(),round:1,st:'ready',target:stpTarget(),res:{},win:null,tie:null,id:0};push()}
 function stpGo(){const S=G?.stp;if(!S||S.st!=='ready')return;S.ids=S.ids.filter(tugAlive);S.st='run';S.res={};S.tie=null;S.id=(Date.now()%1e9)+1;sfx('bell');push();clearTimeout(stpT);stpT=setTimeout(stpEval,S.target+STP_MAX)}
 function stpHit(id,d){const S=G?.stp;if(!S||S.st!=='run'||d.r!==S.id||!S.ids.includes(id)||S.res[id]!=null)return;
   S.res[id]=Math.max(0,Math.min(600000,Math.round(+d.ms||0)));sfx('tick');push();if(S.ids.filter(tugAlive).every(x=>S.res[x]!=null))stpEval()}
@@ -2919,7 +2919,7 @@ const MEM_SHOW=window.SEEDNY_MEM_SHOW||2000,MEM_MAX=window.SEEDNY_MEM_MAX||30000
 let memSeen=0,memT0=0,memTap=[],memSent=0;
 function memSeq(){const s=shuffle(SHAPES.slice()).slice(0,4),c=shuffle(COLORS.map(x=>x.id)).slice(0,4);return s.map((sh,i)=>({c:c[i],s:sh}))}
 const memFresh=()=>({seq:memSeq(),opts:shuffle([0,1,2,3])});
-function memStart(){G.fm='mem';G.mem=Object.assign({ids:stpPool(),round:1,st:'ready',res:{},win:null,tie:null,id:0},memFresh());sfx('fm',{k:'mem'});push()}
+function memStart(){G.fm='mem';G.mem=Object.assign({ids:stpPool(),round:1,st:'ready',res:{},win:null,tie:null,id:0},memFresh());push()}
 function memGo(){const S=G?.mem;if(!S||S.st!=='ready')return;S.ids=S.ids.filter(tugAlive);S.st='run';S.res={};S.tie=null;S.id=fmNewId();sfx('bell');push();
   clearTimeout(memT);memT=setTimeout(()=>fmEval('mem',memFresh),MEM_SHOW+MEM_MAX)}
 function memClock(S){if(S.st==='run'&&memSeen!==S.id){memSeen=S.id;memT0=performance.now();memTap=[];memSent=0;setTimeout(render,MEM_SHOW+40)}return performance.now()-memT0}
@@ -2946,7 +2946,7 @@ let cupSeen=0,cupT0=0,cupMine=null;
 const cupEnd=S=>CUP_DOWN+S.swaps.length*CUP_D;
 function cupFresh(){const r=()=>crypto.getRandomValues(new Uint32Array(1))[0],sw=[];for(let i=0;i<CUP_K;i++){const a=r()%CUP_N;let b=r()%(CUP_N-1);if(b>=a)b++;sw.push([a,b])}
   return {ball:r()%CUP_N,swaps:sw,sym:{c:COLORS[r()%COLORS.length].id,s:SHAPES[r()%SHAPES.length]}}}
-function cupStart(){G.fm='cup';G.cup=Object.assign({ids:stpPool(),round:1,st:'ready',res:{},win:null,tie:null,id:0},cupFresh());sfx('fm',{k:'cup'});push()}
+function cupStart(){G.fm='cup';G.cup=Object.assign({ids:stpPool(),round:1,st:'ready',res:{},win:null,tie:null,id:0},cupFresh());push()}
 function cupGo(){const S=G?.cup;if(!S||S.st!=='ready')return;S.ids=S.ids.filter(tugAlive);S.st='run';S.res={};S.tie=null;S.id=fmNewId();sfx('bell');push();
   clearTimeout(memT);memT=setTimeout(()=>fmEval('cup',cupFresh),cupEnd(S)+CUP_MAX)}
 function cupClock(S){if(S.st==='run'&&cupSeen!==S.id){cupSeen=S.id;cupT0=performance.now();cupMine=null;setTimeout(render,cupEnd(S)+40)}return S.st==='run'?performance.now()-cupT0:(S.st==='ready'?0:1e9)}
@@ -2973,7 +2973,7 @@ app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-cupi]');i
 
 /* ---- VOTE: secret vote "who do you suspect most?"; only the totals are shown at the end ---- */
 let vtT=0,vtMine={};
-function vtStart(){G.fm='vt';G.vt={ids:stpPool(),cands:stpPool(),round:1,st:'ready',voted:[],counts:null,win:null,tie:null,id:0,tries:0,rnd:0};HID.fmv={};sfx('fm',{k:'vt'});push()}
+function vtStart(){G.fm='vt';G.vt={ids:stpPool(),cands:stpPool(),round:1,st:'ready',voted:[],counts:null,win:null,tie:null,id:0,tries:0,rnd:0};HID.fmv={};push()}
 function vtGo(){const S=G?.vt;if(!S||S.st!=='ready')return;HID.fmv={};Object.assign(S,{st:'run',ids:S.ids.filter(tugAlive),voted:[],counts:null,id:fmNewId()});sfx('bell');push()}
 function vtHit(id,d){const S=G?.vt;if(!S||S.st!=='run'||d.r!==S.id||!S.ids.includes(id)||S.voted.includes(id)||!S.cands.includes(d.v)||d.v===id)return;
   HID.fmv[id]=d.v;S.voted.push(id);sfx('tick');push();if(S.ids.filter(tugAlive).every(x=>S.voted.includes(x)))vtEval()}
@@ -5044,10 +5044,10 @@ app.addEventListener('click',e=>{
   else if(a==='nudge'){const p=pOf(b.dataset.u);pmOpen=null;if(!canNudge(p)){render();return}G.nudge={pid:p.pid,id:(G.nudge?.id||0)+1};push();sfx('ping');hostToast(t('nudgeSent',esc(p.name)))}
   else if(a==='fmBack')fmBack();
   else if(a==='fmPoll'){if(role==='host'&&G?.phase==='wheel'&&!G.fm)fpOpen()}
-  else if(a==='fmPollOk'){if(role==='host'&&G?.fmPoll?.st==='res'&&!G.fm){const k=b.dataset.v||G.fmPoll.win;if(!FMK.includes(k))return;clearTimeout(fpT);G.fmPoll=null;const f={wheel:()=>{G.fm='wheel';sfx('fm',{k:'wheel'});push()},tug:tugStart,stp:stpStart,mem:memStart,cup:cupStart,vt:vtStart}[k];if(f)f();else push()}}
+  else if(a==='fmPollOk'){if(role==='host'&&G?.fmPoll?.st==='res'&&!G.fm){const k=b.dataset.v||G.fmPoll.win;if(!FMK.includes(k))return;clearTimeout(fpT);G.fmPoll=null;const f={wheel:()=>{G.fm='wheel';push()},tug:tugStart,stp:stpStart,mem:memStart,cup:cupStart,vt:vtStart}[k];if(f)f();else push()}}
   else if(a==='fmPollNo'){if(role==='host'&&G?.fmPoll){clearTimeout(fpT);G.fmPoll=null;push()}}
   else if(a==='fmpv'){const P=G?.fmPoll;if(P?.st==='open'&&!P.v[pid]&&fpMine?.id!==P.id){fpMine={id:P.id,k:b.dataset.v,at:Date.now()};send({type:'fmpv',k:b.dataset.v,id:P.id});render()}}
-  else if(a==='fmWheel'){if(role==='host'&&G?.phase==='wheel'&&!G.fm&&!(G.fmPoll=null)){G.fm='wheel';sfx('fm',{k:'wheel'});push()}}
+  else if(a==='fmWheel'){if(role==='host'&&G?.phase==='wheel'&&!G.fm&&!(G.fmPoll=null)){G.fm='wheel';push()}}
   else if(a==='fmEnd')fmEnd();
   else if(a==='memGo'){if(role==='host')memGo()}
   else if(a==='cupGo'){if(role==='host')cupGo()}
