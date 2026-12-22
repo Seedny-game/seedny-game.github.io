@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>دخول المضيف · صيدني</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;color:#1c1245;font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;
+  background:radial-gradient(circle at 12% 12%,#fbcfe8 0 130px,transparent 131px),radial-gradient(circle at 90% 88%,#bbf7d0 0 170px,transparent 171px),radial-gradient(circle at 88% 14%,#fde68a 0 80px,transparent 81px),#f6f3ff}
+main{width:100%;max-width:400px;background:#fff;border-radius:22px;border-top:6px solid #3b5bf6;padding:28px 24px;text-align:center;box-shadow:0 18px 50px rgba(28,18,69,.18)}
+h1{margin:0;font-size:36px;line-height:1.2;font-weight:900}
+.sub{margin:4px 0 20px;color:#5b5080}
+label{display:block;text-align:start;font-weight:700;margin-bottom:6px}
+.pw{position:relative}
+input{width:100%;height:52px;border:2px solid #d9d2f3;border-radius:14px;padding:0 14px 0 66px;font:inherit;direction:ltr;text-align:left;background:#fff;color:inherit}
+input[type=text].hid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;padding:0;border:0}
+.pw input{padding:0 14px 0 76px}
+.eye{position:absolute;left:6px;top:4px;height:44px;min-width:60px;border:0;background:none;color:#3b5bf6;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.big,.out{display:block;width:100%;height:54px;border-radius:14px;font-family:inherit;font-size:19px;font-weight:800;line-height:54px;cursor:pointer;text-decoration:none}
+.big{margin-top:16px;border:0;background:#3b5bf6;color:#fff;box-shadow:0 5px 0 #2540bb}
+.big:disabled{opacity:.6;cursor:default}
+.out{margin-top:16px;border:2px solid #d9d2f3;background:#fff;color:#b4232f;line-height:50px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+#err{min-height:26px;margin:10px 0 0;color:#b4232f;font-weight:700}
+.ok{font-size:20px;font-weight:800;margin:14px 0 4px}
+.note{margin:18px 0 0;font-size:14px;color:#5b5080}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>صيدني</h1>
+  <p class="sub">دخول المضيف</p>
+  <form id="f" hidden>
+    <input class="hid" type="text" name="username" value="admin" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+    <label for="k">كلمة السر</label>
+    <div class="pw"><input id="k" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button class="eye" id="eye" type="button" aria-pressed="false">إظهار</button></div>
+    <p id="err" role="alert"></p>
+    <button class="big" id="go">دخول</button>
+    <p class="note">هالصفحة للمضيف بس. اللاعبين يدخلون بالكود أو الـQR.</p>
+  </form>
+  <section id="in" hidden>
+    <p class="ok">أنت مسجّل دخول ✓</p>
+    <a class="big" href="../">افتح شاشة المضيف</a>
+    <button class="out" id="out" type="button">تسجيل خروج</button>
+  </section>
+  <noscript>فعّل JavaScript عشان تدخل.</noscript>
+</main>
+<script>
+{
+  // Must match ADMIN_HASH in ../index.html: only the SHA-256 of the key is public, never the key.
+  const HASH='064613fd7da0a2c16c0972407f2049ca134a149df850edb83d982f5a9712c40f',SK='seedny-admin';
+  const $=i=>document.getElementById(i);
+  const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),x=>x.toString(16).padStart(2,'0')).join('');
+  const saved=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}};
+  const show=on=>{$('in').hidden=!on;$('f').hidden=on;if(!on)$('k').focus()};
+  const good=async k=>!!k&&!!crypto?.subtle&&await sha(k)===HASH;
+
+  good(saved()).then(show);
+  $('eye').addEventListener('click',()=>{const on=$('k').type==='password';$('k').type=on?'text':'password';$('eye').textContent=on?'إخفاء':'إظهار';$('eye').setAttribute('aria-pressed',on)});
+  $('f').addEventListener('submit',async e=>{
+    e.preventDefault();$('err').textContent='';$('go').disabled=true;
+    const k=$('k').value.trim();
+    if(!crypto?.subtle)$('err').textContent='افتح الصفحة برابط https';
+    else if(await good(k)){
+      try{localStorage.setItem(SK,JSON.stringify(k));location.replace('../');return}
+      catch(x){$('err').textContent='المتصفح مانع الحفظ. جرّب نافذة عادية، مو خاصة.'}
+    }else{await new Promise(r=>setTimeout(r,800));$('err').textContent='كلمة السر غلط';$('k').select()}
+    $('go').disabled=false;
+  });
+  $('out').addEventListener('click',()=>{try{localStorage.removeItem(SK)}catch(e){}$('k').value='';show(false)});
+}
+</script>
+</body>
+</html>
