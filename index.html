@@ -2471,8 +2471,8 @@ function hostVote(id,d){
 }
 /* ---------- ghost mission (pearl snatcher): every knockout opens a round after the box round; round k = the first k ghosts, 5 pearls each in 25 s; one miss breaks it for everyone; success to the end = +1 for every ghost ---------- */
 const PM_N=5,PM_MS=window.SEEDNY_PM_MS||25000,PM_CD=3000,PM_SHOW=3500;let pmT=0;
-const pmOn=()=>!TEAMS();
-const pmGhosts=()=>G.players.filter(p=>p.out&&p.why!=='left').sort((a,b)=>(a.outAt||0)-(b.outAt||0));
+const pmOn=()=>true;
+const pmGhosts=()=>TEAMS()&&G.teams?(G.pmList||[]).map(pOf).filter(p=>p&&!p.left):G.players.filter(p=>p.out&&p.why!=='left').sort((a,b)=>(a.outAt||0)-(b.outAt||0));
 const pmBusy=()=>{const P=G?.pm;return !!P&&!P.fail&&(['cd','run','ok'].includes(P.st)||P.q>0)};
 function pmAdd(){if(!pmOn()||G.phase!=='play')return;const P=G.pm||(G.pm={r:0,q:0,st:'idle',id:0});if(P.fail)return;P.q++;if(P.st==='idle')pmNext()}
 function pmNext(){const P=G.pm;if(!P)return;
@@ -2481,6 +2481,7 @@ function pmNext(){const P=G.pm;if(!P)return;
   if(!who.length){P.st='idle';pmAfter();return}
   Object.assign(P,{id:P.id+1,who,got:{},st:'cd',cdEnd:Date.now()+PM_CD,end:0,miss:null});sfx('bell');pmArm()}
 function pmAfter(){const P=G.pm;if(P&&['cd','run','ok','fail'].includes(P.st))return;
+  if(G.pmRes){G.pmRes=0;if(G.phase==='play'&&G.tt)tAfter();push();return}
   if(G.pmBox&&G.phase==='play'){const n=G.pmBox;G.pmBox=null;boxBegin(n)}
   else if(G.pmFin&&!pmBusy()){G.pmFin=0;delete G.hold;finish()}}
 function pmArm(){clearTimeout(pmT);const P=G?.pm;if(!P)return;const id=P.id,ok=()=>G?.pm&&G.pm.id===id;
@@ -2543,7 +2544,7 @@ function boxReveal(){
   push();boxT=setTimeout(boxEnd,BOX_SHOW);
 }
 function boxEnd(){clearTimeout(boxT);const B=G?.box;if(!B)return;G.box=null;boxNext(B.next);push()}
-function boxNext(n){if(G.phase!=='play')return;if(n!=='team')pmAdd();if(n==='team')tAfter();else turnStart()}
+function boxNext(n){if(G.phase!=='play')return;pmAdd();if(n==='team'&&G.pm&&['cd','run','ok','fail'].includes(G.pm.st)){G.pmRes=1;push();return}if(n==='team')tAfter();else turnStart()}
 function resolvePending(){
   if(!G?.pending)return;
   if(G.pending.tm)return tResolve();
@@ -2610,7 +2611,7 @@ function mergeWait(){
 function toLobby(){
   mergeWait();stepClear();clearTimeout(cardT);SEC={};HID={cards:{},votes:{}};
   G.players=G.players.map(p=>({...p,strikes:0,out:false,kick:0,why:'',by:'',rev:null,outAt:0,shield:false,shieldTurn:0,exp:null,swapAt:0,cu:'',voted:0,xl:0,lie:null}));
-  Object.assign(G,{pm:null,pmFin:0,pmBox:null,fmPoll:null,lrdy:{},dbl:null,lw:null,lies:null,race:null,sd:0,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
+  Object.assign(G,{pm:null,pmFin:0,pmBox:null,pmList:null,pmRes:0,fmPoll:null,lrdy:{},dbl:null,lw:null,lies:null,race:null,sd:0,phase:'lobby',step:null,log:[],tlog:[],last:null,reveal:null,cardP:null,note:null,votes:null,teams:null,tt:null,cur:0,colors:null,shapes:null,nsym:null});
   push();
 }
 function deal(){
@@ -3001,7 +3002,7 @@ function tResolve(){
   const hit=combos.find(x=>x.c===s.c&&x.s===s.s),ok=!!hit,cm=combos.some(x=>x.c===s.c),sm=combos.some(x=>x.s===s.s);
   const sv=!!(ok&&TA.sh),mi=!!(!ok&&TA.mir),ok2=ok&&!sv;
   if(sv){delete TA.sh;tp.cu='shield';tp.shield=false;tp.exp={c:SEC[P.t].c,s:SEC[P.t].s}}
-  else if(ok){tp.found=true;tp.rev=s;tp.by=nameOf(P.g);award(P.g,1)}
+  else if(ok){tp.found=true;tp.rev=s;tp.by=nameOf(P.g);award(P.g,1);if(!(G.pmList||[]).includes(P.t))G.pmList=(G.pmList||[]).concat(P.t)}
   else{if(mi){delete TA.mir;tp.cu='mirror'}G.T[a].h=Math.max(0,G.T[a].h-(mi?2:1))}
   const h=ok?'':cm?'c':sm?'s':'n';
   const entry={g:P.g,t:P.t,c:hit?hit.c:P.c,s:hit?hit.s:P.s,ok:ok2,sv:sv?1:0,mir:mi?1:0,h,id:P.id,tm:1,team:a,k:G.T[a].h,m:tMax(a)};
@@ -3045,6 +3046,7 @@ function raceGuess(id,d){
 function tFinish(w,why){
   liesOut();G.race=null;G.phase='over';G.win=w;G.winWhy=why;G.reveal=SEC;G.tt=null;G.final=null;G.plan=null;G.outN=(G.outN||0)+1;clearTimeout(planT);
   for(const id of G.teams[w])award(id,3);
+  pmAward();
 }
 function tLeave(id,kick){
   if(G.phase==='over')return;const p=pOf(id);if(!p)return;
@@ -5217,7 +5219,7 @@ const DECK={
   {ic:'⭐',h:'Points',p:['Uncover a player\'s symbol and knock them out: 1 point.','Win the game (be the last one standing): 3 points.','Win the lucky box: 1 bonus point.','As a ghost, vote for the right winner: 1 point.','Ghost mission: completed to the end, 1 point for every ghost; play a round without finishing, lose 1 point.','Teams mode: uncover an opponent: 1 point. Your team wins: 3 points each.','Points add up while you keep playing with the same players.']},
   {ic:'👻',h:'Ghosts',p:['You become a ghost when your hearts run out, or when someone uncovers your symbol.','A ghost doesn\'t guess and nobody can guess them, but they stay in the game.','As soon as you become a ghost, the game waits 15 seconds for you to vote for who you think will win. If they win, you get 1 point. No vote in time, no vote point.','Ghosts still play the lucky box rounds and can win a point.','Teams mode has no ghosts: a player who is uncovered becomes their team\'s scout.']},
   {ic:'🎁',h:'Lucky box',p:['After every knockout (and the ghost\'s vote) comes a lucky box round, except the last knockout that ends the game. The big screen counts down 5 seconds, then the boxes appear on everyone\'s phone.','Every player, still in or a ghost, picks one box within 20 seconds. Each box can be taken only once: first come, first served. No pick in time, no chance.','One box hides +1 point. When everyone has picked or time runs out, the boxes lock for 3 seconds and then open together.','The game waits until the round is over. The host can switch lucky boxes off in Customize.'],v:'boxes'},
-  {ic:'💎',h:'Ghost mission',p:['Every time a player becomes a ghost, the ghosts get a round of a team mission on their phones, after the lucky box round and a 3-second countdown.','Each ghost grabs 5 moving coloured gems 💎 by tapping them. Round 1 is for the first ghost only, round 2 for the first two, and so on. You have 25 seconds; if everyone finishes early, the round ends right away.','If one ghost misses, the mission breaks for everyone and no more rounds open, and every ghost who played that round without finishing loses 1 point (points can go below zero and show in red). If you win every round until the end of the game, every ghost gets 1 point.','The game doesn\'t stop: the big screen shows each ghost\'s pearls at the bottom. If the game ends during a round, the winner is announced after it.']},
+  {ic:'💎',h:'Ghost mission',p:['Every time a player becomes a ghost, the ghosts get a round of a team mission on their phones, after the lucky box round and a 3-second countdown.','Each ghost grabs 5 moving coloured gems 💎 by tapping them. Round 1 is for the first ghost only, round 2 for the first two, and so on. You have 25 seconds; if everyone finishes early, the round ends right away.','If one ghost misses, the mission breaks for everyone and no more rounds open, and every ghost who played that round without finishing loses 1 point (points can go below zero and show in red). If you win every round until the end of the game, every ghost gets 1 point.','The game doesn\'t stop: the big screen shows each ghost\'s pearls at the bottom. If the game ends during a round, the winner is announced after it. In teams mode, an uncovered player joins the mission, and the next team turn waits for the round to end.']},
   {ic:'😂',h:'Reactions',p:['Every player, in the game or a ghost, can send reactions that show on the big screen, to cheer others on or throw them off.','Tap the 💬 circle at the bottom to open a wheel of funny lines, then tap one to send it. No limit, just one every 4 seconds.','Reactions open at the who-goes-first challenge and stop during a break.']},
   {ic:'🤝',h:'Teams 2 v 2',p:['4 players in two teams. Each player gets one of 18 symbols (3 colours × 6 shapes), and you see your partner\'s symbol on your phone.','Each team shares 4 hearts. At the start you get 1 minute to secretly agree on a code: each of 12 signals gets a meaning, like a colour, "Shape is one of them", "Shape is not", "Guess now" or "Pass".','When you\'re done, tap "Ready"; the host can also start the game for you.','Roles swap every turn: the scout finds things out, the hunter decides and guesses.']},
   {ic:'📡',h:'A team turn',p:['The scout secretly checks one opponent who isn\'t uncovered: their colour, or whether their shape is one of 3 they pick. Only the scout sees the result.','The scout sends one signal on the big screen, like 🌊 🔥 🌙. Everyone sees it. No talking.','The hunter guesses an opponent who isn\'t uncovered, or passes. A wrong guess costs a team heart and gives a hint.','Once per game the other team can jam before the signal is sent: there is no signal that turn.']},
@@ -5243,7 +5245,7 @@ const DECK={
   {ic:'⭐',h:'النقاط',p:['تكشف رمز لاعب وتطلّعه: نقطة.','تفوز باللعبة (آخر واحد يبقى): 3 نقاط.','تفوز بالصندوق المحظوظ: نقطة إضافية.','إذا كنت شبح وصوّتت صح على الفايز: نقطة.','مهمة الأشباح: إذا نجحت لين النهاية كل شبح نقطة، واللي يلعب جولة وما يخلّصها ينقص نقطة.','في وضع الفرق: تكشف خصم نقطة، وإذا فاز فريقك كل واحد ياخذ 3 نقاط.','النقاط تتجمع إذا كملتوا تلعبون بنفس اللاعبين.']},
   {ic:'👻',h:'الأشباح',p:['تصير شبح إذا خلصت قلوبك، أو إذا أحد كشف رمزك.','الشبح ما يخمّن ومحد يخمّن عليه، بس يبقى معانا في اللعبة.','أول ما تصير شبح، اللعبة تنتظرك 15 ثانية تصوّت على اللي تتوقع بيفوز. إذا فاز تاخذ نقطة. وإذا ما صوّت في الوقت، تروح عليك نقطة التصويت.','تقدر تلعب جولات الصندوق المحظوظ وتكسب نقطة.','في وضع الفرق ما في أشباح: اللي ينكشف رمزه يصير كشّاف لفريقه.']},
   {ic:'🎁',h:'الصندوق المحظوظ',p:['بعد كل إقصاء (وبعد تصويت الشبح) تبدأ جولة صناديق، إلا الإقصاء الأخير اللي ينهي اللعبة. الشاشة الكبيرة تعد 5 ثواني، وبعدها تطلع الصناديق على جوال كل لاعب.','كل لاعب، سواء باقي في اللعبة أو شبح، يختار صندوق واحد خلال 20 ثانية. كل صندوق ياخذه لاعب واحد بس: الأسرع ياخذه. واللي ما يختار في الوقت تروح عليه.','واحد من الصناديق فيه نقطة إضافية. إذا الكل اختار أو خلص الوقت، تتقفل الصناديق 3 ثواني وبعدين تنفتح كلها مع بعض.','اللعبة توقف لين تخلص الجولة. والمضيف يقدر يطفي الصناديق من التخصيص.'],v:'boxes'},
-  {ic:'💎',h:'مهمة الأشباح',p:['كل ما أحد يطلع ويصير شبح، تنفتح للأشباح جولة من مهمة جماعية على جوالاتهم، بعد ما تخلص جولة الصناديق وعد تنازلي 3 ثواني.','كل شبح يجمع 5 جواهر 💎 ملوّنة بالضغط عليها وهي تتحرك. أول جولة للشبح الأول بس، والثانية لأول شبحين، وهكذا. عندكم 25 ثانية، وإذا جمعتوا كلكم قبلها تخلص الجولة على طول.','إذا شبح واحد ما لحق، المهمة تخرب على الكل وما تنفتح جولات بعدها، وكل شبح لعب الجولة وما خلّص جمعه ينقص نقطة (والنقاط تقدر تنزل تحت الصفر، وتطلع بالأحمر). وإذا نجحتوا في كل الجولات لين نهاية اللعبة، كل شبح ياخذ نقطة.','اللعبة ما توقف، والشاشة الكبيرة تعرض تحت كم جمع كل شبح. وإذا خلصت اللعبة والجولة شغالة، الفايز ينعلن بعد ما تخلص.']},
+  {ic:'💎',h:'مهمة الأشباح',p:['كل ما أحد يطلع ويصير شبح، تنفتح للأشباح جولة من مهمة جماعية على جوالاتهم، بعد ما تخلص جولة الصناديق وعد تنازلي 3 ثواني.','كل شبح يجمع 5 جواهر 💎 ملوّنة بالضغط عليها وهي تتحرك. أول جولة للشبح الأول بس، والثانية لأول شبحين، وهكذا. عندكم 25 ثانية، وإذا جمعتوا كلكم قبلها تخلص الجولة على طول.','إذا شبح واحد ما لحق، المهمة تخرب على الكل وما تنفتح جولات بعدها، وكل شبح لعب الجولة وما خلّص جمعه ينقص نقطة (والنقاط تقدر تنزل تحت الصفر، وتطلع بالأحمر). وإذا نجحتوا في كل الجولات لين نهاية اللعبة، كل شبح ياخذ نقطة.','اللعبة ما توقف، والشاشة الكبيرة تعرض تحت كم جمع كل شبح. وإذا خلصت اللعبة والجولة شغالة، الفايز ينعلن بعد ما تخلص. وفي وضع الفرق، اللي ينكشف رمزه يدخل المهمة، ودور الفريق اللي بعده ينتظر لين تخلص الجولة.']},
   {ic:'😂',h:'الإيحاءات',p:['كل لاعب، في اللعبة أو شبح، يقدر يرسل إيحاءات تطلع للكل على الشاشة الكبيرة، يشجّعهم أو يلخبطهم.','اضغط الدائرة 💬 تحت، تنفتح عجلة فيها كلام يضحك، واضغط على اللي تبيه يطلع على طول. ما فيه حد، بس إيحاء واحد كل 4 ثواني.','الإيحاءات تنفتح من تحدي مين يبدأ، وتوقف وقت الاستراحة.']},
   {ic:'🤝',h:'وضع الفرق 2 ضد 2',p:['4 لاعبين في فريقين. كل لاعب له رمز من 18 (3 ألوان × 6 أشكال)، وتشوف رمز شريكك على جوالك.','لكل فريق 4 قلوب مشتركة. في البداية عندكم دقيقة تتفقون فيها بالسر على شفرة: لكل إشارة من 12 إشارة معنى، مثل لون، «الشكل منهم»، «الشكل مو منهم»، «خمّن الحين» أو «عدّي».','لما تخلصون اضغطوا «جاهزين»، والمضيف يقدر يبدأ اللعبة عنكم.','الأدوار تتبدل كل دور: الكشّاف يجيب المعلومة، والصيّاد يقرر ويخمّن.']},
   {ic:'📡',h:'دور الفريق',p:['الكشّاف يفحص بالسر خصم ما انكشف: يا يعرف لونه، يا يختار 3 أشكال ويعرف إذا شكله واحد منها. النتيجة تطلع على جواله بس.','يرسل إشارة وحدة على الشاشة الكبيرة، مثل 🌊 أو 🔥 أو 🌙. الكل يشوفها، والكلام ممنوع.','الصيّاد يخمّن على خصم ما انكشف، أو يعدّي. الغلط ينقص قلب من قلوب الفريق ويطلع تلميح.','الفريق الثاني يقدر يشوّش مرة وحدة في اللعبة قبل لا تنرسل الإشارة، فتنلغي الإشارة ذاك الدور.']},
