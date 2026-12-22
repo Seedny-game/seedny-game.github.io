@@ -1607,6 +1607,10 @@ body:has(#hbov.on) .pdock .symfab{animation:hbFab 1.6s ease-in-out infinite}
 @keyframes ovPop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 .ovsym .ovlab{font-size:24px}
 .ovdone{text-align:center}.ovdone .ovic{font-size:54px}
+
+.bxnov{position:fixed;inset:0;z-index:330;display:grid;place-items:center;background:rgba(15,10,40,.45);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:fxIn .3s ease both;pointer-events:none}
+.bxnov.out{opacity:0;transition:opacity .3s}
+.bxnote{border-top-color:#f59e0b}.bxnote .pmnic{font-size:64px}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2134,6 +2138,7 @@ Object.assign(TX.en,{lrOn:'Ready',lrOff:'Not ready',lrAllGo:'Everyone is ready: 
 Object.assign(TX.en,{lrTeamOk:'✅ Team ready',lrTeam:n=>`⏳ ${n}/2 ready`});Object.assign(TX.ar,{lrTeamOk:'✅ الفريق جاهز',lrTeam:n=>`⏳ ${n}/2 جاهزين`});
 Object.assign(TX.en,{koMe:"That's you!"});Object.assign(TX.ar,{koMe:'هذا أنت!'});
 Object.assign(TX.en,{boxLock:'Locked in! Opening the boxes…',boxOn:'On',boxOff:'Off',boxOnP:'After every knockout, everyone picks a box on their phone. One hides +1 point.',boxOffP:'No lucky box rounds.'});Object.assign(TX.ar,{boxLock:'تم القفل! نفتح الصناديق…',boxOn:'تشغيل',boxOff:'إيقاف',boxOnP:'بعد كل إقصاء، الكل يختار صندوق من جواله، وواحد منها فيه نقطة إضافية.',boxOffP:'بدون جولة صناديق.'});
+Object.assign(TX.en,{boxReadyT:'Get ready!',boxReadyP:w=>`The lucky box round is coming: pick a ${w} on your phone… one hides a bonus point!`});Object.assign(TX.ar,{boxReadyT:'جهزوا!',boxReadyP:w=>`لعبة الصناديق جاية: اختاروا ${w} من جوالاتكم… واحد فيه نقطة إضافية!`});
 Object.assign(TX.en,{boxSoon:'The lucky box round starts in…'});Object.assign(TX.ar,{boxSoon:'جولة الصناديق تبدأ بعد…'});
 Object.assign(TX.en,{boxT:'Lucky box!',boxP:w=>`Pick a ${w} — one of them hides a bonus point`,boxN:{gift:'box',chest:'treasure chest',oyster:'oyster',file:'encrypted file',env:'envelope',bag:'bag'},boxPick:'Tap one — first come, first served!',boxMine:n=>`You picked #${n} 🤞 waiting for the others…`,boxNoP:'You are not in this round',boxCount:(a,b)=>`${a}/${b} picked`,boxWin:n=>`🎉 ${n} got +1 bonus point!`,boxYouWin:'🎉 You got +1 bonus point!',boxNone:'Nobody picked the lucky one!'});
 Object.assign(TX.ar,{boxT:'الصندوق المحظوظ!',boxP:w=>`اختار ${w}، واحد منها فيه نقطة إضافية`,boxN:{gift:'صندوق',chest:'صندوق كنز',oyster:'محارة',file:'ملف مشفّر',env:'ظرف',bag:'كيس'},boxPick:'اضغط على واحد، اللي يسبق يلحق!',boxMine:n=>`اخترت رقم ${n} 🤞 ننطر الباقين…`,boxNoP:'إنت مو مشارك في هالجولة',boxCount:(a,b)=>`اختاروا ${a} من ${b}`,boxWin:n=>`🎉 ${n} حصل نقطة إضافية!`,boxYouWin:'🎉 حصلت نقطة إضافية!',boxNone:'محد اختار الصندوق المحظوظ!'});
@@ -2842,14 +2847,14 @@ function hostGuess(id,m){
   push();setTimeout(resolvePending,SUSPENSE);
 }
 /* ---------- lucky box: after every knockout, each player picks a box on their phone; one hides +1 point ---------- */
-const BOX_GAP=window.SEEDNY_BOX_GAP??6000,BOX_MS=window.SEEDNY_BOX_MS||20000,BOX_WAIT=window.SEEDNY_BOX_WAIT||5000,BOX_SHOW=5600;let boxT=0;
+const BOX_NOTE=window.SEEDNY_BOX_NOTE??1000,BOX_GAP=window.SEEDNY_BOX_GAP??6000,BOX_MS=window.SEEDNY_BOX_MS||20000,BOX_WAIT=window.SEEDNY_BOX_WAIT||5000,BOX_SHOW=5600;let boxT=0;
 function boxBegin(next){
   if(G.pm&&['cd','run','ok','fail'].includes(G.pm.st)){G.pmBox=next;push();return}
   if(G.noBox)return boxNext(next);
   const who=G.players.filter(p=>p.why!=='left').map(p=>p.pid);if(who.length<2)return boxNext(next);
   G.bid=(G.bid||0)+1;G.box={id:G.bid,stage:'gap',n:who.length,who,picks:{},next};HID.boxWin=rndI(who.length);
   // let the knockout animation finish and leave a short pause before the countdown screen
-  clearTimeout(boxT);boxT=setTimeout(()=>{const B=G?.box;if(!B||B.stage!=='gap')return;B.stage='wait';B.waitEnd=Date.now()+BOX_WAIT;push();boxWaitArm()},BOX_GAP);
+  clearTimeout(boxT);setTimeout(()=>{const B=G?.box;if(B&&B.stage==='gap'&&B.id===G.bid){B.note=1;push()}},BOX_NOTE);boxT=setTimeout(()=>{const B=G?.box;if(!B||B.stage!=='gap')return;B.stage='wait';B.waitEnd=Date.now()+BOX_WAIT;push();boxWaitArm()},BOX_GAP);
 }
 function boxWaitArm(){
   clearTimeout(boxT);boxT=setTimeout(()=>{const B=G?.box;if(!B||B.stage!=='wait')return;B.stage='pick';B.end=Date.now()+BOX_MS;B.total=BOX_MS;push();boxT=setTimeout(boxLock,BOX_MS)},BOX_WAIT);
@@ -5293,7 +5298,12 @@ function boxScatter(){const B=G?.box,f=boxEl.querySelector('.bxgrid');if(!B||!f)
   bs.forEach((b,i)=>{const c=cells[i],cx=c%cols,cy=Math.floor(c/cols);const x=cx*cw+rnd()*Math.max(0,cw-sz),y=cy*ch+rnd()*Math.max(0,ch-bh);
     b.style.left=(x+PD)+'px';b.style.top=(y+PD/2)+'px';b.style.width=sz+'px';b.style.rotate=((rnd()-.5)*16).toFixed(1)+'deg'})}
 addEventListener('resize',()=>{if(boxEl.classList.contains('bxsc'))boxScatter()});
+function bxNoteSync(){const B=G?.box,on=!!B&&B.stage==='gap'&&B.note&&G.phase==='play'&&!G.brk;let el=document.getElementById('bxnov');
+  if(on){if(!el||el.dataset.id!=B.id){el?.remove();el=document.createElement('div');el.id='bxnov';el.dataset.id=B.id;el.className='bxnov';
+    el.innerHTML=`<div class="pmnote bxnote" role="alertdialog" aria-live="assertive"><div class="pmnic">🎁</div><b>${t('boxReadyT')}</b><p>${esc(t('boxReadyP',boxName()))}</p></div>`;document.body.appendChild(el);sfx('bell');if(role==='phone')chosenBell()}}
+  else if(el&&!el.classList.contains('out')){el.classList.add('out');setTimeout(()=>el.remove(),300)}}
 function boxSync(){
+  try{bxNoteSync()}catch(e){}
   const B=G?.box,show=!!B&&B.stage!=='gap'&&G.phase==='play';
   if(!show){if(!boxEl.hidden&&!boxEl.classList.contains('bxout')){boxEl.classList.add('bxout');clearTimeout(boxHideT);boxHideT=setTimeout(()=>{boxEl.hidden=true;boxEl.classList.remove('bxout');boxEl.innerHTML='';boxEl.dataset.id=''},650)}return}
   clearTimeout(boxHideT);boxEl.classList.remove('bxout');
