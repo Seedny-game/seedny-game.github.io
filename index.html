@@ -2727,7 +2727,7 @@ function hostVote(id,d){
   HID.votes[id]=tp.pid;p.voted=1;gvDone(false);
 }
 /* ---------- bots: extra players run by the host; they follow the same rules and can be nudged or kicked like anyone ---------- */
-const BOTN={ar:['سالم','نورة','فهد','ريم','حمد','دانة','سعود','لولوة','خالد','مريم','ناصر','شهد'],en:['Sam','Nora','Max','Rita','Leo','Dana','Omar','Lily','Ken','Mia','Zed','Ivy']};
+const BOTN={ar:['سلطان','نورة','فهد','ريم','حمد','دانة','سعود','لولوة','خالد','مريم','ناصر','شهد'],en:['Sam','Nora','Max','Rita','Leo','Dana','Omar','Lily','Ken','Mia','Zed','Ivy']};
 const bots=()=>players().filter(p=>p.bot);
 function botRow(){if(role!=='host'||G?.phase!=='lobby')return '';const n=bots().length,full=players().length>=maxPlayers();
   return `<div class="botrow"><button type="button" class="botb" data-a="botDel" ${n?'':'disabled'} aria-label="${t('botDel')}">−</button><span>🤖 ${t('botAdd')}${n?` <b>${n}</b>`:''}</span><button type="button" class="botb" data-a="botAdd" ${full?'disabled':''} aria-label="${t('botAdd')}">+</button></div>`}
