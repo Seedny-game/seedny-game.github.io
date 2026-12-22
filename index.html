@@ -1440,7 +1440,7 @@ body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pd
 .pmov .pmplus{position:absolute;left:20px;top:10px;font-size:28px;font-weight:900;color:#fde047;pointer-events:none;animation:pmUp .7s ease-out forwards}@keyframes pmUp{to{margin-top:-60px;opacity:0}}
 .pmov .pmhint{font-weight:800}.pmov.mine .pmfield{opacity:.5}
 .neg,.tag.neg,.ppts.neg,.scores b.neg{color:#dc2626!important}.tag.plus.neg,.tag.star.neg{background:#fee2e2!important;color:#dc2626!important;border-color:#fca5a5!important}
-.pmbar.pmfix{z-index:40;border-radius:20px;flex-direction:column;gap:6px;padding:8px 14px 10px;animation:none;width:max-content;max-width:min(98vw,1200px)}
+.pmbar.pmfix{position:relative;left:auto;bottom:auto;transform:none;z-index:1;border-radius:20px;flex-direction:column;gap:6px;padding:8px 14px 10px;animation:none;width:auto;max-width:none;margin:12px 0 0}
 .pmbar.pmfix.dead{background:linear-gradient(135deg,#7f1d1d,#b91c1c)}
 .pmfix .pmhead{display:flex;align-items:center;gap:10px;font-size:16px;flex-wrap:wrap;justify-content:center}.pmfix .pmtt{font-weight:900}.pmfix .pmidle{opacity:.8;font-size:13px}
 .pmfix .pmtm{min-width:36px;height:36px;font-size:17px}.pmfix .pmgood{background:#16a34a;border-radius:999px;padding:2px 12px}.pmfix .pmbad{background:#fff;color:#b91c1c;border-radius:999px;padding:2px 12px}
@@ -1451,7 +1451,7 @@ body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pd
 .pms.run{background:rgba(255,255,255,.22)}.pms.ok{background:#16a34a}.pms.bad{background:#450a0a;outline:2px solid #fff}.pms.bad b,.pms.bad span{color:#fff}
 .pms em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:900;background:#fff;color:#15803d;border-radius:999px;padding:1px 8px;white-space:nowrap}.pms.bad em{color:#b91c1c}
 .pmdots{display:flex;gap:4px;margin-top:2px}.pmdots i{width:9px;height:9px;transform:rotate(45deg);border-radius:2px;background:rgba(255,255,255,.25)}.pmdots i.on{background:var(--gc);box-shadow:0 0 5px var(--gc)}
-body.haspm main{padding-bottom:150px}
+
 .botrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:6px 8px;background:var(--panel2);font-weight:800}.botrow span{flex:1;text-align:center}.botrow b{background:var(--blue);color:#fff;border-radius:999px;padding:0 8px;margin-inline-start:4px}
 .botb{width:40px;height:40px;border-radius:12px;border:0;font-size:24px;font-weight:900;line-height:1;cursor:pointer;color:#fff;background:#16a34a;box-shadow:0 3px 0 #166534;padding:0}.botb[data-a=botDel]{background:#dc2626;box-shadow:0 3px 0 #991b1b}.botb:disabled{opacity:.35;cursor:default}
 /* ---- polish layer ---- */
@@ -4807,7 +4807,7 @@ const pmLeft=()=>{const P=G?.pm;if(!P)return 0;return Math.max(0,(P.st==='cd'?P.
 function pmMineN(){const P=G.pm;return Math.max(P.got?.[pid]||0,pmLoc.id===P.id?pmLoc.n:0)}
 function pmSync(){const P=G?.pm,live=!!P&&G.phase==='play'&&['cd','run','ok','fail'].includes(P.st);
   if(role==='host'){
-    if(!G||G.phase!=='play'||!pmOn()||!G.players?.length){if(!pmBar.hidden){pmBar.hidden=true;pmBar.innerHTML='';document.body.classList.remove('haspm')}clearInterval(pmIv);return}
+    if(!G||G.phase!=='play'||!pmOn()||!G.players?.length){if(!pmBar.hidden){pmBar.hidden=true;pmBar.innerHTML='';pmBar.remove();document.body.classList.remove('haspm')}clearInterval(pmIv);return}
     const gh=pmGhosts(),slots=Math.max(1,G.players.filter(p=>p.why!=='left').length-1),sec=Math.ceil(pmLeft()/1000),nm=x=>esc(pOf(x)?.name||'?'),inR=x=>live&&P.who.includes(x);
     let st;
     if(P?.st==='cd')st=`<b>${t('pmSoon',`<i data-pms>${sec}</i>`)}</b>`;
@@ -4969,6 +4969,7 @@ function render(){
   const oldBrk=app.querySelector('.brkin');
   if(!modal.hidden&&mbody.querySelector('[data-logm]')){const sc=mbody.scrollTop;mbody.innerHTML=logModalHTML();mbody.scrollTop=sc}
   app.innerHTML=(err?`<section class="card"><p class="err" role="alert">${esc(err)}</p></section>`:'')+(role==='host'?railsWrap(hostView()):role==='phone'?pRails()+phoneView()+(lwPopHTML()||(ghostPop?ghostPopHTML():cardPopHTML())):homeView());
+  if(role==='host'&&!pmBar.hidden){const hp=app.querySelector('.hplay')||app;hp.append(pmBar);fitSoon()}
   if(role==='phone'){const f=app.querySelector('.symfab'),e=app.querySelector('.emfab');if(f||e){const d=document.createElement('div');d.className='pdock';if(f)d.append(f);if(e)d.append(e);app.append(d)}}
   {const fs=app.querySelectorAll('.tugfs');if(fs.length){const bg=fmBg();fs.forEach(f=>{if(!f.querySelector(':scope>.fmbg'))f.insertAdjacentHTML('afterbegin',bg)})}}
   {const nb=app.querySelector('.brkin');if(nb&&!oldBrk)nb.classList.add('bfin');if(oldBrk&&!nb&&!document.getElementById('brk').classList.contains('on')){const c=oldBrk.cloneNode(true);c.classList.remove('bfin');c.classList.add('bfout');c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>c.remove(),1150)}}
