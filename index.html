@@ -1418,6 +1418,7 @@ body:has(.pdock) .actov,body:has(.pdock) .edov,body:has(.pdock) .fx,body:has(.pd
 .fptk{display:inline-flex;align-items:center;gap:8px}.fptk i svg{width:34px;height:34px}
 .fpres.tie{display:flex;justify-content:center;gap:16px}.fpres.tie span{display:grid;justify-items:center;gap:4px}.fpres.tie svg{width:64px;height:64px}.fpres.tie b{font-size:20px}
 .fpv.done button:not([aria-pressed=true]){opacity:.45}.fpv button:disabled{cursor:default}
+.throw .thprev:empty{min-height:34px}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -3284,10 +3285,16 @@ const thVars=k=>{const B=k&&THBG[k];if(!B)return '';const q=k==='qatar'||!!FLAGT
 function themeBanner(){const k=G?.theme&&THEMES[G.theme]?G.theme:'',nm=k?THEMES[k][L()]:THEME_CLASSIC[L()];
   return `<div class="thban${k&&THBG[k]?' thb':k?'':' thcl'}" data-th="${k}" ${thVars(k)}>${k&&THBG[k]?thTileBg(k):''}<span class="thbl">${t('themeBtn')}</span><b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(nm)}</b><span class="thbs">${actS().map(s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="currentColor" color="currentColor" stroke="rgba(0,0,0,.2)" stroke-width="3">${shapeEl(s)}</g></svg>`).join('')}</span></div>`}
 function thFonts(){for(const k in SKINF){if(document.getElementById('skf-'+k))continue;const l=document.createElement('link');l.id='skf-'+k;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+SKINF[k]+'&display=swap';document.head.appendChild(l)}}
-function themeHTML(){thFonts();
-  const cols=['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f5c400'],ids=SHAPES;
-  const prev=k=>ids.map((id,i)=>k?`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" color="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="3">${THEMES[k].s[id].svg}</g></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="4">${SHAPE_EL[id]}</g></svg>`).join('');
-  const row=(k,name,names)=>`<button class="throw${k&&THBG[k]?' thb':k?'':' thcl'}" data-th="${k||''}" ${thVars(k)} aria-pressed="${(G.theme||'')===(k||'')}">${k&&THBG[k]?thTileBg(k):''}<b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(name)}</b><span class="thprev">${prev(k)}</span><small>${esc(names)}</small></button>`;
+const thPrevCols=['#ef4444','#3b6ff6','#22b35e','#8b45e8','#f45bb5','#f5c400'];
+function thPrev(k){const cols=thPrevCols,ids=SHAPES;return ids.map((id,i)=>k?`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" color="${THEMES[k].c?.[COLORS[i].id]?.hex||cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="3">${THEMES[k].s[id].svg}</g></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#sdF)" fill="${cols[i]}" stroke="rgba(0,0,0,.2)" stroke-width="4">${SHAPE_EL[id]}</g></svg>`).join('')}
+function thFont1(k){if(!SKINF[k]||document.getElementById('skf-'+k))return;const l=document.createElement('link');l.id='skf-'+k;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+SKINF[k]+'&display=swap';document.head.appendChild(l)}
+let thIO=null;
+function thLazy(){thIO?.disconnect();const mb=document.getElementById('mbody'),q=[];let busy=0;
+  const run=()=>{const t0=performance.now();while(q.length&&performance.now()-t0<12){const b=q.shift();if(!b.isConnected||b.dataset.lz!=='1')continue;b.dataset.lz='';const k=b.dataset.th;thFont1(k);if(THBG[k])b.insertAdjacentHTML('afterbegin',thTileBg(k));const pv=b.querySelector('.thprev');if(pv)pv.innerHTML=thPrev(k)}busy=q.length?requestAnimationFrame(run):0};
+  thIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){thIO.unobserve(e.target);q.push(e.target)}});if(q.length&&!busy)busy=requestAnimationFrame(run)},{root:null,rootMargin:'300px 0px'});
+  mb.querySelectorAll('.throw[data-lz="1"]').forEach(b=>thIO.observe(b))}
+function themeHTML(){const ids=SHAPES,cols=thPrevCols;
+  const row=(k,name,names)=>`<button class="throw${k&&THBG[k]?' thb':k?'':' thcl'}" data-th="${k||''}" ${k?'data-lz="1"':''} ${thVars(k)} aria-pressed="${(G.theme||'')===(k||'')}"><b${k&&SKINF[k]?` style="font-family:'${SKINF[k].split(':')[0].replace(/\+/g,' ')}',inherit"`:''}>${esc(name)}</b><span class="thprev">${k?'':thPrev(null)}</span><small>${esc(names)}</small></button>`;
   return `${xBtn()}<h2 id="mt">${t('themeH')}</h2><p class="step">${t('themeP')}</p><div class="thlist"><h3 class="thgh">${t('thG').base}</h3>${row(null,THEME_CLASSIC[L()],ids.map(x=>t('shapes')[x]).join(' · '))}${thGroups().map(([g,ks])=>(g==='base'?'':`<h3 class="thgh">${t('thG')[g]}</h3>`)+ks.map(k=>row(k,THEMES[k][L()],ids.map(x=>THEMES[k].s[x][L()]).join(' · '))).join('')).join('')}</div>`;
 }
 document.getElementById('mbody').addEventListener('click',e=>{
@@ -4805,7 +4812,7 @@ app.addEventListener('click',e=>{
   else if(a==='kick'){const id=b.dataset.u;G.players=G.players.filter(p=>p.pid!==id);push()}
   else if(a==='deal')useGame();
   else if(a==='custom')openCustom();
-  else if(a==='theme'){if(role!=='host')return;openModal(themeHTML());document.getElementById('mbody').classList.add('wide','thw')}
+  else if(a==='theme'){if(role!=='host')return;openModal(themeHTML());document.getElementById('mbody').classList.add('wide','thw');thLazy()}
   else if(a==='spin')spin();
   else if(a==='pmenu'){pmOpen=pmOpen===b.dataset.u?null:b.dataset.u;render()}
   else if(a==='nudge'){const p=pOf(b.dataset.u);pmOpen=null;if(!canNudge(p)){render();return}G.nudge={pid:p.pid,id:(G.nudge?.id||0)+1};push();sfx('ping');hostToast(t('nudgeSent',esc(p.name)))}
@@ -5220,7 +5227,7 @@ mbody.addEventListener('click',e=>{
 });
 function openRules(){deckI=0;openModal(deckHTML());modal.classList.toggle('ontop',!!G?.brk);mbody.classList.add('wide');deckFit();requestAnimationFrame(deckFit)}
 document.getElementById('rulesBtn').addEventListener('click',openRules);
-document.getElementById('thTop').addEventListener('click',()=>{if(role!=='host'||G?.phase!=='lobby')return;openModal(themeHTML());document.getElementById('mbody').classList.add('wide','thw')});
+document.getElementById('thTop').addEventListener('click',()=>{if(role!=='host'||G?.phase!=='lobby')return;openModal(themeHTML());document.getElementById('mbody').classList.add('wide','thw');thLazy()});
 mbody.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,a=b.dataset.d;deckGo(a==='prev'?Math.max(0,deckI-1):a==='next'?Math.min(D.length-1,deckI+1):+a)});
 addEventListener('keydown',e=>{if(modal.hidden||!mbody.querySelector('[data-deck]'))return;const D=DECK[L()]||DECK.en,fw=L()==='ar'?'ArrowLeft':'ArrowRight',bk=L()==='ar'?'ArrowRight':'ArrowLeft';if(e.key===fw&&deckI<D.length-1)deckGo(deckI+1);else if(e.key===bk&&deckI>0)deckGo(deckI-1)});
 {let sx=null;mbody.addEventListener('touchstart',e=>{sx=mbody.querySelector('[data-deck]')?e.touches[0].clientX:null},{passive:true});
