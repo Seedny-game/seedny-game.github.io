@@ -1611,6 +1611,19 @@ body:has(#hbov.on) .pdock .symfab{animation:hbFab 1.6s ease-in-out infinite}
 .bxnov{position:fixed;inset:0;z-index:330;display:grid;place-items:center;background:rgba(15,10,40,.45);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:fxIn .3s ease both;pointer-events:none}
 .bxnov.out{opacity:0;transition:opacity .3s}
 .bxnote{border-top-color:#f59e0b}.bxnote .pmnic{font-size:64px}
+
+/* host end page layout */
+.overg .rankc.sm .podium{--pw:clamp(46px,16cqw,112px)!important;margin-top:6px}.overg .rankc.sm{padding-bottom:10px}.overg .rankc.sm .pname{font-size:clamp(12px,2.8cqw,19px)}
+.overg .rankc.sm .pav .av.lg{width:calc(var(--pw)*.62);height:calc(var(--pw)*.62)}
+.alrev .ovlast{margin-bottom:12px}.alrev .ovlast>*{margin:0}
+.alrev h2{font-size:clamp(20px,3.4cqw,30px)}.alrev ul.log li{font-size:clamp(16px,3cqw,24px);line-height:1.55;padding:8px 6px}.alrev p.url{font-size:clamp(16px,2.8cqw,20px)}
+.srk{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:var(--line);color:var(--ink);margin-inline-end:4px}
+.srow{justify-content:flex-start}.srow .sv{margin-inline-start:auto}
+.srow.rk1 .srk{background:#facc15;color:#422006}.srow.rk2 .srk{background:#cbd5e1;color:#1e293b}.srow.rk3 .srk{background:#f0a36b;color:#431407}
+.ovH .scores{grid-template-columns:1fr!important}
+.ovH .symcol{grid-template-columns:1fr 1fr!important;grid-auto-flow:column;grid-template-rows:repeat(6,auto)}
+.ovH .symcol .reveal{display:flex;align-items:center;gap:10px;text-align:start;padding:8px 12px;justify-items:stretch}
+.ovH .symcol .reveal .mini{width:34px;height:34px;flex:none}.ovH .symcol .reveal .mini svg{width:100%;height:100%}.ovH .symcol .reveal>b{margin-inline-end:auto}.ovH .symcol .reveal>span:last-child{font-size:13px;opacity:.85}
 /* ---- polish layer ---- */
 :root{--ease:cubic-bezier(.22,.8,.24,1)}
 html{-webkit-tap-highlight-color:transparent}
@@ -2527,12 +2540,12 @@ function alSync(){
 function alFinish(){const A=HID?.al;if(!A||TEAMS())return;alSync();
   for(const pr of A.pairs)if(pr.st==='betray')award(pr.by,1);
   G.alRev=A.pairs.map(x=>({a:x.a,b:x.b,st:x.st,by:x.by||null,v:x.v||null,ko:x.ko||''}))}
-function alRevHTML(){const R=G?.alRev;if(!R)return '';
+function alRevHTML(withLast){const R=G?.alRev;if(!R||TEAMS())return withLast&&lastHTML()?`<section class="card">${lastHTML()}</section>`:'';
   const li=R.map(x=>{const A=esc(nameOf(x.a)),B=esc(nameOf(x.b));
     if(x.st==='betray')return `<li class="albt">${t('alRevB',esc(nameOf(x.by)),esc(nameOf(x.by===x.a?x.b:x.a)))}</li>`;
     if(x.st==='peace')return `<li class="alpc">${t('alRevP',A,B)}</li>`;
     return `<li>${t('alRevO',A,B,esc(nameOf(x.v)),esc(x.ko))}</li>`}).join('');
-  return `<section class="card hand alrev"><h2>🤝 ${t('alRevH')}</h2>${R.length?`<ul class="log">${li}</ul>`:`<p class="url">${t('alRevN')}</p>`}</section>`}
+  return `<section class="card hand alrev">${withLast&&lastHTML()?`<div class="ovlast">${lastHTML()}</div>`:''}<h2>🤝 ${t('alRevH')}</h2>${R.length?`<ul class="log">${li}</ul>`:`<p class="url">${t('alRevN')}</p>`}</section>`}
 /* ---- phone side ---- */
 let alBox=null,alOpen=false,alJust=false,alSeenEv=null,alAnsd={},alDeal=null,alLockSeen=null;
 function alToast(s,big){let el=document.getElementById('altoast');if(!el){el=document.createElement('div');el.id='altoast';el.setAttribute('role','status');document.body.appendChild(el)}el.innerHTML=s;el.className='altoast on'+(big?' big':'');clearTimeout(el._t);el._t=setTimeout(()=>{el.className='altoast'},big?6000:3600)}
@@ -3691,9 +3704,9 @@ function revealHTML(){
   const w=alive()[0],R=G.reveal||{};
   return rankCard()+allSymHTML();
 }
-function rankCard(){return `<section class="card hand rankc"><h2>${t('ranking')}</h2>${podiumHTML(false)}</section>`}
-function allSymHTML(){const R=G.reveal||{};
-  return `<section class="card"><h2>${t('everyone')}</h2><div class="grid2">${players().map(p=>{const s=R[p.pid];return `<div class="reveal ${p.out?'':'win'}">${avTag(p)}${s?`<span class="mini">${sym(s.c,s.s)}</span>`:''}<b>${esc(p.name)}</b><span>${s?lab(s.c,s.s):''}</span></div>`}).join('')}</div></section>`;
+function rankCard(sm){return `<section class="card hand rankc${sm?' sm':''}"><h2>${t('ranking')}</h2>${podiumHTML(false)}</section>`}
+function allSymHTML(col){const R=G.reveal||{};
+  return `<section class="card"><h2>${t('everyone')}</h2><div class="grid2${col?' symcol':''}">${players().map(p=>{const s=R[p.pid];return `<div class="reveal ${p.out?'':'win'}">${avTag(p)}${s?`<span class="mini">${sym(s.c,s.s)}</span>`:''}<b>${esc(p.name)}</b><span>${s?lab(s.c,s.s):''}</span></div>`}).join('')}</div></section>`;
 }
 function homeView(){
   return `<section class="card"><h2>${t('homeJoin')}</h2><p>${t('homeJoinP')}</p>
@@ -3892,7 +3905,7 @@ const gvLeft=()=>{const v=G?.gv;if(!v)return 0;if(v.frz!=null)return Math.min(v.
 function scoreHTML(){
   const sc=G.score||{},pt=G.pts||{};if(!Object.keys(sc).length&&!Object.keys(pt).length)return '';
   const rows=players().slice().sort((a,b)=>(sc[b.pid]||0)-(sc[a.pid]||0));
-  return `<section class="card"><h2>${t('scoreH')}</h2>${G.pmWon?`<p class="pmwon">${t('pmWonN')}</p>`:''}<div class="scores">${rows.map(p=>{const v=G.votes?.[p.pid];return `<div class="srow">${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}<span class="sv">${v?`<span class="tag">${t('votedFor',esc(nameOf(v)))}</span>`:''}${pt[p.pid]?`<span class="tag plus${pt[p.pid]<0?' neg':''}" dir="ltr">${pt[p.pid]>0?'+':''}${pt[p.pid]}</span>`:''}<b class="${(sc[p.pid]||0)<0?'neg':''}" dir="ltr">⭐ ${sc[p.pid]||0}</b></span></div>`}).join('')}</div><p class="step">${TEAMS()&&G.teams?t('tScoreNote'):t('scoreNote')}</p></section>`;
+  return `<section class="card"><h2>${t('scoreH')}</h2>${G.pmWon?`<p class="pmwon">${t('pmWonN')}</p>`:''}<div class="scores">${rows.map((p,i)=>{const v=G.votes?.[p.pid];return `<div class="srow rk${i+1}"><span class="srk" dir="ltr">${i+1}</span>${nmRow(p,p.pid===pid&&role==='phone'?t('you'):'')}<span class="sv">${v?`<span class="tag">${t('votedFor',esc(nameOf(v)))}</span>`:''}${pt[p.pid]?`<span class="tag plus${pt[p.pid]<0?' neg':''}" dir="ltr">${pt[p.pid]>0?'+':''}${pt[p.pid]}</span>`:''}<b class="${(sc[p.pid]||0)<0?'neg':''}" dir="ltr">⭐ ${sc[p.pid]||0}</b></span></div>`}).join('')}</div><p class="step">${TEAMS()&&G.teams?t('tScoreNote'):t('scoreNote')}</p></section>`;
 }
 function cdHTML(big){const st=G.step,ms=stepLeft(),C=276.5;
   return `<div class="cdw${big?' huge':''}${st.stage==='talk'?' talk':''}${st.paused?' paused':''}" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" data-ring style="stroke-dasharray:${C};stroke-dashoffset:${(C*(1-ms/(st.total||1))).toFixed(1)}"/></svg><span class="cdn" data-cd>${Math.ceil(ms/1000)}</span></div>`}
@@ -4107,7 +4120,7 @@ function hostView(){
   if(G.phase==='wheel')return `${nc}${fmBk()}${spinFS(true)}`;
   if(G.phase==='play'){const c=players()[G.cur];
     return `${nc}<div class="hplay">${turnBarHTML()}${tableHTML()}</div>`}
-  if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA">${rankCard()}${liesHTML()}${alRevHTML()}<section class="card"><div class="btns"><button class="big ovb ovA1" data-a="ovAsk" data-v="cfAgain">🔁 ${t('again')}</button><button class="big ovb ovA2" data-a="ovAsk" data-v="cfLobby">⚙️ ${t('toLobby')}</button><button class="big ovb ovA3" data-a="ovAsk" data-v="cfFresh">👥 ${t('newPlayers')}</button></div></section></div><div class="ovB">${lastHTML()?`<section class="card">${lastHTML()}</section>`:''}${scoreHTML()}${allSymHTML()}</div></div>`;
+  if(G.phase==='over')return `${nc}<div class="overg"><div class="ovA ovH">${rankCard(1)}${alRevHTML(1)}${liesHTML()}<section class="card"><div class="btns"><button class="big ovb ovA1" data-a="ovAsk" data-v="cfAgain">🔁 ${t('again')}</button><button class="big ovb ovA2" data-a="ovAsk" data-v="cfLobby">⚙️ ${t('toLobby')}</button><button class="big ovb ovA3" data-a="ovAsk" data-v="cfFresh">👥 ${t('newPlayers')}</button></div></section></div><div class="ovB ovH">${scoreHTML()}${allSymHTML(1)}</div></div>`;
   return '';
 }
 let ovSymX=null;
